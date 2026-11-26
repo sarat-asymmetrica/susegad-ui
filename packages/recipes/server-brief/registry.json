@@ -1,0 +1,18 @@
+{
+  "name": "server-brief",
+  "type": "recipe",
+  "stability": "experimental",
+  "title": "Server brief",
+  "description": "Server-rendered weekly brief for a small business driven by htmx 4 and the Susegad adapter: five summary figures (keeping payables and receivables separate), expandable task cards, a Mark done action returning three targeted partials, and a Check for updates SSE stream. Preserves expanded accordion state and focus across morphs, and runs identically on Cloudflare Workers, Node 18+, or an in-page fetch handler.",
+  "version": "0.1.0",
+  "files": ["handler.js", "recipe.css", "demo.js", "index.html", "README.md", "recipe.prompt.md"],
+  "dependencies": ["htmx", "accordion", "badge", "progress", "tile-band", "toast", "core-component", "core", "engine", "tokens"],
+  "registers": ["quiet", "warm", "playful"],
+  "prompt": "recipe.prompt.md",
+  "docs": "README.md",
+  "motif": {
+    "origin": "none",
+    "tier": "everyday",
+    "gloss": "The azulejo divider on the page comes from tile-band, which carries the Goa motif; this recipe adds no motif of its own."
+  }
+}

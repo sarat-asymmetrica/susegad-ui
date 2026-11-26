@@ -11,7 +11,7 @@
     - radio "Warm" [checked]
     - radio "Playful"
   - checkbox "Dark"
-  - checkbox "Words on it" [checked]
-  - button "Start the sitting again"
-  - button "A new sitting"
+  - checkbox "Overlay text" [checked]
+  - button "Replay"
+  - button "New seed"
   - paragraph

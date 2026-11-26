@@ -96,7 +96,7 @@ const read = page => page.evaluate(() => {
   const { ctx, page } = await clockPage(IST('2026-10-02T10:00'), PAGE(LIST()));
   const r = await read(page);
   check('soonest first: written class, gone, workshop, supper -> shown workshop, supper, class', r.top.join() === 'workshop,supper,class', r.top.join());
-  check('what has happened is in a "Before" drawer, labelled with how many', r.inDrawer.join() === 'gone' && r.drawerLabel === 'Before (1)', `${r.inDrawer} / ${r.drawerLabel}`);
+  check('what has happened is in a "Past events" drawer, labelled with how many', r.inDrawer.join() === 'gone' && r.drawerLabel === 'Past events (1)', `${r.inDrawer} / ${r.drawerLabel}`);
   check('the drawer is a native <details>, closed, and what is in it is not visible', r.drawerOpen === false && r.inDrawerVisible.length === 0, JSON.stringify({ open: r.drawerOpen, vis: r.inDrawerVisible }));
   check('with events to come there is no empty state and no "ask" link', !r.emptyShown && !r.askShown, JSON.stringify({ e: r.emptyShown, a: r.askShown }));
   const roles = await page.evaluate(() => ({ list: document.querySelector('.sg-event-upcoming').getAttribute('role'), items: [...document.querySelectorAll('.sg-event-upcoming > sg-event-card')].every(c => c.getAttribute('role') === 'listitem') }));
@@ -108,9 +108,9 @@ const read = page => page.evaluate(() => {
 {
   const { ctx, page } = await clockPage(IST('2026-12-20T10:00'), PAGE(LIST()));
   const r = await read(page);
-  check('nothing to come: the default words show, "Nothing on the calendar right now. Ask about a private session."', r.emptyShown && r.emptyText === 'Nothing on the calendar right now. Ask about a private session.', r.emptyText);
+  check('nothing to come: the default words show, "No upcoming events. Contact us for private bookings."', r.emptyShown && r.emptyText === 'No upcoming events. Contact us for private bookings.', r.emptyText);
   check('...with the slotted call to action beside it', r.askShown);
-  check('...and every past event is in the drawer, which is still closed', r.top.length === 0 && r.inDrawer.length === 4 && r.drawerOpen === false && r.drawerLabel === 'Before (4)', `${r.top} | ${r.inDrawer} | ${r.drawerLabel}`);
+  check('...and every past event is in the drawer, which is still closed', r.top.length === 0 && r.inDrawer.length === 4 && r.drawerOpen === false && r.drawerLabel === 'Past events (4)', `${r.top} | ${r.inDrawer} | ${r.drawerLabel}`);
   const tab = await tabTo(page, 'a.ask', 6);
   check('the keyboard reaches the call to action in the empty state', tab > 0, `${tab} presses`);
   await ctx.close();
@@ -141,11 +141,11 @@ const read = page => page.evaluate(() => {
   const b = await read(page);
   const ev = await page.evaluate(() => window.__ev);
   check('while "workshop" is on it stays on top', a.top[0] === 'workshop', a.top.join());
-  check('two minutes later, past its end, it has moved into "Before" by itself and "supper" is on top', b.top.join() === 'supper,class' && b.inDrawer.includes('workshop') && b.drawerLabel === 'Before (2)', `${b.top} | ${b.inDrawer} | ${b.drawerLabel}`);
+  check('two minutes later, past its end, it has moved into "Past events" by itself and "supper" is on top', b.top.join() === 'supper,class' && b.inDrawer.includes('workshop') && b.drawerLabel === 'Past events (2)', `${b.top} | ${b.inDrawer} | ${b.drawerLabel}`);
   check('the list tells the page it changed', ev.length === 1 && ev[0].upcoming === 2 && ev[0].past === 2, JSON.stringify(ev));
   await page.clock.runFor(30 * 24 * 3600 * 1000);
   const c = await read(page);
-  check('and a month on, with everything over, it shows the empty state', c.emptyShown && c.top.length === 0 && c.drawerLabel === 'Before (4)', `${c.emptyShown} ${c.drawerLabel}`);
+  check('and a month on, with everything over, it shows the empty state', c.emptyShown && c.top.length === 0 && c.drawerLabel === 'Past events (4)', `${c.emptyShown} ${c.drawerLabel}`);
   await ctx.close();
 }
 {
@@ -164,9 +164,9 @@ const read = page => page.evaluate(() => {
   await page.clock.runFor(2 * 60 * 1000);
   const away = await read(page);
   await page.evaluate(() => document.querySelector('sg-event-list').scrollIntoView());
-  await page.waitForFunction(() => document.querySelector('.sg-event-before summary')?.textContent === 'Before (2)', null, { timeout: 3000 }).catch(() => {});
+  await page.waitForFunction(() => document.querySelector('.sg-event-before summary')?.textContent === 'Past events (2)', null, { timeout: 3000 }).catch(() => {});
   const back = await read(page);
-  check('off screen the list keeps no timer; scrolled into view it catches up and moves the card', away.top[0] === 'workshop' && back.top[0] === 'supper' && back.drawerLabel === 'Before (2)', `${away.top[0]} then ${back.top[0]}, ${back.drawerLabel}`);
+  check('off screen the list keeps no timer; scrolled into view it catches up and moves the card', away.top[0] === 'workshop' && back.top[0] === 'supper' && back.drawerLabel === 'Past events (2)', `${away.top[0]} then ${back.top[0]}, ${back.drawerLabel}`);
   await ctx.close();
 }
 
@@ -179,7 +179,7 @@ const read = page => page.evaluate(() => {
   const opened = await page.evaluate(() => document.querySelector('details.sg-event-before').open);
   await page.keyboard.press('Space');
   const closed = await page.evaluate(() => !document.querySelector('details.sg-event-before').open);
-  check(`Tab reaches "Before" (${landed} presses) with a focus ring; Enter opens it and Space closes it`, landed > 0 && ring && opened && closed, JSON.stringify({ landed, ring, opened, closed }));
+  check(`Tab reaches "Past events" (${landed} presses) with a focus ring; Enter opens it and Space closes it`, landed > 0 && ring && opened && closed, JSON.stringify({ landed, ring, opened, closed }));
   await ctx.close();
 }
 

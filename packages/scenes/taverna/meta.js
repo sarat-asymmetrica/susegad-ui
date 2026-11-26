@@ -4,7 +4,7 @@ import { W, H, REST } from './model.js';
 
 export const meta = {
   id: 'taverna',
-  title: 'Rain on Bottle Glass',
+  title: 'Rain on bottle glass',
   word: 'Taverna',
   gloss: 'Konkani and Portuguese: a village tavern and meeting spot',
   caption:

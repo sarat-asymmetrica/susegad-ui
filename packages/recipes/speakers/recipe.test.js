@@ -26,10 +26,10 @@ test('nothing ticked shows every speaker; a ticked track keeps only its own', ()
   assert.deepEqual(visibleFor(people, ['Workshops for Founders']), [false, false, false]);
 });
 
-test('the count and the empty line are plain and kind', () => {
+test('count and empty-state strings are concise and clear', () => {
   assert.equal(STRINGS.shown(1), 'Showing 1 speaker');
   assert.equal(STRINGS.shown(7), 'Showing 7 speakers');
-  assert.equal(STRINGS.empty, 'No speaker is on that track yet. Try another track, or clear them all.');
+  assert.equal(STRINGS.empty, 'No speakers match the selected track. Choose another track or clear filters.');
 });
 
 import { urlWithTracks } from './recipe.js';

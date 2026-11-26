@@ -3,7 +3,7 @@
   "type": "template",
   "stability": "experimental",
   "title": "Event page",
-  "description": "A starter site for a one-day event in Panjim: a header with a language switcher, a hero scene behind its poster, the agenda that knows what is on stage now, the speakers, the venue and a footer, in English and in Konkani in both scripts. Static files with no build step; `susegad create` writes it and copies the pieces it uses.",
+  "description": "Multilingual starter site for a one-day event in Panjim: language switcher, hero scene with static poster fallback, live agenda, speaker cards, venue directions, DPDP consent notice, local ticket pass, and offline service worker in English and Konkani (Devanagari and Romi). Static files with zero build step.",
   "version": "0.1.0",
   "files": [
     "package.json",

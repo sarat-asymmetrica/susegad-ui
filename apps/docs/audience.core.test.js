@@ -38,13 +38,13 @@ test('the words to paste into an agent name the piece and the site, and keep the
   const booking = registry.items.find(i => i.name === 'booking');
   const p = agentPrompt(booking);
   assert.match(p, /starting from its booking recipe\./);
-  assert.match(p, /explain in plain words how I can put it online/, 'a reader without code is told how to publish');
+  assert.match(p, /explain how to deploy it online/, 'a reader without code is told how to publish');
   assert.match(agentPrompt(registry.items.find(i => i.name === 'template-event')), /its template-event template\./, 'a template is called a template');
   assert.match(p, /https:\/\/susegad\.asymmetrica\.ai\/llms\.txt/);
-  assert.match(p, /\[my place and my details\]/);
+  assert.match(p, /\[my business name and details\]/);
   assert.doesNotMatch(p, /\{[a-z]+\}/, 'every slot is filled');
   const html = homeShowcase(registry.items, info, shown.length);
-  assert.match(html, /data-copy-text="Make me /);
+  assert.match(html, /data-copy-text="Build /);
   assert.equal((html.match(/class="show-card"/g) || []).length, HOME_SHOWCASE.length);
 });
 
@@ -76,9 +76,9 @@ test('the first reader\'s pages use no library jargon above the developer\'s doo
 test('the home page leads with the showcase and the agent, and keeps the developer\'s door on the first screen', () => {
   const home = fs.readFileSync(path.join(HERE, 'index.html'), 'utf8');
   const mast = home.slice(home.indexOf('<section class="mast"'), home.indexOf('</section>', home.indexOf('<section class="mast"')));
-  assert.match(mast, /href="showcase">See what it makes</);
-  assert.match(mast, /href="start#path-agent">Build it with your agent</);
-  assert.match(mast, /href="developers">The developer's door</);
+  assert.match(mast, /href="showcase">See live examples</);
+  assert.match(mast, /href="start#path-agent">Build with an AI agent</);
+  assert.match(mast, /href="developers">For developers</);
   for (const m of ['site:showcase', 'site:scenes', 'site:doors', 'site:newest']) assert.ok(home.includes(`<!-- ${m}:start -->`), m);
   assert.ok(home.indexOf('id="showcase"') < home.indexOf('id="library"'), 'what it makes comes before what is inside');
 });
@@ -110,6 +110,6 @@ test('the page for teams shows real pages from the showcase beside its words, ea
   const pics = html.slice(html.indexOf('<aside class="teams-pics"'), html.indexOf('</aside>'));
   assert.equal((pics.match(/<li>/g) || []).length, 3);
   assert.match(pics, /href="packages\/recipes\/booking\/index\.html"/);
-  assert.match(pics, /href="showcase">More in the showcase</);
+  assert.match(pics, /href="showcase">Explore full showcase</);
   assert.doesNotMatch(teamsPage(), /teams-pics/, 'no pictures without the registry');
 });

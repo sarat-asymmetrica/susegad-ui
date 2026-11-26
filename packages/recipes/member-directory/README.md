@@ -1,10 +1,8 @@
 # Member directory (recipe)
 
-A list of `<sg-person-card>`s, filtered live by a text field and by track, with
-the filter state in the address so a filtered view is shareable, and a kind
-empty state.
+A filterable list of `<sg-person-card>` components supporting live text search and track checkboxes, with URL query sync for shareable views and a clear empty state.
 
-## Mount it
+## Usage
 
 ```html
 <link rel="stylesheet" href="susegad/components/field/field.css">
@@ -15,12 +13,12 @@ empty state.
 <div class="sg-directory" id="directory">
   <form class="sg-directory-filters" action="./">
     <sg-field>
-      <label for="q">Search the members</label>
+      <label for="q">Search members</label>
       <input id="q" name="q" type="search" autocomplete="off">
     </sg-field>
     <fieldset class="sg-directory-tracks">
       <legend>Track</legend>
-      <!-- one sg-check per track; the value is the track's own name -->
+      <!-- one sg-check per track; value must match the card's data-track attribute -->
       <sg-check><label><input type="checkbox" name="track" value="AI for Kids"> AI for Kids</label></sg-check>
     </fieldset>
   </form>
@@ -29,9 +27,9 @@ empty state.
     <li><sg-person-card data-track="AI for Kids">…</sg-person-card></li>
   </ul>
   <div class="sg-directory-empty" hidden>
-    <p>No one matches that yet. Try a shorter word, or a different track.</p>
+    <p>No matching members found. Try a shorter query or choose another track.</p>
   </div>
-  <p class="sg-directory-share" hidden>This filtered view is in the address; copy it and anyone opening it sees the same members.</p>
+  <p class="sg-directory-share" hidden>This filtered view is saved in the URL. Copy the address to share these results.</p>
 </div>
 
 <script type="module">
@@ -41,29 +39,19 @@ empty state.
 </script>
 ```
 
-## How it behaves
+## Behaviour
 
-- **The text field** matches any word against the name, the role and the
-  building line of each card. Two words must both match. Accents are folded,
-  so "fernandés" finds "Fernandes".
-- **The track checkboxes** narrow to the tracks that are ticked; none ticked
-  means every track. The card declares its own track with `data-track`.
-- **Both together** narrow further. The list below updates as you type.
-- **The address carries the filter**: `?q=aldona&track=AI%20for%20Kids` is a
-  complete, shareable view. It is written with `history.replaceState`, so the
-  back button still works, and it is read back on load into the controls.
-- **The empty state** is the page's own words, not a blank list: "No one
-  matches that yet. Try a shorter word, or a different track."
-- **The count** is a `role="status"` region, so a screen reader hears each
-  change once.
+- **Text search:** Matches all query words against each member's name, role, and project description. Accents are normalised so `"fernandés"` matches `"Fernandes"`.
+- **Track checkboxes:** Filters to checked tracks (`data-track` on `<sg-person-card>`); when none are checked, all tracks appear.
+- **Combined filters:** Search queries and track checkboxes narrow results together live as the user types.
+- **Shareable URL state:** `?q=aldona&track=AI%20for%20Kids` updates via `history.replaceState` (preserving Back navigation) and hydrates the controls on initial load.
+- **Empty state:** Replaces empty lists with `"No matching members found. Try a shorter query or choose another track."`
+- **Live result count:** Updates a `role="status"` element so screen readers hear count updates politely.
 
 ## Without JavaScript
 
-The full list shows, unfiltered, and every card reads fine (name, role, work,
-link). The filters still render but do nothing, and a note inside the form says
-so plainly. Nothing breaks.
+All member cards render unfiltered with name, role, project, and profile link intact. A `<noscript>` note clarifies that interactive filters require JavaScript.
 
-## Own the words
+## Customising copy
 
-The count ("Showing 7 members") and the empty state are written by the recipe's
-`STRINGS` in `recipe.js`. Change them there, and keep them kind.
+Edit `STRINGS` in `recipe.js` to adjust the result count (`"Showing 7 members"`), empty-state message, and URL sharing hint.

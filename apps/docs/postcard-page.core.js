@@ -4,25 +4,24 @@
 
 import { esc, posterImg } from './site.core.js';
 
-/** Static words of the page. The maker's own status lines live with the recipe (picture-postcard/words.js). */
+/** Static page copy. Interactive status lines live with the recipe (picture-postcard/words.js). */
 export const POSTCARD = {
   title: 'Your postcard of Goa',
-  description: 'Make a free postcard of Goa with your name on it, stamped {stamp}. It is drawn in your browser, so your name stays on your device.',
-  intro: 'Type your name, choose a scene, and keep the card or send it to someone.',
-  noscript: 'Postcards are drawn in your browser, so this page needs JavaScript. Please switch it on and come back.',
+  description: 'Generate a custom Goan postcard with your name and a {stamp} postmark, rendered locally in your browser.',
+  intro: 'Enter your name and choose a scene to create a card you can download or share.',
+  noscript: 'JavaScript is required to render the postcard canvas. Enable JavaScript and reload this page.',
   name: {
     label: 'Your name',
     placeholder: 'Asha Naik',
-    hint: 'Any name, in any script, up to {max} letters. The card changes as you type.',
+    hint: 'Any name, in any script, up to {max} characters. Preview updates as you type.',
   },
-  scene: { legend: 'Choose a scene', another: 'Another scene', anotherName: 'Show another scene' },
-  buttons: { savePicture: 'Save picture', saveGif: 'Save GIF', sharePicture: 'Share picture', shareGif: 'Share GIF', cancel: 'Cancel', cancelName: 'Cancel making the GIF', progress: 'Making the GIF' },
+  scene: { legend: 'Choose a scene', another: 'Next scene', anotherName: 'Show next scene' },
+  buttons: { savePicture: 'Download PNG', saveGif: 'Download GIF', sharePicture: 'Share PNG', shareGif: 'Share GIF', cancel: 'Cancel', cancelName: 'Cancel GIF export', progress: 'Creating GIF' },
   privacy: {
-    line: 'Your name stays on your device. The card is made right here in your browser, and nothing is sent or stored anywhere else.',
-    share: 'Once you share a card, the people you send it to can see the name on it.',
+    line: 'Generated locally in your browser; your name is never uploaded or stored.',
   },
-  own: { lead: 'Know someone who would like one? They can make theirs at', url: 'susegad.asymmetrica.ai/postcard' },
-  about: { line: 'Made with Susegad UI, an open-source Goan design library with {sceneTotal} scenes drawn in code, {sceneGoa} of them from Goa.', link: 'See all the scenes' },
+  own: { lead: 'Want to share the maker? Anyone can create theirs at', url: 'susegad.asymmetrica.ai/postcard' },
+  about: { line: 'Built with Susegad UI, an open-source UI library featuring {sceneTotal} generative scenes ({sceneGoa} drawn from Goa).', link: 'Browse all scenes' },
 };
 
 const fill = (s, vars) => s.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
@@ -90,7 +89,6 @@ export function postcardMain({ scenes, posters, counts, nameMax, defaultScene })
       </form>
       <div class="pc-after">
         <p class="pc-privacy">${esc(t.privacy.line)}</p>
-        <p class="pc-note">${esc(t.privacy.share)}</p>
         <p class="pc-own">${esc(t.own.lead)} <a href="postcard">${esc(t.own.url)}</a></p>
         <p class="pc-about">${esc(fill(t.about.line, { sceneTotal: counts.total, sceneGoa: counts.goan }))} <a href="scenes">${esc(t.about.link)}</a></p>
       </div>

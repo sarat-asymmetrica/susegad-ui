@@ -4,7 +4,7 @@ import { W, H } from './model.js';
 
 export const meta = {
   id: 'mithagar',
-  title: 'The White Fields of Ribandar',
+  title: 'The white fields of Ribandar',
   word: 'Mithagar',
   gloss: 'Konkani: salt pans, from meeth (salt) and agar (field)',
   caption:

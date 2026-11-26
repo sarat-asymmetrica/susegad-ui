@@ -1,0 +1,47 @@
+- main:
+  - heading "Server-rendered weekly brief" [level=1]
+  - paragraph
+  - heading "Fátima Tailoring, Panjim" [level=2]
+  - paragraph
+  - term
+  - definition
+  - term
+  - definition
+  - term
+  - definition
+  - term
+  - definition
+  - term
+  - definition
+  - separator
+  - paragraph:
+    - button "Check for updates"
+  - status
+  - article "Pay Rodrigues Textiles":
+    - heading "Pay Rodrigues Textiles" [level=3]
+    - paragraph
+    - group
+    - paragraph:
+      - 'button "Mark done: Pay Rodrigues Textiles"': Mark done
+  - article "Collect payment for the Fernandes bridal order":
+    - heading "Collect payment for the Fernandes bridal order" [level=3]
+    - paragraph
+    - group
+    - paragraph:
+      - 'button "Mark done: Collect payment for the Fernandes bridal order"': Mark done
+  - article "Café <Ponda> \"Chai Stop\" wants 20 aprons":
+    - heading "Café <Ponda> \"Chai Stop\" wants 20 aprons" [level=3]
+    - paragraph
+    - group
+    - paragraph:
+      - 'button "Mark done: Café <Ponda> \"Chai Stop\" wants 20 aprons"': Mark done
+  - article "Renew the shop licence":
+    - heading "Renew the shop licence" [level=3]
+    - paragraph
+    - paragraph:
+      - 'button "Mark done: Renew the shop licence"': Mark done
+  - article "Collect Mrs. Lobo's wedding fabric":
+    - heading "Collect Mrs. Lobo's wedding fabric" [level=3]
+    - paragraph
+- status
+- alert

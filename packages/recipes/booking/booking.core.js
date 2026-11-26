@@ -7,35 +7,35 @@ import { quote, rupees } from '../../kernels/booking/pricing.js';
 import { shortDate, diffDays } from '../../kernels/booking/dates.js';
 import { digitsOf } from '../../components/otp/otp.core.js';
 
-/** Every word the quote and the hold use. Kathakar edits these. */
+/** UI copy for pricing quotes and reservation holds. */
 export const STRINGS = {
-  empty: 'Pick your dates to see the price.',
-  half: d => `Arriving ${d}. Pick your departure to see the price.`,
+  empty: 'Select your dates to see pricing.',
+  half: d => `Arriving ${d}. Select your departure date to see pricing.`,
   stay: (a, d, n) => `${a} to ${d}, ${n} ${n === 1 ? 'night' : 'nights'}`,
   guests: n => `${n} ${n === 1 ? 'guest' : 'guests'}`,
   weeknight: n => (n === 1 ? 'weeknight' : 'weeknights'),
   weekend: n => (n === 1 ? 'Friday or Saturday night' : 'Friday and Saturday nights'),
   times: (n, rate) => `${n} × ${rupees(rate)}`,
   subtotal: 'Rooms',
-  gst: rate => `GST at ${Math.round(rate * 100)}%`,
+  gst: rate => `GST (${Math.round(rate * 100)}%)`,
   noGst: 'GST',
-  noGstWhy: 'none below ₹7,500 a night',
+  noGstWhy: 'None below ₹7,500/night',
   total: 'Total',
   deposit: 'Refundable deposit',
-  gstExclusive: 'Rates exclude GST, which is shown on its own line.',
-  gstInclusive: 'Rates include GST; its share is shown on its own line.',
-  provisional: 'These rates and the deposit are provisional: the house may change them before bookings open.',
-  prototype: 'This is a prototype. Holding dates here holds nothing and charges nothing.',
+  gstExclusive: 'Rates exclude GST, itemised separately.',
+  gstInclusive: 'Rates include GST; the tax share is itemised separately.',
+  provisional: 'Rates and deposit are provisional and may change before bookings open.',
+  prototype: 'Demo mode: holding dates here reserves nothing and charges nothing.',
   held: 'Held',
-  // the stamp's second line, as the enquiry's NOT SENT carries PROTOTYPE; a real hold deletes it
-  heldDetail: 'Prototype',
-  heldMessage: (stay, guests, room) => `${stay}, ${guests}, ${room}. Prototype: nothing is held and nothing is charged.`,
-  refused: 'Not bookable as chosen',
-  noScriptPrice: 'The house will send the price when they write back.',
-  minimumStays: 'Stays are at least 3 nights, and 4 over Christmas week.',
-  roomOnly: room => `The rate card prices the whole house. The house will confirm the price for ${room} when they write back.`,
-  breakfast: 'Breakfast is arranged with the house and is not in this price.',
-  noScript: 'Without JavaScript this form sends your dates and details to a page that keeps nothing; the price and the hold need JavaScript.',
+  // Second line of the stamp in demo mode; remove in production
+  heldDetail: 'Demo',
+  heldMessage: (stay, guests, room) => `${stay}, ${guests}, ${room}. Demo mode: no reservation or charge was made.`,
+  refused: 'Unavailable for selected dates',
+  noScriptPrice: 'The host will confirm pricing in their reply.',
+  minimumStays: 'Minimum stay is 3 nights (4 nights over Christmas week).',
+  roomOnly: room => `Standard rates cover the whole house. The host will confirm pricing for ${room} in their reply.`,
+  breakfast: 'Breakfast is arranged directly with the host and is not included in this total.',
+  noScript: 'With JavaScript disabled, this form submits without saving your details; live pricing and holds require JavaScript.',
 };
 
 /**
@@ -102,17 +102,17 @@ export const heldMessage = (v) => STRINGS.heldMessage(v.stay, v.guests, v.room ?
 
 // ── the phone code (the demo's OTP) ──────────────────────────────────────
 
-/** Words for the phone check. Kathakar edits these. */
+/** UI copy for phone verification. */
 export const CODE_STRINGS = {
-  send: 'Send a code',
-  resend: 'Send a new code',
-  label: phone => `Enter the 6-digit code we sent to ${phone}`,
-  sent: (phone, code) => `Prototype: nothing leaves this page. The code we would have texted to ${phone} is ${code}.`,
-  mismatch: 'That code does not match the one we sent. Check it and try again.',
-  phoneFirst: 'Add your phone number first, then we can send a code.',
-  confirmFirst: 'Send a code to confirm this number.',
-  verified: 'Your number is confirmed.',
-  noScript: 'Without JavaScript we confirm your number when we write back.',
+  send: 'Send code',
+  resend: 'Resend code',
+  label: phone => `Enter the 6-digit code sent to ${phone}`,
+  sent: (phone, code) => `Demo mode: nothing is sent. Verification code for ${phone} is ${code}.`,
+  mismatch: 'Incorrect verification code. Check and try again.',
+  phoneFirst: 'Enter your mobile number first.',
+  confirmFirst: 'Send a verification code to confirm this number.',
+  verified: 'Mobile number verified.',
+  noScript: 'With JavaScript disabled, your number is confirmed by reply.',
 };
 
 /** The six-digit code "sent" to a phone, seeded so a demo and its tests agree. */

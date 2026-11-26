@@ -1,13 +1,13 @@
 - main:
   - heading "No connection right now" [level=1]
   - paragraph
-  - region "Still here for you":
-    - heading "Still here for you" [level=2]
+  - region "Available offline":
+    - heading "Available offline" [level=2]
     - list:
       - listitem
       - listitem
-  - region "Waiting for a connection":
-    - heading "Waiting for a connection" [level=2]
+  - region "Requires a connection":
+    - heading "Requires a connection" [level=2]
     - list:
       - listitem
       - listitem

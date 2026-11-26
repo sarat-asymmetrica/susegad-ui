@@ -34,7 +34,7 @@ Draw a topographic survey sheet of the Western Ghats above Goa in canvas JavaScr
 
 | When you say | Technique | What happens |
 |---|---|---|
-| Extract contour lines every 50 metres with marching squares | fields | The height field is sampled on a grid of 6-unit cells. Each grid square is tested against a level, and one of sixteen cases says where the line crosses it. Joining the pieces gives the contour lines. |
+| Extract contour lines every 50 metres with marching squares | fields | The height field is sampled on a grid of 6-unit cells. Each grid square is tested against a level, and one of sixteen cases says where the line crosses it. Joining the segments gives the contour lines. |
 | fill the pits, follow the steepest descent | emergence | A priority flood raises every hollow until water can escape. Then each cell drains to its steepest neighbour, and adding up what flows through each cell reveals the river network. Nobody places the river. |
 | a dotted ghat road that switchbacks up the escarpment | emergence | The road is a shortest-path search that refuses any stretch steeper than 11% and pays heavily for anything near it. The hairpins appear on their own, where going straight up costs more than turning. |
 | inks the contours from sea level upward | state | Progress becomes a rising height threshold. A mask shows the land wherever its place in the reveal is below the front, so the ink seems to climb the hills. With progress set, time stands still and the status says how far the sheet is inked; without it, the sheet inks itself in 22 seconds in warm and 14 in playful. |

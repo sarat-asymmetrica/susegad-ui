@@ -26,7 +26,7 @@ Use a real `<h1>` to `<h6>` (or `role="heading"`). Style the heading as you like
 | `play()` | plays the arrival; returns a promise that resolves when the heading has settled (at once when nothing moves) |
 | `sg-tumble-start`, `sg-tumble-done` | events, bubbling |
 
-`data-state` on the element is `held`, `playing` or `done` while there is something to say.
+`data-state` on the element reads `held`, `playing`, or `done` throughout the animation lifecycle.
 
 ## Registers
 
@@ -40,7 +40,7 @@ Use a real `<h1>` to `<h6>` (or `role="heading"`). Style the heading as you like
 ## How it stays honest
 
 - The text is never changed or split: the heading keeps its one text node. The copy is a sibling `aria-hidden` layer, outside the heading, with `pointer-events: none`, so selecting the heading while it plays selects the real text.
-- The heading is hidden only once the copy is built and the animations have started (and with `hold`, before that). Without JavaScript, before the module runs, if measuring throws, on a resize, if the element leaves the page, or after a timeout, it is shown again.
+- The heading is hidden only once the overlay is built and animations start (or earlier with `hold`). On fallback, before the module loads, on measurement error, on resize, on disconnect, or after the timeout, the real heading reappears.
 - A heading with a transparent fill (gradient text) is left alone, because a copy of it would be invisible too. So is one with more than 160 letters.
 - It waits for `document.fonts.ready` (for at most 3 seconds) before measuring, so a web font that arrives late does not leave the copy in the wrong places. The letters are measured with a `Range` for each, so ligatures are drawn as separate letters during the arrival and snap back at the end.
 - Without `tumble.css` it still works: it makes the element a positioned block and hides the heading itself.
@@ -60,13 +60,13 @@ No `<style>` element and no `style` attribute in anything it builds in markup: p
 
 | Criterion | Status | How it was checked |
 |---|---|---|
-| 1.1.1 Non-text content | Meets | The moving letters are an `aria-hidden` copy laid over the real heading: `packages/components/tumble/tumble.check.mjs`, "the moving copy is aria-hidden and outside the heading". The heading is text, so there is no image to describe. |
-| 1.3.1 Info and relationships | Meets | The author's real `<h1>` to `<h6>` is left alone and stays one text node with its own string while the letters move: `tumble.check.mjs`, "the heading is still one text node with its own string while the letters move" and "the heading is announced by its own text". |
-| 1.4.1 Use of color | Not applicable | The component carries no meaning in colour; it moves a heading that already says what it says in words. |
+| 1.1.1 Non-text content | Meets | The moving letters are an `aria-hidden` copy laid over the real heading: `packages/components/tumble/tumble.check.mjs`, "the moving copy is aria-hidden and outside the heading". The heading is plain text with no image to describe. |
+| 1.3.1 Info and relationships | Meets | The author's real `<h1>` to `<h6>` stays intact as a single text node while the letters animate: `tumble.check.mjs`, "the heading is still one text node with its own string while the letters move" and "the heading is announced by its own text". |
+| 1.4.1 Use of color | Not applicable | Carries no meaning through colour; animates a heading whose visible text holds all content. |
 | 1.4.3 Contrast (minimum) | Meets with author's part | The heading keeps the colour the author gives it, and the copy takes each letter's colour from it, so contrast is whatever the heading's colour and ground give (token text roles pass 4.5:1 in `packages/tokens/tokens.test.js`). A heading with a transparent fill, such as gradient text, is left alone and never copied (`tumble.check.mjs`, "gradient text is left alone"). axe: `tools/axe.mjs --url /packages/components/tumble/demo.html`: 0 violations across 6 runs (three registers, light and dark, desktop), 2026-10-07; color-contrast was left for review by hand and is covered by the ratios in this table. |
 | 1.4.4 Resize text | Meets | Manual test, 2026-10-07: demo with the root font size at 200 percent at 1280 px, three registers, nothing wider than the screen (throwaway Playwright script). The real heading is what resizes; a resize during the arrival ends it cleanly and gives the heading back (`tumble.check.mjs`, "a resize mid-play ends it cleanly"). |
 | 1.4.10 Reflow | Meets | Manual test, 2026-10-07: demo at 320 CSS px, three registers, page width 320. While the warm lines slide in, the copy sits outside the heading's box inside a clipped wrapper (`overflow: clip`) and the page does not scroll sideways; the copy is gone when the arrival ends (throwaway Playwright script). |
-| 1.4.11 Non-text contrast | Not applicable | The component draws no control or graphic of its own; the letters are the heading's text. |
+| 1.4.11 Non-text contrast | Not applicable | Draws no standalone control or graphic; letters render the heading's own text. |
 | 1.4.12 Text spacing | Meets | Manual test, 2026-10-07: the WCAG text-spacing values (line height 1.5, letter 0.12em, word 0.16em, paragraph 2em) injected on the demo, three registers, page width 320 with no sideways scroll (throwaway Playwright script). No check in the repository asserts it yet. |
 | 2.2.2 Pause, stop, hide | Meets | The arrival plays once, the first time the heading is seen, and ends: warm slides the lines in and playful drops the letters in about 2.6 seconds at most however long the heading, under the 5 seconds the criterion allows (`packages/components/tumble/tumble.test.js`, "playful: one plan per letter, in reading order, never slower than the cap however long the heading"; `tumble.check.mjs`, "first view: it plays once; scrolling away and back does not play it again"). Quiet and reduced motion move nothing. |
 | 2.3.1 Three flashes or below threshold | Meets | Nothing flashes or changes brightness: the letters travel, spin and bounce once (`tumble.test.js`, "the bounce is only one: after the touch-down the letter lifts once and never goes below rest") and the warm lines slide (`tumble.test.js`, "warm: the slide ends at rest, passes a little over, and starts out of sight"). |

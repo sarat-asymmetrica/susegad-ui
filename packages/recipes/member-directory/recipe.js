@@ -13,8 +13,8 @@ import {
 
 export const STRINGS = {
   shown: n => (n === 1 ? 'Showing 1 member' : `Showing ${n} members`),
-  empty: 'No one matches that yet. Try a shorter word, or a different track.',
-  queryNote: 'This filtered view is in the address; copy it and anyone opening it sees the same members.',
+  empty: 'No matching members found. Try a shorter query or choose another track.',
+  queryNote: 'This filtered view is saved in the URL. Copy the address to share these results.',
 };
 
 // ── the shareable filter state ──────────────────────────────────────────

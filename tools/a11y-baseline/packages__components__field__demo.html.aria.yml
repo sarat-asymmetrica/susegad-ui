@@ -17,3 +17,15 @@
   - heading "A longer message" [level=2]
   - textbox "Anything else": We are four adults and a nine-year-old who loves swimming. Is the pool shallow at one end? We would like to arrive after lunch.
   - button "Send"
+  - heading "On paper" [level=2]
+  - paragraph:
+  - textbox "Name for the order": Meera Kamat
+  - combobox "Pick-up shop":
+    - option "Choose a shop" [selected]
+    - option "Aldona"
+    - option "Siolim"
+  - textbox "Words for the cake box":
+    - /placeholder: e.g. Happy birthday, Asha
+  - textbox "Anything the baker should know": The cake is for a child who cannot eat nuts.
+  - textbox "Date needed" [invalid]: soon
+  - button "Send"

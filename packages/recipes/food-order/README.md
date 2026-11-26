@@ -1,40 +1,40 @@
 # Food order
 
-A menu and the way to order from it, for a small food business that takes its orders on WhatsApp: a café, a home baker, a shack, a stall. The page has three parts, in the order a person needs them: how ordering works in three lines, the menu, and the order, written for them as a message.
+A menu and WhatsApp order builder for small food businesses (cafés, home bakers, beach shacks, market stalls). The page presents three clear sections in task order: how ordering works in three steps, the menu, and the generated WhatsApp order form.
 
 It composes:
 
-| Piece | Used for |
+| Component | Role |
 |---|---|
-| `<sg-menu orderable>` | the menu: sections of dishes with prices in rupees, units, tags in words, sold-out and ask-first dishes said as words, a quantity stepper on each dish you can order, and one polite running total |
-| `<sg-wa-order>` | the order: day (with notice), time of day, delivery or pickup, area, name, dietary needs and notes; the exact message under "This is what we'll send"; and a Send link whose address is that message |
-| `<sg-field>` | the ruled text fields inside the composer |
+| `<sg-menu orderable>` | Dish sections with rupee prices, units, dietary tags, sold-out and ask-first status labels, quantity steppers, a **Clear order** control, and a sticky running total with **Review order** jump link |
+| `<sg-wa-order>` | Order details form: **Delivery or pickup date** (enforcing `min-notice`), time slot, **Fulfilment** (delivery or pickup), delivery area, customer name, dietary notes, **Order notes**, live **Message preview**, and a WhatsApp `wa.me` send link |
+| `<sg-field>` | Ruled text and textarea fields inside the order composer |
 
-Nothing on the page needs wiring. The composer finds the menu by `for="menu"` and listens for its `sg-change`.
+No manual event wiring is needed on the page: `<sg-wa-order for="menu">` locates `<sg-menu id="menu">` and listens for its `sg-change` event.
 
 ## Files
 
-| File | What it is |
+| File | Role |
 |---|---|
-| `index.html` | The page, and the demo. Reads `?register`, `?theme` and `?palette`. The studio, the dishes and the number are made up. |
-| `recipe.js` | Imports both elements and says when the page is ready. Nothing else; it wires nothing. |
-| `recipe.css` | The page around the parts: the heading, the three steps, the two columns. |
-| `recipe.test.js` | The page's own consistency: the composer's `number` and the fallback link's number are the same number, and the fallback message names the business. |
-| `recipe.check.mjs` | Browser checks: the whole journey on a phone (tap, tap, fill, read, send) ending on a link that decodes to the preview, the page with no JavaScript, the steps in reading order, and axe on both ends of the journey. |
+| `index.html` | Main recipe page and demo. Accepts `?register`, `?theme`, and `?palette`. Uses sample business and dish data. |
+| `recipe.js` | Imports both custom elements and sets `window.__ready` once skins and fonts settle. |
+| `recipe.css` | Page layout styles for the header, step list, and two-column menu/order grid. |
+| `recipe.test.js` | Verifies static consistency: matching composer and fallback phone numbers, business name in fallback message, valid `for`/`continue` IDs, accurate Indian rupee formatting, and honest copy. |
+| `recipe.check.mjs` | Browser end-to-end checks on mobile and keyboard: item selection, form completion, decoded `wa.me` payload matching preview, no-JS fallback, reading order, contrast, and WCAG 2.2 AA axe checks. |
 
-## What it asks of the shop
+## Customising for a real shop
 
-Change four things on `index.html`:
+Update four parts of `index.html`:
 
-1. The dishes in `<sg-menu>`: edit the list, or write it with `menuHTML()` from `menu.core.js` from your own data.
-2. The composer's `number` (however you write it), `business`, `min-notice` (hours) and `areas`.
-3. The fallback link inside `<sg-wa-order>`. Build its address with `waLink(number, text)` from `wa-order.core.js`, so it cannot drift from `number`; the test in `recipe.test.js` shows how to check it.
-4. The three steps, if your shop works differently (no pickup, a different notice).
+1. Edit the dishes inside `<sg-menu>` or generate the markup from your own data with `menuHTML()` from `menu.core.js`.
+2. Set `number`, `business`, `min-notice` (hours), `areas`, and `slots` on `<sg-wa-order>`.
+3. Update the fallback `<a>` inside `<sg-wa-order>` using `waLink(number, text)` from `wa-order.core.js` so it matches `number`; `recipe.test.js` verifies they do not drift.
+4. Adjust the three ordering steps if your fulfilment flow differs (for example, pickup-only or a different notice period).
 
 ## Without JavaScript
 
-The menu is a list, readable with or without the stylesheet: names, prices, units, tags and "Sold out" as words. The composer is the one plain link, styled as the page's strong button, with a short message: "Hello Sample Pasta Studio! I would like to order. What is available?" It opens WhatsApp. Nothing on the page is a button that would do nothing.
+The menu renders as a standard readable list with prices, units, dietary tags, and status labels. The order section displays a single fallback `wa.me` link styled as the primary action button (`"Hello Sample Pasta Studio! I would like to order. What is available?"`), avoiding any inert form controls or buttons.
 
-## Honesty
+## Accuracy & confirmation boundary
 
-The page never says an order is placed. It says "Nothing is final until we reply and confirm", and after the tap, "Your order is written; send it in WhatsApp and we'll confirm." It cannot know whether the person pressed send, and it does not take payment, hold stock or check what is available that day.
+The page never claims an order has been placed. It states `"Nothing is final until we reply and confirm"` in the steps and displays `"Opened in WhatsApp. Send the message to confirm."` after the user clicks **Send on WhatsApp**, because the site cannot observe whether the WhatsApp message was actually sent, process payments, or hold live inventory.

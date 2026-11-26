@@ -20,7 +20,7 @@ A cutting chai whose steam never settles, a diya that leans away from your curso
 
 ## The prompt
 
-Build three small UI pieces on one paper-textured canvas in plain JavaScript, drawn in indigo ink. First, a cutting chai glass: a small ribbed tumbler of milky tea whose steam rises as thin wisps that follow a curl-noise field, each wisp travelling up its streamline and fading, to use as a loading indicator. Second, a clay diya: build the flame from layered teardrop shapes whose height and tip wander with smooth noise, lean it away from the pointer with a spring, and on click snuff it out with a thin curl of smoke, or relight it with a small overshoot. Third, a tulsi creeper for a section divider: reveal the stem along a horizontal rule by length, unfurl leaves with an ease-out-back, and regrow it on hover. Redraw the ink outlines a few times a second with fresh wobble so they feel hand-drawn. Give the lamp a lit attribute, so a page can say whether it is lit, and stop each wisp of steam where the page’s own words begin.
+Build three small UI vignettes on one paper-textured canvas in plain JavaScript, drawn in indigo ink. First, a cutting chai glass: a small ribbed tumbler of milky tea whose steam rises as thin wisps that follow a curl-noise field, each wisp travelling up its streamline and fading, to use as a loading indicator. Second, a clay diya: build the flame from layered teardrop shapes whose height and tip wander with smooth noise, lean it away from the pointer with a spring, and on click snuff it out with a thin curl of smoke, or relight it with a small overshoot. Third, a tulsi creeper for a section divider: reveal the stem along a horizontal rule by length, unfurl leaves with an ease-out-back, and regrow it on hover. Redraw the ink outlines a few times a second with fresh wobble so they feel hand-drawn. Give the lamp a lit attribute, so a page can say whether it is lit, and stop each wisp of steam where the page’s own words begin.
 
 ## Words to code
 
@@ -44,4 +44,4 @@ The drawing's name is its `alt`; give it a `label` when the lamp means something
 
 ## Credit
 
-Cutting chai, the clay diya and the tulsi are everyday India. The diya here is a household lamp on a table, not a lamp in worship; tulsi is sacred to many households, so it is drawn as a plant along a rule and never as a gimmick. Both are on the owner's confirm list.
+Cutting chai, the clay diya and the tulsi are everyday India. The diya is shown as an everyday household lamp on a table, and tulsi is drawn simply as a plant along a rule. Both are on the owner's confirm list.

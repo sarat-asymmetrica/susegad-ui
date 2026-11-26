@@ -132,8 +132,8 @@ export const DIRECTIVES = {
       const a = n.attrs, bands = a.view === 'bands', guests = a.guests ?? 2;
       const attrs = Object.entries(bands ? a : { ...a, guests }).map(([k, v]) => ` ${k}="${esc(v)}"`).join('');
       if (ctx.renderers['price-table']) return `<sg-price-table${attrs}>\n${ctx.renderers['price-table'](bands ? a : { ...a, guests: String(guests) })}\n</sg-price-table>`;
-      if (bands) return `<sg-price-table${attrs}>\n<p class="folio-fallback">The rate card, season by season, is worked out from the booking kernels when this document opens.</p>\n</sg-price-table>`;
-      return `<sg-price-table${attrs}>\n<p class="folio-fallback">Prices for ${esc(sayDate(a.arrival, a.departure))}, for ${guests} ${guests === 1 ? 'guest' : 'guests'}${a.room ? `, in ${esc(a.room)}` : ''}, are worked out from the rate card when this document opens.</p>\n</sg-price-table>`;
+      if (bands) return `<sg-price-table${attrs}>\n<p class="folio-fallback">Seasonal rate card is calculated from the booking kernels when JavaScript runs.</p>\n</sg-price-table>`;
+      return `<sg-price-table${attrs}>\n<p class="folio-fallback">Pricing for ${esc(sayDate(a.arrival, a.departure))}, ${guests} ${guests === 1 ? 'guest' : 'guests'}${a.room ? `, ${esc(a.room)}` : ''}, is calculated from the rate card when JavaScript runs.</p>\n</sg-price-table>`;
     },
   },
   timeline: {
@@ -198,7 +198,7 @@ export const DIRECTIVES = {
     attrs: { tone: { type: 'enum', values: ['info', 'tip', 'warning', 'success'] } },
     render(n, ctx) {
       const tone = n.attrs.tone ?? 'info';
-      const label = n.label ?? { info: 'Note', tip: 'Tip', warning: 'Take care', success: 'Done' }[tone];
+      const label = n.label ?? { info: 'Note', tip: 'Tip', warning: 'Warning', success: 'Done' }[tone];
       return `<aside class="folio-note" data-tone="${tone}" role="note"${n.id ? ` id="${esc(n.id)}"` : ''}>\n<p class="folio-note__label">${inline(label)}</p>\n${ctx.render(ctx.parse(n.lines))}\n</aside>`;
     },
   },
@@ -211,7 +211,7 @@ function optionsHTML(id, choices, required) {
     const value = /^Option\s+(\d+)/i.exec(c)?.[1] ?? String(i + 1), rid = `${esc(id)}-option-${i + 1}`;
     return `<div class="folio-signature__choice"><input type="radio" id="${rid}" name="option" value="${esc(value)}"${required ? ' required' : ''}><label for="${rid}">${esc(c)}</label></div>`;
   });
-  return `<fieldset class="folio-signature__options">\n<legend>The option you choose</legend>\n${radios.join('\n')}\n</fieldset>`;
+  return `<fieldset class="folio-signature__options">\n<legend>Select an option</legend>\n${radios.join('\n')}\n</fieldset>`;
 }
 /** Paragraphs that open with a bold "Option 1, ..." label, in order, as plain text. */
 const optionsIn = html => [...html.matchAll(/<p><strong>(Option\s+\d+\b[^<]*?)\.?<\/strong>/g)].map(m => m[1].replace(/&amp;/g, '&'));

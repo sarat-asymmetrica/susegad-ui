@@ -29,7 +29,7 @@
   <p class="lede">The Ribandar salt pans at dawn. A dev page for the scene: registers, progress as crystallization, time of day, and raked salt pyramids.</p>
 
   <sg-scene id="mithagar" name="mithagar">
-    <h2>The White Fields of Ribandar</h2>
+    <h2>The white fields of Ribandar</h2>
     <p>Tidal salt harvested at the river mouth.</p>
   </sg-scene>
 
@@ -42,7 +42,7 @@
     </fieldset>
 
     <label><input type="checkbox" id="dark"> Dark</label>
-    <label><input type="checkbox" id="text" checked> Slotted words</label>
+    <label><input type="checkbox" id="text" checked> Overlay text</label>
 
     <div class="slider-group">
       <label><input type="checkbox" id="useProgress"> Set progress</label>
@@ -55,7 +55,7 @@
       <input type="range" id="timeOfDay" min="0" max="1" step="0.01" value="0">
     </div>
 
-    <button type="button" id="reseed">A new morning</button>
+    <button type="button" id="reseed">New seed</button>
   </form>
 
   <p class="note">In playful, focus the scene and use arrow keys to navigate the salt pans, then press Enter or Space to rake a salt pyramid. As progress advances, water recedes, white salt crusts nucleate along clay edges, and pyramidal salt heaps grow.</p>
@@ -104,7 +104,7 @@
     } else if (t.id === 'dark') {
       root.dataset.theme = t.checked ? 'dark' : 'light';
     } else if (t.id === 'text') {
-      el.innerHTML = t.checked ? savedContent || '<h2>The White Fields of Ribandar</h2><p>Tidal salt harvested at the river mouth.</p>' : '';
+      el.innerHTML = t.checked ? savedContent || '<h2>The white fields of Ribandar</h2><p>Tidal salt harvested at the river mouth.</p>' : '';
     } else if (t.id === 'useProgress') {
       $('progress').disabled = !t.checked;
       if (t.checked) el.setAttribute('progress', $('progress').value);

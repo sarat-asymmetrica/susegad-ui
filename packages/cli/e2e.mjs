@@ -31,9 +31,9 @@ function parse(argv) {
     else if (a === '--shots') opts.shots = resolve(argv[++i]);
     else if (a === '--timeout') opts.timeout = Number(argv[++i]);
     else if (!a.startsWith('-') && !opts.item) opts.item = a;
-    else throw new Error(`I do not know the argument ${a}`);
+    else throw new Error(`Unknown argument: ${a}`);
   }
-  if (!opts.item) throw new Error('Name the item to test, for example: node packages/cli/e2e.mjs scene-kolam');
+  if (!opts.item) throw new Error('Specify an item to test, for example: node packages/cli/e2e.mjs scene-kolam');
   return opts;
 }
 
@@ -42,7 +42,7 @@ function freshProject(scratch, item) {
   const dir = join(scratch, item);
   if (existsSync(dir)) {
     if (!existsSync(join(dir, MARKER)) && readdirSync(dir).length) {
-      throw new Error(`${dir} already exists and was not made by this script, so I will not clear it. Pick another --scratch.`);
+      throw new Error(`${dir} already exists and lacks ${MARKER}; aborted. Pass another --scratch directory.`);
     }
     rmSync(dir, { recursive: true, force: true });
   }

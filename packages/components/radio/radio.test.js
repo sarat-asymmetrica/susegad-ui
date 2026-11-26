@@ -83,3 +83,37 @@ test('the pen-circled answer: a leaning oval a quarter bigger than the radio, wh
   assert.ok(Math.hypot(e[0] - 10, e[1] - 10) - Math.hypot(s[0] - 10, s[1] - 10) > 0.5 || Math.hypot(s[0] - e[0], s[1] - e[1]) > 3, 'the end does not close on the start');
   assert.deepEqual(handRing('a', { squash: 0.8, tilt: -14 }), handRing('a', { squash: 0.8, tilt: -14 }));
 });
+
+// ── look="pill": one option is never styled as better than another ──
+import { biasedSelectors } from './radio.core.js';
+
+test('pill: biasedSelectors names a rule that singles out one answer, and passes a stylesheet that does not', () => {
+  const planted = 'sg-radio-group[look="pill"] label:has(> input:checked) { color: red }\nsg-radio-group[look="pill"] label:first-child { background: gold }';
+  assert.deepEqual(biasedSelectors(planted), ['sg-radio-group[look="pill"] label:first-child']);
+  for (const bad of ['label:last-child', 'label:nth-of-type(2)', 'label + label', 'label ~ label', 'label:has(> input[value="6"])', 'label[lang="mr"]']) {
+    assert.equal(biasedSelectors(`sg-radio-group[look="pill"] ${bad} { color: red }`).length, 1, bad);
+  }
+  // other looks may use a sibling selector (the drawn rings do); only the pill's own rules are held to it
+  assert.deepEqual(biasedSelectors('sg-radio-group input:user-invalid ~ .sg-radio-art { stroke: red }'), []);
+  assert.deepEqual(biasedSelectors('/* sg-radio-group[look="pill"] label:first-child */ sg-radio-group[look="pill"] label { color: red }'), []);
+});
+
+test('pill: the stylesheet dresses every option by the same rules, with a 48 px target and a tick of reserved room', () => {
+  assert.ok(css.includes('look="pill"'), 'the pill look exists');
+  assert.deepEqual(biasedSelectors(css), []);
+  assert.match(css, /min-block-size:\s*max\(3rem,\s*48px\)/);
+  assert.match(css, /label:has\(> input\[type="radio"\]\)::before\s*\{[^}]*opacity:\s*0/, 'the tick is there, unseen, on every pill, so the room is kept');
+  assert.match(css, /label:has\(> input\[type="radio"\]:checked\)::before\s*\{\s*opacity:\s*1/);
+  assert.ok(!/look="pill"[^{]*\.sg-radio-(?:ink|kolam|ring|pencil)/.test(css), 'the drawings are hidden, not restyled');
+  for (const m of css.matchAll(/var\(--sg-[a-z0-9-]+\)/g)) assert.fail(`no fallback: ${m[0]}`);
+});
+
+for (const name of Object.keys(palettes)) for (const theme of ['light', 'dark']) {
+  test(`pill 1.4.3 and 1.4.11: ${name} ${theme}: the chosen pill's words and tick are 4.5:1 on its fill, and an unchosen pill's edge is 3:1 on the page and on its own ground`, () => {
+    const r = resolveRoles(name, theme), c = (a, b) => contrast(toRgb(r[a].hex), toRgb(r[b].hex));
+    assert.ok(c('on-accent', 'accent') >= 4.5, `on-accent on accent: ${c('on-accent', 'accent').toFixed(2)}`);
+    for (const ground of ['surface', 'surface-raised']) assert.ok(c('rule-strong', ground) >= 3, `rule-strong on ${ground}: ${c('rule-strong', ground).toFixed(2)}`);
+    assert.ok(c('text', 'surface-raised') >= 4.5, 'text on the raised ground');
+    assert.ok(c('accent', 'surface') >= 3, `the chosen fill against the page: ${c('accent', 'surface').toFixed(2)}`);
+  });
+}

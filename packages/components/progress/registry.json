@@ -3,7 +3,7 @@
   "type": "component",
   "stability": "experimental",
   "title": "Progress",
-  "description": "Enhances a native progress element. Quiet is the native bar as a pencil hairline; warm is a small kolam drawn exactly as far as the value, closing at 100%; playful is a cutting-chai glass that fills with tea. It moves only when the value moves, and without a value it says in words what is happening.",
+  "description": "Enhances a native progress element. Quiet styles the bar as a pencil hairline; warm traces a kolam proportional to the value, closing at 100%; playful fills a cutting-chai glass with tea. Updates only when the value changes, and displays status text when indeterminate.",
   "version": "0.1.0",
   "files": [
     "progress.js",

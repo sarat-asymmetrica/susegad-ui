@@ -93,8 +93,8 @@ export async function digest(bytes) {
 }
 
 /**
- * Wire a card maker: `#name` and `#line` inputs, a `canvas#card`, buttons `#save` and `#share`, a `#status`
- * region. Redraws as the person types (after a short pause) and says plainly what was made.
+ * Wire the card maker: `#name` and `#line` inputs, a `canvas#card`, `#save` and `#share` buttons, and `#status`.
+ * Redraws on debounced input and reports the actual file type and size exported.
  */
 export function mountCard(root = document) {
   const $ = id => root.querySelector(`#${id}`);
@@ -124,7 +124,7 @@ export function mountCard(root = document) {
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     const kind = out.type === 'image/png' ? 'PNG' : out.type === 'image/jpeg' ? 'JPG' : out.type;
-    status.textContent = `Made ${out.filename}, a ${kind} of ${Math.max(1, Math.round(out.blob.size / 1024))} KB${out.type !== out.asked ? ` (this browser could not make ${out.asked}, so it made ${kind})` : ''}.`;
+    status.textContent = `Downloaded ${out.filename} (${kind}, ${Math.max(1, Math.round(out.blob.size / 1024))} KB)${out.type !== out.asked ? ` (requested ${out.asked}; exported as ${kind})` : ''}.`;
     return out;
   }
   $('save').addEventListener('click', () => make('save'));

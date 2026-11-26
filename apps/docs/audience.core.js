@@ -21,7 +21,7 @@ export const SHOWCASE = [
   { key: 'stay', items: ['site-shell', 'booking', 'room-details', 'enquiry'] },
   { key: 'events', items: ['template-event', 'agenda', 'speakers', 'venue', 'member-directory', 'offline', 'picture-postcard'] },
   { key: 'food', items: ['food-order'] },
-  { key: 'work', items: ['studio-home', 'proposal', 'file-upload', 'saving-footer'] },
+  { key: 'work', items: ['studio-home', 'proposal', 'file-upload', 'saving-footer', 'server-brief'] },
   { key: 'stories', items: ['greeting-card', 'storybook-spread'] },
 ];
 

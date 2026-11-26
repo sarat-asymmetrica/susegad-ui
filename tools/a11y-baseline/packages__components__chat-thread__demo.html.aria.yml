@@ -12,11 +12,11 @@
       - listitem:
         - blockquote
         - paragraph
-        - img "Reacted with a thumbs up"
+        - img "Reacted with thumbs up"
       - listitem:
       - listitem:
         - paragraph
-        - img "Reacted with a heart"
+        - img "Reacted with heart"
       - listitem:
         - paragraph
   - 'region "Warm: speech on paper"':
@@ -30,11 +30,11 @@
       - listitem:
         - blockquote
         - paragraph
-        - img "Reacted with a thumbs up"
+        - img "Reacted with thumbs up"
       - listitem:
       - listitem:
         - paragraph
-        - img "Reacted with a heart"
+        - img "Reacted with heart"
       - listitem:
         - paragraph
   - 'region "Playful: bright bubbles"':
@@ -48,11 +48,79 @@
       - listitem:
         - blockquote
         - paragraph
-        - img "Reacted with a thumbs up"
+        - img "Reacted with thumbs up"
       - listitem:
       - listitem:
         - paragraph
-        - img "Reacted with a heart"
+        - img "Reacted with heart"
       - listitem:
         - paragraph
+  - heading "Notes, channels and the composer" [level=2]
+  - paragraph
+  - 'region "Quiet: notes on paper in a ruled transcript"':
+    - heading "Quiet: notes on paper in a ruled transcript" [level=2]
+    - list "Conversation with the front desk, quiet":
+      - listitem:
+      - listitem:
+        - paragraph
+      - listitem:
+        - paragraph
+      - listitem:
+      - listitem:
+        - paragraph
+      - listitem:
+        - paragraph
+      - listitem:
+        - paragraph
+      - listitem:
+        - paragraph
+    - form "Write a message":
+      - textbox "Write a message"
+      - button "Send"
+      - button "Add a photo"
+      - button "Add a voice note"
+  - 'region "Warm: the notebook"':
+    - heading "Warm: the notebook" [level=2]
+    - list "Conversation with the front desk, warm":
+      - listitem:
+      - listitem:
+        - paragraph
+      - listitem:
+        - paragraph
+      - listitem:
+      - listitem:
+        - paragraph
+      - listitem:
+        - paragraph
+      - listitem:
+        - paragraph
+      - listitem:
+        - paragraph
+    - form "Write a message":
+      - textbox "Write a message"
+      - button "Send"
+      - button "Add a photo"
+      - button "Add a voice note"
+  - 'region "Playful: the same notes, a coloured rule"':
+    - heading "Playful: the same notes, a coloured rule" [level=2]
+    - list "Conversation with the front desk, playful":
+      - listitem:
+      - listitem:
+        - paragraph
+      - listitem:
+        - paragraph
+      - listitem:
+      - listitem:
+        - paragraph
+      - listitem:
+        - paragraph
+      - listitem:
+        - paragraph
+      - listitem:
+        - paragraph
+    - form "Write a message":
+      - textbox "Write a message"
+      - button "Send"
+      - button "Add a photo"
+      - button "Add a voice note"
   - paragraph:

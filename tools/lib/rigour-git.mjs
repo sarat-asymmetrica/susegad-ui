@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { classify, gateTrailerTier, laneOf, LEGACY_BEFORE, TIER_RANK } from '../gate-tier.core.js';
+import { classify, gateTrailerTier, laneOf, stricterManifests, withManifests, LEGACY_BEFORE, TIER_RANK } from '../gate-tier.core.js';
 
 export function git(cwd, args, { allowFail = false, raw = false } = {}) {
   const r = spawnSync('git', args, { cwd, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
@@ -30,6 +30,30 @@ export function registryAt(cwd, rev) {
   return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : { items: [] };
 }
 
+// Manifests are read by blob, so a manifest unchanged across commits is parsed once. Same filenames as registry/build.mjs
+// (registry.json or <name>.registry.json under packages/, none in node_modules or fixtures).
+const MANIFEST_NAME = /^([a-z0-9-]+\.)?registry\.json$/;
+const manifestCache = new Map();
+/** Every manifest under packages/ at `rev`, parsed: [{ path, json }]. */
+export function manifestsAt(cwd, rev) {
+  const out = [];
+  for (const row of lines(git(cwd, ['ls-tree', '-r', rev, '--', 'packages'], { allowFail: true }))) {
+    const m = /^\d+ blob ([0-9a-f]+)\t(.+)$/.exec(row);
+    if (!m) continue;
+    const p = m[2];
+    if (!MANIFEST_NAME.test(p.split('/').pop()) || /(^|\/)(node_modules|fixtures)\//.test(p)) continue;
+    const key = `${cwd}|${m[1]}`;
+    if (!manifestCache.has(key)) {
+      let json = null;
+      try { json = JSON.parse(git(cwd, ['cat-file', 'blob', m[1]], { allowFail: true, raw: true }) ?? 'null'); } catch { /* not JSON: no item */ }
+      manifestCache.set(key, json);
+    }
+    const json = manifestCache.get(key);
+    if (json) out.push({ path: p, json });
+  }
+  return out;
+}
+
 // Git's own subjects for merging main in: "Merge branch 'main'", "Merge remote-tracking branch 'origin/main'", each with
 // an optional " of <url>" and " into <branch>". A branch that only starts with main (main-menu-fix) is a slice.
 const MERGE_OF_MAIN = /^Merge (?:remote-tracking )?branch '(?:[^'\s/]+\/)?main'(?: of \S+)?(?: into \S+)?$/;
@@ -51,7 +75,7 @@ export function mergedSlices({ cwd, base = 'main', head = 'HEAD' }) {
   const unit = (name, merge, refs, rev, parent) => {
     const paths = lines(git(cwd, ['diff', '--name-only', '--no-renames', parent, rev]));
     const added = lines(git(cwd, ['diff', '--diff-filter=A', '--name-only', '--no-renames', parent, rev]));
-    return { name, merge, refs, paths, added, rev, direct: merge === null };
+    return { name, merge, refs, paths, added, rev, parent, direct: merge === null };
   };
   for (const row of rows) {
     const [hash, parents, subject] = row.split('\t');
@@ -59,7 +83,7 @@ export function mergedSlices({ cwd, base = 'main', head = 'HEAD' }) {
     if (ps.length < 2) {
       const h = hash.slice(0, 7);
       out.push({
-        name: `commit ${h}: ${subject.length > 56 ? `${subject.slice(0, 55)}...` : subject}`, merge: null, refs: [h], direct: true, rev: hash,
+        name: `commit ${h}: ${subject.length > 56 ? `${subject.slice(0, 55)}...` : subject}`, merge: null, refs: [h], direct: true, rev: hash, parent: ps[0] ?? null,
         paths: lines(git(cwd, ['diff-tree', '--no-commit-id', '--name-only', '-r', '--no-renames', hash])),
         added: lines(git(cwd, ['diff-tree', '--no-commit-id', '--name-only', '-r', '--diff-filter=A', '--no-renames', hash])),
       });
@@ -73,7 +97,10 @@ export function mergedSlices({ cwd, base = 'main', head = 'HEAD' }) {
   }
   const read = rev => p => git(cwd, ['show', `${rev}:${p}`], { allowFail: true });
   const units = out.map(s => {
-    const registry = registryAt(cwd, s.rev);
+    // The index is rebuilt after builders commit, so at a commit it may lack a new item or hold an old stability; the manifests at that commit decide.
+    // The parent's manifests count too, the stricter view per item, so a commit cannot demote an item or drop a dependency on it and change it in the same stroke.
+    const at = manifestsAt(cwd, s.rev);
+    const registry = withManifests(registryAt(cwd, s.rev), s.parent ? stricterManifests(at, manifestsAt(cwd, s.parent)) : at);
     let { tier, reasons } = classify(s.paths, registry, { newPaths: s.added, gateFullPaths: gateFullIn(s.paths, read(s.rev)) });
     // A `Gate: standard` or `Gate: full` line in the merge's (or the direct commit's) message only raises the tier.
     const floor = gateTrailerTier(git(cwd, ['show', '-s', '--format=%B', s.rev], { allowFail: true }));

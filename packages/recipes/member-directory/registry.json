@@ -3,7 +3,7 @@
   "type": "recipe",
   "stability": "experimental",
   "title": "Member directory",
-  "description": "A list of person-cards, filtered live by a text field (the library's field) and by track checkboxes, with the filter state in the URL's query so a filtered view is shareable, a count read once by a status region, and a kind empty state that names the two fixes. Without JavaScript the full list shows, unfiltered, and the filters say they do nothing.",
+  "description": "Filterable directory of <sg-person-card> profiles with live text search, track checkboxes, URL query state for shareable views, a role=\"status\" result counter, and actionable empty-state feedback. Without JavaScript, all members remain visible with a clear note that filters require scripts.",
   "version": "0.1.0",
   "files": [
     "recipe.js",

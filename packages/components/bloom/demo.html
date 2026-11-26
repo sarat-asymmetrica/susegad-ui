@@ -26,7 +26,7 @@
 <body>
 <main>
   <h1>Bloom</h1>
-  <p class="lede">A marigold seen face-on, laid out by Vogel's model: each floret turned a golden angle from the last. Seed it from a name and every person has their own.</p>
+  <p class="lede">A marigold laid out with Vogel's model, turning each floret by the golden angle. Seed from any name to generate a unique flower.</p>
 
   <h2>Zendu, in the page's register</h2>
   <sg-bloom id="hero" seed-from="Maria Fernandes" size="lg" label="Maria's bloom"></sg-bloom>
@@ -38,13 +38,13 @@
     <figure><sg-bloom register="playful" seed-from="Asha" size="160" id="grower"></sg-bloom>playful</figure>
   </div>
 
-  <h2>An honest count</h2>
+  <h2>Exact count</h2>
   <div class="count-row">
     <sg-bloom id="tally" count="37" label="people registered" size="140"></sg-bloom>
     <button type="button" class="demo-button" id="more">One more</button>
     <button type="button" class="demo-button" id="fewer">One fewer</button>
   </div>
-  <p class="note">The number is text beside the flower. The florets already placed never move when one is added.</p>
+  <p class="note">The total is rendered as text beside the flower. Existing florets never shift when a new one is added.</p>
 
   <h2>One bloom per name</h2>
   <div class="names">
@@ -55,7 +55,7 @@
     <sg-bloom seed-from="Esha" label="Esha's bloom" size="104"></sg-bloom>
   </div>
 
-  <h2>Your own words</h2>
+  <h2>Custom text</h2>
   <sg-bloom count="12" size="sm">12 volunteers have taken a stall.</sg-bloom>
 
   <h2>Sizes, and the cap</h2>

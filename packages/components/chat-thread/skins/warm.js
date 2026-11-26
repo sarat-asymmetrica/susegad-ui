@@ -39,6 +39,8 @@ export function mount(host) {
 
   function sync() {
     for (const li of host.messages) {
+      // a note is paper with a rule, not a bubble: no outline, no tail
+      if (li.getAttribute('variant') === 'note') continue;
       if (inks.has(li)) { schedule(li); continue; }
       const svg = doc.createElementNS(NS, 'svg');
       svg.setAttribute('class', 'sg-chat-ink');
@@ -52,7 +54,7 @@ export function mount(host) {
       ro.observe(li);
       schedule(li);
     }
-    for (const [li, ink] of inks) if (!li.isConnected) { ro.unobserve(li); ink.svg.remove(); inks.delete(li); }
+    for (const [li, ink] of inks) if (!li.isConnected || li.getAttribute('variant') === 'note') { ro.unobserve(li); ink.svg.remove(); inks.delete(li); }
   }
 
   return {

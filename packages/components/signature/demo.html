@@ -29,9 +29,9 @@
 <body>
 <main>
   <h1>Signature</h1>
-  <p class="lede">Sign with a finger, a pen or the mouse, or type your full name. Both submit with the form, and the typed name works without JavaScript.</p>
+  <p class="lede">Draw a signature with finger, pen, or mouse, or type your full name. Both submit with the form; the typed name works without JavaScript.</p>
 
-  <h2>Sign the booking</h2>
+  <h2>Signature field</h2>
   <form id="book" action="./demo.html" method="get">
     <sg-signature id="sig">
       <label for="sig-name">Type your full name to sign</label>
@@ -57,12 +57,12 @@
       </sg-signature>
     </section>
     <section>
-      <h2>Not open for signing yet</h2>
+      <h2>Disabled</h2>
       <sg-signature>
         <label for="off-name">Type your full name to sign</label>
         <input id="off-name" name="witness" disabled>
       </sg-signature>
-      <p class="note">The owner signs after the guest.</p>
+      <p class="note">Disabled until the primary party has signed.</p>
     </section>
   </div>
 </main>

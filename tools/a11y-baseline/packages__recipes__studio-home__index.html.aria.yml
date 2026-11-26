@@ -18,17 +18,17 @@
           - link "Work":
             - /url: "#work"
         - listitem:
-          - link "Said":
+          - link "Testimonials":
             - /url: "#said"
         - listitem:
           - link "Now":
             - /url: "#now"
         - listitem:
-          - link "Say hello":
+          - link "Contact":
             - /url: "#hello"
 - main:
-  - 'region "Placeholder: small software, made carefully, from Goa."':
-    - heading "Placeholder: small software, made carefully, from Goa." [level=1]
+  - region "Small software, built carefully in Goa.":
+    - heading "Small software, built carefully in Goa." [level=1]
     - paragraph
     - region "Now":
       - heading "Now" [level=2]
@@ -48,8 +48,8 @@
       - term
       - definition
     - article:
-      - heading "A trading ledger" [level=3]:
-        - link "A trading ledger":
+      - heading "Trading ledger" [level=3]:
+        - link "Trading ledger":
           - /url: "#ledger"
       - paragraph
       - paragraph
@@ -67,14 +67,14 @@
       - definition
       - term
       - definition
-  - region "What a client said":
-    - heading "What a client said" [level=2]
-    - figure "Maya Fernandes Founder, Aldona Organics (placeholder) Hear the voice note":
+  - region "Client feedback":
+    - heading "Client feedback" [level=2]
+    - figure "Maya Fernandes Founder, Aldona Organics Play voice note":
       - blockquote:
         - paragraph
-      - link "Hear the voice note":
+      - link "Play voice note":
         - /url: "#voice"
-    - list "Placeholder conversation with Aldona Organics":
+    - list "Conversation with Aldona Organics":
       - listitem:
       - listitem:
         - paragraph
@@ -84,12 +84,12 @@
         - img "Reacted with a heart"
       - listitem:
       - listitem:
-        - button "Play voice message, from Maya"
-        - slider "Position in the voice message": "0"
+        - button "Play voice message, From Maya"
+        - slider "Playback position": "0"
         - paragraph
     - paragraph
-  - region "Say hello":
-    - heading "Say hello" [level=2]
+  - region "Get in touch":
+    - heading "Get in touch" [level=2]
     - paragraph:
       - link "hello@casa-studio.example":
         - /url: mailto:hello@casa-studio.example?subject=A%20project

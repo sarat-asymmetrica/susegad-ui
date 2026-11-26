@@ -8,7 +8,7 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Members, building near Aldona</title>
+<title>Member directory</title>
 <link rel="stylesheet" href="../../tokens/fonts.css">
 <link rel="stylesheet" href="../../tokens/tokens.css">
 <link rel="stylesheet" href="../../components/field/field.css">
@@ -25,14 +25,14 @@
 </head>
 <body>
 <main>
-  <h1>Members, building near Aldona</h1>
-  <p class="lede">The people who come to the atelier, what each of them is building, and how to reach them. Filter by a name or a role, or by track, or both.</p>
+  <h1>Member directory</h1>
+  <p class="lede">Browse community members, what each person is building, and how to reach them. Filter by name, role, project, or track.</p>
 
   <div class="sg-directory" id="directory">
     <form class="sg-directory-filters" action="./">
       <sg-field>
-        <label for="q">Search the members</label>
-        <input id="q" name="q" type="search" placeholder="A name, a role, what they build" autocomplete="off">
+        <label for="q">Search members</label>
+        <input id="q" name="q" type="search" placeholder="Name, role, or project" autocomplete="off">
       </sg-field>
       <fieldset class="sg-directory-tracks">
         <legend>Track</legend>
@@ -42,7 +42,7 @@
         <sg-check><label><input type="checkbox" name="track" value="Builders Moving to Goa"> Builders Moving to Goa</label></sg-check>
         <sg-check><label><input type="checkbox" name="track" value="Workshops for Founders"> Workshops for Founders</label></sg-check>
       </fieldset>
-      <noscript><p class="sg-directory-note">Without JavaScript the filters do nothing; every member shows, unfiltered.</p></noscript>
+      <noscript><p class="sg-directory-note">Filters require JavaScript. All members are listed below.</p></noscript>
     </form>
 
     <p class="sg-directory-count" role="status">Showing 7 members</p>
@@ -107,9 +107,9 @@
     </ul>
 
     <div class="sg-directory-empty" hidden>
-      <p>No one matches that yet. Try a shorter word, or a different track.</p>
+      <p>No matching members found. Try a shorter query or choose another track.</p>
     </div>
-    <p class="sg-directory-share" hidden>This filtered view is in the address; copy it and anyone opening it sees the same members.</p>
+    <p class="sg-directory-share" hidden>This filtered view is saved in the URL. Copy the address to share these results.</p>
   </div>
 </main>
 <script type="module">

@@ -118,7 +118,7 @@ function urlsToKeep(names, { origin, scope = '/', max = 120 }) {
 }
 
 const CONFIG = {
-  "version": "0c53f239d7ec",
+  "version": "a219e8a5043a",
   "scope": "/",
   "offlinePages": {
     "": "offline.html",

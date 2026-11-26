@@ -1,54 +1,54 @@
 # File upload
 
-Choose photos and PDFs, watch each one upload, and see a "Received" stamp when every file has arrived. A file that is too large is refused in plain words beside the field. A file that drops part way says so, keeps the bar where it stopped, and offers "Try again".
+Upload photos and PDFs, track per-file progress, and display a "Received" stamp once every file is confirmed by the server. Oversized or unsupported files are flagged inline beside the input; interrupted uploads retain their current progress and offer a **Try again** action.
 
-It composes five library pieces:
+It composes five library components:
 
-| Piece | Used for |
+| Component | Role |
 |---|---|
-| `<sg-empty>` | before any files: what will appear here, and a "Choose files" action |
-| `<sg-field-note>` | beside the file field: a file too large, or of the wrong kind, and why it was not added |
-| `<sg-progress>` | one per file, driven only by the bytes the transport reports. In warm the kolam closes only when the server confirms the file |
-| `<sg-toast-region>` | an error per dropped file, with "Try again", and one success note when everything has arrived |
-| `<sg-stamp>` | "Received, 3 files, 5.7 MB", landed once every file is safe |
+| `<sg-empty>` | Initial empty state explaining the upload queue with a **Choose files** trigger |
+| `<sg-field-note>` | Validation feedback beside the file input naming rejected files and fixes |
+| `<sg-progress>` | Per-file progress bar bound to reported transport bytes; in `warm`, the kolam closes only upon server confirmation |
+| `<sg-toast-region>` | Per-file error toast with a **Try again** action, plus a single completion toast when all queued files finish |
+| `<sg-stamp>` | Displays `"Received, 3 files, 5.7 MB"` once every queued file succeeds |
 
 ## Files
 
-| File | What it is |
+| File | Role |
 |---|---|
-| `transport.js` | A pretend upload service, pure and seeded: a short wait, chunks of bytes at a varying rate with the odd slow patch, a pause while the server checks the file, then `done`. It can drop a file part way. Swap it for your own. |
-| `upload.core.js` | The words (`STRINGS`), the rules (size and kind), and the session: files, the transport's events, and what the page must say next. Pure. |
-| `recipe.js` | The wiring: `mountFileUpload(root, { transport, maxBytes, accept, toasts })`, plus `freezeAt(t)` to show a moment for a gallery. |
-| `recipe.css` | Layout only; each piece brings its own look. |
-| `index.html` | The demo: a live uploader with sample files, and three frozen moments. It is copied with the recipe and works in your project: open it from any static server, and add `?register=`, `?theme=` or `?palette=` to try the looks. |
-| `recipe.test.js` | Tests for the transport and the session, driven by a virtual clock. |
+| `transport.js` | Pure, seeded mock upload transport simulating latency, variable chunk speeds, server verification delay, and configurable failures. Replace with your real transport. |
+| `upload.core.js` | Pure copy (`STRINGS`), file validation rules (`vet`), and upload session state machine (`createUploadSession`). |
+| `recipe.js` | DOM mounting and `requestAnimationFrame` loop (`mountFileUpload`), plus `freezeAt(t)` for deterministic gallery states. |
+| `recipe.css` | Layout styles; each component manages its own register styling. |
+| `index.html` | Interactive demo with sample files and three frozen states. Supports `?register=`, `?theme=`, and `?palette=`. |
+| `recipe.test.js` | Unit tests for the mock transport and upload session driven by a virtual clock. |
 
-## Use it with a real server
+## Integrating a real backend
 
-The session needs an object with three methods:
+Provide a transport object with three methods:
 
-- `start(file, at)` returns an id and begins sending;
-- `poll(now)` returns what has happened since the last poll, as `{ type: 'progress', id, loaded, total, at }`, `{ type: 'done', id, at }` or `{ type: 'failed', id, at, loaded }`;
-- `busy()` says whether anything is still on its way.
+- `start(file, at)` returns a request ID and initiates the upload.
+- `poll(now)` returns events since the last poll: `{ type: 'progress', id, loaded, total, at }`, `{ type: 'done', id, at }`, or `{ type: 'failed', id, at, loaded }`.
+- `busy()` reports whether any upload is still active.
 
-Wrap `XMLHttpRequest` (its `upload.onprogress` gives `loaded` and `total`) or a `fetch` with a streamed body. Queue a `progress` event for each report, `done` when the server answers that it has the file, and `failed` on an error or abort.
+Wrap `XMLHttpRequest` (reading `loaded` and `total` from `upload.onprogress`) or a streamed `fetch` request, queueing `progress` events on chunk updates, `done` after server acknowledgement, and `failed` on network errors or aborts.
 
-## What moves, and why
+## Progress & state guarantees
 
-- A bar shows only bytes the transport has reported. The page's clock runs only while something is on its way; when nothing is moving, nothing is drawn.
-- Each bar's maximum is the file's bytes plus one step for the server's check. When the last byte has left, the bar reads 99% and the label says "checking the file". It reaches the end, and the warm kolam closes, only when the server says the file is safe.
-- A dropped file keeps its bar where it stopped. Nothing pretends it finished.
-- The stamp lands only when every file chosen has arrived. Add more files and it lifts until they have arrived too.
-- One success toast each time everything so far has arrived; one error toast per dropped file, dismissed as soon as that file is sent again.
+- Progress bars display only confirmed uploaded bytes; the animation loop stops completely when `transport.busy()` is `false`.
+- Each progress bar sets `max` to `file.size + 1`, reserving the final step for server verification. At 100% of bytes sent, the bar reads ~99% (`"verifying on server"`) and completes only when the server returns `done`.
+- Failed uploads freeze at the last confirmed byte count rather than resetting or faking completion.
+- The **Received** stamp appears only when all queued files succeed, lifting automatically if additional files are added.
+- A single completion toast fires per batch; error toasts are automatically dismissed as soon as the failed file is retried.
 
 ## Accessibility
 
-- The file field is the browser's own `<input type="file">` with a visible label, and the hint is linked with `aria-describedby`. The field note joins it while it shows an error.
-- Each file's progress is a native `<progress>` named by the file name and size. Screen readers hear the value from the element itself.
-- "Try again" is a real button in the file's row, named for its file ("Try room-rates-2026.pdf again"). The error toast has the same action.
-- Errors are spoken through the toast region's alert line; the success note and the stamp through polite status lines.
-- The empty state's words and "Choose files" action are plain HTML in reading order.
+- Uses a native `<input type="file">` with a visible `<label>` and `aria-describedby` linking the format hint and validation `<sg-field-note>`.
+- Each upload renders a native `<progress>` element labelled with file name, size, and status.
+- Retry buttons include the file name in `aria-label` (`"Retry room-rates-2026.pdf"`), paired with an identical action in the error toast.
+- Errors announce via the toast alert region; batch completion and the stamp announce politely via status regions.
+- Empty state copy and the **Choose files** button sit in semantic HTML reading order.
 
-## Try it
+## Running locally
 
-Serve the repo (`node tools/serve.mjs`) and open `/packages/recipes/file-upload/index.html`, or open the copied `index.html` in your own project. Add `?register=quiet`, `warm` or `playful`, and `&theme=dark`. The sample set includes a 14.2 MB photo, which is refused, and a PDF that drops half way on its first try.
+Start the dev server (`node tools/serve.mjs`) and open `/packages/recipes/file-upload/index.html`. Append `?register=quiet`, `warm`, or `playful` and `&theme=dark` to inspect variants. The sample set includes an oversized 14.2 MB photo (rejected inline) and a PDF configured to drop halfway on its first attempt.

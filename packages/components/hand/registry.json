@@ -1,0 +1,39 @@
+{
+  "name": "hand",
+  "type": "component",
+  "stability": "experimental",
+  "title": "Hand",
+  "description": "Authorship and tone styling (`printed`, `pencil`, `ink`) via a `hand` attribute on any element with zero JavaScript required: `printed` is upright and attributed, `pencil` is grey italic and signed, and `ink` is dark and upright. The `<sg-hand-line>` element enforces an immutable text signature on pencil lines, flags mixed hands within one line, and supports optional muted source attribution. Warm register adds a subtle pencil hatch solely to pencil lines.",
+  "version": "0.1.0",
+  "files": [
+    "hand.js",
+    "hand.core.js",
+    "hand.css",
+    "skins/quiet.js",
+    "skins/warm.js",
+    "skins/playful.js",
+    "hand.prompt.md",
+    "hand.docs.md"
+  ],
+  "dependencies": [
+    "core-component",
+    "core",
+    "tokens"
+  ],
+  "registers": [
+    "quiet",
+    "warm",
+    "playful"
+  ],
+  "prompt": "hand.prompt.md",
+  "docs": "hand.docs.md",
+  "budget": {
+    "jsBytes": 12288,
+    "reason": "Decision 0005 allows 36 KB; this piece is shared ground and should stay small. Today 11485 bytes: element 5.8 KB, pure core 4.3 KB, skins quiet 0.2 KB, warm 0.7 KB, playful 0.1 KB. The bare attribute needs no JavaScript at all."
+  },
+  "motif": {
+    "origin": "none",
+    "tier": "everyday",
+    "gloss": "No cultural motif; shared infrastructure, nothing drawn from a tradition."
+  }
+}

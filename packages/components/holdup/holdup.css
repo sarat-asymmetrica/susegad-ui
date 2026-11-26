@@ -1,0 +1,102 @@
+/* <sg-holdup>: the full-screen "show someone" mode. A button opens a native <dialog> that fills the screen and holds
+ * the child document: no chrome, no motion, no sound, high contrast, numerals at 24 px or more.
+ *
+ * Without JavaScript the element builds nothing: no button, no dialog, and the child stays readable where it is.
+ *
+ * Full bleed on iOS Safari (docs/research/2026-11-almanac-facts.md, section 3, "What this means for the piece"):
+ *   - the dialog is sized with inset: 0, width: 100%, height: 100%, not 100dvh (WebKit bugs 281063 and 261185);
+ *   - the dialog itself is painted edge to edge, not only ::backdrop (WebKit bugs 300965 and 303167);
+ *   - the content keeps off the notch and the home bar with env(safe-area-inset-*), which is non-zero only when the
+ *     page's viewport meta says viewport-fit=cover; without it the browser has already inset the page;
+ *   - page scroll is locked in script (holdup.js sets overflow: hidden on the root while open) and the dialog sets
+ *     overscroll-behavior: contain.
+ * It is the dialog that is painted, so the safe area is never white bars from the page behind. */
+
+sg-holdup[hidden] { display: none; }
+sg-holdup { display: block; }
+
+/* the scroll lock: holdup.js sets this on the root while a dialog is open */
+html[data-sg-holdup-open] { overflow: hidden; }
+sg-holdup .sg-holdup-spacer { display: block; }
+
+/* the opening button: plain, 48 px, the registers change only its corner and edge */
+sg-holdup .sg-holdup-open {
+  box-sizing: border-box;
+  min-block-size: 48px;
+  min-inline-size: 48px;
+  margin-block-start: var(--sg-space-3, 0.75rem);
+  padding: 0.5rem 1.25rem;
+  font: var(--sg-weight-medium, 500) var(--sg-step-0, 1rem) / 1.3 var(--sg-font-body, system-ui, sans-serif);
+  color: var(--sg-text, CanvasText);
+  background: var(--sg-surface-raised, Canvas);
+  border: var(--sg-hairline, 1px) solid var(--sg-rule-strong, CanvasText);
+  border-radius: var(--sg-radius-1, 6px);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+sg-holdup[data-skin="warm"] .sg-holdup-open { border-width: var(--sg-stroke, 1.5px); border-radius: var(--sg-radius-2, 10px); }
+sg-holdup[data-skin="playful"] .sg-holdup-open { border-width: var(--sg-stroke-bold, 2px); border-radius: var(--sg-radius-pill, 999px); padding-inline: 1.5rem; }
+sg-holdup .sg-holdup-open:active { background: var(--sg-surface-sunk, ButtonFace); }
+sg-holdup .sg-holdup-open:focus-visible { outline: var(--sg-focus-width, 2px) solid var(--sg-focus, Highlight); outline-offset: var(--sg-focus-offset, 2px); }
+
+/* the dialog: closed it is nothing; open it is the whole screen */
+sg-holdup dialog.sg-holdup-dialog { display: none; }
+sg-holdup dialog.sg-holdup-dialog[open] {
+  display: block;
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  outline: none;
+  overflow: auto;
+  overscroll-behavior: contain;
+  -webkit-tap-highlight-color: transparent;
+  /* high contrast, whatever the palette: pure paper and ink, flipped by the theme (the colour-scheme the tokens set) */
+  background: #fff;
+  color: #000;
+  background: light-dark(#fff, #000);
+  color: light-dark(#000, #fff);
+  /* off the notch and the home bar; 16 px at least on every side */
+  padding-top: max(16px, env(safe-area-inset-top, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+}
+sg-holdup dialog.sg-holdup-dialog::backdrop { background: #000; }
+
+/* the stage is the only thing in the dialog besides the child it holds */
+sg-holdup .sg-holdup-stage {
+  box-sizing: border-box;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-block-size: 100%;
+  inline-size: 100%;
+}
+sg-holdup .sg-holdup-stage > * { max-inline-size: 100%; }
+
+/* no motion in any register, and none the child brings into this dialog */
+sg-holdup dialog.sg-holdup-dialog,
+sg-holdup dialog.sg-holdup-dialog *,
+sg-holdup dialog.sg-holdup-dialog::backdrop {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  sg-holdup .sg-holdup-open, sg-holdup dialog.sg-holdup-dialog { animation: none; transition: none; }
+}
+@media (forced-colors: active) {
+  sg-holdup dialog.sg-holdup-dialog[open] { background: Canvas; color: CanvasText; }
+}
+@media print {
+  sg-holdup dialog.sg-holdup-dialog, sg-holdup .sg-holdup-open { display: none !important; }
+}

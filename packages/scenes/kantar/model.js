@@ -18,15 +18,15 @@ export const OPEN = { x0: 150, x1: 1050, y0: 150, y1: 610 };
 export const APRON = 640;
 
 export const SCENES = [
-  { id: 'church', title: 'Scene one: the church square' },
-  { id: 'beach', title: 'Scene two: the beach at dusk' },
-  { id: 'balcao', title: 'Scene three: the balcão at night' },
+  { id: 'church', title: 'Scene 1: Church square' },
+  { id: 'beach', title: 'Scene 2: Beach at dusk' },
+  { id: 'balcao', title: 'Scene 3: Balcão at night' },
 ];
 
 export const SONGS = [
   'Susegad: the unhurried contentment of a Goan afternoon',
-  'The bus to Mapusa waits for no one, except when the driver is having his tea',
-  'Rain on the roof tiles, fish in the curry, and my cousin in Dubai asks what is new',
+  'Evening ferry across the Mandovi, lanterns along the pier',
+  'Monsoon rain on the clay tiles, warm kitchen light inside',
 ];
 
 // Phase lengths in seconds: scene on display, curtain dropping, kantar song, curtain rising

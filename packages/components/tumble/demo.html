@@ -24,19 +24,19 @@
 <body>
 <main>
   <h1 class="page-title">Tumble</h1>
-  <p class="lede">A headline that arrives. The heading is real and stays one string of text; the moving letters are a copy laid over it for about a second. The kitchen here is made up: Saffron Spoon, a home pasta table. Add <code>?palette=haldi</code> for the poster palette.</p>
+  <p class="lede">Animated heading entrances using an overlay copy so the real heading stays one selectable text string. Uses Saffron Spoon, a sample supper-club identity. Add <code>?palette=haldi</code> for the poster palette.</p>
   <div class="page" id="page">
     <div class="set">
-      <p class="band-label">A headline, plays when first seen</p>
+      <p class="band-label">Headline (plays on first view)</p>
       <sg-tumble><h2 class="big">Life is short, eat good pasta</h2></sg-tumble>
-      <p class="band-label">A section heading</p>
+      <p class="band-label">Section heading</p>
       <sg-tumble><h3 class="section-head">Fresh pasta, made on Thursdays</h3></sg-tumble>
-      <p class="band-label">Waits to be told (manual)</p>
+      <p class="band-label">Manual trigger</p>
       <sg-tumble manual id="manual"><h3 class="section-head">Supper club, first Saturday</h3></sg-tumble>
-      <button class="again" type="button" data-replay>Play it again</button>
+      <button class="again" type="button" data-replay>Replay animation</button>
     </div>
   </div>
-  <p class="note">Add <code>?register=quiet</code>, <code>warm</code> or <code>playful</code> to see one register on its own. In warm, lines slide in from alternate sides and settle. In playful, each letter drops with a little spin, bounces once and settles. Select the heading while it plays and you select the real text.</p>
+  <p class="note">Add <code>?register=quiet</code>, <code>warm</code> or <code>playful</code> to isolate a single register. Warm slides lines in from alternate sides; playful drops and bounces each letter. Selecting the heading mid-animation selects the underlying text.</p>
 </main>
 <script>
   if (!new URLSearchParams(location.search).has('register')) {

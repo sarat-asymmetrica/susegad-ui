@@ -11,23 +11,23 @@ export const TYPE_ORDER = ['component', 'recipe', 'scene', 'template', 'package'
 export const TYPE_META = {
   component: {
     title: 'Components',
-    blurb: 'Headless behaviour with one skin per register. Most carry a live demo below.',
+    blurb: 'Accessible UI primitives built on native HTML elements, themed for each visual register. Most include an interactive demo below.',
   },
   recipe: {
     title: 'Recipes',
-    blurb: 'Compositions of the components above, built for a real business flow.',
+    blurb: 'Multi-part page flows composed from library components for common business workflows.',
   },
   scene: {
     title: 'Scenes',
-    blurb: 'A model plus a renderer, run by <sg-scene>. The masthead kolam is one of these.',
+    blurb: 'Canvas and WebGL scenes run by <sg-scene>, pairing a pure model with a renderer. The masthead kolam is one of these.',
   },
   template: {
     title: 'Templates',
-    blurb: 'Whole starter sites. Start one in an empty folder with the create command of the CLI; it copies the pieces the site uses.',
+    blurb: 'Starter site templates. Run the CLI create command in an empty directory to scaffold pages and copy their dependencies.',
   },
   package: {
     title: 'Packages',
-    blurb: 'Tokens, the engine and the other plumbing every piece above is built on.',
+    blurb: 'Core foundations: design tokens, animation engine, Web Audio helpers, typography, Three.js stage, and agent kernels.',
   },
 };
 

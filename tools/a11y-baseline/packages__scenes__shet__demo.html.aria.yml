@@ -11,9 +11,9 @@
     - radio "Warm" [checked]
     - radio "Playful"
   - checkbox "Dark"
-  - checkbox "Words on it" [checked]
+  - checkbox "Overlay text" [checked]
   - checkbox "Hold the year"
   - slider "Progress" [disabled]: "0.4"
-  - button "The year again"
-  - button "A new field"
+  - button "Replay"
+  - button "New seed"
   - paragraph

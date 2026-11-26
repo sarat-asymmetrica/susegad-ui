@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/tools/harness/demo.js"></script>
+<link rel="stylesheet" href="/packages/tokens/fonts.css">
+<link rel="stylesheet" href="/packages/tokens/tokens.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seal</title>
+<link rel="stylesheet" href="./seal.css">
+<style>
+  body { margin: 0; background: var(--sg-surface); color: var(--sg-text); font: var(--sg-step-0) / var(--sg-leading-body) var(--sg-font-body); }
+  main { max-width: 60rem; margin: 0 auto; padding: var(--sg-space-5) 16px var(--sg-space-6); }
+  h1 { font: 400 var(--sg-step-4) / var(--sg-leading-tight) var(--sg-font-display); margin: 0 0 var(--sg-space-2); }
+  h2 { font: var(--sg-weight-medium) var(--sg-step-0) / 1.3 var(--sg-font-body); color: var(--sg-text-soft); margin: var(--sg-space-5) 0 var(--sg-space-3); }
+  .lede { margin: 0; max-width: var(--sg-measure); color: var(--sg-text-soft); }
+  .row { display: flex; flex-wrap: wrap; gap: var(--sg-space-4); align-items: flex-start; }
+  figure { margin: 0; display: grid; gap: var(--sg-space-2); justify-items: center; }
+  figcaption { font-size: var(--sg-step--1); color: var(--sg-text-soft); max-width: 14rem; text-align: center; }
+  .doc { border-block: var(--sg-hairline) solid var(--sg-rule); padding: var(--sg-space-3) 0; display: flex; gap: var(--sg-space-3); align-items: center; max-width: 36rem; }
+  .doc sg-seal { --sg-seal-size: 3.5rem; flex: none; }
+  .doc p { margin: 0; }
+  .doc code { font-size: 0.9em; }
+  .icons img { display: block; width: 8rem; height: 8rem; }
+  .mask { border-radius: 50%; overflow: hidden; }
+  .ico { background: repeating-conic-gradient(var(--sg-rule) 0 25%, transparent 0 50%) 0 0 / 16px 16px; }
+  .note { font-size: var(--sg-step--1); color: var(--sg-text-soft); max-width: var(--sg-measure); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Seal</h1>
+  <p class="lede">The date-stamp ring that marks a sealed document: who sealed it, on what day, which number, and the short check code. It never moves.</p>
+
+  <h2>One seal</h2>
+  <sg-seal id="one" name="Casa Exemplo" date="2026-12-02" number="0042" hash="a1b2c3d4e5f60718"></sg-seal>
+
+  <h2>On a document line</h2>
+  <div class="doc">
+    <sg-seal name="Casa Exemplo" date="2026-12-02" number="0042" hash="a1b2c3d4e5f60718"></sg-seal>
+    <p>Sealed 2 Dec 2026 09:00 &middot; Check: <code>a1b2&middot;c3d4</code></p>
+  </div>
+
+  <h2>Three registers</h2>
+  <div class="row">
+    <figure><sg-seal register="quiet" name="Susegad Stays" date="2026-10-12" number="0107" hash="9f3ac81d77"></sg-seal><figcaption>Quiet: flat laterite ink</figcaption></figure>
+    <figure><sg-seal register="warm" name="Susegad Stays" date="2026-10-12" number="0107" hash="9f3ac81d77"></sg-seal><figcaption>Warm: the ink starves a little, seeded</figcaption></figure>
+    <figure><sg-seal register="playful" name="Susegad Stays" date="2026-10-12" number="0107" hash="9f3ac81d77"></sg-seal><figcaption>Playful: heavier rule, a few degrees of tilt</figcaption></figure>
+  </div>
+
+  <h2>Names of every length</h2>
+  <div class="row">
+    <figure><sg-seal name="Goa" date="2026-01-05" number="1" hash="00ff00ff00"></sg-seal><figcaption>Three letters: largest size, open spacing</figcaption></figure>
+    <figure><sg-seal name="Goa Association of Homestay Owners Ltd.!" date="2026-03-30" number="VQ-2026-1012" hash="c0ffee1234"></sg-seal><figcaption>Forty characters: tightened, then a smaller size</figcaption></figure>
+    <figure><sg-seal name="The Honourable Society of Independent Homestay Proprietors and Allied Hospitality Tradespeople of North Goa" date="2026-11-08" number="0003" hash="deadbeef12"></sg-seal><figcaption>Too long: cut with an ellipsis; the whole name is in the accessible name</figcaption></figure>
+    <figure><sg-seal name="कासा एक्झेम्प्लो" date="2026-12-02" number="०१" hash="a1b2c3d4e5" lang="mr"></sg-seal><figcaption>Devanagari, no letter-spacing</figcaption></figure>
+  </div>
+
+  <h2>As a square picture</h2>
+  <div class="row icons">
+    <figure><div class="ico"><img id="icon-any" alt="The seal as a square picture"></div><figcaption>Square picture: transparent corners</figcaption></figure>
+    <figure><div class="mask"><img id="icon-mask" alt="The seal as a square picture on solid cream"></div><figcaption>On solid cream, shown cut to a circle: nothing is lost</figcaption></figure>
+  </div>
+  <p class="note">The ink is the text step of laterite, 5.1:1 on cream. The raw pigment is 4.2:1, which misses AA, so it is never used for text.</p>
+</main>
+<script type="module">
+  import './seal.js';
+  import { toIcon } from './seal.core.js';
+  const url = svg => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  const f = { name: 'Casa Exemplo', date: '2026-12-02', number: '0042', hash: 'a1b2c3d4e5f60718' };
+  document.getElementById('icon-any').src = url(toIcon({ ...f, size: 512 }));
+  document.getElementById('icon-mask').src = url(toIcon({ ...f, size: 512, maskable: true }));
+</script>
+</body>
+</html>

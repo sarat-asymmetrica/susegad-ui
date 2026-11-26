@@ -1,7 +1,7 @@
 {
   "name": "@susegad/cli",
   "version": "0.1.0",
-  "description": "Copy Susegad UI pieces into your project, shadcn-style.",
+  "description": "Copy Susegad UI components and items into your project, shadcn-style.",
   "license": "MIT",
   "type": "module",
   "bin": {

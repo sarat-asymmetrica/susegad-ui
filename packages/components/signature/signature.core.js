@@ -12,10 +12,10 @@ import { clamp, smoothstep, lerp } from '../../engine/src/math.js';
 
 /** Every word the component adds. Kathakar owns these. */
 export const STRINGS = {
-  help: 'Sign in the box with your finger, a pen or the mouse. Or type your full name below.',
+  help: 'Draw your signature above or type your full name below.',
   undo: 'Undo last stroke',
-  clear: 'Start again',
-  signed: 'Signed by drawing. You can undo or start again.',
+  clear: 'Clear',
+  signed: 'Signature drawn. Use Undo or Clear to revise.',
   cleared: 'Signature cleared.',
   required: 'Sign in the box, or type your full name.',
 };

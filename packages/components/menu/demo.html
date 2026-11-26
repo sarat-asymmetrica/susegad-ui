@@ -27,8 +27,8 @@
 <body>
 <main>
   <h1>Menu</h1>
-  <p class="lede">A menu and price list a small food business can run on a phone. This page is a plain list that reads fine with no script; with it, each dish you can order gets a quantity stepper and a running total.</p>
-  <h2 class="demo">Orderable, from the page's own list</h2>
+  <p class="lede">Menu and price list component for food businesses. Renders as a semantic list without JavaScript; the <code>orderable</code> attribute adds quantity steppers and a live order total.</p>
+  <h2 class="demo">Orderable menu</h2>
   <div class="wrap">
     <sg-menu id="menu" orderable glyphs seed="sample-studio" continue="#after">
       <section class="sg-menu-section"><h3 class="sg-menu-section-title">Fresh pasta</h3><p class="sg-menu-section-note">Made to order. Rolled and cut the morning we cook it.</p><ul class="sg-menu-items">
@@ -48,16 +48,16 @@
         </ul></section>
     </sg-menu>
     <aside class="readout" aria-labelledby="readout-h">
-      <h3 id="readout-h">What the page hears (sg-change)</h3>
-      <pre id="readout">Nothing yet.</pre>
+      <h3 id="readout-h">Event payload (sg-change)</h3>
+      <pre id="readout">Nothing selected.</pre>
     </aside>
   </div>
-  <p id="after" class="note" tabindex="-1">The order goes on from here. The food-order recipe puts a composer after the menu that writes it as a WhatsApp message.</p>
+  <p id="after" class="note" tabindex="-1">Target anchor for the continue link. The food-order recipe pairs this menu with <code>&lt;sg-wa-order&gt;</code> to compose a WhatsApp message.</p>
 
-  <h2 class="demo">A price list only, written from data (<code>menu.items = [...]</code>)</h2>
+  <h2 class="demo">Read-only price list populated from data (<code>menu.items = [...]</code>)</h2>
   <sg-menu id="list" glyphs></sg-menu>
 
-  <p class="note">A made-up sample studio, made-up dishes and prices. Every price is for one unit: 520 for a "serves 2" dish is 520 for the dish. Underneath, everything is a native list, button or link.</p>
+  <p class="note">Sample menu data. Each price is per unit (for example, ₹520 covers a "serves 2" portion). Built on native list, button, and anchor elements.</p>
 </main>
 <script type="module">
   import './menu.js';

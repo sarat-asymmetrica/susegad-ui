@@ -14,13 +14,13 @@ test('messages say what happened and how to fix it', () => {
   assert.equal(pickMessage({ valueMissing: true }, { label: 'OTP' }).message, 'Enter your OTP.', 'acronyms keep their capitals');
   assert.equal(pickMessage({ valueMissing: true }, {}).message, 'Fill in this field.');
   assert.equal(pickMessage({ valueMissing: true }, { kind: 'choice', label: 'Room' }).message, 'Choose your room.');
-  assert.equal(pickMessage({ valueMissing: true }, { kind: 'check' }).message, 'Tick this box to continue.');
+  assert.equal(pickMessage({ valueMissing: true }, { kind: 'check' }).message, 'Select this box to continue.');
   assert.equal(pickMessage({ typeMismatch: true }, { type: 'email' }).message, 'Enter an email address like name@example.com.');
   assert.equal(pickMessage({ tooShort: true }, { minLength: 8, length: 5 }).message, 'Use at least 8 characters. You have 5.');
   assert.equal(pickMessage({ rangeOverflow: true }, { max: '6' }).message, 'Enter 6 or less.');
   assert.equal(pickMessage({ rangeOverflow: true }, { type: 'number', min: '1', max: '6' }).message, 'Enter a number from 1 to 6.');
   assert.equal(pickMessage({ stepMismatch: true }, { step: '1' }).message, 'Enter a whole number.');
-  assert.equal(pickMessage({ badInput: true }, { type: 'number' }).message, 'Enter a number, using digits.');
+  assert.equal(pickMessage({ badInput: true }, { type: 'number' }).message, 'Enter digits only.');
 });
 
 test('the first thing to fix wins, and the page can word any check', () => {
@@ -96,4 +96,25 @@ test('examples, numbers and addresses are marked, so they can be set in the body
   assert.deepEqual(vals('Choose 16 October 2026 or later.'), ['16', '2026']);
   assert.equal(valueRuns('Enter your name.').length, 1);
   assert.equal(valueRuns('Use 10 digits, like 98220 12345.').map(([x]) => x).join(''), 'Use 10 digits, like 98220 12345.', 'nothing lost or added');
+});
+
+// ── tone="blank": a value not yet known ──
+import { toneOf, blankText } from './field-note.core.js';
+
+test('a blank is its own tone; anything unknown stays an error, as before', () => {
+  assert.equal(toneOf('blank'), 'blank');
+  assert.equal(toneOf('hint'), 'hint');
+  assert.equal(toneOf('error'), 'error');
+  assert.equal(toneOf(null), 'error');
+  assert.equal(toneOf('Blank'), 'error', 'exact words only, so a typo is loud and not quietly a blank');
+});
+
+test('a blank says what the page wrote, tidied, or "Not yet known": never a value, never an error prefix', () => {
+  assert.equal(blankText(''), 'Not yet known');
+  assert.equal(blankText(undefined), 'Not yet known');
+  assert.equal(blankText('   \n '), 'Not yet known');
+  assert.equal(blankText('  Arrival  date \n not yet   confirmed '), 'Arrival date not yet confirmed', 'every s survives the tidying');
+  assert.equal(STRINGS.prefix.blank, '', 'a blank is not announced as an error');
+  assert.equal(STRINGS.blank, 'Not yet known');
+  assert.ok(!/[0-9]/.test(STRINGS.blank), 'the default offers no figure to mistake for a guess');
 });

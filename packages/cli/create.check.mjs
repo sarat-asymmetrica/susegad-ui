@@ -69,7 +69,7 @@ try {
     mkdirSync(busy);
     writeFileSync(join(busy, 'mine.txt'), 'keep me');
     const r = await cli(scratch, 'create', 'busy', '--yes');
-    check('a folder with something in it is refused, in plain words, and nothing is written', r.code === 1 && /already has 1 thing in it \(mine\.txt\)/.test(r.err) && !existsSync(join(busy, 'index.html')) && readFileSync(join(busy, 'mine.txt'), 'utf8') === 'keep me', r.err.split('\n')[0]);
+    check('a folder with something in it is refused, in plain words, and nothing is written', r.code === 1 && /is not empty \(1 entry: mine\.txt\)/.test(r.err) && !existsSync(join(busy, 'index.html')) && readFileSync(join(busy, 'mine.txt'), 'utf8') === 'keep me', r.err.split('\n')[0]);
     const r2 = await cli(scratch, 'create', 'site', '--yes');
     check('create makes the site in an empty folder', r2.code === 0 && existsSync(join(site, 'index.html')) && existsSync(join(site, 'gom-deva/index.html')) && existsSync(join(site, 'gom-latn/index.html')) && existsSync(join(site, 'susegad.json')), r2.err || `${r2.out.split('\n').length} lines`);
     const r3 = await cli(scratch, 'create', 'site', '--yes');

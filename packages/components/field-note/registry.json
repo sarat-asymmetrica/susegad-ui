@@ -3,7 +3,7 @@
   "type": "component",
   "stability": "experimental",
   "title": "Field note",
-  "description": "The note under a form field that says what is wrong and how to fix it. Follows constraint validation with its own wording (or shows a server message), never nags on the first try, wires aria-describedby and aria-invalid, focuses the first problem on submit. Quiet is small danger text with a mark; warm a margin note in the hand with a pencil arrow; playful inks it on and underlines it.",
+  "description": "Validation, hint, and blank-state note rendered beneath form controls. Syncs with Constraint Validation (or displays server messages), defers errors until blur or submit, manages aria-describedby and aria-invalid, and focuses the first invalid control on submit. Quiet shows compact danger text; warm sets a margin note with a seeded pencil arrow; playful adds a wavy underline. Also supports tone=\"blank\" for unconfirmed values without error styling.",
   "version": "0.1.0",
   "files": [
     "field-note.js",
@@ -29,7 +29,7 @@
   "docs": "field-note.docs.md",
   "budget": {
     "jsBytes": 39936,
-    "reason": "Decision 0009: 15 KB of behaviour (words in the person's terms, dates the way people say them, and a note that never appears mid-click and never repeats itself), plus 8 KB for each of three skins. Today 21939 bytes: behaviour (field-note.js + field-note.core.js) 14.3 KB, skins quiet 0.5 KB, warm 4.3 KB, playful 2.3 KB."
+    "reason": "Decision 0009: behaviour (words in the person's terms, dates the way people say them, and a note that never appears mid-click and never repeats itself) plus 8 KB for each of three skins, inside the 39,936 byte total. Today 23881 bytes: behaviour (field-note.js + field-note.core.js) 17.2 KB, skins quiet 0.5 KB, warm 3.3 KB, playful 2.4 KB. The blank tone adds two small pure functions to the core."
   },
   "motif": {
     "origin": "none",

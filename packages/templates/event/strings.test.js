@@ -39,7 +39,7 @@ test('the English page keeps its am and pm', () => {
 });
 
 test('the English banner is the event example, and every page has the banner', () => {
-  assert.equal(COPY['en-IN'].banner.text, 'Doors open at 9:30 am on Saturday 21 November. Please bring your ticket, on your phone or on paper.');
+  assert.equal(COPY['en-IN'].banner.text, 'Doors open at 9:30 am on Saturday, 21 November. Bring your ticket on your phone or printed.');
   for (const f of ['index.html', 'gom-deva/index.html', 'gom-latn/index.html']) {
     const page = readFileSync(new URL(`./${f}`, import.meta.url), 'utf8');
     assert.match(page, /<sg-banner id="doors" until="2026-11-21">/, f);
@@ -117,7 +117,7 @@ test('with no script the form sends nothing: the button is disabled in the HTML,
   for (const f of ['index.html', 'gom-deva/index.html', 'gom-latn/index.html']) {
     const page = readFileSync(new URL(`./${f}`, import.meta.url), 'utf8');
     assert.match(page, /<button class="button" type="submit" disabled>/, `${f}: Register starts disabled`);
-    assert.match(page, /<noscript><p class="sg-register-noscript"[^>]*>Registering needs JavaScript\. Please turn it on and reload this page\.<\/p><\/noscript>/, f);
+    assert.match(page, /<noscript><p class="sg-register-noscript"[^>]*>JavaScript is required to register\. Enable JavaScript and reload this page\.<\/p><\/noscript>/, f);
   }
   assert.ok(readFileSync(new URL('./gom-deva/index.html', import.meta.url), 'utf8').includes('<p class="sg-register-noscript" lang="en">'), 'on a Konkani page the English line is marked as English');
   assert.match(readFileSync(new URL('./page.js', import.meta.url), 'utf8'), /removeAttribute\('disabled'\)/, 'script is what enables it');

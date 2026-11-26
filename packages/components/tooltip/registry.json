@@ -2,7 +2,7 @@
   "name": "tooltip",
   "type": "component",
   "title": "Tooltip",
-  "description": "A trigger and its accessible description, always linked by aria-describedby so the text reaches assistive technology whether or not it is shown. Quiet is a plain small label; warm hand-letters it; playful adds a pencil leader line. Without JavaScript, CSS alone reveals it by opacity on hover and focus. With JavaScript it becomes a popover (hint where understood, else manual), positioned above the trigger and flipped below when there is little room, by a pure, tested placement().",
+  "description": "Trigger and accessible description linked via aria-describedby so assistive technology always receives the text. Quiet is a plain small label; warm uses the handwritten style; playful adds a pencil leader line. With JavaScript disabled, CSS reveals it via opacity on hover and focus. Enhanced with popover positioning (hint where supported, else manual), preferring above the trigger and flipping below via placement().",
   "version": "0.1.0",
   "files": [
     "tooltip.js",

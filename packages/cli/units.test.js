@@ -114,7 +114,9 @@ test('arguments: items, flags and --flag=value', () => {
     { command: 'add', items: ['scene-kolam', 'scene-paus'], dir: 'app/lib', dryRun: true });
   assert.deepEqual(parseArgs(['add', '--registry=file:///x/registry.json', 'core', '--overwrite']),
     { command: 'add', items: ['core'], registry: 'file:///x/registry.json', overwrite: true });
-  assert.throws(() => parseArgs(['add', '--force']), /do not know the option --force/);
+  assert.deepEqual(parseArgs(['create', 'site', '--look', 'warm']),
+    { command: 'create', items: ['site'], register: 'warm' });
+  assert.throws(() => parseArgs(['add', '--force']), /Unknown option: --force/);
   assert.throws(() => parseArgs(['add', 'x', '--dir']), /--dir needs a value/);
   assert.throws(() => parseArgs(['add', '--dir', '--dry-run']), /--dir needs a value/);
 });

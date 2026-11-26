@@ -19,8 +19,8 @@ test('the rate card: a row per season, both stretches of the shoulder, provision
   assert.ok(m.rows.every(r => r.provisional));
   const html = tableHTML(m);
   assert.equal((html.match(/>provisional</g) || []).length, 4, '"provisional" as a word on every season, not only a style');
-  assert.match(html, /<caption>The rate card: whole house, a night, before GST<\/caption>/);
-  assert.match(html, /Prices are before GST; GST is added on its own line\./);
+  assert.match(html, /<caption>Rate card: whole property per night, before GST<\/caption>/);
+  assert.match(html, /Prices exclude GST; GST is itemised on its own line\./);
 });
 
 test('November: four weeknights, before GST, GST on its own line, the total, the deposit', () => {
@@ -55,12 +55,12 @@ test('long stays group their nights; refused stays say why; inclusive GST says s
   assert.equal(long.rows.reduce((s, r) => s + r.rate, 0), long.beforeGst.value);
   const refused = stayModel('2026-12-22', '2026-12-25', 2);
   assert.equal(refused.ok, false);
-  assert.match(tableHTML(refused), /could not be booked as written:<\/p><ul><li>The Christmas band has a 4-night minimum\.<\/li>/);
+  assert.match(tableHTML(refused), /cannot be booked as specified:<\/p><ul><li>The Christmas band has a 4-night minimum\.<\/li>/);
   const inc = stayModel('2026-11-16', '2026-11-20', 2, { ...RATES, gst: { ...RATES.gst, inclusive: true } });
   assert.equal(inc.total.label, 'Total, GST included');
   assert.equal(inc.gst.label, 'of which GST at 18%');
   assert.equal(inc.total.text, '₹80,000');
-  assert.match(tableHTML(inc), /Prices include GST; its share is shown on its own line\./);
+  assert.match(tableHTML(inc), /Prices include GST; the GST share is itemised on its own line\./);
 });
 
 test('directive attributes choose the view', () => {

@@ -1,0 +1,32 @@
+{
+  "name": "strike",
+  "type": "component",
+  "stability": "experimental",
+  "title": "Strike",
+  "description": "A struck-through line with a dated correction below it. The original text remains legible (4.5:1 contrast across all surfaces, palettes, and themes, verified from token values) without inline editing. Requires an ISO date on the corrected text; missing dates set data-invalid and display a visible notice. Screen readers hear 'Previous: ... Corrected: ...'. Uses static flat styling with no border radius, shadow, or motion in any register.",
+  "version": "0.1.0",
+  "useFor": ["strike", "correction", "struck-through", "dated-change", "revision"],
+  "files": [
+    "strike.js",
+    "strike.core.js",
+    "strike.css",
+    "skins/quiet.js",
+    "skins/warm.js",
+    "skins/playful.js",
+    "strike.prompt.md",
+    "strike.docs.md"
+  ],
+  "dependencies": ["core-component", "core", "tokens"],
+  "registers": ["quiet", "warm", "playful"],
+  "prompt": "strike.prompt.md",
+  "docs": "strike.docs.md",
+  "budget": {
+    "jsBytes": 8192,
+    "reason": "Decision 0005 allows 12 KB of behaviour plus 8 KB a skin. This piece is a still document line (about 5 KB today: element 3.1 KB, pure core 2.0 KB) with three skins that mount nothing (the registers are a rule at the left in strike.css), so it declares 8 KB."
+  },
+  "motif": {
+    "origin": "none",
+    "tier": "everyday",
+    "gloss": "No cultural motif; a struck line and its correction, nothing drawn from a tradition."
+  }
+}

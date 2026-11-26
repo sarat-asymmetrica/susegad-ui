@@ -1,6 +1,6 @@
 # Toggle
 
-`<sg-toggle>` wraps one native `<input type="checkbox" role="switch">` and its label. It submits and takes Space with or without JavaScript, and a screen reader calls it a switch.
+`<sg-toggle>` wraps one native `<input type="checkbox" role="switch">` and its label. It submits in forms and toggles with Space even without JS, and screen readers announce it as a switch.
 
 ## Use
 
@@ -54,7 +54,7 @@ Reduced motion: no movement anywhere, the bolt already home, the flame still. Fo
 | 1.4.12 Text spacing | Meets | Manual test: the WCAG text-spacing values (line height 1.5, letter 0.12em, word 0.16em) injected on the demo, three registers, no clipping or overlap (throwaway Playwright script, 2026-10-06). No check in the repository asserts it yet. |
 | 2.1.1 Keyboard | Meets | `packages/components/toggle/toggle.check.mjs`: Space turns it on and off with JavaScript off and in each register; disabled switches stay out of the form. |
 | 2.1.2 No keyboard trap | Meets | Manual test: `packages/components/toggle/toggle.js` and its skins bind no `keydown` and set no `tabindex`; the native input takes Tab and Shift+Tab as any checkbox does. |
-| 2.2.2 Pause, stop, hide | Meets with author's part | The playful lamp's flame flickers while lit and on screen. It stops under `prefers-reduced-motion`, and pauses off screen (`toggle.check.mjs`: "playful, reduced motion: the flame stands still", "a lit flame pauses when it leaves the screen"). There is no on-page pause control, so a page that uses the playful register owns offering the quiet register or a motion switch. |
+| 2.2.2 Pause, stop, hide | Meets with author's part | The playful lamp's flame flickers while lit and on screen, stopping under `prefers-reduced-motion` and pausing off screen (`toggle.check.mjs`: "playful, reduced motion: the flame stands still", "a lit flame pauses when it leaves the screen"). Because no built-in pause button exists, pages using the playful register should offer the quiet register or a motion setting. |
 | 2.3.1 Three flashes or below threshold | Meets | The flicker is a transform only (rotate and scale, no colour or brightness change), within 12 percent and 6 degrees: `packages/components/toggle/toggle.test.js`, "the flicker is small, deterministic". |
 | 2.3.3 Animation from interactions | Meets | AAA, informative. Under reduced motion no animation runs and the bolt is already home: `toggle.check.mjs`, "warm, reduced motion" and "playful, reduced motion". |
 | 2.4.3 Focus order | Meets | Manual test: the native input is the only tab stop and keeps its place in the page's order; the drawing is `aria-hidden` and takes no focus (`packages/components/toggle/toggle.js` sets no `tabindex`). |

@@ -16,8 +16,8 @@ function sourceSkill() {
   const refs = join(repoSkillDir, 'references');
   if (!existsSync(skill)) {
     throw new CliError(
-      `I could not find Susegad UI's SKILL.md beside this CLI (${repoSkillDir}).\n` +
-      `susegad skill needs the library's checkout, or an install that shipped it.`);
+      `SKILL.md not found beside this CLI (${repoSkillDir}).\n` +
+      `susegad skill requires a Susegad UI checkout or a package install that includes SKILL.md.`);
   }
   return { skill, refs: existsSync(refs) ? refs : null };
 }
@@ -39,7 +39,7 @@ function expandTilde(p) {
  * @returns {{ dest: string, verified: boolean, source: string } | null}
  */
 export function skillDestination(args, cwd) {
-  if (args.dir) return { dest: resolve(cwd, args.dir), verified: true, source: 'given on the command line' };
+  if (args.dir) return { dest: resolve(cwd, args.dir), verified: true, source: 'command-line --dir' };
   const h = HARNESSES[args.harness ?? 'claude'];
   const slot = args.global ? h.global : h.project;
   if (!slot || !slot.verified || !slot.path) return null;
@@ -52,8 +52,8 @@ function install(source, name, dest, { overwrite = false, out }) {
   const target = join(dest, name);
   const landing = join(target, 'SKILL.md');
   if (existsSync(landing) && !overwrite) {
-    out(`There is already a ${name} skill at ${target}, so I left it alone.`);
-    out('Pass --overwrite to replace it, or delete it first if you want a clean copy.');
+    out(`Skill "${name}" is already installed at ${target}; left unchanged.`);
+    out('Pass --overwrite to replace it, or remove it first for a clean install.');
     return { target, copied: 0, skipped: true };
   }
   mkdirSync(target, { recursive: true });
@@ -69,9 +69,9 @@ function install(source, name, dest, { overwrite = false, out }) {
 export async function skill(args, ctx) {
   if (args.harness !== undefined && !HARNESSES[args.harness]) {
     const guess = suggest(args.harness, HARNESS_NAMES);
-    throw new CliError(`I do not know the harness "${args.harness}".` +
+    throw new CliError(`Unknown harness "${args.harness}".` +
       (guess ? ` Did you mean ${guess}?` : '') +
-      `\nThe ones I know: ${HARNESS_NAMES.join(', ')}.`);
+      `\nSupported harnesses: ${HARNESS_NAMES.join(', ')}.`);
   }
   const harnessName = args.harness ?? 'claude';
   const source = sourceSkill();
@@ -81,22 +81,22 @@ export async function skill(args, ctx) {
   if (!where) {
     const h = HARNESSES[harnessName];
     throw new CliError(
-      `${h.label}'s documentation (${h[(args.global ? 'global' : 'project')]?.source ?? h.global.source}) describes no skills folder to install into,` +
-      `${h[(args.global ? 'global' : 'project')]?.note ? ` and I will not guess one: ${h[(args.global ? 'global' : 'project')].note}` : ''}\n` +
-      `Tell me where to put it: susegad skill --harness ${harnessName} --dir <folder>`);
+      `${h.label} documentation (${h[(args.global ? 'global' : 'project')]?.source ?? h.global.source}) does not define a skills directory.` +
+      `${h[(args.global ? 'global' : 'project')]?.note ? ` ${h[(args.global ? 'global' : 'project')].note}` : ''}\n` +
+      `Specify a target directory: susegad skill --harness ${harnessName} --dir <dir>`);
   }
 
   const { target, copied, skipped } = install(source, name, where.dest, { overwrite: args.overwrite, out: ctx.out });
   if (!skipped) {
-    const scope = args.dir ? '' : args.global ? ' (for all your projects)' : ' (for this project)';
-    ctx.out(`Installed the ${name} skill into ${target}${scope}.`);
-    ctx.out(`Copied SKILL.md${source.refs ? ', references/ and its files' : ''} (${copied} files).`);
-    ctx.out(`Checked against ${harnessName === 'codex' ? 'the command line you gave me' : HARNESSES[harnessName][(args.global ? 'global' : 'project')].source}.`);
+    const scope = args.dir ? '' : args.global ? ' (global)' : ' (project)';
+    ctx.out(`Installed ${name} skill into ${target}${scope}.`);
+    ctx.out(`Copied SKILL.md${source.refs ? ' and references/' : ''} (${copied} files).`);
+    ctx.out(`Source: ${harnessName === 'codex' ? '--dir argument' : HARNESSES[harnessName][(args.global ? 'global' : 'project')].source}.`);
   }
   return 0;
 }
 
-/** For tests: does a table entry honestly carry a source URL and a verdict? */
+/** For tests: verify each table entry carries a source URL and a verified boolean. */
 export function harnessTable() {
   return Object.fromEntries(Object.entries(HARNESSES).map(([name, h]) => [name, {
     label: h.label,

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<script src="/tools/harness/demo.js"></script>
+<link rel="stylesheet" href="/packages/tokens/fonts.css">
+<link rel="stylesheet" href="/packages/tokens/tokens.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stat</title>
+<link rel="stylesheet" href="./stat.css">
+<style>
+  body { margin: 0; background: var(--sg-surface); color: var(--sg-text); font: var(--sg-step-0) / var(--sg-leading-body) var(--sg-font-body); }
+  main { max-width: 46rem; margin: 0 auto; padding: var(--sg-space-5) 16px var(--sg-space-6); }
+  h1 { font: 400 var(--sg-step-4) / var(--sg-leading-tight) var(--sg-font-display); margin: 0 0 var(--sg-space-2); }
+  h2 { font: var(--sg-weight-medium) var(--sg-step-0) / 1.3 var(--sg-font-body); color: var(--sg-text-soft); margin: var(--sg-space-5) 0 var(--sg-space-3); }
+  .lede, .note { margin: 0; max-width: var(--sg-measure); color: var(--sg-text-soft); }
+  .note { margin-block-start: var(--sg-space-3); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Stat</h1>
+  <p class="lede">A figure with its unit, its label and the date it is as at. Two of them can stand side by side, and nothing is printed between.</p>
+
+  <h2>One stat</h2>
+  <sg-stat id="hero" label="Cost of a working day" value="384" unit="gbp" as-at="2026-11-08"></sg-stat>
+
+  <h2>Two, side by side</h2>
+  <sg-stat-pair id="pair" role="group" aria-label="Takings and cost, two figures">
+    <sg-stat id="took" label="Takings per working day" value="412" unit="gbp" as-at="2026-11-08"></sg-stat>
+    <sg-stat id="cost" label="Cost of a working day" value="384" unit="gbp" as-at="2026-11-08"></sg-stat>
+  </sg-stat-pair>
+  <p class="note">The figures are placeholders. The pair computes nothing and puts nothing between the two.</p>
+
+  <h2>Rates and indices</h2>
+  <sg-stat-pair id="rates">
+    <sg-stat id="diesel" label="Diesel, DESNZ, week of 2 Nov" value="198.58" unit="ppl" as-at="2026-11-02"></sg-stat>
+    <sg-stat id="loans" label="New SME loans, Bank of England, Aug" value="6.63" unit="pct" dp="2" as-at="2026-08-31"></sg-stat>
+  </sg-stat-pair>
+
+  <h2>Written by a server: no script needed</h2>
+  <sg-stat-pair id="server-pair">
+    <sg-stat label="Fuel, the van, per month (placeholder)" value="420" unit="gbp" as-at="2026-11-08" id="srv-a"><span data-part="label">Fuel, the van, per month (placeholder)</span><span data-part="value">£420</span><span data-part="as-at">as at <time datetime="2026-11-08">8 Nov 2026</time></span></sg-stat>
+    <sg-stat label="Insurance, per month (placeholder)" value="38" unit="gbp" as-at="2026-11-08" id="srv-b"><span data-part="label">Insurance, per month (placeholder)</span><span data-part="value">£38</span><span data-part="as-at">as at <time datetime="2026-11-08">8 Nov 2026</time></span></sg-stat>
+  </sg-stat-pair>
+
+  <h2>Not dated, and refused</h2>
+  <sg-stat id="undated" label="Placeholder index" value="112.4" unit="index"></sg-stat>
+  <div id="refused-slot"></div>
+</main>
+<script type="module">
+  import '/packages/components/stat/stat.js';
+  // ?plant=<kind> puts a comparison into the pair, to show it is refused (the check does the same): delta, arrow, between, third
+  const plant = new URLSearchParams(location.search).get('plant');
+  if (plant) {
+    const pair = document.getElementById('pair');
+    const [a, b] = pair.querySelectorAll('sg-stat');
+    if (plant === 'delta') b.after(Object.assign(document.createElement('p'), { textContent: '£28 more' }));
+    if (plant === 'arrow') b.setAttribute('label', '▲ Cost of a working day');
+    if (plant === 'between') a.after(Object.assign(document.createElement('hr')));
+    if (plant === 'third') b.after(b.cloneNode(true));
+    if (plant === 'words') a.setAttribute('label', 'Takings, higher than a working day');
+  }
+</script>
+</body>
+</html>

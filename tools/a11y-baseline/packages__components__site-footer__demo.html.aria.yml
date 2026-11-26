@@ -1,6 +1,6 @@
 - main:
   - heading "Site footer" [level=1]
-  - paragraph
+  - paragraph:
   - 'region "Quiet: a ruled footer"':
     - heading "Quiet: a ruled footer" [level=2]
     - paragraph

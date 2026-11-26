@@ -3,7 +3,7 @@
   "type": "component",
   "stability": "experimental",
   "title": "Signature",
-  "description": "Sign by hand or by typing your name. The native path is a typed-name input that submits and works without JavaScript; with it, a pad takes a finger, pen or mouse, inks the stroke from the pen's pressure and speed, and submits the ink as SVG path data in a hidden input. Undo and start again are real buttons. Quiet is a plain line and a plain pen; warm a broad nib whose fresh ink dries into the paper; playful adds a flourish.",
+  "description": "Hand-drawn and typed signature input enhancing a native text field. Submits the typed name without JavaScript; when enhanced, captures touch, pen, or mouse strokes with pressure- and speed-sensitive ink width and submits the rendered ribbon as SVG path data in a hidden input, with Undo and Clear buttons. Quiet renders a hairline pen; warm models a broad nib drying on paper; playful adds a decorative flourish.",
   "version": "0.1.0",
   "files": [
     "signature.js",

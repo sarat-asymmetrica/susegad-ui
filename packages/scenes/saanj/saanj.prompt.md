@@ -42,7 +42,7 @@ A bare `<sg-scene name="saanj">` mounts at once. Where the scene is not the firs
 
 ## Accessibility
 
-The drawing's name is its `alt`; nothing the scene shows carries meaning of its own, so it says nothing in its status. In playful the drawing takes focus: the arrow keys fly a hawk (drawn faintly, so a sighted keyboard user can see it) and Enter or Space startles the birds beside it. The pause button stops the flock in warm and playful.
+The drawing's name is its `alt`; the animation is purely decorative and writes nothing to the status region. In playful the drawing takes focus: the arrow keys fly a hawk (drawn faintly, so a sighted keyboard user can see it) and Enter or Space startles the birds beside it. The pause button stops the flock in warm and playful.
 
 ## Credit
 

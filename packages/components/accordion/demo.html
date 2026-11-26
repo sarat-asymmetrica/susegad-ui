@@ -21,7 +21,7 @@
 <body>
 <main>
   <h1>Accordion</h1>
-  <p class="lede">Frequently asked questions, built on the browser's own details and summary. Every summary opens and closes with Enter or Space, and questions that share a name keep each other company: only one of them is open at a time. It works the same with JavaScript switched off.</p>
+  <p class="lede">Frequently asked questions built on native <code>&lt;details&gt;</code> and <code>&lt;summary&gt;</code>. Every summary opens and closes with Enter or Space, and questions sharing a <code>name</code> form an exclusive group where only one opens at a time. Works identically with JavaScript disabled.</p>
   <div class="page" id="page">
     <div class="stack">
 
@@ -37,7 +37,7 @@
         </details>
         <details name="faq">
           <summary>Can I arrive late in the evening?</summary>
-          <p>You can. Tell us the time and someone will be up; the gate is closed but never locked.</p>
+          <p>You can. Tell us the time and our caretaker will be up; the gate is closed but never locked.</p>
         </details>
       </sg-accordion>
 
@@ -53,7 +53,7 @@
         </details>
       </sg-accordion>
 
-      <p class="label">Free-standing sections, every one its own</p>
+      <p class="label">Free-standing sections</p>
       <sg-accordion>
         <details open>
           <summary>What is the house like?</summary>
@@ -61,7 +61,7 @@
         </details>
         <details>
           <summary>Are children welcome?</summary>
-          <p>Very much. The garden is fenced, and there is a shelf of picture books in the sitting room.</p>
+          <p>Very much. The garden is fenced, and a shelf of picture books sits in the sitting room.</p>
         </details>
       </sg-accordion>
 

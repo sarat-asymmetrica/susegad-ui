@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<script src="/tools/harness/demo.js"></script>
+<link rel="stylesheet" href="/packages/tokens/fonts.css">
+<link rel="stylesheet" href="/packages/tokens/tokens.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="demo-ready" content="manual">
+<title>Ornament</title>
+<link rel="stylesheet" href="./ornament.css">
+<style>
+  body { margin: 0; background: var(--sg-surface); color: var(--sg-text); font: var(--sg-step-0) / var(--sg-leading-body) var(--sg-font-body); }
+  main { max-width: 46rem; margin: 0 auto; padding: var(--sg-space-5) 16px var(--sg-space-6); }
+  h1 { font: 400 var(--sg-step-4) / var(--sg-leading-tight) var(--sg-font-display); margin: 0 0 var(--sg-space-2); }
+  h2 { font: var(--sg-weight-medium) var(--sg-step-0) / 1.3 var(--sg-font-body); color: var(--sg-text); margin: var(--sg-space-5) 0 var(--sg-space-2); }
+  p { margin: 0; max-width: var(--sg-measure); }
+  .note { margin-block-start: var(--sg-space-2); color: var(--sg-text); }
+  .narrow { max-inline-size: 390px; }
+  .status { display: flex; align-items: center; gap: var(--sg-space-3); }
+  .status sg-ornament { inline-size: auto; margin: 0; flex: none; }
+  button { font: inherit; color: var(--sg-text); background: transparent; border: 1px solid var(--sg-rule-strong); padding: 0.5rem 1rem; min-block-size: 44px; cursor: pointer; }
+  button:focus-visible { outline: var(--sg-focus-width, 2px) solid var(--sg-focus); outline-offset: var(--sg-focus-offset, 2px); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ornament</h1>
+  <p>A rule, border, or still mark displaying custom artwork, falling back to a plain hairline when empty. The sprig, dot-dash, and wave SVGs below are placeholder examples demonstrating the slot.</p>
+
+  <section id="loading" aria-labelledby="h-still">
+    <h2 id="h-still">A still mark</h2>
+    <div class="status">
+      <sg-ornament id="first" kind="still" aria-hidden="true">
+        <svg slot="art" viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h34"/><path d="M12 8c1-4 4-6 8-6-.5 4-3.5 6-8 6z"/><path d="M12 8c1 4 4 6 8 6-.5-4-3.5-6-8-6z"/><path d="M22 8c1-3 3-4.5 6-4.5-.5 3-2.5 4.5-6 4.5z"/><path d="M22 8c1 3 3 4.5 6 4.5-.5-3-2.5-4.5-6-4.5z"/></svg>
+      </sg-ornament>
+      <p role="status">Fetching this week's bookings.</p>
+    </div>
+    <p class="note"><button type="button" id="replay">Draw the mark again</button></p>
+    <p class="note">The mark draws once when it first comes into view, then stays. The words beside it say what is happening, because the mark itself is hidden from assistive technology.</p>
+    <div class="status" style="margin-block-start: var(--sg-space-3)">
+      <sg-ornament id="second" kind="still" aria-hidden="true">
+        <svg slot="art" viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6c2.5-4 5.5-4 8 0s5.5 4 8 0 3.5-2.5 6-1"/></svg>
+      </sg-ornament>
+      <p>A second still in the same view is drawn plain, with no reveal.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-plain">
+    <h2 id="h-plain">With no drawing: a plain hairline</h2>
+    <sg-ornament id="plain-rule" kind="rule" aria-hidden="true"></sg-ornament>
+    <sg-ornament id="plain-border" kind="border" aria-hidden="true"></sg-ornament>
+    <sg-ornament id="plain-still" kind="still" aria-hidden="true"></sg-ornament>
+    <p class="note">A rule, a border and a still with nothing inside or no <code>src</code>.</p>
+  </section>
+
+  <section aria-labelledby="h-rule">
+    <h2 id="h-rule">A rule</h2>
+    <p>A short motif centred on a hairline.</p>
+    <sg-ornament id="rule-sprig" kind="rule" aria-hidden="true">
+      <svg slot="art" viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h34"/><path d="M12 8c1-4 4-6 8-6-.5 4-3.5 6-8 6z"/><path d="M12 8c1 4 4 6 8 6-.5-4-3.5-6-8-6z"/><path d="M22 8c1-3 3-4.5 6-4.5-.5 3-2.5 4.5-6 4.5z"/><path d="M22 8c1 3 3 4.5 6 4.5-.5-3-2.5-4.5-6-4.5z"/></svg>
+    </sg-ornament>
+    <p>Another section, another rule, from a file with <code>src</code>.</p>
+    <sg-ornament id="rule-src" kind="rule" src="/packages/components/ornament/fixtures/wave.svg" aria-hidden="true"></sg-ornament>
+  </section>
+
+  <section aria-labelledby="h-border">
+    <h2 id="h-border">A border</h2>
+    <p>The motif repeated along a baseline. Whole tiles only, flush to both edges, the slack shared between them. Full width, and in a box 390 px wide.</p>
+    <sg-ornament id="border-dash" kind="border" aria-hidden="true">
+      <svg slot="art" viewBox="0 0 20 8" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><circle cx="3" cy="4" r="1.5"/><path d="M8 4h10"/></svg>
+    </sg-ornament>
+    <div class="narrow">
+      <sg-ornament id="border-narrow" kind="border" src="/packages/components/ornament/fixtures/dash.svg" aria-hidden="true"></sg-ornament>
+    </div>
+    <div style="max-inline-size: 46px">
+      <sg-ornament id="border-tiny" kind="border" src="/packages/components/ornament/fixtures/dash.svg" aria-hidden="true"></sg-ornament>
+    </div>
+    <p class="note">The last box is 46 px wide: two tiles fit, none are clipped.</p>
+  </section>
+</main>
+<script type="module">
+  // keep the first mark's drawing before the element upgrades and takes it, so the button can draw it afresh
+  const first = document.getElementById('first'), art = first.innerHTML;
+  await import('/packages/components/ornament/ornament.js');
+  // Replace the mark in one task, the way a server swap would: the new one is the view's first still and draws.
+  const replay = () => {
+    const mark = document.createElement('sg-ornament');
+    mark.id = 'first'; mark.setAttribute('kind', 'still'); mark.setAttribute('aria-hidden', 'true'); mark.innerHTML = art;
+    document.getElementById('first').replaceWith(mark);
+  };
+  document.getElementById('replay').addEventListener('click', replay);
+  await Promise.all([customElements.whenDefined('sg-ornament'), document.fonts.ready]);
+  const all = [...document.querySelectorAll('sg-ornament')];
+  await Promise.all(all.map(el => el.dataset.skin ? 0 : new Promise(r => { el.addEventListener('sg-skin', r, { once: true }); setTimeout(r, 2000); })));
+  window.__demoReady();
+  // ?replay=0.5 draws it again after that many seconds (for a strip of the reveal)
+  const again = parseFloat(new URLSearchParams(location.search).get('replay'));
+  if (again >= 0) setTimeout(replay, again * 1000);
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+- main:
+  - heading "Strike" [level=1]
+  - paragraph
+  - region "A line corrected":
+    - heading "A line corrected" [level=2]
+  - region "A longer line":
+    - heading "A longer line" [level=2]
+  - region "Markup in the text stays text":
+    - heading "Markup in the text stays text" [level=2]
+  - region "Missing correction date shows a plain notice":
+    - heading "Missing correction date shows a plain notice" [level=2]
+    - note

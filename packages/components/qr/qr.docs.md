@@ -15,9 +15,9 @@
 </sg-qr>
 ```
 
-The element's own markup is the text beside the code. It is the real content: the picture only repeats it for a phone camera, and it is what a screen reader reads and what people select and copy. Without JavaScript the text shows and the picture does not.
+The element's markup provides the companion text beside the code. This text is the primary content: the SVG only encodes it for camera scanning, while screen readers announce the text and users can select or copy it directly. With JS disabled, only the text renders.
 
-When there is no `value`, the element's text is also what the code says:
+When `value` is omitted, the element's text supplies the payload directly:
 
 ```html
 <sg-qr label="QR code for the ticket number">TICKET-GOA-2026-0001234</sg-qr>
@@ -79,16 +79,16 @@ The modules are the same in all three registers: same shape, same size, dark on 
 
 ## Scanning
 
-- The plate is light in every theme. A QR code is dark modules on a light ground, so the plate does not follow dark mode, and in forced colours it keeps its own colours (and gets an edge in the system text colour).
-- The code keeps the four-module quiet zone the standard asks for, inside the picture. The frame sits outside it.
-- **Size floor.** A phone reads a code reliably when each module is at least 2 CSS px. The element holds the plate to that, whatever `size` says: the plate is never narrower than `2 px × (modules + 8) + 3 px` in quiet, and `2 px × (modules + 8) ÷ 0.86 + 3 px` in warm and playful, whose frame margin takes 14% of the width. A UPI link (usually 41 modules, version 6) comes to 101 px in quiet and 117 px in warm and playful; a version 8 code with Indian-script text (49 modules) to 117 and 136 px. On a narrow screen the plate is also held to the width of its row.
+- **Light plate invariant.** QR codes require dark modules on a light ground, so the plate stays light across dark mode and forced-colour modes (adding a system-text border in forced colours).
+- **Quiet zone.** Maintains the required four-module quiet zone inside the SVG, with decorative framing outside it.
+- **Size floor.** Keeps every module at least 2 CSS px wide for reliable mobile scanning: minimum plate width is `2 px × (modules + 8) + 3 px` in quiet, and `2 px × (modules + 8) ÷ 0.86 + 3 px` in warm/playful (whose frame margin occupies 14% of width). A typical UPI link (41 modules, version 6) measures at least 101 px (quiet) or 117 px (warm/playful); an Indic-script version 8 code (49 modules) measures at least 117 px or 136 px, clamped to the container width on narrow screens.
 - The picture is an SVG with `shape-rendering="crispEdges"`, so it stays sharp at any size and prints cleanly. Print the plate at 2 cm or more on a side for a short link.
 - If you change `--sg-qr-light` or `--sg-qr-dark`, keep at least 10:1 between them and keep the modules the dark one. Inverted codes (light on dark) do not scan on many phones.
 
 ## Accessibility
 
 - The picture is one `role="img"` with `label` as its name. Say what the code does ("QR code for the UPI payment link"), not what it looks like.
-- The text beside the code is the real content, so a person who cannot scan or see the picture has the same information. Put the link or the number in it.
+- The text beside the code carries the full information so users who cannot scan or view the image still have the link, ID, or password.
 - The frame and studs are `aria-hidden`. Nothing here takes focus: it is an image with text, not a control.
 - The text beside the code wraps, including long links with no spaces, down to a 320 px screen. On a narrow screen it moves below the plate.
 
@@ -111,7 +111,7 @@ The modules are the same in all three registers: same shape, same size, dark on 
 **The page author owns:**
 
 - The `label`, in the page's language, saying what the code does (the default, "QR code", is English only), and `lang` on it if it differs from the page (3.1.2).
-- The words beside the code: the link, number or password, so a person who cannot scan has the same information (1.1.1).
+- The companion text beside the code (link, ID, or password) so visitors who cannot scan still have the full details (1.1.1).
 - The colours the page sets behind the words, and any change to `--sg-qr-light` or `--sg-qr-dark` (keep at least 10:1 between them, modules dark).
 - Printing the plate large enough for a camera: 2 cm or more on a side for a short link.
 

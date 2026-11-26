@@ -139,7 +139,7 @@ for (const reg of ['quiet', 'warm', 'playful']) {
 
   // the live total
   const live = await p.evaluate(() => { const t = document.querySelector('#menu .sg-menu-total'); return { role: t.getAttribute('role'), live: t.getAttribute('aria-live'), atomic: t.getAttribute('aria-atomic'), text: t.textContent }; });
-  check(`${reg}: the total is one polite live region that says the dish, the count and the total`, live.role === 'status' && live.live === 'polite' && live.atomic === 'true' && live.text === 'Fresh fettuccine: 2 in your order. 2 items, ₹900', JSON.stringify(live));
+  check(`${reg}: the total is one polite live region that says the dish, the count and the total`, live.role === 'status' && live.live === 'polite' && live.atomic === 'true' && live.text === 'Fresh fettuccine: 2 in order. 2 items, ₹900', JSON.stringify(live));
 
   // what the page hears
   await p.click('#menu [data-id=ravioli] .sg-menu-plus');
@@ -167,13 +167,13 @@ for (const reg of ['quiet', 'warm', 'playful']) {
   await p.click('#menu .sg-menu-clear');
   await p.waitForTimeout(40);
   const cleared = await p.evaluate(() => ({ text: document.querySelector('#menu .sg-menu-total').textContent, counts: [...document.querySelectorAll('#menu .sg-menu-count')].map(c => c.textContent).join(''), last: window.__ev.at(-1), cont: document.querySelector('#menu .sg-menu-continue').getClientRects().length, f: document.activeElement.className }));
-  check(`${reg}: Start again empties the order, says so, tells the page, and focus is not lost`, cleared.text === 'Your order is empty again. Nothing added yet.' && /^0+$/.test(cleared.counts) && cleared.last.total === 0 && cleared.last.lines.length === 0 && cleared.cont === 0 && (cleared.f === 'sg-menu-clear' || !clickFocuses), JSON.stringify(cleared));
-  // the same, from the keyboard: Start again keeps focus on itself (the page it empties does not take it away)
+  check(`${reg}: Clear order empties the order, says so, tells the page, and focus is not lost`, cleared.text === 'Order cleared. No items selected.' && /^0+$/.test(cleared.counts) && cleared.last.total === 0 && cleared.last.lines.length === 0 && cleared.cont === 0 && (cleared.f === 'sg-menu-clear' || !clickFocuses), JSON.stringify(cleared));
+  // the same, from the keyboard: Clear order keeps focus on itself (the page it empties does not take it away)
   await p.click('#menu [data-id=fettuccine] .sg-menu-plus');
   await p.focus('#menu .sg-menu-clear');
   await p.keyboard.press('Enter');
   await p.waitForTimeout(40);
-  check(`${reg}: Start again pressed from the keyboard keeps focus on itself`, await p.evaluate(() => document.activeElement.className === 'sg-menu-clear' && /^0+$/.test([...document.querySelectorAll('#menu .sg-menu-count')].map(c => c.textContent).join(''))));
+  check(`${reg}: Clear order pressed from the keyboard keeps focus on itself`, await p.evaluate(() => document.activeElement.className === 'sg-menu-clear' && /^0+$/.test([...document.querySelectorAll('#menu .sg-menu-count')].map(c => c.textContent).join(''))));
   await p.waitForTimeout(900); // let the count's settle from that extra add finish before the checks that sample it
 
   // big money, and the limit
@@ -192,7 +192,7 @@ for (const reg of ['quiet', 'warm', 'playful']) {
     return { one, two, cap };
   });
   check(`${reg}: ₹1,23,450 groups the Indian way in the total; decimals show; the limit is kept and said`,
-    big.one === '1 item, ₹1,23,450' && big.two === '3 items, ₹1,23,531' && big.cap.count === '3' && big.cap.plus === 'true' && /3 is the most we can take/.test(big.cap.said), JSON.stringify(big));
+    big.one === '1 item, ₹1,23,450' && big.two === '3 items, ₹1,23,531' && big.cap.count === '3' && big.cap.plus === 'true' && /maximum 3 per order/.test(big.cap.said), JSON.stringify(big));
 
   // numbers and leaders
   const geo = await p.evaluate(() => {

@@ -55,7 +55,7 @@
 
 ## Registers
 
-- **Quiet:** a hairline input with a plain chevron, and a raised list with a bar beside the highlighted suggestion. The list appears without motion. Without JavaScript, the input keeps this look and the suggestions are the browser's own.
+- **Quiet:** a hairline input with a plain chevron, and a raised list with a bar beside the highlighted suggestion. Appears without motion. With JavaScript disabled, the input keeps this look and uses the browser's native datalist.
 - **Warm:** written on the paper like the field: no box, a pencil rule under the input (the field's own, from `field/rule.js`) that inks from left to right while you type in it, and stays inked under the words when you leave. A caret of two uneven pencil strokes. The list is edged in ink and ruled in pencil between suggestions; the highlighted suggestion's name is underlined in ink by hand, not filled. The list unfurls in about a quarter of a second.
 - **Playful:** a stamped box with an off-register ghost and a thick, round accent caret; suggestions are stamped chips, slightly tilted, and the highlighted one is filled. A choice lands on the input with a small press.
 
@@ -64,7 +64,7 @@ An input that is `:user-invalid`, or carries `aria-invalid="true"` for an error 
 ## Accessibility
 
 - Follows the ARIA APG editable combobox with list autocomplete. Focus stays in the input; the highlighted suggestion is announced through `aria-activedescendant`, and the listbox is labelled by the input's label.
-- A polite status line says how many suggestions there are ("2 suggestions", "No suggestions") once typing settles, and only when the number changes.
+- A polite status line announces the suggestion count ("2 suggestions", "No suggestions") once typing settles, updating only when the count changes.
 - The chevron is `aria-hidden`: the arrow keys do what it does.
 - The input is at least 44 pixels high, the suggestions at least 40.
 - With reduced motion, the list's entrance and the chevron's turn are off.
@@ -92,10 +92,10 @@ An input that is `:user-invalid`, or carries `aria-invalid="true"` for an error 
 | 2.5.3 Label in name | Meets | The input is named by its visible label (`combobox.check.mjs`: `combobox "Travelling from"`), and each option's name is its text. |
 | 2.5.8 Target size (minimum) | Meets | The input is at least 2.75rem (44 px) high and an option at least 2.5rem (40 px) (`packages/components/combobox/combobox.css`). Manual test, 2026-10-07: options measure 278 by 40 px in quiet and warm and 141 to 197 by 41 px in playful at 320 px, and no focusable control is under 24 by 24 px at 1280 px or at 390 px (throwaway Playwright script). |
 | 3.2.2 On input | Meets | Typing and arrowing change the list and the status line and nothing else. Choosing an option fills the input and closes the list, and the form submits only when the reader presses Enter again or the page's own button (`combobox.check.mjs`: "Enter chooses the option and closes the list", "a place not in the list is kept, and Enter submits the form"). |
-| 3.3.1 Error identification | Meets with author's part | `required` is the native attribute: `combobox.check.mjs`: "no JS: an empty required city stops the form". The demo shows an invalid field with `aria-invalid="true"` and `aria-describedby` pointing at a sentence that names the field and offers the valid choices ("There is no airport called Gova. Choose one from the list: Mopa (GOX) or Dabolim (GOI)"); that markup and wording are the page's, since the component does not validate. |
-| 3.3.2 Labels or instructions | Meets with author's part | The native `<label for>` is the name and `aria-describedby` can point at a hint (`combobox.check.mjs`: "it controls a listbox named by the label"). The label and hint words are the author's. |
-| 4.1.2 Name, role, value | Meets | `combobox.check.mjs`: role, `aria-expanded`, `aria-activedescendant` and `aria-selected` follow the state, and the tree reads `combobox "Travelling from" [expanded]` with `option`s. axe: 0 violations, closed and open, 2026-10-07. |
-| 4.1.3 Status messages | Meets | A polite `role="status"` line says how many suggestions there are once typing settles, and only when the number changes (`combobox.check.mjs`: "the number of suggestions is said politely, once", "2 suggestions"). |
+| 3.3.1 Error identification | Meets with author's part | Uses native `required`: `combobox.check.mjs`: "no JS: an empty required city stops the form". The demo shows an invalid field with `aria-invalid="true"` and `aria-describedby` pointing to guidance naming valid choices ("No airport matches \"Gova\". Choose one from the list: Mopa (GOX) or Dabolim (GOI)"); validation markup and copy belong to the page. |
+| 3.3.2 Labels or instructions | Meets with author's part | The native `<label for>` provides the accessible name and `aria-describedby` links optional hints (`combobox.check.mjs`: "it controls a listbox named by the label"); label and hint copy belong to the author. |
+| 4.1.2 Name, role, value | Meets | `combobox.check.mjs`: role, `aria-expanded`, `aria-activedescendant`, and `aria-selected` track state, exposing `combobox "Travelling from" [expanded]` with `option` children. axe: 0 violations, closed and open, 2026-10-07. |
+| 4.1.3 Status messages | Meets | A polite `role="status"` region announces the suggestion count once typing settles, updating only on count changes (`combobox.check.mjs`: "the number of suggestions is said politely, once", "2 suggestions"). |
 
 **The page author owns:**
 

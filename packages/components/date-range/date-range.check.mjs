@@ -69,7 +69,7 @@ async function open({ js = true, reduced = false, register = 'warm' } = {}) {
   await p.keyboard.press('Enter');
   check('Enter picks the arrival and writes the input', JSON.stringify(await values()) === JSON.stringify(['2026-11-10', '']), JSON.stringify(await values()));
   const hint = await p.textContent('#stay .sg-dr-hint');
-  check('the hint says what to do next', hint === 'Arriving 10 Nov. Now pick your departure.', hint);
+  check('the hint says what to do next', hint === 'Check-in 10 Nov. Select check-out date.', hint);
   check('a day past a taken night cannot be the departure', await p.getAttribute('#stay [data-iso="2026-11-14"]', 'aria-disabled') === 'true');
   await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowRight');
   await p.keyboard.press(' ');
@@ -92,7 +92,7 @@ async function open({ js = true, reduced = false, register = 'warm' } = {}) {
   const label = await p.getAttribute('#stay [data-iso="2026-12-24"]', 'aria-label');
   check('a free day is named in full, with its price in Indian grouping and the short form it shows', label === 'Thu 24 Dec 2026, free night, ₹40,000 (40k), Christmas week', label);
   const turn = await p.getAttribute('#stay [data-iso="2026-12-26"]', 'aria-label');
-  check('a taken day that others arrive on says you can leave that morning', turn === 'Sat 26 Dec 2026, taken, you can leave on this day', turn);
+  check('a taken day that others arrive on says you can leave that morning', turn === 'Sat 26 Dec 2026, taken, check-out only', turn);
   check('the season table is text, and says the card is per night', await p.evaluate(() => document.querySelector('#stay .sg-dr-seasons tbody tr[data-kind=peak]').textContent.includes('₹40,000 to ₹48,000')));
   check('no console errors', errors.length === 0, errors.join(' | '));
   await ctx.close();
@@ -131,7 +131,7 @@ async function open({ js = true, reduced = false, register = 'warm' } = {}) {
   await p.locator('#enq').screenshot({ path: '.shots/fix-w2/date-range-open-from.png' }).catch(() => {});
   await p.evaluate(() => document.querySelector('#enq sg-date-range').removeAttribute('open-from'));
   const back = await p.evaluate(() => ({ valid: document.querySelector('#enq').checkValidity(), msg: document.querySelector('#enq input[name=departure]').validationMessage }));
-  check('removing open-from closes those nights again, and says why', !back.valid && /opens for stays on 15 October 2026/.test(back.msg), JSON.stringify(back));
+  check('removing open-from closes those nights again, and says why', !back.valid && /Available from 15 October 2026/.test(back.msg), JSON.stringify(back));
   check('removing open-from moves the limits back', (await limits())[0] === '2026-10-15..2027-06-30', JSON.stringify(await limits()));
 
   // a new rate card: prices, season table and window redraw with no nudge

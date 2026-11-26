@@ -54,7 +54,7 @@
   <h1>Vaati</h1>
   <p class="lede">The bowl fills. A dev page for the scene: registers, the theme, what goes in the bowl, and progress driven from a slider standing in for real work. Add <code>?opening=1</code> for the full-screen opening a site would use. Making the meal takes about 16 seconds in warm and about 6 in playful (quiet is a finished bowl at once), so the opening offers a Skip from its first frame: the scene's settle brings in the words and the way in, and Skip simply settles it early.</p>
   <sg-scene id="vaati" name="vaati" label="Your order"></sg-scene>
-  <p id="made">Time is filling the bowl.</p>
+  <p id="made">Filling the bowl automatically.</p>
   <form id="controls">
     <fieldset>
       <legend>Register</legend>
@@ -70,7 +70,7 @@
     <label><input type="checkbox" id="useProgress"> Show progress</label>
     <label for="progress">Order made</label>
     <input type="range" id="progress" min="0" max="100" step="5" value="40" disabled>
-    <button type="button" id="replay">Make it again</button>
+    <button type="button" id="replay">Replay</button>
   </form>
 </main>
 <script type="module">
@@ -109,7 +109,7 @@
   }
   // a stand-in for real work: an order that is 0 to 100% made, as the slider moves
   const show = () => {
-    if (!use.checked) { el.removeAttribute('progress'); made.textContent = 'Time is filling the bowl.'; return; }
+    if (!use.checked) { el.removeAttribute('progress'); made.textContent = 'Filling the bowl automatically.'; return; }
     el.setAttribute('progress', (range.value / 100).toFixed(2));
     made.textContent = `Your order is ${range.value}% made.`;
   };
@@ -122,7 +122,7 @@
     if (e.target === use) { range.disabled = !use.checked; show(); }
   });
   range.addEventListener('input', show);
-  document.getElementById('replay').onclick = () => { made.textContent = 'Time is filling the bowl.'; el.replay(); };
+  document.getElementById('replay').onclick = () => { made.textContent = 'Filling the bowl automatically.'; el.replay(); };
   document.getElementById('skip').onclick = () => { skipped = true; target.still(); };
   document.getElementById('enter').onclick = () => { document.getElementById('opening').hidden = true; };
 </script>

@@ -1,0 +1,98 @@
+/* <sg-ornament>: a rule, a border or a still mark that takes the consumer's own drawing.
+ * Structure only. With no drawing it is a plain hairline: the piece never supplies a motif of its own.
+ *
+ * Tokens a page may set (each has a default):
+ *   --sg-ornament-line   the hairline colour       (--sg-rule-strong: 3:1 or more on every ground)
+ *   --sg-ornament-ink    the colour of a drawing that uses currentColor   (--sg-text-soft)
+ *   --sg-ornament-size   the height of the motif    (1.25rem rule, 1rem border, 2rem still)
+ *   --sg-ornament-gap    the least space between a motif and its hairline, or between border tiles (0.75rem)
+ *   --sg-ornament-space  the space above and below  (1.5rem)
+ *
+ * It works before, and without, JavaScript: with a drawing inside it is a rule (a border shows one tile, a still
+ * the mark complete); with none, a hairline. The element adds data-ready once it has built its own track. */
+
+sg-ornament {
+  --ol-line: var(--sg-ornament-line, var(--sg-rule-strong));
+  --ol-ink: var(--sg-ornament-ink, var(--sg-text-soft));
+  --ol-size: var(--sg-ornament-size, 1.25rem);
+  --ol-hair: var(--sg-hairline, 1px);
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  margin-block: var(--sg-ornament-space, 1.5rem);
+  color: var(--ol-ink);
+  pointer-events: none;
+  user-select: none;
+}
+sg-ornament:is([data-kind="border"], [kind="border"]:not([data-kind])) { --ol-size: var(--sg-ornament-size, 1rem); }
+sg-ornament:is([data-kind="still"], [kind="still"]:not([data-kind])) { --ol-size: var(--sg-ornament-size, 2rem); }
+sg-ornament[hidden] { display: none; }
+
+/* no drawing: a plain hairline (a still's is short and centred) */
+sg-ornament:not(:has(svg, img)) { block-size: var(--ol-hair); background: var(--ol-line); }
+sg-ornament:is([data-kind="still"], [kind="still"]:not([data-kind])):not(:has(svg, img)) { inline-size: 4rem; margin-inline: auto; }
+
+/* before the element has built its track (and with JavaScript off): a drawing inside makes a rule */
+sg-ornament:not([data-ready]):has(svg, img) { display: flex; align-items: center; gap: var(--sg-ornament-gap, 0.75rem); }
+sg-ornament:not([data-ready]):has(svg, img)::before,
+sg-ornament:not([data-ready]):has(svg, img)::after { content: ""; flex: 1 1 0; min-inline-size: 0; block-size: var(--ol-hair); background: var(--ol-line); }
+sg-ornament:not([data-ready]) > :is(svg, img) { flex: none; display: block; block-size: var(--ol-size); inline-size: auto; }
+sg-ornament:not([data-ready]):is([kind="still"]) { justify-content: center; }
+sg-ornament:not([data-ready])[kind="still"]::before,
+sg-ornament:not([data-ready])[kind="still"]::after { display: none; }
+
+/* the track the element builds */
+sg-ornament .sg-ornament-track {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: var(--ol-gap, var(--sg-ornament-gap, 0.75rem));
+  min-inline-size: 0;
+}
+sg-ornament .sg-ornament-tile { flex: none; display: block; block-size: var(--ol-size); inline-size: auto; max-inline-size: none; overflow: visible; }
+sg-ornament img.sg-ornament-tile { object-fit: contain; }
+sg-ornament .sg-ornament-default { block-size: var(--ol-hair); inline-size: 4rem; color: var(--ol-line); }
+
+/* rule: a motif centred on a hairline (the motif and the line share one centre line) */
+sg-ornament:is([data-kind="rule"]) .sg-ornament-track:has(> .sg-ornament-tile)::before,
+sg-ornament:is([data-kind="rule"]) .sg-ornament-track:has(> .sg-ornament-tile)::after {
+  content: ""; flex: 1 1 0; min-inline-size: 0; block-size: var(--ol-hair); background: var(--ol-line);
+}
+
+/* border: a motif repeated along a baseline; the element sets the gap that makes the edges flush */
+sg-ornament:is([data-kind="border"]) .sg-ornament-track {
+  align-items: flex-end;
+  padding-block-end: var(--ol-hair);
+  background: linear-gradient(var(--ol-line), var(--ol-line)) bottom / 100% var(--ol-hair) no-repeat;
+}
+
+/* still: the mark, centred. Hidden only while it waits to be drawn; a drawn or static mark is the page's own style. */
+sg-ornament[data-state="waiting"] .sg-ornament-track { visibility: hidden; }
+@media print { sg-ornament[data-state] .sg-ornament-track { visibility: visible; } }
+
+/* ── registers (the skin sets data-skin) ── */
+
+/* warm: pencil weight. The hairline tapers at its free ends. */
+sg-ornament[data-skin="warm"]:not(:has(svg, img)) {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+sg-ornament[data-skin="warm"][data-kind="rule"] .sg-ornament-track:has(> .sg-ornament-tile)::before {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 40%); mask-image: linear-gradient(to right, transparent, #000 40%);
+}
+sg-ornament[data-skin="warm"][data-kind="rule"] .sg-ornament-track:has(> .sg-ornament-tile)::after {
+  -webkit-mask-image: linear-gradient(to left, transparent, #000 40%); mask-image: linear-gradient(to left, transparent, #000 40%);
+}
+sg-ornament[data-skin="warm"][data-kind="border"] .sg-ornament-track {
+  background-image: linear-gradient(to right, transparent, var(--ol-line) 8%, var(--ol-line) 92%, transparent);
+}
+
+/* playful: the drawing takes the accent; a border's baseline is dashes */
+sg-ornament[data-skin="playful"] { --ol-ink: var(--sg-ornament-ink, var(--sg-accent)); }
+sg-ornament[data-skin="playful"][data-kind="border"] .sg-ornament-track {
+  background-image: repeating-linear-gradient(to right, var(--ol-line) 0 8px, transparent 8px 13px);
+}
+
+@media (forced-colors: active) {
+  sg-ornament { --ol-line: CanvasText; --ol-ink: CanvasText; forced-color-adjust: none; }
+}

@@ -3,7 +3,7 @@
   "type": "component",
   "stability": "experimental",
   "title": "Toggle",
-  "description": "A native switch (a checkbox with role=\"switch\") that submits and takes Space with or without JavaScript. Quiet is a plain track and thumb drawn by CSS; warm is the brass tower bolt from a Goan door, sliding into its keeper; playful is a clay diya that lights, its flame flickering only while lit and on screen. Forced colours bring back the system control.",
+  "description": "Native switch wrapping <input type=\"checkbox\" role=\"switch\"> for form submission and Space key support even without JS. Quiet draws a CSS track and thumb; warm slides a Goan brass tower bolt into its keeper; playful lights a clay diya whose flame flickers only while lit and visible. Forced colours revert to the system control.",
   "version": "0.1.0",
   "files": [
     "toggle.js",

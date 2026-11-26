@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<script src="/tools/harness/demo.js"></script>
+<link rel="stylesheet" href="/packages/tokens/fonts.css">
+<link rel="stylesheet" href="/packages/tokens/tokens.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hand</title>
+<link rel="stylesheet" href="./hand.css">
+<style>
+  body { margin: 0; background: var(--sg-surface); color: var(--sg-text); font: var(--sg-step-0) / var(--sg-leading-body) var(--sg-font-body); }
+  main { max-width: 46rem; margin: 0 auto; padding: var(--sg-space-5) 16px var(--sg-space-6); }
+  h1 { font: 400 var(--sg-step-4) / var(--sg-leading-tight) var(--sg-font-display); margin: 0 0 var(--sg-space-2); }
+  h2 { font: var(--sg-weight-medium) var(--sg-step-0) / 1.3 var(--sg-font-body); color: var(--sg-text-soft); margin: var(--sg-space-5) 0 var(--sg-space-3); }
+  .lede { margin: 0; max-width: var(--sg-measure); color: var(--sg-text-soft); }
+  .ledger { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--sg-space-3); }
+  .ledger li, .page > sg-hand-line, .page > p { margin: 0; padding-block-end: var(--sg-space-3); border-block-end: var(--sg-hairline) solid var(--sg-rule); }
+  .page { display: grid; gap: var(--sg-space-3); }
+  .page > p { margin: 0; }
+  table { border-collapse: collapse; width: 100%; font-size: var(--sg-step-0); }
+  th { text-align: start; font-weight: var(--sg-weight-medium); color: var(--sg-text-soft); }
+  th, td { padding: 0.4em 0.6em 0.4em 0; border-block-end: var(--sg-hairline) solid var(--sg-rule); }
+  td.n, th.n { text-align: end; }
+  button { font: var(--sg-weight-medium) var(--sg-step--1) / 1 var(--sg-font-body); background: transparent; color: var(--sg-accent-text); border: 0; box-shadow: inset 0 0 0 var(--sg-hairline) var(--sg-rule-strong); border-radius: var(--sg-radius-2); padding: 0.7em 1em; margin-block-start: var(--sg-space-2); cursor: pointer; min-height: 44px; }
+  button:focus-visible { outline: var(--sg-focus-width) solid var(--sg-focus); outline-offset: var(--sg-focus-offset); }
+  .note { font-size: var(--sg-step--1); color: var(--sg-text-soft); max-width: var(--sg-measure); margin: var(--sg-space-2) 0 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Hand</h1>
+  <p class="lede">Authorship styling per line: <code>printed</code> for published sources, <code>pencil</code> for signed AI notes, and <code>ink</code> for author-written entries. One hand per line.</p>
+
+  <h2>The attribute alone, on any element, with no script</h2>
+  <ul class="ledger">
+    <li hand="printed">Diesel, 198.58 p/l, week of 2 Nov 2026.</li>
+    <li hand="pencil" signed="Almanac (AI)">Diesel looks to be easing; two weeks of falls so far.</li>
+    <li hand="ink">Paid the fuel supplier £1,204.50 on Friday.</li>
+  </ul>
+
+  <h2>sg-hand-line: the signature and the source</h2>
+  <div class="page" id="lines">
+    <sg-hand-line id="printed" hand="printed">
+      New SME loans were 6.63% in August 2026.
+      <small slot="source"><a href="https://www.bankofengland.co.uk/">Bank of England</a>, retrieved 8 Nov 2026</small>
+    </sg-hand-line>
+    <sg-hand-line id="pencil" hand="pencil" signed="Almanac (AI)">
+      Borrowing may stay near 6.6% into the spring, if the series holds.
+      <small slot="source">Read from the Bank of England series above</small>
+    </sg-hand-line>
+    <sg-hand-line id="default-sig" hand="pencil">
+      A pencil line with no <code>signed</code> says "(AI)".
+    </sg-hand-line>
+    <sg-hand-line id="empty-sig" hand="pencil" signed="   ">
+      A pencil line whose <code>signed</code> is only spaces says "(AI)" too.
+    </sg-hand-line>
+    <sg-hand-line id="own" hand="ink">
+      Our floor is £2,350 a month, 3 nights a week.
+    </sg-hand-line>
+  </div>
+  <button type="button" id="rub">Rub out the first pencil line</button>
+  <p class="note" id="rubnote" role="status"></p>
+
+  <h2>Figures line up</h2>
+  <table>
+    <thead><tr><th scope="col">Series</th><th scope="col" class="n">Value</th></tr></thead>
+    <tbody>
+      <tr hand="printed"><td>Diesel, p/l</td><td class="n">198.58</td></tr>
+      <tr hand="printed"><td>Petrol, p/l</td><td class="n">111.11</td></tr>
+      <tr hand="pencil" signed="(AI)"><td>Diesel next week, p/l</td><td class="n">197.00</td></tr>
+      <tr hand="ink"><td>Paid, £</td><td class="n">1,204.50</td></tr>
+    </tbody>
+  </table>
+  <div id="mixed-slot"></div>
+</main>
+<script type="module">
+  import '/packages/components/hand/hand.js';
+  const $ = id => document.getElementById(id);
+  $('rub').addEventListener('click', () => {
+    const ok = $('pencil').rubOut();
+    $('rubnote').textContent = ok ? 'Rubbed out: the pencil line has gone.' : 'Nothing to rub out.';
+  });
+  // ?mixed shows the refused case (it writes one console warning on purpose)
+  if (new URLSearchParams(location.search).has('mixed')) {
+    $('mixed-slot').innerHTML = '<h2>A line that mixes hands</h2><sg-hand-line id="mixed" hand="printed">Printed text with <span hand="ink">some ink inside</span>.<small slot="source">A series</small></sg-hand-line>';
+  }
+</script>
+</body>
+</html>

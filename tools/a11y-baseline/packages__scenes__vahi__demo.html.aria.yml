@@ -14,5 +14,5 @@
   - checkbox "Dark"
   - checkbox "Show progress"
   - slider "Records sorted" [disabled]: "3"
-  - button "Sort again"
-  - button "A new pile"
+  - button "Replay"
+  - button "New seed"

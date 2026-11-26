@@ -9,22 +9,22 @@
 
 New here? Start with [`docs/HANDOFF.md`](docs/HANDOFF.md).
 
-A front-end library for interfaces and documents that are beautiful and comfortable at the same time.
+A front-end library for interfaces and documents built for visual craft and everyday comfort.
 
 *Susegad* is Konkani, from the Portuguese *sossegado*: the unhurried contentment of a Goan afternoon.
 
-Every component has three registers, from a hairline-quiet version for an auditor to a playful one for a festival. Each one ships with the prompt you could give an AI agent to make it, and components copy into your project so you own the code, the way shadcn/ui works. The pieces are plain custom elements with no dependencies, so they work in a static page, in Svelte or Astro, or behind htmx. Folio, the document layer, turns a single self-contained HTML file into something better than a PDF.
+Every component ships in three registers, from a hairline-quiet version for an auditor to a playful one for a festival. Each component includes the AI prompt that generates it, and the CLI copies source files directly into your project (shadcn-style) so you own the code. Components are dependency-free custom elements, so they work in static HTML, Svelte, Astro, or behind htmx. Folio, the document layer, builds a single self-contained HTML file that serves as a portable, print-ready replacement for static PDFs.
 
 <a href="https://susegad.asymmetrica.ai/components"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/registers.dark.jpg">
-  <img src="docs/readme/registers.light.jpg" alt="Three pieces, an event card, a postcard and a stamp, each shown in the quiet, warm and playful registers: hairline and plain, then paper and ink, then tilted and festive." width="100%">
+  <img src="docs/readme/registers.light.jpg" alt="Three components, an event card, a postcard and a stamp, each shown in the quiet, warm and playful registers: hairline and plain, then paper and ink, then tilted and festive." width="100%">
 </picture></a>
 
-<sub>The same three pieces in each register. The words and the keyboard behaviour don’t change; only the look does.</sub>
+<sub>The same three components across all three registers. Copy and keyboard behaviour stay identical; only the visual treatment changes.</sub>
 
-It's early, and it's MIT licensed. Have a look around, take what you like, and tell us what's missing.
+Early-stage and MIT-licensed. Browse the live components, install what you need, and open an issue if something is missing.
 
-- See it: **[susegad.asymmetrica.ai](https://susegad.asymmetrica.ai)**, and every piece, live, on [the components page](https://susegad.asymmetrica.ai/components)
+- Live gallery: **[susegad.asymmetrica.ai](https://susegad.asymmetrica.ai)**, and every component on [the components page](https://susegad.asymmetrica.ai/components)
 - What it is: [`docs/CHARTER.md`](docs/CHARTER.md)
 - Why things are the way they are: [`docs/decisions/`](docs/decisions/)
 - What changed, and what's next to release: [`CHANGELOG.md`](CHANGELOG.md), [`docs/RELEASING.md`](docs/RELEASING.md)
@@ -34,7 +34,7 @@ It's early, and it's MIT licensed. Have a look around, take what you like, and t
 
 ## Scenes
 
-Drawings made in code, of Goa and India, that host your words: a stage for a hero, a doorway for an empty state, a monsoon window for a loading page. Each one draws itself, rests when it's done, and holds still for anyone who asks for less motion.
+Code-drawn illustrations of Goa and India that frame your copy: a stage for a hero section, a doorway for an empty state, a monsoon window for a loading page. Each scene animates to completion, rests, and respects `prefers-reduced-motion`.
 
 <a href="https://susegad.asymmetrica.ai/scenes"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/scenes.dark.jpg">
@@ -43,9 +43,9 @@ Drawings made in code, of Goa and India, that host your words: a stage for a her
 
 <sub>kantar, vad, tinto, toran, dar, saanj, shet, tollem, pahat, mithagar, ferry, themb. All 32 are on <a href="https://susegad.asymmetrica.ai/scenes">the scenes page</a>, each with its prompt.</sub>
 
-## Take a piece
+## Add components
 
-Clone the repository, then copy what you need into your project with the command line (Node 22 or later, no dependencies):
+Clone the repository, then copy the components you need into your project via the CLI (Node 22 or later, zero dependencies):
 
 ```sh
 git clone https://github.com/sarat-asymmetrica/susegad-ui
@@ -53,7 +53,7 @@ node susegad-ui/packages/cli/bin/susegad.mjs list
 node susegad-ui/packages/cli/bin/susegad.mjs add stamp date-range --dir src/lib
 ```
 
-The files you add are yours to change. `susegad diff` tells you where your copy and the library have drifted apart. More in [`packages/cli/README.md`](packages/cli/README.md).
+You own the copied files and can edit them directly. `susegad diff` shows what changed between your copy and upstream. See [`packages/cli/README.md`](packages/cli/README.md).
 
 ## Run it here
 

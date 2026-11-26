@@ -2,7 +2,7 @@
   "name": "action-menu",
   "type": "component",
   "title": "Action menu",
-  "description": "A button with popovertarget and a popover list of real links and buttons: a click already opens, closes and activates items with no script. With JavaScript this adds the ARIA APG menu button keyboard model (roving tabindex, arrow keys, Home/End, typeahead) and a teental-staggered entrance. Quiet is a ruled list; warm is ink-ruled; playful is stamped.",
+  "description": "Button with popovertarget paired with a popover menu of links and buttons that opens, closes, and activates items natively without JS. When JavaScript loads, adds the ARIA APG menu-button keyboard model (roving tabindex, arrow keys, Home/End, typeahead) and a teental-staggered entrance. Quiet is a ruled list; warm is ink-ruled; playful is stamped.",
   "version": "0.1.0",
   "files": [
     "action-menu.js",

@@ -34,7 +34,7 @@ The bubble is as wide as its container up to the `size`, and it shrinks to fit s
 | warm | a hand-inked outline: a rounded speech balloon, a cloud with a trail of three circles, a burst of spikes | laid into the shape, line by line, in the hand face | a gentle rise and fade the first time it is seen |
 | playful | the same, with a bolder pen, a warm fill, an offset shadow, a seeded tilt of a degree or so, and a torn edge on a shout | laid into the shape, in the hand face (bold for a shout) | pops out of the tail's tip once |
 
-Reduced motion: warm and playful keep the drawing and lose the arrival and the type tier's layout. The words are set by CSS between two floats that hug the same shape (`shape-outside`), so the still looks like the live bubble. Without JavaScript: the quiet look.
+Reduced motion: warm and playful keep the drawing and drop the arrival animation and type-tier layout. Text flows via CSS between two floated shapes (`shape-outside`) to preserve the silhouette. With JavaScript disabled, the quiet style applies.
 
 ## How the words are laid
 
@@ -50,7 +50,7 @@ Text laid by script is left to right. A page that sets letter or word spacing (W
 
 ## Using it
 
-The words are the page's, and so is the speaker's name: write them in the language of the page and put `lang` on a paragraph in another language. The demo's speakers and words are made up. The Devanagari line in the demo is Konkani, a first draft by a non-native writer, and wants a native reader before it is used anywhere.
+Speaker names and copy belong to the page: author them in the page's language and mark passages in other languages with `lang`. Demo quotes and characters are sample copy; the Devanagari Konkani line in the demo is a draft awaiting native review.
 
 Touch contract: not interactive, so it does not apply. A link in the paragraph is the page's own and answers a press as any link does (`docs/contributing/touch-contract.md`).
 
@@ -80,7 +80,7 @@ The table adds a row for a link in the paragraph (2.4.4) and one for the arrival
 | Criterion | Status | How it was checked |
 |---|---|---|
 | 1.1.1 Non-text content | Meets | The outline, trail and float shapers are `aria-hidden` and hold no text: `packages/components/bubble/bubble.check.mjs`, "the drawing adds no words: what is read from each paragraph is the same with and without the skins" (with a control: "art that is not aria-hidden and carries a word shows up in the same probe"). |
-| 1.3.1 Info and relationships | Meets | A native `<figure>`, one `<p>`, an optional `<figcaption>`; a laid paragraph keeps its lines as spans in order. `packages/components/bubble/bubble.check.mjs`: "laid lines are in reading order", "every paragraph is selectable text and selects as the words in their order, in every mode", and axe with and without JavaScript, 0 violations. |
+| 1.3.1 Info and relationships | Meets | Native `<figure>`, single `<p>`, optional `<figcaption>`; wrapped lines preserve reading order as inline spans. `packages/components/bubble/bubble.check.mjs`: "laid lines are in reading order", "every paragraph is selectable text and selects as the words in their order, in every mode", and 0 axe violations with JS on or off. |
 | 1.4.1 Use of color | Meets | The kind is in the caption's words ("Crow thinks"); the fill and pen carry no meaning: `packages/components/bubble/bubble.check.mjs`, "a speaker the page names gets a caption a screen reader reads, with the kind's verb". |
 | 1.4.3 Contrast (minimum) | Meets | `packages/components/bubble/bubble.check.mjs`, "the words are 4.5:1 or more over every fill (the warmest playful fill included), and the pen 3:1 or more against the page", light and dark, computed from the painted fill and the text colour (with a control: "the contrast probe reads a dark fill under dark words as under 4.5:1"). |
 | 1.4.4 Resize text | Meets | `packages/components/bubble/bubble.check.mjs`, "200 percent text": the words are laid again at the bigger size, every line inside its fill, no sideways scroll. |
@@ -89,7 +89,7 @@ The table adds a row for a link in the paragraph (2.4.4) and one for the arrival
 | 1.4.12 Text spacing | Meets | `packages/components/bubble/bubble.check.mjs`, "WCAG text spacing injected after load": the words are laid again by CSS and every line is inside its fill. |
 | 2.2.2 Pause, stop, hide | Not applicable | The only motion is a one-time arrival of under half a second; nothing moves on its own after it. |
 | 2.4.4 Link purpose (in context) | Meets with author's part | A paragraph with a link is set by CSS and keeps the link (`packages/components/bubble/bubble.check.mjs`, the paragraph with markup is the hug). The link's text is the author's. |
-| 4.1.2 Name, role, value | Meets | Native elements only; the speaker's caption names the figure. `packages/components/bubble/bubble.check.mjs`: axe with and without JavaScript, 0 violations. |
+| 4.1.2 Name, role, value | Meets | Native elements only; the speaker caption names the figure. `packages/components/bubble/bubble.check.mjs`: 0 axe violations with JS on or off. |
 
 **The page author owns:**
 

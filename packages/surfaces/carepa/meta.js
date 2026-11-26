@@ -14,7 +14,7 @@ export const meta = {
   // page the same size as that baseline (1100px harness), never a 1200px page.
   lineage: {
     after: 'the carepa windows of old Goan houses',
-    took: 'a surface that lets light and life through while keeping people\u2019s privacy',
-    left: 'the shells themselves; the window is drawn, not photographed',
+    took: 'a surface that transmits ambient light and motion while keeping underlying content unreadable',
+    left: 'the shells themselves; the window is drawn in code',
   },
 };

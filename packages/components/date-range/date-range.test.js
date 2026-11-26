@@ -54,18 +54,18 @@ test('short prices are lakh-aware; full prices in labels use Indian grouping', (
   assert.equal(shortPrice(0), '');
   const s = { arr: '2026-11-16', dep: null };
   assert.equal(labelFor('2026-11-16', dayInfo('2026-11-16', ctx, RATES), s, RATES.window), 'Mon 16 Nov 2026, your arrival, free night, ₹20,000 (20k)');
-  assert.equal(labelFor('2026-11-13', dayInfo('2026-11-13', ctx, RATES), s, RATES.window), 'Fri 13 Nov 2026, taken, you can leave on this day');
+  assert.equal(labelFor('2026-11-13', dayInfo('2026-11-13', ctx, RATES), s, RATES.window), 'Fri 13 Nov 2026, taken, check-out only');
   assert.equal(labelFor('2026-12-26', dayInfo('2026-12-26', ctx, RATES), s, RATES.window), 'Sat 26 Dec 2026, free night, ₹48,000 (48k), Christmas week');
-  assert.equal(labelFor('2026-11-21', dayInfo('2026-11-21', ctx, RATES), s, RATES.window), 'Sat 21 Nov 2026, on hold for another guest');
-  assert.equal(labelFor('2026-10-21', dayInfo('2026-10-21', ctx, RATES), s, RATES.window), "Wed 21 Oct 2026, too soon, arrivals need 2 days' notice");
+  assert.equal(labelFor('2026-11-21', dayInfo('2026-11-21', ctx, RATES), s, RATES.window), 'Sat 21 Nov 2026, held');
+  assert.equal(labelFor('2026-10-21', dayInfo('2026-10-21', ctx, RATES), s, RATES.window), 'Wed 21 Oct 2026, requires 2d notice');
   assert.match(labelFor('2027-07-10', dayInfo('2027-07-10', ctx, RATES), s, RATES.window), /not open for booking yet$/);
 });
 
 test('the hint says what to do next', () => {
   assert.equal(hintFor({ arr: null, dep: null }), STRINGS.pickArrival);
-  assert.equal(hintFor({ arr: '2026-11-16', dep: null }), 'Arriving 16 Nov. Now pick your departure.');
-  assert.equal(hintFor({ arr: '2026-11-16', dep: '2026-11-20' }), '4 nights. Pick a new arrival to start again.');
-  assert.equal(hintFor({ arr: '2026-11-16', dep: '2026-11-17' }), '1 night. Pick a new arrival to start again.');
+  assert.equal(hintFor({ arr: '2026-11-16', dep: null }), 'Check-in 16 Nov. Select check-out date.');
+  assert.equal(hintFor({ arr: '2026-11-16', dep: '2026-11-20' }), '4 nights. Select a new check-in date to change.');
+  assert.equal(hintFor({ arr: '2026-11-16', dep: '2026-11-17' }), '1 night. Select a new check-in date to change.');
 });
 
 test('keyboard moves follow the APG date grid', () => {
@@ -107,7 +107,7 @@ test('range reasons come from availability and the rate card, without repeats', 
   assert.deepEqual(rangeReasons('2026-11-10', '2026-11-13', ctx, RATES), []);
   assert.deepEqual(rangeReasons('2026-12-22', '2026-12-25', ctx, RATES), ['Stays over Christmas week are at least 4 nights.']);
   assert.deepEqual(rangeReasons('2026-11-12', '2026-11-18', ctx, RATES), ['The night of 13 November is already taken.']);
-  assert.deepEqual(rangeReasons('2026-11-18', '2026-11-16', ctx, RATES), ['Your departure needs to be after your arrival.'], 'said once, not twice');
+  assert.deepEqual(rangeReasons('2026-11-18', '2026-11-16', ctx, RATES), ['Check-out must be after check-in.'], 'said once, not twice');
   assert.deepEqual(rangeReasons('2026-11-10', null, ctx, RATES), []);
 });
 
@@ -130,16 +130,16 @@ test("every reason the kernels give reaches guests in their words, not the porta
   ];
   const said = [...new Set(raw)].map(inWords);
   assert.deepEqual(said, [
-    'Your departure needs to be after your arrival.',
-    'The house opens for stays on 15 October 2026. For earlier dates, send us an enquiry.',
+    'Check-out must be after check-in.',
+    'Available from 15 October 2026. Contact us for earlier dates.',
     'Bookings are open until 30 June 2027.',
     "Arrivals need at least 2 days' notice.",
     'The night of 13 November is already taken.',
     'Stays over Christmas week are at least 4 nights.',
     'Stays at this time of year are at least 3 nights.',
-    'Stays are up to 21 nights. Write to us for a longer one.',
+    'Maximum stay is 21 nights. Contact us for longer stays.',
     'Part of this stay does not have a price yet. Write to us about it.',
-    'Those dates are not real dates. Check the day and the month.',
+    'Enter a valid date.',
   ]);
   for (const w of said) {
     assert.doesNotMatch(w, /\d{4}-\d{2}-\d{2}/, 'no ISO dates');

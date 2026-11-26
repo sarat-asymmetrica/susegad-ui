@@ -26,14 +26,14 @@ export function snapshotAt(ref, location, cwd) {
   const start = [dirname(file), resolve(cwd, location ?? '.')].find(p => existsSync(p));
   let top;
   try { top = git(start, ['rev-parse', '--show-toplevel']).toString().trim(); }
-  catch { throw new CliError(`--ref needs the registry to be a git repository, and ${start} is not in one.`); }
+  catch { throw new CliError(`--ref requires a git repository, and ${start} is not inside one.`); }
   let commit;
   try { commit = git(top, ['rev-parse', '--verify', '--quiet', `${ref}^{commit}`]).toString().trim(); }
-  catch { throw new CliError(`I could not find ${ref} in ${top}. Give a commit, branch or tag that exists there.`); }
+  catch { throw new CliError(`Unknown git ref "${ref}" in ${top}. Pass an existing commit, branch, or tag.`); }
   let tar;
   try { tar = git(top, ['-c', 'core.autocrlf=false', 'archive', '--format=tar', commit, '--', 'registry/registry.json', 'packages']); }
   catch (err) {
-    throw new CliError(`${ref} (${commit.slice(0, 7)}) has no committed registry index, so I cannot install from it.` +
+    throw new CliError(`Ref ${ref} (${commit.slice(0, 7)}) has no committed registry/registry.json index.` +
       `\n${String(err.stderr ?? '').trim()}`.trimEnd());
   }
   const dir = mkdtempSync(join(tmpdir(), 'susegad-ref-'));

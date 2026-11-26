@@ -90,6 +90,6 @@ test('the seal: matches as built, fails on any one-byte change', () => {
   assert.equal(verify(text.replace('<p>', '<p> ')).ok, false, 'an added space');
   const i = text.indexOf('<code>') + 6;
   assert.equal(verify(text.slice(0, i) + (text[i] === 'a' ? 'b' : 'a') + text.slice(i + 1)).ok, false, 'a changed hash');
-  assert.match(verify('<html></html>').reason, /no Folio seal/);
-  assert.throws(() => seal('<html></html>'), /no place for its seal/);
+  assert.match(verify('<html></html>').reason, /No Folio integrity seal/);
+  assert.throws(() => seal('<html></html>'), /missing the folio-integrity placeholder/);
 });

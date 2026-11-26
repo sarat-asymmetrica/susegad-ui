@@ -1,65 +1,65 @@
 # Picture postcard
 
-A postcard of Goa with a name on it. Type a name, pick a picture, and a 3:2 card is drawn in the browser: a scene from the library in a framed mat, the name under it in any script, a perforated stamp and a postmark carrying an event's words, and a line saying where to make your own. Save it as a PNG, or as a three-second looping GIF, or send it to the share sheet. Nothing leaves the device, and the same name makes the same card.
+A customisable Goan postcard generator rendered client-side on an HTML canvas. Enter a name and select a scene to draw a 3:2 card with the framed artwork, the name set below in any script, a perforated stamp and postmark for an event, and a referral URL. Export as a PNG, a 3-second looping GIF, or share via the Web Share API. Everything runs locally on the device, and outputs are deterministic for a given name and scene.
 
-It is a small gift of Goa, and it fits any occasion: the words on the stamp and postmark are one config file. `events/goa-oct-2026.js` is the one the /postcard page uses.
+`events/goa-oct-2026.js` supplies the default event configuration used on the `/postcard` page.
 
 It composes:
 
-| Piece | Used for |
+| Dependency | Used for |
 |---|---|
-| the scenes (`posta`, `ferry`, `mithagar`, `tinto`, `saanj`, `dar`, `rampon`) | the picture, by each scene's own `model()` and `createRenderer()` |
-| `packages/engine` | the seeded paper (`paper`) and random numbers (`rng`, `hashSeed`) |
-| `packages/type` | `fontReady`, which waits for the faces and gives up after four seconds |
-| `packages/export` | `canvasToPng`, and `gif.stream.js` for the GIF a frame at a time |
+| Scenes (`posta`, `ferry`, `mithagar`, `tinto`, `saanj`, `dar`, `rampon`) | Artwork rendered via each scene's `model()` and `createRenderer()` |
+| `packages/engine` | Seeded paper texture (`paper`) and deterministic PRNG (`rng`, `hashSeed`) |
+| `packages/type` | `fontReady`, which waits for web fonts with a 4-second timeout |
+| `packages/export` | `canvasToPng` and `gif.stream.js` for incremental GIF encoding |
 
-## The prompt
+## Prompt
 
-See `recipe.prompt.md`: the words an agent needs to build this, and a table from each phrase to the code that answers it.
+See `recipe.prompt.md` for the agent build prompt and its words-to-code mapping.
 
-## Use
+## Usage
 
 ```js
 import { preparePostcard, exportPng, makeGif, deliver, mountPostcard, CONCLAVE_2026 } from './recipe.js';
 
-// the page: wires #name, #scene, #card, the buttons and the status line
+// Mount to DOM (#name, #scene, #card, action buttons, and #status)
 mountPostcard(document, { event: CONCLAVE_2026 });
 
-// or by hand
+// Or use the programmatic API directly
 const pc = await preparePostcard({ name: 'Asha Naik', scene: 'ferry', event: CONCLAVE_2026 });
 const canvas = document.createElement('canvas'); await pc.paint(canvas);
 const png = await exportPng(canvas, 'Asha Naik');                  // { blob, bytes, type, filename }
 const gif = await makeGif(pc, { onProgress, signal });             // { blob, bytes, frames: 30, width: 900, ms, withinBudget }
-await deliver(gif, { share: true });                               // share sheet with the file, else a download
+await deliver(gif, { share: true });                               // Web Share sheet when supported, else download
 pc.destroy();
 ```
 
-## Making your own
+## Customising
 
-- **Another event:** copy `events/goa-oct-2026.js`, change the four fields (`stamp`, `place`, `dates`, `line`), and pass it to `mountPostcard`. There is no logo: an organiser's mark needs their files and permission, so the card's own drawn stamp stands in.
-- **Other scenes:** `scenes.js` is one array, one line a scene. The order is the order of the picker. A scene must draw a good still at 3:2 and must not lean on `ctx.filter` blur (WebKit keeps the value and draws sharp). `blurb` finishes "A postcard of ..." for the alt text. `gif: { from }` is for a scene whose still is not where it should start moving (the card then shows that moment too, so the GIF's first frame is the PNG's picture; posta starts at 1 s, when the clerk is at the window); `still: true` is for a scene that does not move (dar) or whose GIF is too costly (saanj), which is offered as a picture only; `gif.warm` is how many milliseconds of live frames to draw first for a scene that loads its motion late (shet).
+- **Event configuration:** Copy `events/goa-oct-2026.js`, update the four fields (`stamp`, `place`, `dates`, `line`), and pass it to `mountPostcard`. The drawn stamp serves in place of an organiser logo so no external brand assets are required.
+- **Scene list:** `scenes.js` exports one array in picker order. Each scene must render cleanly at 3:2 without relying on `ctx.filter` blur (which WebKit ignores and draws sharp). `blurb` completes `"A postcard of ..."` for alt text. Set `gif: { from }` when a scene's ideal animation start differs from its still frame (e.g., `posta` starts at 1 s when the clerk is at the window); set `still: true` for static scenes (`dar`) or scenes whose GIF exceeds the runtime budget (`saanj`); set `gif.warm` for scenes requiring warmup frames (`shet`).
 
 ## Files
 
-| File | What it is |
+| File | Purpose |
 |---|---|
-| `index.html`, `recipe.css` | The page and the demo. Reads `?register`, `?theme` and `?palette`. |
+| `index.html`, `recipe.css` | Demo page reading `?register`, `?theme`, and `?palette`. |
 | `recipe.js` | `exportPng`, `makeGif`, `deliver`, `digest`, `mountPostcard`. |
-| `postcard.core.js` | The pure part, runs in Node: `layout`, `fitName`, `fitLines`, `breakLines`, `scriptOf`, `normaliseName`, `seedFor`, `sniff`, `slug`, `fileName`, `gifTimes`. |
-| `postcard.draw.js` | The drawing: `preparePostcard`, `drawPostcard`, the stamp, the postmark, `breathe`. |
-| `scenes.js` | The scene list. |
-| `events/conclave-2026.js` | The event's words (default, awaiting the owner). |
-| `postcard.test.js` | Node tests of the core and its text fitting. |
-| `recipe.check.mjs` | The proof, in `SG_ENGINE=chromium` or `webkit`. `--sheet` writes twelve names across six scenes, as PNG and as GIF first frames, with GIF times, to `.shots/postcard/<engine>/`. `--break=<mode>` plants a fault the check must catch. |
-| `gif-read.mjs` | A small independent GIF reader the check decodes the GIF with. |
+| `postcard.core.js` | Pure Node-compatible layout, text fitting, script detection, `normaliseName`, `seedFor`, `sniff`, `slug`, `fileName`, `gifTimes`. |
+| `postcard.draw.js` | Canvas rendering: `preparePostcard`, `drawPostcard`, stamp, postmark, `breathe`. |
+| `scenes.js` | Scene registry list. |
+| `events/conclave-2026.js` | Sample event configuration for Mandovi Conclave. |
+| `postcard.test.js` | Node unit tests for core layout and text fitting. |
+| `recipe.check.mjs` | Playwright check across Chromium and WebKit. `--sheet` writes sample PNGs and GIF first frames to `.shots/postcard/<engine>/`. `--break=<mode>` injects planted faults. |
+| `gif-read.mjs` | Independent GIF89a decoder used by `recipe.check.mjs`. |
 
-## The GIF
+## GIF encoding
 
-Thirty frames, ten a second, 900 by 600, looping. The base (paper, name, stamp, postmark) is drawn once; the picture is drawn thirty times; one palette is cut from all of it; frame one is the whole card, the rest are just the picture's rectangle. If the first pass is over 4.8 MB it tries 128, then 64, then 32 colours. A made GIF is 1.9 to 3.3 MB in the scenes that move. Work goes in steps with the page breathing between them (a message-channel pause, not a timer), the large steps are sliced, progress is reported after each, and an `AbortSignal` stops it at the next step. The one cost it cannot cut is a scene's first render, which is the scene's own.
+GIFs export at 30 frames, 10 fps, 900×600 px, looping. The static base (paper, name, stamp, postmark) is drawn once, and only the artwork rectangle updates across frames 2–30 using a shared palette. If the first pass exceeds 4.8 MB, the encoder retries with 128, 64, and 32 colours (typical output is 1.9–3.3 MB). Encoding yields between steps via `MessageChannel`, emits progress events, and supports cancellation via `AbortSignal`.
 
 ## Notes
 
-- Same name, same card holds within one browser. Fonts and encoders differ between engines, so the check compares within an engine and compares the GIF's first frame to the PNG's picture by a tolerance.
-- A scene that has drawn its still does not start moving cleanly afterwards (shet stays a bare mat), so a card whose GIF is drawn live and warmed opens a second copy of the scene for it.
-- Under reduced motion the PNG is the default and the GIF is offered but not played on the page.
-- The pitch's "32 scenes" and the registry's 33 or 34 are not this recipe's business; it offers seven: posta, ferry, mithagar, tinto, saanj, dar and rampon. `shet` is left out (default, awaiting owner): its GIF takes 5 s, 12 s in WebKit and about 20 s at 4x CPU throttle.
+- Deterministic output holds within a browser engine; font rasterisation and encoders differ across engines, so cross-frame checks compare within one engine using pixel tolerances.
+- Scenes that already rendered their still frame can stall if reused for live playback (`shet`), so warmed GIFs open a dedicated scene instance.
+- Under `prefers-reduced-motion: reduce`, PNG is the default and GIFs can be downloaded without auto-playing on the page.
+- This recipe offers seven scenes (`posta`, `ferry`, `mithagar`, `tinto`, `saanj`, `dar`, `rampon`). `shet` is omitted because its GIF encoding takes ~5 s on desktop and ~12 s in WebKit.

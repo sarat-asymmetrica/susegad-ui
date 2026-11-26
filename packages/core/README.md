@@ -17,7 +17,7 @@ The register, the scene contract and `<sg-scene>`. Plain ES modules, no dependen
 | `readRegister(el)` | The element's effective register: its own `register` or `data-register`, else the nearest ancestor's (through shadow roots), else `warm`. Save-Data and devices with 1 GB of memory or less step down one. |
 | `effectiveMotion(el, { forScene = true })` | `'still'`, `'state'`, `'ambient'` or `'full'`. Reduced motion gives `'still'`. Quiet gives `'still'` for scenes and `'state'` for components (only the transitions state needs, under 200ms). Warm gives `'ambient'`, playful `'full'`. |
 | `registerState(el)` | Everything at once: `{ register, declared, motion, reducedMotion, saveData, theme }`. |
-| `observeRegister(el, cb)` | Calls `cb(registerState(el))` when any of that changes: an ancestor's attribute, `data-theme`, reduced motion, colour scheme, Save-Data. One shared MutationObserver serves every subscriber. Returns an unsubscribe. |
+| `observeRegister(el, cb)` | Calls `cb(registerState(el))` when any register input changes (an ancestor's attribute, `data-theme`, `prefers-reduced-motion`, colour scheme, or Save-Data). One shared MutationObserver serves all subscribers and returns an unsubscribe function. |
 | `resolveRegister({ own, ancestors, reducedMotion, saveData, lowPower })`, `resolveMotion(register, opts)`, `stepDown`, `normalizeRegister` | The pure rules, tested in Node. |
 
 ## Scenes (`define-scene.js`)
@@ -57,7 +57,7 @@ createRenderer(host, { W, H, register, motion, seed, governor, scene, invalidate
 ```
 
 - `host` is the drawing layer inside the shadow root, already sized to `W / H` by `aspect-ratio`. Make the canvas with the engine's `stage(host, { W, H })`. The element puts the role on `host` itself: `img` normally, `application` (focusable) in an interactive register. Don't add focusable children or your own key listeners; the element turns keys into `frame.pointer` and calls `activate`.
-- `invalidate()` asks for one redraw when the loop is not running (after a resize, for example). An ask made during a draw buys exactly one more frame, even if that draw put the scene to sleep, so a renderer asks only when it has something left to paint, never on every render: an unconditional ask keeps a settled scene drawing every frame.
+- `invalidate()` requests one redraw when the loop is not running (after a resize, for example). A call made during a draw schedules exactly one more frame, even if that draw put the scene to sleep. Call it only when work remains, never unconditionally on every render, or a settled scene will keep redrawing every frame.
 - `advance(seconds)` moves the scene clock on. Kolam uses it so a pouring hand hurries the drawing while the model stays a pure function of time.
 - `frame.calm` holds the slotted elements' boxes in logical units. Quieten motion inside and near them.
 - `frame.pointer` is `{ x, y, inside, down, keyboard, travel }` in logical units. The arrow keys move it too (`keyboard: true`), so a renderer that answers the pointer answers the keys for free.
@@ -67,7 +67,7 @@ createRenderer(host, { W, H, register, motion, seed, governor, scene, invalidate
 
 ## `<sg-lazy>` (`lazy.js`, item `core-lazy`)
 
-A poster first, and the scene only when it is wanted. A wrapper around a `<picture>` (AVIF, WebP, JPG) and a hidden `<sg-scene>`: the poster is the first paint and reads with no JavaScript; the engine and the scene module are fetched when the wrapper is near the screen, and never by itself under reduced motion, Save-Data, the quiet register or a device with 2 GB of memory or less, where the poster stays as the still. `start()` runs the scene for a viewer who asks. It is its own item and its own file because a page holding only a poster must not fetch `index.js` (about 120 KB of source, nearly all the engine). `<sg-scene>` itself is unchanged: without a wrapper it mounts at once. See `lazy.docs.md` and decision 0024.
+Renders a static poster first and loads the scene on demand. `<sg-lazy>` wraps a `<picture>` (AVIF, WebP, JPG) and a hidden `<sg-scene>`: the poster paints first and renders without JavaScript, while the engine and scene module are fetched when the wrapper approaches the viewport. Auto-loading is skipped under `prefers-reduced-motion: reduce`, Save-Data, the quiet register, or devices with 2 GB of memory or less, leaving the poster as the static fallback until the user calls `start()`. It ships as a separate module (`lazy.js`) and registry item so poster-only pages avoid fetching `index.js` (about 120 KB of source, mostly the engine). Standalone `<sg-scene>` elements still mount immediately. See `lazy.docs.md` and decision 0024.
 
 ## `<sg-scene>` (`scene-element.js`)
 
@@ -75,36 +75,36 @@ Attributes: `name`, `register`, `seed`, `paused`, `label`, `movable`, `words-at`
 
 | Member | |
 |---|---|
-| `play()`, `pause()` | Start or stop motion. `play()` works under reduced motion too, when the viewer asks. |
-| `replay()` | From the start, and play. |
-| `reseed(seed?)` | A new drawing: the given seed, or the next one. |
-| `set(params)` | Merge and coerce params. Calls made before the definition loads are kept and applied. |
+| `play()`, `pause()` | Start or stop motion. `play()` works under `prefers-reduced-motion: reduce` when explicitly triggered by the user. |
+| `replay()` | Reset to the start and play. |
+| `reseed(seed?)` | Draw with the given seed, or advance to the next seed. |
+| `set(params)` | Merge and coerce params. Calls made before the definition loads are queued and applied on mount. |
 | `still()` | Draw the finished still (`meta.stillTime`) and stop. |
-| `destroy()` | Tear down for good. |
-| `playing` | True while frames are running. Goes false off screen and in hidden tabs. |
-| `wanted` | The viewer's intent: true after `play()`, false after `pause()` or `still()`, whatever the viewport. |
+| `destroy()` | Tear down permanently. |
+| `playing` | True while frames are running. Becomes false off screen and in hidden tabs. |
+| `wanted` | The user's intent: true after `play()`, false after `pause()` or `still()`, regardless of viewport visibility. |
 | `params`, `seed`, `meta` | Read-only. `meta.W` and `meta.H` are the logical units. |
-| `lastPointer` | `{ x, y, inside, down, keyboard }` in logical units, the last pointer the renderer saw; `null` before any. The reading panel takes its own pointer events, so taps on the text don't reach it. |
-| `keepClear(id, rect)` | Adds a rect (logical units) to the keep-away list, replaces the one with the same id, or removes it with `null`. The scene redraws. Anything can join: a badge, a note, a pane (decision 0021). |
-| `calm` | The keep-away list as the renderer gets it: the slotted words' rects, then the `keepClear` ones. A copy. |
-| `wordsAt` | With `movable`: where the words have been moved to, `{ x, y }`, or `null` at home. |
-| `sg-words-moved` event | With `movable`, when the words are let go or a key moves them. `detail: { x, y, home }`, fractions of the free room (0 flush top or left, 1 flush bottom or right). Bubbles and is composed. |
-| `sg-ready` event | After the first frame is drawn, and after `renderer.ready` settles when the renderer has one. Bubbles and is composed. |
-| `sg-state` event | When `wanted` or the still changes. `detail: { wanted, still, playing }`. |
+| `lastPointer` | `{ x, y, inside, down, keyboard }` in logical units, the last pointer the renderer saw; `null` before any input. The reading panel handles its own pointer events so taps on text do not pass through. |
+| `keepClear(id, rect)` | Adds a rect (logical units) to the keep-away list, replaces an existing rect with the same id, or removes it when passed `null`, then triggers a redraw. Any overlay element (a badge, note, or pane) can register (decision 0021). |
+| `calm` | Copy of the keep-away list passed to the renderer: slotted text rects followed by `keepClear` rects. |
+| `wordsAt` | With `movable`: current offset `{ x, y }`, or `null` at the default position. |
+| `sg-words-moved` event | With `movable`, dispatched when the reading panel is released or moved by keyboard. `detail: { x, y, home }`, in fractions of free space (`0` flush top/left, `1` flush bottom/right). Bubbles and is composed. |
+| `sg-ready` event | Dispatched after the first frame renders, and after `renderer.ready` settles when present. Bubbles and is composed. |
+| `sg-state` event | Dispatched when `wanted` or the still state changes. `detail: { wanted, still, playing }`. |
 
-What it does for every scene:
+Scene lifecycle and features:
 
-- **Registers and motion.** Follows `registerState`. Quiet and reduced motion show the still. Moving into or out of quiet takes effect at once.
-- **Pausing.** Off screen (IntersectionObserver), in a hidden tab, and when the model says `settled` (nothing will change until an input does). It wakes on `set()`, the pointer, keys or a register change.
-- **Reading layer.** Slotted content sits over the drawing on a scrim. When the panel would cover more than 45% of the drawing's height (a phone, a wide scene), it moves below the drawing instead (the frame gets class `stacked`, and it goes back under 40%). Calm rects then only include text that still overlaps the drawing. The scrim is `--sg-scrim`, with text in `--sg-scrim-ink`, then `--sg-text`. Over the drawing the panel is placed with `--sg-reading-place` (default `end start`) and `--sg-reading-inset`. Style it through `::part(panel)`, `::part(reading)`, `::part(stage)` and `::part(toggle)`. The panel hides itself when nothing is slotted.
-- **Calm rects.** A ResizeObserver measures the slotted elements and hands their boxes to the renderer, with anything added by `keepClear`. A change of `--sg-reading-place` (on the element's style, a class up the tree, a `<style>` in the head) re-measures too.
-- **Movable words.** `<sg-scene movable>` puts a grip (a button named "Move the words") on the reading panel's corner. Drag it, or use its arrow keys (Shift for bigger steps, Home to put the words back); a status line says where they are in plain words. The panel moves by CSS transform, clamped inside the picture, and the scene re-measures on each move so the drawing makes room live. Warm and playful set it on frosted glass (`--sg-glass-blur`, `--sg-glass-tint`). The panel steps clear of the pause button. It is off in quiet and where the words sit below the picture. Remembering the place is the page's job: `words-at="0.5 0.5"` in, `sg-words-moved` out. Nothing loads without the attribute (`movable.js`, its own item).
-- **Pause button.** A native `<button>` labelled "Pause animation" with `aria-pressed`, top right, in warm and playful whenever the scene can move (WCAG 2.2.2). Hidden in quiet and while settled.
-- **Words.** The drawing is `role="img"` labelled by `label`, `meta.alt` or `meta.title`. State is spoken as the work, not the drawing: the scene's `status(params, meta)` returns only the short part (`"40% done"`, or `''` for nothing to say), and the element announces `${label}: ${status}` in a polite status region, where `label` is the `label` attribute or `meta.title`. So `<sg-scene name="kolam" progress="0.4" label="Upload progress">` says "Upload progress: 40% done". It writes at most once a second and only when the sentence changes, so nothing is repeated.
-- **Keys.** In an interactive register the drawing is focusable (`role="application"`, described by `meta.keys`), with a two-tone focus ring. The arrow keys move the pointer (Shift for bigger steps); Enter and Space call `activate`.
-- **A late name.** An `<sg-scene>` connected before it has a `name` mounts when the name arrives. Checked by `scene-element.check.mjs`.
-- **Moves.** `moveBefore()` keeps it running (`connectedMoveCallback`). So does taking it out and putting it back in the same task, the `append()` fallback.
-- **Quality.** The engine's governor sees every frame; `frame.quality` is its level in [0.25, 1].
+- **Registers and motion:** Follows `registerState`. Quiet and reduced-motion states render the still frame, and transitions into or out of quiet take effect immediately.
+- **Automatic pausing:** Pauses off screen (via IntersectionObserver), in hidden tabs, and when the model returns `settled`. Wakes on `set()`, pointer events, keyboard input, or register changes.
+- **Reading layer:** Slotted content renders over the scene on a scrim (`--sg-scrim` background, `--sg-scrim-ink` or `--sg-text` foreground). When the panel exceeds 45% of the scene height (on phones or wide scenes), it stacks below the scene (adding class `stacked`) and returns above when below 40%. Calm rects then include only text overlapping the canvas. Position the overlay with `--sg-reading-place` (default `end start`) and `--sg-reading-inset`, or style via `::part(panel)`, `::part(reading)`, `::part(stage)`, and `::part(toggle)`. The panel hides when empty.
+- **Calm rects:** A ResizeObserver measures slotted elements and passes their bounds (plus `keepClear` rects) to the renderer. Changes to `--sg-reading-place` on the element, an ancestor class, or a `<style>` tag trigger re-measurement.
+- **Movable reading panel:** `<sg-scene movable>` adds a drag handle ("Move the words") to the reading panel corner. Users can drag it or move it with arrow keys (`Shift` for larger steps, `Home` to reset), with a live status line announcing position. Movement uses a CSS transform clamped within the frame and re-measures calm rects live. Warm and playful registers apply frosted glass (`--sg-glass-blur`, `--sg-glass-tint`), and the panel keeps clear of the pause button. Disabled in quiet mode and when stacked below the scene. Persist position via `words-at="0.5 0.5"` and `sg-words-moved`. Loaded on demand (`movable.js`).
+- **Pause button:** A native `<button>` labelled "Pause animation" with `aria-pressed`, placed top-right in warm and playful registers whenever the scene can animate (WCAG 2.2.2). Hidden in quiet mode and while settled.
+- **Accessible labels and status:** The drawing uses `role="img"` labelled by `label`, `meta.alt`, or `meta.title`. Status updates describe the task rather than the visual: the scene's `status(params, meta)` returns the short value (`"40% done"` or `""`), and the element announces `${label}: ${status}` in a polite live region (`label` from the `label` attribute or `meta.title`). For example, `<sg-scene name="kolam" progress="0.4" label="Upload progress">` announces `"Upload progress: 40% done"`. Announcements throttle to once per second and fire only when the text changes.
+- **Keyboard interaction:** In interactive registers, the drawing is focusable (`role="application"`, described by `meta.keys`) with a two-tone focus ring. Arrow keys move `frame.pointer` (`Shift` for larger steps), and `Enter` or `Space` invokes `activate`.
+- **Deferred name attribute:** An `<sg-scene>` connected without a `name` mounts as soon as `name` is set. Verified by `scene-element.check.mjs`.
+- **DOM moves:** `moveBefore()` preserves running state (`connectedMoveCallback`), as does detaching and re-attaching within the same task via `append()`.
+- **Adaptive quality:** The engine's frame governor tracks every frame and passes `frame.quality` in `[0.25, 1]`.
 
 ## Components (`component.js`)
 
@@ -130,7 +130,7 @@ defineComponent('sg-progress', SgProgress);
 - One shared IntersectionObserver sets `visible` and calls `update()`: animate only while `ctx.visible` is true. Reduced motion gives `motion === 'still'`.
 - `moveBefore()` and a move within one task keep the skin running.
 - `emit(name, detail)` dispatches a bubbling, composed event. After each skin mounts, the element fires `sg-skin` and sets `data-skin`. A skin that fails to load logs a warning, and the native element keeps working.
-- **`hidden` always hides.** A component's own `display` rule would beat the browser's `[hidden]` rule, so `defineComponent` adds `tag[hidden] { display: none !important }` to one shared adopted stylesheet for every tag it defines. Components should also carry the rule in their own CSS, for pages without JavaScript. Checked by `component.check.mjs`.
+- **Enforcing `[hidden]`:** Because component `display` rules override the user-agent `[hidden]` rule, `defineComponent` adds `tag[hidden] { display: none !important }` to a shared adopted stylesheet for every defined tag. Components should also include this rule in their own CSS for pages without JavaScript. Verified by `component.check.mjs`.
 
 ## Where this differs from decision 0001
 

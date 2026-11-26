@@ -2,9 +2,9 @@
 // words for each step, and plain HTML that reads in order without scripts.
 // <sg-timeline> adds a native range input that walks through the steps.
 
-/** Every word the timeline uses. Kathakar edits these. */
+/** Labels and announcements for the timeline scrubber. */
 export const STRINGS = {
-  scrub: 'Walk through the plan',
+  scrub: 'Step through the plan',
   step: (i, n) => `Step ${i} of ${n}`,
   say: (i, n, title, text) => `Step ${i} of ${n}: ${title}${text ? ` ${text}` : ''}`,
 };

@@ -58,7 +58,7 @@ Each link has its own `lang`, so Devanagari gets the Devanagari leading (1.45 fo
 
 ## Strings
 
-The library's own words follow `lang` through `core/strings.js`. `strings(BY_LANG, langOf(el))` gives the table for the nearest `lang`, English underneath, so a word with no Konkani yet shows in English. The shared words are in `core/strings.table.js`. The Konkani entries there are a first draft by a writer who is not a native reader, so each one ships flagged until a native reader signs it into `REVIEWED`. `node tools/strings-review.mjs` lists what is still unchecked and any English key with no Konkani draft (it only warns; `--strict` exits 1), and `npm run check` prints it.
+Library copy follows `lang` via `core/strings.js`. `strings(BY_LANG, langOf(el))` resolves the nearest `lang` table, falling back to English when a Konkani entry is missing. Shared strings live in `core/strings.table.js`. Konkani entries ship flagged as draft translations until native speakers mark them `REVIEWED`. Run `node tools/strings-review.mjs` (or `npm run check`) to list pending reviews and missing translations (`--strict` exits 1).
 
 ## Accessibility
 
@@ -88,7 +88,7 @@ The library's own words follow `lang` through `core/strings.js`. `strings(BY_LAN
 | 2.5.3 Label in name | Meets | A link is named by its own visible text; where the markup leaves a link empty the element fills in the language's name in its own script (`lang.check.mjs`: "a bare switcher: ... empty links get their own-script names and lang"). The hidden "Last chosen" is added after the visible name, so the visible text is still contained in the name. |
 | 2.5.8 Target size (minimum) | Meets | `lang.check.mjs`: "<width> px: no sideways scroll, every language link at least 44 px tall, no link text clipped". |
 | 3.1.2 Language of parts | Meets | Every link carries `lang` equal to its `hreflang`, so each name is read in its own language, and the "Last chosen" word carries `lang="en"` on a Konkani page because the table has no Konkani for it yet (`lang.check.mjs`: "on a gom-Latn page the English \"Last chosen\" carries lang=\"en\", not the page lang"). |
-| 4.1.2 Name, role, value | Meets | Native links in a named nav, `aria-current` for the current one. `lang.check.mjs`: axe with 0 violations in all three registers, light and dark, with a link focused, and "axe without JavaScript, <tag> at 390 px: 0 violations". |
+| 4.1.2 Name, role, value | Meets | Native links inside a named `<nav>` with `aria-current` on the active page. `lang.check.mjs`: axe reports 0 violations across all three registers, light and dark, focused links, and static HTML at 390 px. |
 
 **The page author owns:**
 

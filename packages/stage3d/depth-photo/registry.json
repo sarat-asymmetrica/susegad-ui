@@ -2,7 +2,7 @@
   "name": "depth-photo",
   "type": "component",
   "title": "Depth photo",
-  "description": "<sg-depth-photo>: a photograph (or a drawing) with a depth map, seen through a camera. The <img> inside is the picture and its alt is what a screen reader hears. Live (three.js): the focus racks by depth with a circle-of-confusion gather, the camera dollies with true parallax, and the water moves inside a mask. 2D (quiet, reduced motion, lite devices, no WebGL, three blocked): the same frame at rest, the focus still racking, nothing moving on its own. Implements the frame contract for exact-frame export.",
+  "description": "<sg-depth-photo>: renders an image and its depth map as a 3D stage while keeping the child <img> and its alt text intact for accessibility. The live three.js tier racks focus by depth with circle-of-confusion gathering, dollies with parallax, and animates masked water; the 2D fallback (quiet, reduced motion, low-memory devices, or missing WebGL) renders the same static frame with focus control. Implements the frame contract for exact-frame export.",
   "version": "0.1.0",
   "stability": "experimental",
   "files": [

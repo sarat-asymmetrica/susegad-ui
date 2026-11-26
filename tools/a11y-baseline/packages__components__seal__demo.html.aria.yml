@@ -1,0 +1,30 @@
+- main:
+  - heading "Seal" [level=1]
+  - paragraph
+  - heading "One seal" [level=2]
+  - 'img "Seal: Casa Exemplo, sealed 2 December 2026, number 0042, check code a1b2 c3d4"': CASA EXEMPLO a1b2·c3d4 2 DEC 2026 No. 0042
+  - heading "On a document line" [level=2]
+  - 'img "Seal: Casa Exemplo, sealed 2 December 2026, number 0042, check code a1b2 c3d4"': CASA EXEMPLO a1b2·c3d4 2 DEC 2026 No. 0042
+  - paragraph:
+  - heading "Three registers" [level=2]
+  - 'figure "Quiet: flat laterite ink"':
+    - 'img "Seal: Susegad Stays, sealed 12 October 2026, number 0107, check code 9f3a c81d"': SUSEGAD STAYS 9f3a·c81d 12 OCT 2026 No. 0107
+  - 'figure "Warm: the ink starves a little, seeded"':
+    - 'img "Seal: Susegad Stays, sealed 12 October 2026, number 0107, check code 9f3a c81d"': SUSEGAD STAYS 9f3a·c81d 12 OCT 2026 No. 0107
+  - 'figure "Playful: heavier rule, a few degrees of tilt"':
+    - 'img "Seal: Susegad Stays, sealed 12 October 2026, number 0107, check code 9f3a c81d"': SUSEGAD STAYS 9f3a·c81d 12 OCT 2026 No. 0107
+  - heading "Names of every length" [level=2]
+  - 'figure "Three letters: largest size, open spacing"':
+    - 'img "Seal: Goa, sealed 5 January 2026, number 1, check code 00ff 00ff"': GOA 00ff·00ff 5 JAN 2026 No. 1
+  - 'figure "Forty characters: tightened, then a smaller size"':
+    - 'img "Seal: Goa Association of Homestay Owners Ltd.!, sealed 30 March 2026, number VQ-2026-1012, check code c0ff ee12"': GOA ASSOCIATION OF HOMESTAY OWNERS LTD.! c0ff·ee12 30 MAR 2026 No. VQ-2026-1012
+  - 'figure "Too long: cut with an ellipsis; the whole name is in the accessible name"':
+    - 'img "Seal: The Honourable Society of Independent Homestay Proprietors and Allied Hospitality Tradespeople of North Goa, sealed 8 November 2026, number 0003, check code dead beef"': THE HONOURABLE SOCIETY OF INDEPENDENT HOMEST… dead·beef 8 NOV 2026 No. 0003
+  - figure "Devanagari, no letter-spacing":
+    - 'img "Seal: कासा एक्झेम्प्लो, sealed 2 December 2026, number ०१, check code a1b2 c3d4"': कासा एक्झेम्प्लो a1b2·c3d4 2 DEC 2026 No. ०१
+  - heading "As a square picture" [level=2]
+  - 'figure "Square picture: transparent corners"':
+    - img "The seal as a square picture"
+  - 'figure "On solid cream, shown cut to a circle: nothing is lost"':
+    - img "The seal as a square picture on solid cream"
+  - paragraph

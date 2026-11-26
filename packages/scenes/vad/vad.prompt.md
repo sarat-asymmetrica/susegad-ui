@@ -2,7 +2,7 @@
 
 *Marathi: the banyan, India’s national tree, and the village’s shade, meeting place and landmark.*
 
-The branches are not drawn. They are grown: invisible points fill the shape of a canopy, and every branch tip reaches toward the points nearest it until the space is claimed. Then the banyan does what only a banyan does. Roots drop from its limbs, a few reach the ground and slowly thicken into new trunks, which is how one tree becomes a grove. Set progress and the tree grows exactly as far as the work has gone.
+The branches grow algorithmically: invisible points fill the shape of a canopy, and every branch tip reaches toward the points nearest it until the space is claimed. Then the banyan does what only a banyan does. Roots drop from its limbs, a few reach the ground and slowly thicken into new trunks, which is how one tree becomes a grove. Set progress and the tree grows exactly as far as the work has gone.
 
 ```html
 <script type="module" src="susegad/scenes/vad/index.js"></script>

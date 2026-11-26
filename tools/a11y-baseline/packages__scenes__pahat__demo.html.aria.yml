@@ -12,4 +12,4 @@
     - radio "Warm" [checked]
     - radio "Playful"
   - checkbox "Dark"
-  - button "From the start"
+  - button "Restart"

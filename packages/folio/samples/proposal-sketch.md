@@ -7,7 +7,7 @@ description: A short proposal, written in Markdown with Folio directives.
 
 # Restoring the house at Balcão
 
-*A sketch of a proposal, to show what Folio Markdown can hold.*
+*Sample proposal illustrating Folio Markdown directives.*
 
 :::scene{name=kolam seed=7 label="A kolam at the threshold"}
 ## Where we start
@@ -22,8 +22,8 @@ The house needs a new roof before the monsoon, and the **veranda** is where the 
 2. Replace the roof with Mangalore tiles on new teak.
 3. Leave room for the well and the tulsi.
 
-:::note{tone=tip}[What this document does]
-It works offline, prints cleanly, and its footer says how to check it has not been changed.
+:::note{tone=tip}[Document features]
+Opens offline, prints cleanly, and embeds SHA-256 integrity verification in its footer.
 :::
 
 ## How a booking flows

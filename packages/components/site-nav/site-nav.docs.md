@@ -15,12 +15,12 @@ Mark the current page on the server (in Astro: compare `Astro.url.pathname`). If
 
 ## Behaviour
 
-| Width of the element | Without JavaScript | With JavaScript |
+| Element width | Static HTML fallback | Enhanced with JS |
 |---|---|---|
-| under 40rem | Menu button (the summary); press to show the links | the same, and Escape closes the open menu |
-| 40rem and over | a row of links, summary hidden (`::details-content`) | the same; where `::details-content` is missing, the element opens the disclosure and hides the summary |
+| under 40rem | Menu button (the summary); press to show links | the same, and Escape closes the open menu |
+| 40rem and over | row of links, summary hidden (`::details-content`) | the same; where `::details-content` is missing, opens the disclosure and hides the summary |
 
-Without JavaScript in a browser that lacks `::details-content`, the Menu button stays on wide screens too. No link is ever hidden without a way to it.
+In browsers that lack `::details-content` and JavaScript, the Menu button remains visible on wide screens so every link stays reachable.
 
 ## Registers
 
@@ -34,7 +34,7 @@ Nothing moves in any register.
 
 ## The Wave 5 seam
 
-The `<summary>` is the only part that a drawer would replace. With `<sg-drawer>` on the page, swap the summary's disclosure for `<a href="/menu/" data-sg-drawer="site-menu">Menu</a>` (a real page without JavaScript) and move the `<ul>` into the drawer. The marking of the current page and the registers don't depend on the disclosure.
+The `<summary>` is the only part a drawer replaces. With `<sg-drawer>` on the page, swap the summary's disclosure for `<a href="/menu/" data-sg-drawer="site-menu">Menu</a>` (a standard page link when JavaScript is off) and move the `<ul>` into the drawer. Current-page marking and registers do not depend on the disclosure.
 
 ## Accessibility
 
@@ -48,7 +48,7 @@ The `<summary>` is the only part that a drawer would replace. With `<sg-drawer>`
 | 1.1.1 Non-text content | Meets | The only drawing is the warm pencil line under the current link, an SVG set `aria-hidden="true"`: `packages/components/site-nav/site-nav.check.mjs`, "warm: a two-pass pencil line sits under the current link, inside its width, aria-hidden". The links and the Menu button are text. |
 | 1.3.1 Info and relationships | Meets | A native `<nav>` with a label, a `<ul>` of links and, narrow, a `<details>` and `<summary>` disclosure. `site-nav.check.mjs` finds every link on screen or one press of Menu away with JavaScript off, at 1280 and 390 px ("no JavaScript at <width> px: every link on screen or one press away"), and exactly one `aria-current` per nav. |
 | 1.4.1 Use of color | Meets | The current page is set by `aria-current` and shown by weight and a thick underline in quiet, a pencil line in warm and a bordered chip in playful, never by colour alone: `packages/components/site-nav/site-nav.css`, `a[aria-current]` rules; `site-nav.check.mjs`, "each nav has exactly one aria-current" and the warm pencil check. |
-| 1.4.3 Contrast (minimum) | Meets | Link text is the token text roles: `packages/tokens/tokens.test.js` ("AA: <palette> <theme>: every text role on every surface is 4.5:1 or more"). axe, 0 violations: `site-nav.check.mjs`, "axe, <theme>, all three registers" for light and dark, and "axe without JavaScript" (at 1280 and 390 px). |
+| 1.4.3 Contrast (minimum) | Meets | Link text uses token text roles: `packages/tokens/tokens.test.js` ("AA: <palette> <theme>: every text role on every surface is 4.5:1 or more"). `site-nav.check.mjs` confirms 0 axe violations across all registers, light/dark themes, and static fallback at 1280 and 390 px. |
 | 1.4.4 Resize text | Meets | Manual test, 2026-10-07: demo with the root font size at 200 percent in a 320 px wide window (stricter than 200 percent alone), three registers, page width 320, nothing clipped (throwaway Playwright script). Sizes are in `rem` with `min-height: 2.75rem`: `packages/components/site-nav/site-nav.css`. |
 | 1.4.10 Reflow | Meets | `site-nav.check.mjs`: "at 390 px the page does not scroll sideways". Manual test, 2026-10-07: the demo at 320 CSS px, three registers, page width 320 (throwaway Playwright script). Below 40rem the links fold into the Menu disclosure instead of running off the side. |
 | 1.4.11 Non-text contrast | Meets | The focus ring is `--sg-focus`, and the current-page underline, pencil line and playful chip border are `--sg-text`: `packages/tokens/tokens.test.js` ("AA: <palette> <theme>: focus ring and control borders are 3:1 or more on every surface"). |

@@ -1,52 +1,52 @@
-# Ask the house
+# Contact & enquiry form
 
-The Casa Exemplo enquiry form, "A question, or dates we can't show yet?", rebuilt entirely from library parts. It is a prototype: it sends nothing, and it says so before and after you press Send.
+The Casa Exemplo enquiry form built with Susegad UI components. Runs in demo mode without sending or storing form data.
 
 It composes:
 
-| Piece | Used for |
+| Component | Purpose |
 |---|---|
-| `<sg-form>` | the native form: validation, the summary of problems and focus, and the states ("Sent" and, while real work is pending, "Sending") |
-| `<sg-field>` | each ruled line, and the notebook-ruled message |
-| `<sg-field-note>` | what is wrong, in the house's own words, and the hint for more than six people |
-| `<sg-select>` | how many people: 1 to 6, or "More than 6", which brings the house's answer as a hint ("The house sleeps 6. Tell us more below and we'll see what's possible.") |
-| `<sg-combobox>` | where they are travelling from: cities suggested as they type, found by older names and other scripts too ("Bombay", "मुंबई", "Bangalore", "ಬೆಂಗಳೂರು") |
-| `<sg-stamp>` | "Not sent · Prototype", when you send (warm and playful) |
-| `<sg-loader>`, `<sg-toast-region>` | used by the form when a real send is slow or fails |
+| `<sg-form>` | Native form wrapper handling validation, error summaries, focus management, and submission state ("Sending", "Sent") |
+| `<sg-field>` | Ruled single-line inputs and notebook-ruled textarea |
+| `<sg-field-note>` | Host-voiced validation errors and the group-size helper note |
+| `<sg-select>` | Guest count selector (1–6, or "More than 6" which triggers an advisory note) |
+| `<sg-combobox>` | Origin city autocomplete matching aliases and regional scripts ("Bombay", "मुंबई", "Bangalore", "ಬೆಂಗಳೂರು") |
+| `<sg-stamp>` | "Not sent · Demo" stamp rendered in warm and playful registers |
+| `<sg-loader>`, `<sg-toast-region>` | Loading indicator and error notifications for live endpoints |
 
 ## Files
 
-| File | What it is |
+| File | Purpose |
 |---|---|
-| `index.html` | The page. Casa palette by default; `?register`, `?theme` and `?palette` change it. |
-| `recipe.js` | The pieces, with no side effects beyond defining the components: `mountEnquiry(sgForm, send)`, `mountGroupHint(select, note)`, the prototype's `answer()`, which sends nothing, and `STRINGS`, the words. Importing it wires nothing. |
-| `demo.js` | The demo page's wiring: mounts the prototype answer and the group hint on `index.html`. Your page does this itself, with its own send. |
-| `recipe.css` | The page around the form: the heading beside the form on wide screens, the two-column row, the prototype note. |
-| `facade.svg` | The house's front elevation as a still line drawing (16 KB), shown under the heading in warm and playful. |
-| `facade.scene.mjs`, `facade.bake.mjs` | Where the drawing comes from: the elevation's strokes, and the script that bakes them into `facade.svg` (`node packages/recipes/enquiry/facade.bake.mjs`). Not needed at run time. |
-| `sent.html` | Where the form lands without JavaScript. It keeps nothing and says so. |
-| `enquiry.check.mjs` | The browser check: keyboard only, the house's messages, nothing leaving the page, and the page in quiet with reduced motion and JavaScript off. |
+| `index.html` | Demo page defaulting to the `casa` palette; supports `?register`, `?theme`, and `?palette`. |
+| `recipe.js` | Side-effect-free module exporting `mountEnquiry(sgForm, send)`, `mountGroupHint(select, note)`, `answer()`, and `STRINGS`. |
+| `demo.js` | Demo wiring mounting the demo handler and group-size hint on `index.html`. |
+| `recipe.css` | Page layout, two-column row, and demo banner styles. |
+| `facade.svg` | Static front-elevation line drawing (16 KB), displayed in warm and playful registers. |
+| `facade.scene.mjs`, `facade.bake.mjs` | Elevation stroke generator and bake script (`node packages/recipes/enquiry/facade.bake.mjs`). |
+| `sent.html` | Static POST fallback target when JavaScript is disabled. |
+| `enquiry.check.mjs` | Playwright browser checks for keyboard flow, validation copy, zero network leaks, and no-JS submission. |
 
-## The drawing of the house
+## House facade artwork
 
-In warm and playful, the heading column carries the house itself: the front elevation of Casa Exemplo as a still line drawing, gable, oculus, the teak door, the arched windows and the potted plants. It is harvested from the villa redesign's hero drawing (`elevation.js`, where it draws itself in ink over the photograph); here it is the finished linework only, with no photograph, tone or notes, and never moves.
+In warm and playful registers, the heading column renders the front elevation of Casa Exemplo (gable, oculus, teak door, arched windows, and potted plants) as static linework derived from the villa elevation (`elevation.js`).
 
-`facade.svg` is a CSS mask, so it needs no JavaScript and takes the register's ink: `--sg-ink` in warm, `--sg-accent-text` in playful, in either theme. It is `aria-hidden`: the page's words already say what the house is. Quiet hides it, and so does forced colours. For another house, draw its strokes in `facade.scene.mjs`'s shape and bake again.
+`facade.svg` is applied as a CSS `mask` using `--sg-ink` in warm and `--sg-accent-text` in playful across light and dark themes with zero JavaScript. It carries `aria-hidden="true"` and is hidden in `quiet` and `forced-colors`. Update `facade.scene.mjs` and re-run `facade.bake.mjs` to customise the elevation.
 
 ## Without JavaScript
 
-The form is a plain `<form action="./sent.html" method="post">` with native constraints:
+The underlying `<form action="./sent.html" method="post">` uses native HTML constraints:
 
 - `required` on name and contact;
-- a `pattern` on contact that accepts a phone number or an email address, with spaces or hyphens, in ASCII or any Indian numerals (`\p{Nd}`); with JavaScript the digits are written as ASCII as they are typed (`toAsciiDigits` from the OTP's core), so the house always receives 98220 12345;
-- people is a `<select>` of 1 to 6 or "More than 6", so it cannot be wrong; more than six is a question for the house, not an error;
-- "Where are you travelling from?" is the browser's own `<input list>` with a `<datalist>`.
+- a contact `pattern` accepting email addresses or phone numbers with spaces/hyphens in ASCII or Indian numerals (`\p{Nd}`); with JavaScript active, `toAsciiDigits` normalises digits to ASCII on input;
+- a `<select>` for guest count (1–6 or "More than 6", avoiding invalid-state errors for larger enquiries);
+- a native `<input list>` backed by `<datalist>` for origin cities.
 
-The browser checks these itself and shows its own messages (with the `title` as the hint for the pattern). A valid enquiry is posted to `sent.html`, a static page that keeps nothing. POST keeps the answers out of the address bar and the server's logs.
+When JavaScript is off, the browser validates fields natively (using `title` as the pattern hint) and submits via `POST` to `sent.html`, keeping personal details out of URLs and server logs.
 
-## Make it send
+## Production integration
 
-Import `recipe.js` and mount your own send. Importing it wires nothing, so the prototype's "Not sent" answer never reaches your form; `demo.js` is only for the demo page.
+Import `recipe.js` directly without `demo.js` and supply your own `send` handler:
 
 ```js
 import { mountEnquiry, mountGroupHint } from './susegad/recipes/enquiry/recipe.js';
@@ -55,9 +55,9 @@ mountGroupHint(document.getElementById('f-group'), document.getElementById('f-gr
 
 mountEnquiry(document.querySelector('sg-form.enquiry__form'), async data => {
   const r = await fetch('/enquire', { method: 'POST', body: data });
-  if (!r.ok) throw new Error(`the house's inbox answered ${r.status}`);
-  return { message: 'Sent. The house will write back within a day.', stamp: 'Sent' };
+  if (!r.ok) throw new Error(`Server responded with ${r.status}`);
+  return { message: 'Sent. The host will reply within a day.', stamp: 'Sent' };
 });
 ```
 
-Point the form's `action` at the same endpoint, so the page without JavaScript sends too. Then remove the prototype note and `sent.html`. The form shows "Sending" only while your request is pending, then "Sent", or why it could not send, keeping every word the person typed.
+Point the form `action` at the same endpoint for the no-JS path, then remove the demo notice and `sent.html`. While your promise is pending, `<sg-form>` shows "Sending" and then updates to "Sent" or displays the error while preserving all entered values.

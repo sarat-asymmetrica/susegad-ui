@@ -1,0 +1,31 @@
+{
+  "_note": "The diesel line is real: 198.58 p/l, DESNZ weekly road fuel prices, week of 2 Nov 2026, UK average. The 3-month and 1-year windows, the issue reference and the whole seal block are labelled placeholders for the demo; the hash is the SHA-256 of this line's JSON in this file, not any consumer's canonical form.",
+  "line": {
+    "label": "Diesel at the pump",
+    "unit": "ppl",
+    "now": 198.58,
+    "windows": {
+      "m3": {
+        "delta": 2.4,
+        "unit": "pct",
+        "placeholder": true
+      },
+      "y1": {
+        "delta": -1.1,
+        "unit": "pct",
+        "placeholder": true
+      }
+    },
+    "source": "DESNZ weekly road fuel prices, week of 2 Nov 2026. UK average.",
+    "retrievedAt": "2026-11-08"
+  },
+  "seal": {
+    "sealedAt": "2026-11-08T09:00:00Z",
+    "hash": "f5ba808dde2ae658dee0074b82fb1a5bf4ff66c76ee922e82598e712f8bab264",
+    "verifyUrl": "https://verify.example/s/ISS-0011-L01"
+  },
+  "issueRef": {
+    "id": "ISS-0011",
+    "title": "Issue 11, joinery, England"
+  }
+}

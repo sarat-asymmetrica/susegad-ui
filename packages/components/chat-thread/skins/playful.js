@@ -13,6 +13,7 @@ export function mount(host, ctx) {
       if (!e.isIntersecting || seen.has(e.target)) continue;
       seen.add(e.target);
       io.unobserve(e.target);
+      if (e.target.getAttribute('variant') === 'note') continue; // paper does not bounce
       const a = arrival(ctx.motion, order++, e.target.dataset.from);
       if (!a) continue;
       const anim = e.target.animate(a.frames, a.timing);

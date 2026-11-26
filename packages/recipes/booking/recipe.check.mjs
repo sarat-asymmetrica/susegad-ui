@@ -27,11 +27,11 @@ async function open({ js = true, register = 'warm', reduced = false } = {}) {
   const { ctx, p } = await open({ js: false, register: 'quiet', reduced: true });
   const shown = await p.$$eval('sg-stepper > fieldset > legend', ls => ls.map(l => l.textContent));
   check('no JS: every step shows, in order', JSON.stringify(shown) === JSON.stringify(['Dates', 'Guests and room', 'Your details', 'Confirm and hold']), JSON.stringify(shown));
-  check('no JS: no control that needs scripts (no "Send a code", no code field)', await p.evaluate(() => !document.querySelector('.booking__send') && document.querySelector('.booking__verify').hidden));
-  check('no JS: it says what needs JavaScript', (await p.$$eval('noscript', n => n.map(x => x.textContent).join(' '))).includes('we confirm your number when we write back'));
-  check('no JS: the card promises no price it cannot show (P3)', (await p.textContent('.booking-quote__body')).trim() === 'The house will send the price when they write back.', await p.textContent('.booking-quote__body'));
-  check('no JS: the minimum stays are stated under the dates (P3)', await p.isVisible('text=Stays are at least 3 nights, and 4 over Christmas week.'));
-  check('no JS: the prototype statement is on the page', (await p.textContent('.booking__prototype')).includes('holds nothing and charges nothing'));
+  check('no JS: no control that needs scripts (no "Send code", no code field)', await p.evaluate(() => !document.querySelector('.booking__send') && document.querySelector('.booking__verify').hidden));
+  check('no JS: it says what needs JavaScript', (await p.$$eval('noscript', n => n.map(x => x.textContent).join(' '))).includes('your number is confirmed by reply'));
+  check('no JS: the card promises no price it cannot show (P3)', (await p.textContent('.booking-quote__body')).trim() === 'The host will confirm pricing in their reply.', await p.textContent('.booking-quote__body'));
+  check('no JS: the minimum stays are stated under the dates (P3)', await p.isVisible('text=Minimum stay is 3 nights (4 nights over Christmas week).'));
+  check('no JS: the demo notice is on the page', (await p.textContent('.booking__prototype')).includes('reserves nothing and charges nothing'));
   const before = p.url();
   await p.click('.booking__hold');
   await p.waitForTimeout(300);
@@ -54,7 +54,7 @@ async function open({ js = true, register = 'warm', reduced = false } = {}) {
     && q.get('name') === 'Anjali Kamat' && q.get('phone') === '98220 12345' && q.get('rules') === 'yes' && q.get('breakfast') === 'yes' && q.get('signature') === 'Anjali Kamat', got);
   check('no JS: nothing personal in the address bar', !/Anjali|98220/.test(decodeURIComponent(p.url())), p.url());
   const landed = await p.evaluate(() => ({ h1: document.querySelector('h1').textContent, text: document.body.textContent }));
-  check('no JS: the page it lands on says nothing was kept', landed.h1 === 'Nothing held: this is a prototype' && landed.text.includes('keeps nothing'), landed.h1);
+  check('no JS: the page it lands on says nothing was kept', landed.h1 === 'No reservation made (demo mode)' && landed.text.includes('stores nothing'), landed.h1);
   await ctx.close();
 }
 
@@ -99,7 +99,7 @@ async function open({ js = true, register = 'warm', reduced = false } = {}) {
     const f = document.querySelector(sel), n = document.querySelector(`sg-field-note[for="${f.id}"]`);
     return { shown: n.shown, text: n.textContent, invalid: f.getAttribute('aria-invalid'), hint: document.querySelector('.sg-dr-hint').textContent };
   }, dep);
-  check('R1: a new arrival clears the departure with no error; the hint asks for it', !restart.shown && restart.text === '' && restart.invalid === null && restart.hint.startsWith('Arriving 16 Nov'), JSON.stringify(restart));
+  check('R1: a new arrival clears the departure with no error; the hint asks for it', !restart.shown && restart.text === '' && restart.invalid === null && restart.hint.startsWith('Check-in 16 Nov'), JSON.stringify(restart));
   await p.click('.sg-stepper-next');
   await p.waitForTimeout(200);
   check('R1: going on without a departure still says so', (await look()).text === 'Error: Enter your departure.', (await look()).text);
@@ -134,7 +134,7 @@ for (const register of ['warm', 'quiet']) {
   // step 2: a single room is not on the rate card, so the card shows no figure for it
   await p.check('input[name=room][value=sotao]');
   const roomCard = await p.textContent('.booking-quote__body');
-  check(`${register}: a single room gets no figure the card does not have`, roomCard.includes('The house will confirm the price for the Sotão') && !(await p.$('.booking-quote__row')), roomCard);
+  check(`${register}: a single room gets no figure the card does not have`, roomCard.includes('The host will confirm pricing for the Sotão') && !(await p.$('.booking-quote__row')), roomCard);
   await p.check('input[name=room][value=whole]');
   check(`${register}: the whole house brings the figures back`, (await p.$$('.booking-quote__row')).length === 5);
   await p.selectOption('select[name=guests]', '5');
@@ -158,22 +158,22 @@ for (const register of ['warm', 'quiet']) {
   const writes = await p.evaluate(() => window.__writes);
   check(`${register}: typing a name and a number rewrites no live region (S2)`, Object.values(writes).every(n => n === 0), JSON.stringify(writes));
   const phoneNote = () => p.evaluate(() => { const n = document.querySelector(`sg-field-note[for="${document.getElementById('phone').id}"]`); return n?.shown ? n.textContent : ''; });
-  await p.keyboard.press('Tab'); // on to "Send a code", the very next control
+  await p.keyboard.press('Tab'); // on to "Send code", the very next control
   await p.waitForTimeout(150);
-  check(`${register}: leaving the number for "Send a code" shows no error yet (S3)`, (await phoneNote()) === '', await phoneNote());
+  check(`${register}: leaving the number for "Send code" shows no error yet (S3)`, (await phoneNote()) === '', await phoneNote());
   await next();
-  check(`${register}: a number without a code cannot go on`, (await step()) === 2 && (await msg('#phone')) === 'Send a code to confirm this number.', await msg('#phone'));
-  check(`${register}: trying to go on without a code shows it under the number`, (await phoneNote()) === 'Error: Send a code to confirm this number.', await phoneNote());
+  check(`${register}: a number without a code cannot go on`, (await step()) === 2 && (await msg('#phone')) === 'Send a verification code to confirm this number.', await msg('#phone'));
+  check(`${register}: trying to go on without a code shows it under the number`, (await phoneNote()) === 'Error: Send a verification code to confirm this number.', await phoneNote());
   await p.click('.booking__send');
   await p.waitForTimeout(100);
   check(`${register}: sending the code clears the number's note at once (S3)`, (await phoneNote()) === '', await phoneNote());
   const note = await p.textContent('.booking__code');
   const code = (note.match(/is (\d{3}) (\d{3})\./) || []).slice(1).join('');
-  check(`${register}: the page shows the code it would have sent, and says nothing left the page`, code.length === 6 && note.startsWith('Prototype: nothing leaves this page.'), note);
-  check(`${register}: the code field's label says where the code went`, (await p.textContent('.booking__verify label')) === 'Enter the 6-digit code we sent to 98220 12345');
+  check(`${register}: the page shows the demo code, and says nothing is sent`, code.length === 6 && note.startsWith('Demo mode: nothing is sent.'), note);
+  check(`${register}: the code field's label says where the code went`, (await p.textContent('.booking__verify label')) === 'Enter the 6-digit code sent to 98220 12345');
   await p.fill('#code', code === '000000' ? '111111' : '000000');
   await next();
-  check(`${register}: a wrong code keeps you here`, (await step()) === 2 && (await msg('#code')) === 'That code does not match the one we sent. Check it and try again.', await msg('#code'));
+  check(`${register}: a wrong code keeps you here`, (await step()) === 2 && (await msg('#code')) === 'Incorrect verification code. Check and try again.', await msg('#code'));
   await p.fill('#code', code);
   await next();
   check(`${register}: the right code moves on to the hold`, (await step()) === 3);
@@ -191,9 +191,9 @@ for (const register of ['warm', 'quiet']) {
   await p.waitForFunction(() => document.querySelector('sg-form').dataset.state === 'sent', null, { timeout: 5000 });
   if (register === 'warm') await p.waitForFunction(() => document.querySelector('sg-stamp:not([pending])'), null, { timeout: 5000 }).catch(() => {});
   const held = await p.evaluate(() => ({ text: document.querySelector('sg-form').textContent, stamp: document.querySelector('sg-stamp')?.textContent ?? '' }));
-  check(`${register}: the hold is answered with the stay and the prototype words`, held.text.includes('16 Nov to 20 Nov, 4 nights, 5 guests, the whole house. Prototype: nothing is held and nothing is charged.'));
+  check(`${register}: the hold is answered with the stay and the demo notice`, held.text.includes('16 Nov to 20 Nov, 4 nights, 5 guests, the whole house. Demo mode: no reservation or charge was made.'));
   if (register === 'warm') check('warm: the stamp is a picture with no live region; the words beside it speak (P5)', await p.evaluate(() => { const s = document.querySelector('sg-stamp'); return s.getAttribute('role') === 'none' && !s.querySelector('[role=status], [aria-live]'); }));
-  if (register === 'warm') check('warm: the hold lands the Held stamp, with Prototype under it (S1)', held.stamp.includes('Held') && held.stamp.includes('Prototype'), held.stamp);
+  if (register === 'warm') check('warm: the hold lands the Held stamp, with Demo under it (S1)', held.stamp.includes('Held') && held.stamp.includes('Demo'), held.stamp);
   check(`${register}: no console errors`, errors.length === 0, errors.join(' | '));
   await ctx.close();
 }

@@ -3,7 +3,7 @@
   "type": "component",
   "stability": "experimental",
   "title": "Site footer",
-  "description": "The closing block every site needs: a sign-off line in the site's own voice, the links a reader may still want, and the small print. It enhances a native footer, so without JavaScript the markup you wrote is the whole footer. The small print's copyright year moves forward to the clock's year, once, and never back, and the page hears when it did. Quiet is a ruled footer in the display face; warm writes the sign-off in the hand with a fitted pencil rule under it; playful sets the links down like stamped chips with a short hop.",
+  "description": "Closing site footer enhancing a native <footer> with sign-off line, navigation links, and small print; degrades cleanly to static HTML and advances the copyright year forward only when needed. Quiet renders a ruled display footer; warm draws a fitted pencil rule beneath handwritten sign-off text; playful sets links as stamped chips with a slight hop.",
   "version": "0.1.0",
   "files": [
     "site-footer.js",

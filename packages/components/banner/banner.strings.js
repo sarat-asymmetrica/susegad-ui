@@ -11,7 +11,7 @@
 export const BY_LANG = {
   en: {
     label: 'Announcement',
-    dismiss: 'Dismiss this announcement',
+    dismiss: 'Dismiss announcement',
     announced: message => `Announcement: ${message}`,
     back: date => `Back ${date}`,
   },

@@ -10,7 +10,7 @@ import { SgElement, defineComponent } from '../../core/component.js';
 
 /** Every string people read, per register where the register changes the words. */
 export const STRINGS = {
-  working: { quiet: 'In progress', warm: 'Working on it', playful: 'On its way' },
+  working: { quiet: 'In progress', warm: 'In progress', playful: 'In progress' },
   // playful says Done too: "Ready" read as "ready to start" beside a file name
   done: { quiet: 'Complete', warm: 'Done', playful: 'Done' },
   percent: n => `${n}%`,

@@ -1,23 +1,12 @@
 # Carepa: the surface
 
-A surface is a scene-like backdrop: a pure model, a renderer and a still, but
-no slotted reading zone of its own (compare `docs/CHARTER.md`'s scene
-contract). Carepa is the warm and playful register's backdrop for Dialog and
-Drawer, and any other place that needs "content present but not legible":
-the page behind stays present but is never readable as text through it.
+A surface is a scene-like backdrop with a pure model, a renderer, and a still frame, without a slotted reading zone (compare `docs/CHARTER.md`'s scene contract). Carepa serves as the warm and playful register backdrop for Dialog and Drawer, and any container that needs underlying content present while remaining illegible as text.
 
-## After, what we took, what we left
+## Origin and design
 
-*After* the carepa windows of old Goan houses: rooms glazed not with clear
-glass but with small, flat panes cut from the windowpane oyster, so what is
-outside comes in only as soft colour and moving light, never as detail.
+Inspired by the carepa windows of old Goan houses, where rooms were glazed with small, flat panes cut from windowpane oyster shells. Light and movement pass through as soft colour while outside detail stays obscured.
 
-*What we took*: the same job, done for a screen. A backdrop that keeps the
-page behind it present, but never lets it be read as text, pane by pane, the
-way the shells never let the lane outside be read as a lane.
-
-*What we left*: the shells themselves, and the room they came from. This
-surface is drawn, not photographed, and it draws a window, not that one.
+The component applies that same principle on screen: a backdrop that keeps underlying content present without letting text bleed through legibly, pane by pane. The window is drawn procedurally on canvas rather than photographed or sampled from the DOM.
 Ported by copying from the sketchbook's Carepa plate
 (`C:\Projects\asymmetrica-web\explorations\susegad\pieces\carepa.js`, read
 only, commit `06ec47e` on `explore/susegad`), per
@@ -60,16 +49,7 @@ painted twice.
 
 ## Accessibility and honesty
 
-The surface is `aria-hidden`: it carries no meaning of its own, only
-theatre (A2). The dialog or drawer's own content is what a screen reader
-and a no-JavaScript visitor see; carepa never stands in for that content.
-Reduced motion shows one finished still, drawn once, with the pointer
-treated as outside the window so the light sits where `driftSun(4.2)`
-(the plate's own still time) leaves it. The surface pauses whenever its
-host is not driving it (there is no independent `play()`/`pause()` for a
-surface off screen the way a `<sg-scene>` has one; Dialog and Drawer call
-`mount()` only while open, and `destroy()` on close, so nothing runs behind
-a closed dialog).
+The surface is `aria-hidden`: it carries no semantic content and acts purely as visual atmosphere (A2). Screen-reader and no-JavaScript users interact directly with the dialog or drawer content; carepa never replaces it. Reduced motion renders a single finished still once, treating the pointer as outside the window so the light settles at `driftSun(4.2)` (matching the plate's still time). Unlike `<sg-scene>`, the surface has no independent `play()` or `pause()` loop: Dialog and Drawer call `mount()` on open and `destroy()` on close so nothing runs behind a closed overlay.
 
 ## Performance
 

@@ -12,7 +12,7 @@ import { SgElement, defineComponent } from '../../core/component.js';
 
 /** Words used when the page gives none. */
 export const STRINGS = {
-  loading: { quiet: 'Loading', warm: 'Getting things ready', playful: 'On its way' },
+  loading: { quiet: 'Loading', warm: 'Loading…', playful: 'Loading…' },
 };
 
 /** Pure: what the loader says. The page's words win; otherwise the register's default. */

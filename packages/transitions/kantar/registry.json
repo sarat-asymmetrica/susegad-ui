@@ -1,8 +1,8 @@
 {
   "name": "kantar-interlude",
   "type": "package",
-  "title": "The Kantar interlude",
-  "description": "A curtain between two steps of a long flow: it drops (with folds and a hem that ripples with a damped wave when it lands), a line plays in a warm spotlight pool while the real work happens (however long that actually takes, with a standing silhouette in playful), and it rises on the next step. Always has a skip control; never outlasts the real work unless the author raises minWaitMs on purpose; falls back to a plain status line in the quiet register or under reduced motion. Ported from the sketchbook's Kantar plate (a tiatr stage), principle rather than likeness (HOMAGE rule 1): the three-phase timeline and the curtain's own geometry (canvas-drawn from pure, tested functions), not the painted sets or the pit band. Makes no sound of its own (decision 0015); the song lines are placeholders awaiting a Konkani ear (HOMAGE rule 7).",
+  "title": "Kantar interlude",
+  "description": "A curtain transition between two steps of a multi-step flow: it drops with folds and a damped hem ripple, displays a status line in a spotlight pool while async work runs (with a standing silhouette in playful), and rises on the next step. Includes a skip control, never outlasts real work unless minWaitMs is raised explicitly, and falls back to a plain status line in quiet or reduced motion. Adapted from the Kantar tiatr stage using pure, tested canvas geometry and zero built-in audio; placeholder lines await Konkani review.",
   "version": "0.1.0",
   "files": [
     "kantar.js",

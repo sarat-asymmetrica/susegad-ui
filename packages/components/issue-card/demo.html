@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/tools/harness/demo.js"></script>
+<link rel="stylesheet" href="/packages/tokens/fonts.css">
+<link rel="stylesheet" href="/packages/tokens/tokens.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="demo-ready" content="manual">
+<title>Issue card</title>
+<link rel="stylesheet" href="../hand/hand.css">
+<link rel="stylesheet" href="../qr/qr.css">
+<link rel="stylesheet" href="../seal/seal.css">
+<link rel="stylesheet" href="./issue-card.css">
+<script type="module" src="./issue-card.js"></script>
+<script type="module" src="../seal/seal.js"></script>
+<style>
+  body { margin: 0; background: var(--sg-surface-sunk); color: var(--sg-text); font: max(18px, 1.125rem) / 1.5 var(--sg-font-body); }
+  main { max-width: 60rem; margin: 0 auto; padding: var(--sg-space-5) 0 var(--sg-space-6); }
+  .intro { padding-inline: 16px; }
+  h1 { font: 400 var(--sg-step-4) / var(--sg-leading-tight) var(--sg-font-display); margin: 0 0 var(--sg-space-2); }
+  h2.demo-h { font: 600 1em / 1.3 var(--sg-font-body); margin: var(--sg-space-6) 0 var(--sg-space-3); padding-inline: 16px; }
+  .lede { margin: 0 0 var(--sg-space-3); max-width: var(--sg-measure); }
+  .note { padding-inline: 16px; max-width: var(--sg-measure); margin: 0 0 var(--sg-space-3); }
+  code { font: 0.9em var(--sg-font-mono); }
+  .demo-links a { color: var(--sg-text); }
+</style>
+</head>
+<body>
+<main id="main">
+  <div class="intro">
+    <h1>Issue card</h1>
+    <p class="lede">A sealed public document, drawn from JSON. Print it on A6 or A4, forward it as a 1080 by 1350 picture, hold it up in an argument. It has no radius, no shadow and no motion, and the register changes only its paper and ink.</p>
+    <p class="lede demo-links">Other forms of the same data: <a href="./render.html?mode=a6">the A6 print page</a>, <a href="./render.html?mode=a4">the A4 print page</a>, <a href="./render.html?mode=png">the 1080 by 1350 picture</a>.</p>
+  </div>
+
+  <noscript><p class="note">The cards on this page are drawn by script from JSON, so with scripts off they do not appear. The same data is here to read: <a href="./fixtures/issue.json">the card</a> and <a href="./fixtures/second-person.json">the card that is refused</a>. A server that must send HTML can run the card's core and send the string.</p></noscript>
+
+  <h2 class="demo-h">A bakery's card: the level and three windows</h2>
+  <p class="note">Four columns: the level, then each window the data lists, in its order. A window the source does not publish, and a level it has no figure for, read <q>no figure</q> in the faint ink, never a gap or a dash. The first two figures in the diesel and borrowing lines are real (DESNZ, week of 2 November 2026; Bank of England, September 2026). The rest is marked <q>placeholder</q> in words, here in the demo only.</p>
+  <sg-issue-card id="card" src="./fixtures/issue.json" demo><span slot="title">Cost card</span></sg-issue-card>
+
+  <h2 class="demo-h">The same card with a page's own artwork in the slots</h2>
+  <p class="note">A title, a rule between sections, a border under the foot and a seal at the bottom right. The artwork here is plain shapes; a product passes its own. The card puts a hairline in each place when the slot is empty.</p>
+  <sg-issue-card id="dressed" src="./fixtures/issue.json">
+    <span slot="title">Cost card</span>
+    <div slot="rule"><svg viewBox="0 0 240 10" width="240" height="10" preserveAspectRatio="xMidYMid meet" focusable="false"><path d="M0 5h96M144 5h96" stroke="currentColor" fill="none" stroke-width="1"/><path d="M120 0l5 5-5 5-5-5z" fill="currentColor"/></svg></div>
+    <div slot="border"><svg viewBox="0 0 240 12" width="240" height="12" preserveAspectRatio="none" focusable="false"><path d="M0 6h240" stroke="currentColor" stroke-width="1" fill="none"/><path d="M0 2h240M0 10h240" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4" fill="none"/></svg></div>
+    <div slot="seal"><sg-seal name="Bakery cost card" date="2026-11-04" number="0003" hash="bff6d511617a8645"></sg-seal></div>
+  </sg-issue-card>
+
+  <h2 class="demo-h">A card that speaks to the reader is refused</h2>
+  <p class="note">The same card with <q>your</q>, <q>we</q> and <q>our</q> seeded into three places. In production the element marks itself <code>data-invalid="second-person"</code> and shows this one line, which names no word and no field. Add <code>?dev</code> to the address to see the development behaviour: an error in the console that names the word and where it sits, and nothing drawn.</p>
+  <sg-issue-card id="seeded" src="./fixtures/second-person.json" demo><span slot="title">Cost card</span></sg-issue-card>
+
+  <h2 class="demo-h">A word the page keeps off the card</h2>
+  <p class="note">The page asks for <code>forbid="flour"</code>, so a card with that word anywhere on it is refused the same way, as <code>data-invalid="forbidden-word"</code>. A product uses this so a persona's name can never appear on a sealed card.</p>
+  <sg-issue-card id="forbidden" src="./fixtures/issue.json" forbid="flour"><span slot="title">Cost card</span></sg-issue-card>
+</main>
+<script type="module">
+  const cards = [...document.querySelectorAll('sg-issue-card')];
+  await Promise.all(cards.map(c => c.cardState !== 'empty' ? 0 : new Promise(r => c.addEventListener('sg-issue-card', r, { once: true }))));
+  await Promise.all(cards.map(c => c.cardState === 'drawn' ? new Promise(r => c.addEventListener('sg-skin', r, { once: true })).catch(() => 0) : 0).map(p => Promise.race([p, new Promise(r => setTimeout(r, 1500))])));
+  try { await document.fonts.ready; } catch {}
+  window.__demoReady();
+</script>
+</body>
+</html>

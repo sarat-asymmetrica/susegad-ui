@@ -3,7 +3,7 @@
   "type": "component",
   "stability": "experimental",
   "title": "Ticket",
-  "description": "A registration's ticket: the name, the event, the time in IST (in words, in English or in Konkani), an id made on the visitor's own device (no 0, O, 1, I or L, because it is read aloud at a door), and the id as a QR code with its text beside it; the code holds the id and nothing else, and a test decodes it to prove the picture and the text agree. It can be saved as a PNG through packages/export/png.js, in the page's language and on paper whatever the theme, and the saved picture decodes to the same id. It is kept only on the visitor's device (localStorage, every read and write wrapped; no email address is kept) so it opens again later, offline too. A new ticket ends in one finishing moment kept in its own small file so a shared success moment can take it over: a settle, one sentence said aloud with the id a character at a time, and focus on the heading. Quiet is a hairline card, warm a paper ticket ruled in pencil and torn along a pencil line, playful a ticket with bites and a perforated tear.",
+  "description": "Event registration ticket displaying attendee name, event title, IST time, a device-generated alphanumeric ID (omitting 0, O, 1, I, L), and a matching QR code. Exportable as a light-paper PNG via packages/export/png.js in the page language, stored locally in localStorage (omitting email) for offline access, and announced once on issue before moving focus to the heading. Quiet is a hairline card; warm is a pencil-ruled paper ticket; playful adds notched edges and a perforated tear.",
   "version": "0.1.0",
   "useFor": [
     "ticket",

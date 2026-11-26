@@ -1,7 +1,7 @@
 // Tests for the gate-tier classifier (docs/requests/2026-10-02-lighter-gate.md, section A).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { classify, laneOf, declaredTier, namesSlice, findReviews, enforce } from './gate-tier.core.js';
+import { classify, laneOf, withManifests, declaredTier, namesSlice, findReviews, enforce } from './gate-tier.core.js';
 import { SHARED } from './lib/changed.core.js';
 
 const R = {
@@ -494,5 +494,121 @@ test('gate-tier --enforce: a unit in a beta item binds', () => {
     const r = f.enforce();
     assert.equal(r.status, 1, r.stdout + r.stderr);
     assert.match(r.stdout, /MISSING standard\s+slice\/alpha/);
+  } finally { fs.rmSync(f.dir, { recursive: true, force: true }); }
+});
+
+// ---- Lanes: the item's folder is its manifest's folder, and a manifest at the commit counts before the index does ----
+
+test('laneOf: an item whose first listed file is in a subfolder still owns its demo, tests and manifest', () => {
+  const slip = { name: 'slip', stability: 'experimental', type: 'component', manifest: 'packages/components/slip/registry.json', dependencies: [], files: [{ path: 'packages/components/slip/fixtures/slip.json' }, { path: 'packages/components/slip/slip.js' }] };
+  const reg = { items: [slip] };
+  for (const p of ['packages/components/slip/demo.html', 'packages/components/slip/slip.test.js', 'packages/components/slip/slip.check.mjs', 'packages/components/slip/registry.json']) {
+    assert.equal(laneOf([p], reg).lane, 'experimental', p);
+  }
+  assert.equal(laneOf(['packages/components/slipper/demo.html'], reg).lane, 'shared', 'a sibling folder with a longer name is not the item');
+});
+
+test('laneOf: packages/core with several named manifests stays shared, per file and per folder', () => {
+  const core = { name: 'core-intl', stability: 'experimental', type: 'package', manifest: 'packages/core/intl.registry.json', dependencies: [], files: [{ path: 'packages/core/intl.js' }] };
+  assert.equal(laneOf(['packages/core/intl.js'], { items: [core] }).lane, 'shared');
+  assert.equal(laneOf(['packages/core/other.js'], { items: [core] }).lane, 'shared');
+});
+
+const manifest = (dir, name, extra = {}, file = 'registry.json') => ({ path: `${dir}/${file}`, json: { name, type: 'component', stability: 'experimental', files: ['x.js', 'fixtures/x.json'], dependencies: [], ...extra } });
+
+test('withManifests: a manifest present at the commit is an item even when the index has no entry', () => {
+  const reg = withManifests({ items: [] }, [manifest('packages/components/seal', 'seal')]);
+  assert.deepEqual(reg.items.map(i => i.name), ['seal']);
+  assert.equal(laneOf(['packages/components/seal/x.js', 'packages/components/seal/demo.html'], reg).lane, 'experimental');
+  assert.equal(laneOf(['packages/components/nobody/x.js'], reg).lane, 'shared', 'no manifest, no item');
+});
+
+test('withManifests: the manifest wins over a stale index entry, and its dependencies bind', () => {
+  const stale = { name: 'seal', stability: 'experimental', type: 'component', manifest: 'packages/components/seal/registry.json', dependencies: [], files: [{ path: 'packages/components/seal/x.js' }] };
+  const beta = withManifests({ items: [stale] }, [manifest('packages/components/seal', 'seal', { stability: 'beta' })]);
+  assert.equal(laneOf(['packages/components/seal/x.js'], beta).lane, 'shared', 'the manifest says beta');
+  const used = withManifests({ items: [stale] }, [manifest('packages/components/seal', 'seal'), manifest('packages/components/card', 'card', { dependencies: ['seal'] })]);
+  assert.equal(laneOf(['packages/components/seal/x.js'], used).lane, 'shared', 'a new item that another already depends on');
+  assert.equal(laneOf(['packages/components/card/x.js'], used).lane, 'experimental');
+});
+
+test('gate-tier --enforce: an item whose manifest predates its index entry reads PROMOTE; one another item imports still binds', () => {
+  const f = fixtureRepo();
+  try {
+    f.g('checkout', '-q', '-b', 'run/x');
+    f.put('packages/components/seal/registry.json', JSON.stringify({ name: 'seal', type: 'component', stability: 'experimental', files: ['seal.js', 'fixtures/seal.json'], dependencies: [] }));
+    f.put('packages/components/seal/seal.js', 'export const x = 1;\n');
+    f.put('packages/components/seal/fixtures/seal.json', '{}');
+    f.put('packages/components/seal/demo.html', '<p>x</p>\n');
+    f.g('add', '-A'); f.g('commit', '-q', '-m', 'seal core');   // the index is still empty here
+    const r = f.enforce();
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+    assert.match(r.stdout, /owed at promotion \(seal\)/);
+    f.put('packages/components/card/registry.json', JSON.stringify({ name: 'card', type: 'component', stability: 'experimental', files: ['card.js'], dependencies: ['seal'] }));
+    f.put('packages/components/card/card.js', 'export const x = 1;\n');
+    f.put('packages/components/seal/seal.js', 'export const x = 2;\n');
+    f.g('add', '-A'); f.g('commit', '-q', '-m', 'card uses seal, seal changes');
+    const r2 = f.enforce();
+    assert.equal(r2.status, 1, r2.stdout + r2.stderr);
+    assert.match(r2.stdout, /MISSING \w+\s+commit [0-9a-f]+: card uses seal/);
+  } finally { fs.rmSync(f.dir, { recursive: true, force: true }); }
+});
+
+// ---- A commit cannot move its own lane: manifests are read at the commit and at its parent, the stricter view per item ----
+
+test('laneOf: a named manifest owns the deepest folder its files share, not the first file\'s folder', () => {
+  const item = { name: 'multi', stability: 'experimental', type: 'component', manifest: 'packages/x/multi.registry.json', dependencies: [], files: [{ path: 'packages/x/a/b/one.js' }, { path: 'packages/x/a/c/two.js' }] };
+  const reg = { items: [item] };
+  // packages/x/a/ is the common folder; cut to the first file's folder (packages/x/a/b) this path would fall out and read shared
+  assert.equal(laneOf(['packages/x/a/other.js'], reg).lane, 'experimental');
+  assert.equal(laneOf(['packages/x/a/c/three.js'], reg).lane, 'experimental');
+  assert.equal(laneOf(['packages/x/zzz.js'], reg).lane, 'shared', 'above the common folder is not the item');
+});
+
+function laneMoveRepo(items) {
+  const f = fixtureRepo();
+  f.g('checkout', '-q', '-b', 'run/x');
+  for (const [dir, m] of items) {
+    f.put(`packages/components/${dir}/registry.json`, JSON.stringify({ type: 'component', files: [`${dir}.js`], dependencies: [], ...m }));
+    f.put(`packages/components/${dir}/${dir}.js`, 'export const x = 1;\n');
+  }
+  f.g('add', '-A'); f.g('commit', '-q', '-m', 'items'); f.g('tag', 'items');
+  f.enforceFrom = () => spawnSync(process.execPath, [TOOL, '--enforce', '--repo', f.dir, '--base', 'items'], { encoding: 'utf8' });
+  return f;
+}
+
+test('gate-tier --enforce: a beta item set to experimental in the commit that changes it still reads MISSING', () => {
+  const f = laneMoveRepo([['gem', { name: 'gem', stability: 'beta' }]]);
+  try {
+    f.put('packages/components/gem/registry.json', JSON.stringify({ name: 'gem', type: 'component', stability: 'experimental', files: ['gem.js'], dependencies: [] }));
+    f.put('packages/components/gem/gem.js', 'export const x = 2;\n');
+    f.g('add', '-A'); f.g('commit', '-q', '-m', 'gem demoted and changed');
+    const r = f.enforceFrom();
+    assert.equal(r.status, 1, r.stdout + r.stderr);
+    assert.match(r.stdout, /MISSING \w+\s+commit [0-9a-f]+: gem demoted/);
+  } finally { fs.rmSync(f.dir, { recursive: true, force: true }); }
+});
+
+test('gate-tier --enforce: dropping a dependency in the commit that changes the item still reads MISSING', () => {
+  const f = laneMoveRepo([['seal', { name: 'seal', stability: 'experimental' }], ['card', { name: 'card', stability: 'experimental', dependencies: ['seal'] }]]);
+  try {
+    f.put('packages/components/card/registry.json', JSON.stringify({ name: 'card', type: 'component', stability: 'experimental', files: ['card.js'], dependencies: [] }));
+    f.put('packages/components/seal/seal.js', 'export const x = 2;\n');
+    f.g('add', '-A'); f.g('commit', '-q', '-m', 'card lets go of seal, seal changes');
+    const r = f.enforceFrom();
+    assert.equal(r.status, 1, r.stdout + r.stderr);
+    assert.match(r.stdout, /MISSING \w+\s+commit [0-9a-f]+: card lets go/);
+  } finally { fs.rmSync(f.dir, { recursive: true, force: true }); }
+});
+
+test('gate-tier --enforce: a new experimental item in one commit still reads PROMOTE (control)', () => {
+  const f = laneMoveRepo([['seal', { name: 'seal', stability: 'experimental' }]]);
+  try {
+    f.put('packages/components/fresh/registry.json', JSON.stringify({ name: 'fresh', type: 'component', stability: 'experimental', files: ['fresh.js'], dependencies: [] }));
+    f.put('packages/components/fresh/fresh.js', 'export const x = 1;\n');
+    f.g('add', '-A'); f.g('commit', '-q', '-m', 'fresh item');
+    const r = f.enforceFrom();
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+    assert.match(r.stdout, /owed at promotion \(fresh\)/);
   } finally { fs.rmSync(f.dir, { recursive: true, force: true }); }
 });

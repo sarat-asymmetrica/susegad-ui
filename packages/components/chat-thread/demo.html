@@ -21,7 +21,7 @@
 <body>
 <main>
   <h1>Chat thread</h1>
-  <p class="lede">A conversation shown as text a screen reader can read, instead of a screenshot. The same markup in each register below.</p>
+  <p class="lede">Accessible message thread rendered as a semantic list for screen readers. The same markup appears in each register below.</p>
 
   <section data-register="quiet" aria-labelledby="h-quiet">
     <h2 id="h-quiet">Quiet: a ruled transcript</h2>
@@ -31,9 +31,9 @@
           <li class="sg-chat-day"><time datetime="2026-03-04">4 March 2026</time></li>
           <li data-from="them"><span class="sg-chat-who">Maya, Aldona Organics</span> <p class="sg-chat-text">Can we move the shoot to Friday? The new batch of kurtas lands Thursday.</p> <time class="sg-chat-time" datetime="2026-03-04T10:12">10:12</time></li>
           <li data-from="them"><span class="sg-chat-who">Maya, Aldona Organics</span> <p class="sg-chat-text">Call my partner on <span class="sg-redacted" data-kind="phone">number removed</span> if I don't pick up.</p> <time class="sg-chat-time" datetime="2026-03-04T10:13">10:13</time></li>
-          <li data-from="me" data-status="read"><span class="sg-chat-who">Studio</span> <blockquote class="sg-chat-reply"><span class="sg-chat-sr">Replying to: </span><span class="sg-chat-reply-who">Maya, Aldona Organics</span> <span class="sg-chat-reply-text">Can we move the shoot to Friday? The new batch of kurtas lands Thursday.</span></blockquote> <p class="sg-chat-text">Friday works. I'll bring the size chart printed, so we can check it against the real pieces.</p> <time class="sg-chat-time" datetime="2026-03-04T10:31">10:31</time> <span class="sg-chat-reaction" role="img" aria-label="Reacted with a thumbs up"><span aria-hidden="true">👍</span></span></li>
+          <li data-from="me" data-status="read"><span class="sg-chat-who">Studio</span> <blockquote class="sg-chat-reply"><span class="sg-chat-sr">Replying to: </span><span class="sg-chat-reply-who">Maya, Aldona Organics</span> <span class="sg-chat-reply-text">Can we move the shoot to Friday? The new batch of kurtas lands Thursday.</span></blockquote> <p class="sg-chat-text">Friday works. I'll bring the size chart printed, so we can check it against the real garments.</p> <time class="sg-chat-time" datetime="2026-03-04T10:31">10:31</time> <span class="sg-chat-reaction" role="img" aria-label="Reacted with thumbs up"><span aria-hidden="true">👍</span></span></li>
           <li class="sg-chat-day"><time datetime="2026-03-07">7 March 2026</time></li>
-          <li data-from="them"><span class="sg-chat-who">Maya, Aldona Organics</span> <p class="sg-chat-text">Placeholder: the order page is live and <span class="sg-redacted" data-kind="name">name removed</span> ordered first!</p> <time class="sg-chat-time" datetime="2026-03-07T18:02">18:02</time> <span class="sg-chat-reaction" role="img" aria-label="Reacted with a heart"><span aria-hidden="true">❤️</span></span></li>
+          <li data-from="them"><span class="sg-chat-who">Maya, Aldona Organics</span> <p class="sg-chat-text">The order page is live and <span class="sg-redacted" data-kind="name">name removed</span> ordered first!</p> <time class="sg-chat-time" datetime="2026-03-07T18:02">18:02</time> <span class="sg-chat-reaction" role="img" aria-label="Reacted with heart"><span aria-hidden="true">❤️</span></span></li>
           <li data-from="me" data-status="delivered"><span class="sg-chat-who">Studio</span> <p class="sg-chat-text">That's the best news this week.</p> <time class="sg-chat-time" datetime="2026-03-07T18:05">18:05</time></li>
         </ol>
       </sg-chat-thread>
@@ -48,9 +48,9 @@
           <li class="sg-chat-day"><time datetime="2026-03-04">4 March 2026</time></li>
           <li data-from="them"><span class="sg-chat-who">Maya, Aldona Organics</span> <p class="sg-chat-text">Can we move the shoot to Friday? The new batch of kurtas lands Thursday.</p> <time class="sg-chat-time" datetime="2026-03-04T10:12">10:12</time></li>
           <li data-from="them"><span class="sg-chat-who">Maya, Aldona Organics</span> <p class="sg-chat-text">Call my partner on <span class="sg-redacted" data-kind="phone">number removed</span> if I don't pick up.</p> <time class="sg-chat-time" datetime="2026-03-04T10:13">10:13</time></li>
-          <li data-from="me" data-status="read"><span class="sg-chat-who">Studio</span> <blockquote class="sg-chat-reply"><span class="sg-chat-sr">Replying to: </span><span class="sg-chat-reply-who">Maya, Aldona Organics</span> <span class="sg-chat-reply-text">Can we move the shoot to Friday? The new batch of kurtas lands Thursday.</span></blockquote> <p class="sg-chat-text">Friday works. I'll bring the size chart printed, so we can check it against the real pieces.</p> <time class="sg-chat-time" datetime="2026-03-04T10:31">10:31</time> <span class="sg-chat-reaction" role="img" aria-label="Reacted with a thumbs up"><span aria-hidden="true">👍</span></span></li>
+          <li data-from="me" data-status="read"><span class="sg-chat-who">Studio</span> <blockquote class="sg-chat-reply"><span class="sg-chat-sr">Replying to: </span><span class="sg-chat-reply-who">Maya, Aldona Organics</span> <span class="sg-chat-reply-text">Can we move the shoot to Friday? The new batch of kurtas lands Thursday.</span></blockquote> <p class="sg-chat-text">Friday works. I'll bring the size chart printed, so we can check it against the real garments.</p> <time class="sg-chat-time" datetime="2026-03-04T10:31">10:31</time> <span class="sg-chat-reaction" role="img" aria-label="Reacted with thumbs up"><span aria-hidden="true">👍</span></span></li>
           <li class="sg-chat-day"><time datetime="2026-03-07">7 March 2026</time></li>
-          <li data-from="them"><span class="sg-chat-who">Maya, Aldona Organics</span> <p class="sg-chat-text">Placeholder: the order page is live and <span class="sg-redacted" data-kind="name">name removed</span> ordered first!</p> <time class="sg-chat-time" datetime="2026-03-07T18:02">18:02</time> <span class="sg-chat-reaction" role="img" aria-label="Reacted with a heart"><span aria-hidden="true">❤️</span></span></li>
+          <li data-from="them"><span class="sg-chat-who">Maya, Aldona Organics</span> <p class="sg-chat-text">The order page is live and <span class="sg-redacted" data-kind="name">name removed</span> ordered first!</p> <time class="sg-chat-time" datetime="2026-03-07T18:02">18:02</time> <span class="sg-chat-reaction" role="img" aria-label="Reacted with heart"><span aria-hidden="true">❤️</span></span></li>
           <li data-from="me" data-status="delivered"><span class="sg-chat-who">Studio</span> <p class="sg-chat-text">That's the best news this week.</p> <time class="sg-chat-time" datetime="2026-03-07T18:05">18:05</time></li>
         </ol>
       </sg-chat-thread>
@@ -65,16 +65,84 @@
           <li class="sg-chat-day"><time datetime="2026-03-04">4 March 2026</time></li>
           <li data-from="them"><span class="sg-chat-who">Maya, Aldona Organics</span> <p class="sg-chat-text">Can we move the shoot to Friday? The new batch of kurtas lands Thursday.</p> <time class="sg-chat-time" datetime="2026-03-04T10:12">10:12</time></li>
           <li data-from="them"><span class="sg-chat-who">Maya, Aldona Organics</span> <p class="sg-chat-text">Call my partner on <span class="sg-redacted" data-kind="phone">number removed</span> if I don't pick up.</p> <time class="sg-chat-time" datetime="2026-03-04T10:13">10:13</time></li>
-          <li data-from="me" data-status="read"><span class="sg-chat-who">Studio</span> <blockquote class="sg-chat-reply"><span class="sg-chat-sr">Replying to: </span><span class="sg-chat-reply-who">Maya, Aldona Organics</span> <span class="sg-chat-reply-text">Can we move the shoot to Friday? The new batch of kurtas lands Thursday.</span></blockquote> <p class="sg-chat-text">Friday works. I'll bring the size chart printed, so we can check it against the real pieces.</p> <time class="sg-chat-time" datetime="2026-03-04T10:31">10:31</time> <span class="sg-chat-reaction" role="img" aria-label="Reacted with a thumbs up"><span aria-hidden="true">👍</span></span></li>
+          <li data-from="me" data-status="read"><span class="sg-chat-who">Studio</span> <blockquote class="sg-chat-reply"><span class="sg-chat-sr">Replying to: </span><span class="sg-chat-reply-who">Maya, Aldona Organics</span> <span class="sg-chat-reply-text">Can we move the shoot to Friday? The new batch of kurtas lands Thursday.</span></blockquote> <p class="sg-chat-text">Friday works. I'll bring the size chart printed, so we can check it against the real garments.</p> <time class="sg-chat-time" datetime="2026-03-04T10:31">10:31</time> <span class="sg-chat-reaction" role="img" aria-label="Reacted with thumbs up"><span aria-hidden="true">👍</span></span></li>
           <li class="sg-chat-day"><time datetime="2026-03-07">7 March 2026</time></li>
-          <li data-from="them"><span class="sg-chat-who">Maya, Aldona Organics</span> <p class="sg-chat-text">Placeholder: the order page is live and <span class="sg-redacted" data-kind="name">name removed</span> ordered first!</p> <time class="sg-chat-time" datetime="2026-03-07T18:02">18:02</time> <span class="sg-chat-reaction" role="img" aria-label="Reacted with a heart"><span aria-hidden="true">❤️</span></span></li>
+          <li data-from="them"><span class="sg-chat-who">Maya, Aldona Organics</span> <p class="sg-chat-text">The order page is live and <span class="sg-redacted" data-kind="name">name removed</span> ordered first!</p> <time class="sg-chat-time" datetime="2026-03-07T18:02">18:02</time> <span class="sg-chat-reaction" role="img" aria-label="Reacted with heart"><span aria-hidden="true">❤️</span></span></li>
           <li data-from="me" data-status="delivered"><span class="sg-chat-who">Studio</span> <p class="sg-chat-text">That's the best news this week.</p> <time class="sg-chat-time" datetime="2026-03-07T18:05">18:05</time></li>
         </ol>
       </sg-chat-thread>
     </div>
   </section>
 
-  <p class="note">Names, numbers and messages here are made up. The studio's 10:31 reply quotes the message it answers, and reactions sit on the messages they were given to. The redacted runs were taken out before this page was written, with <code>redact()</code> from <code>chat-thread.core.js</code>; the original text is not in the page at all.</p>
+  <h2 id="notes-h" style="font: 400 var(--sg-step-3) / 1.2 var(--sg-font-display); color: var(--sg-text); margin: var(--sg-space-6) 0 var(--sg-space-2)">Notes, channels and the composer</h2>
+  <p class="lede">One party writes notes on paper, signed at the foot with the source under a hairline; the other keeps plain messages. The channel is named only where it changes. The form at the foot offers three ways in: type, a photo, a voice note.</p>
+  <section class="notes" data-register="quiet" aria-labelledby="n-quiet">
+    <h2 id="n-quiet">Quiet: notes on paper in a ruled transcript</h2>
+    <div class="panel">
+      <sg-chat-thread>
+      <ol aria-label="Conversation with the front desk, quiet">
+        <li class="sg-chat-day"><time datetime="2026-11-06">6 November 2026</time></li>
+        <li data-from="me" channel="WhatsApp"><span class="sg-chat-channel">Via WhatsApp</span><span class="sg-chat-who">Guest</span> <p class="sg-chat-text">Is the ground-floor room still free next week?</p> <time class="sg-chat-time" datetime="2026-11-06T07:40">07:40</time></li>
+        <li data-from="them" channel="WhatsApp" variant="note" signed="Front desk (AI)"><span class="sg-chat-who">Front desk</span> <p class="sg-chat-text">The ground-floor room is free from 12 to 16 November, at the same rate as in October.</p><small slot="source">Booking sheet, 6 November 2026</small> <time class="sg-chat-time" datetime="2026-11-06T07:41">07:41</time> <span class="sg-chat-signed">Front desk (AI)</span></li>
+        <li class="sg-chat-day"><time datetime="2026-11-09">9 November 2026</time></li>
+        <li data-from="me" channel="the app"><span class="sg-chat-channel">Via the app</span><span class="sg-chat-who">Guest</span> <p class="sg-chat-text">Please hold it for us.</p> <time class="sg-chat-time" datetime="2026-11-09T12:40">12:40</time></li>
+        <li data-from="them" channel="the app" variant="note" grave signed="Front desk (AI)"><span class="sg-chat-who">Front desk</span> <p class="sg-chat-text">The deposit payment did not go through, so the room is not held yet.</p><small slot="source">Payment provider message, 9 November 2026</small> <time class="sg-chat-time" datetime="2026-11-09T12:41">12:41</time> <span class="sg-chat-signed">Front desk (AI)</span></li>
+        <li data-from="me" channel="WhatsApp"><span class="sg-chat-channel">Via WhatsApp</span><span class="sg-chat-who">Guest</span> <p class="sg-chat-text">Trying again now.</p> <time class="sg-chat-time" datetime="2026-11-09T15:52">15:52</time></li>
+        <li data-from="them" channel="WhatsApp" variant="note" signed="Front desk (AI)"><span class="sg-chat-who">Front desk</span> <p class="sg-chat-text">The deposit has arrived and the ground-floor room is held for 12 to 16 November.</p><small slot="source">Payment provider message, 9 November 2026</small> <time class="sg-chat-time" datetime="2026-11-09T15:53">15:53</time> <span class="sg-chat-signed">Front desk (AI)</span></li>
+      </ol>
+      <form class="sg-chat-composer" action="#" method="post" enctype="multipart/form-data" aria-label="Write a message">
+      <div class="sg-chat-composer-row"><label class="sg-chat-sr" for="say-quiet">Write a message</label><input id="say-quiet" name="message" type="text" autocomplete="off" enterkeyhint="send" placeholder="Write a message"><button type="submit">Send</button></div>
+      <div class="sg-chat-ways"><label class="sg-chat-way"><input type="file" name="photo" accept="image/*"><span class="sg-chat-way-text">Add a photo</span></label><label class="sg-chat-way"><input type="file" name="voice" accept="audio/*" capture><span class="sg-chat-way-text">Add a voice note</span></label></div>
+      </form>
+      </sg-chat-thread>
+    </div>
+  </section>
+
+  <section class="notes" data-register="warm" aria-labelledby="n-warm">
+    <h2 id="n-warm">Warm: the notebook</h2>
+    <div class="panel">
+      <sg-chat-thread>
+      <ol aria-label="Conversation with the front desk, warm">
+        <li class="sg-chat-day"><time datetime="2026-11-06">6 November 2026</time></li>
+        <li data-from="me" channel="WhatsApp"><span class="sg-chat-channel">Via WhatsApp</span><span class="sg-chat-who">Guest</span> <p class="sg-chat-text">Is the ground-floor room still free next week?</p> <time class="sg-chat-time" datetime="2026-11-06T07:40">07:40</time></li>
+        <li data-from="them" channel="WhatsApp" variant="note" signed="Front desk (AI)"><span class="sg-chat-who">Front desk</span> <p class="sg-chat-text">The ground-floor room is free from 12 to 16 November, at the same rate as in October.</p><small slot="source">Booking sheet, 6 November 2026</small> <time class="sg-chat-time" datetime="2026-11-06T07:41">07:41</time> <span class="sg-chat-signed">Front desk (AI)</span></li>
+        <li class="sg-chat-day"><time datetime="2026-11-09">9 November 2026</time></li>
+        <li data-from="me" channel="the app"><span class="sg-chat-channel">Via the app</span><span class="sg-chat-who">Guest</span> <p class="sg-chat-text">Please hold it for us.</p> <time class="sg-chat-time" datetime="2026-11-09T12:40">12:40</time></li>
+        <li data-from="them" channel="the app" variant="note" grave signed="Front desk (AI)"><span class="sg-chat-who">Front desk</span> <p class="sg-chat-text">The deposit payment did not go through, so the room is not held yet.</p><small slot="source">Payment provider message, 9 November 2026</small> <time class="sg-chat-time" datetime="2026-11-09T12:41">12:41</time> <span class="sg-chat-signed">Front desk (AI)</span></li>
+        <li data-from="me" channel="WhatsApp"><span class="sg-chat-channel">Via WhatsApp</span><span class="sg-chat-who">Guest</span> <p class="sg-chat-text">Trying again now.</p> <time class="sg-chat-time" datetime="2026-11-09T15:52">15:52</time></li>
+        <li data-from="them" channel="WhatsApp" variant="note" signed="Front desk (AI)"><span class="sg-chat-who">Front desk</span> <p class="sg-chat-text">The deposit has arrived and the ground-floor room is held for 12 to 16 November.</p><small slot="source">Payment provider message, 9 November 2026</small> <time class="sg-chat-time" datetime="2026-11-09T15:53">15:53</time> <span class="sg-chat-signed">Front desk (AI)</span></li>
+      </ol>
+      <form class="sg-chat-composer" action="#" method="post" enctype="multipart/form-data" aria-label="Write a message">
+      <div class="sg-chat-composer-row"><label class="sg-chat-sr" for="say-warm">Write a message</label><input id="say-warm" name="message" type="text" autocomplete="off" enterkeyhint="send" placeholder="Write a message"><button type="submit">Send</button></div>
+      <div class="sg-chat-ways"><label class="sg-chat-way"><input type="file" name="photo" accept="image/*"><span class="sg-chat-way-text">Add a photo</span></label><label class="sg-chat-way"><input type="file" name="voice" accept="audio/*" capture><span class="sg-chat-way-text">Add a voice note</span></label></div>
+      </form>
+      </sg-chat-thread>
+    </div>
+  </section>
+
+  <section class="notes" data-register="playful" aria-labelledby="n-playful">
+    <h2 id="n-playful">Playful: the same notes, a coloured rule</h2>
+    <div class="panel">
+      <sg-chat-thread>
+      <ol aria-label="Conversation with the front desk, playful">
+        <li class="sg-chat-day"><time datetime="2026-11-06">6 November 2026</time></li>
+        <li data-from="me" channel="WhatsApp"><span class="sg-chat-channel">Via WhatsApp</span><span class="sg-chat-who">Guest</span> <p class="sg-chat-text">Is the ground-floor room still free next week?</p> <time class="sg-chat-time" datetime="2026-11-06T07:40">07:40</time></li>
+        <li data-from="them" channel="WhatsApp" variant="note" signed="Front desk (AI)"><span class="sg-chat-who">Front desk</span> <p class="sg-chat-text">The ground-floor room is free from 12 to 16 November, at the same rate as in October.</p><small slot="source">Booking sheet, 6 November 2026</small> <time class="sg-chat-time" datetime="2026-11-06T07:41">07:41</time> <span class="sg-chat-signed">Front desk (AI)</span></li>
+        <li class="sg-chat-day"><time datetime="2026-11-09">9 November 2026</time></li>
+        <li data-from="me" channel="the app"><span class="sg-chat-channel">Via the app</span><span class="sg-chat-who">Guest</span> <p class="sg-chat-text">Please hold it for us.</p> <time class="sg-chat-time" datetime="2026-11-09T12:40">12:40</time></li>
+        <li data-from="them" channel="the app" variant="note" grave signed="Front desk (AI)"><span class="sg-chat-who">Front desk</span> <p class="sg-chat-text">The deposit payment did not go through, so the room is not held yet.</p><small slot="source">Payment provider message, 9 November 2026</small> <time class="sg-chat-time" datetime="2026-11-09T12:41">12:41</time> <span class="sg-chat-signed">Front desk (AI)</span></li>
+        <li data-from="me" channel="WhatsApp"><span class="sg-chat-channel">Via WhatsApp</span><span class="sg-chat-who">Guest</span> <p class="sg-chat-text">Trying again now.</p> <time class="sg-chat-time" datetime="2026-11-09T15:52">15:52</time></li>
+        <li data-from="them" channel="WhatsApp" variant="note" signed="Front desk (AI)"><span class="sg-chat-who">Front desk</span> <p class="sg-chat-text">The deposit has arrived and the ground-floor room is held for 12 to 16 November.</p><small slot="source">Payment provider message, 9 November 2026</small> <time class="sg-chat-time" datetime="2026-11-09T15:53">15:53</time> <span class="sg-chat-signed">Front desk (AI)</span></li>
+      </ol>
+      <form class="sg-chat-composer" action="#" method="post" enctype="multipart/form-data" aria-label="Write a message">
+      <div class="sg-chat-composer-row"><label class="sg-chat-sr" for="say-playful">Write a message</label><input id="say-playful" name="message" type="text" autocomplete="off" enterkeyhint="send" placeholder="Write a message"><button type="submit">Send</button></div>
+      <div class="sg-chat-ways"><label class="sg-chat-way"><input type="file" name="photo" accept="image/*"><span class="sg-chat-way-text">Add a photo</span></label><label class="sg-chat-way"><input type="file" name="voice" accept="audio/*" capture><span class="sg-chat-way-text">Add a voice note</span></label></div>
+      </form>
+      </sg-chat-thread>
+    </div>
+  </section>
+
+  <p class="note">Sample conversation with synthetic names and numbers. The studio's 10:31 reply quotes the original message, and reactions attach directly to their messages. Redacted spans were stripped statically with <code>redact()</code> from <code>chat-thread.core.js</code> before generating this page.</p>
 </main>
 <script type="module">
   import './chat-thread.js';

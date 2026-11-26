@@ -1,15 +1,15 @@
 # Proposal
 
-Write a proposal in Markdown and build it into one sealed `.folio.html`: it opens offline from a single file, works on a phone, prints cleanly on A4 or Letter, works out its own prices from the booking kernels, and can be signed on screen or on paper.
+Author a proposal in Markdown and compile it into a single sealed `.folio.html` file: it opens offline, adapts cleanly to mobile screens, prints cleanly on A4 or Letter, calculates pricing directly from the booking kernels, and supports both on-screen and paper signatures.
 
 ```sh
 node packages/recipes/proposal/build.mjs path/to/proposal.md --pdf
 node packages/folio/bin/folio.mjs verify path/to/<name>.folio.html
 ```
 
-`--pdf` also prints `<name>.A4.pdf` and `<name>.Letter.pdf`. `--register quiet|warm|playful` overrides the front matter. `--page-only` writes the unsealed page beside the source, to look at it served (`npm run serve`). The sample proposal (`examples/sample/proposal.md`) is what the tests and `npm run check` build against.
+Passing `--pdf` also exports `<name>.A4.pdf` and `<name>.Letter.pdf`. Use `--register quiet|warm|playful` to override front matter, and `--page-only` to write the unsealed HTML beside the source for local inspection via `npm run serve`. Both the test suite and `npm run check` build against `examples/sample/proposal.md`.
 
-## Writing one
+## Authoring a proposal
 
 ```markdown
 ---
@@ -29,61 +29,61 @@ palette: casa
 For the owners of Casa Aldona, from the studio. November 2026.
 :::
 
-A line or two under the cover, before the first section.
+Introductory summary beneath the cover, before the first section.
 
 ## Your rate card
 
 ::price-table{from=kernels-booking view=bands}
 ::price-table{from=kernels-booking arrival=2026-11-16 departure=2026-11-20}
 
-## What it costs
+## Scope & pricing
 
-| What you get | Price |
+| Deliverable | Price |
 |---|---|
-| **Website.** Your own domain and an enquiry form. | ₹40,000 |
+| Website (custom domain and enquiry form) | ₹40,000 |
 
-**Option 1, the website.** The site and the enquiry form. ₹40,000.
+**Option 1, the website.** Custom site and enquiry form. ₹40,000.
 
-**Option 2, the website with the booking engine.** Everything in Option 1, and bookings. ₹95,000.
+**Option 2, the website with the booking engine.** Everything in Option 1, plus online bookings. ₹95,000.
 
-## The plan
+## Project plan
 
 :::timeline
-1. **You choose an option.** Sign below, or reply with a message.
-2. **The site goes live.** Rooms, rates and enquiries.
+1. **Confirm an option.** Sign below or send a message.
+2. **Website launch.** Rooms, rates, and enquiries live.
 :::
 
-## Saying yes
+## Approval & signature
 
 ::signature{name="The owners" for="Casa Aldona" option}
 ```
 
-| Part | How |
+| Element | Syntax & behaviour |
 |---|---|
-| Cover | A `:::scene` before the first `##` becomes the cover, with its heading over it. Without one, the title is set as a plain heading. |
-| Meta | `for`, `from`, `date` and `valid-until` (YYYY-MM-DD) in the front matter, set under the cover. |
-| Status | `status:` while it is a draft. The part before the first comma is stamped large. Take it out to send. |
-| Sections | One per `##`. Keep `###` for parts of a section. |
-| Rate card | `::price-table{from=kernels-booking view=bands}`: every season, weekday and weekend, shortest stay. |
-| A stay | `::price-table{from=kernels-booking arrival=... departure=... guests=2}`: night by night, GST on its own line, the total, the deposit. Readers can try other dates. |
-| Plan | `:::timeline` with `1. **Title.** What happens` lines, or `- when: what`. |
-| Scope, costs, who does what | Plain Markdown tables. On a phone each row stacks into a card labelled by the column headings. A first column with an empty heading names each row. |
-| Notes | `:::note` for anything the reader must not miss. |
-| Options | Paragraphs that open with bold `**Option 1, ...**`. |
-| Signing | `::signature{name=... for=... option}`; `required` makes the option and the signature required; `options="A\|B"` names the choices yourself. |
+| Cover | A `:::scene` block before the first `##` becomes the cover banner with its heading overlaid. Without one, the title renders as a plain heading. |
+| Metadata | `for`, `from`, `date`, and `valid-until` (`YYYY-MM-DD`) in front matter render as a letterhead definition list beneath the cover. |
+| Draft status | Include `status:` while drafting. The text before the first comma is stamped prominently across the corner. Remove it before sending. |
+| Sections | Each `##` heading starts a `<section>`. Use `###` for subsections. |
+| Rate card | `::price-table{from=kernels-booking view=bands}` prints seasonal bands, weekday/weekend rates, and minimum stay rules. |
+| Stay quote | `::price-table{from=kernels-booking arrival=... departure=... guests=2}` itemises each night, GST, total, and refundable deposit, with an inline date explorer. |
+| Timeline | `:::timeline` accepts `1. **Title.** Details` steps or `- date: summary` items. |
+| Data tables | Standard Markdown tables stack into labelled cards on small viewports using column headers. Leave the first column header blank to treat row titles as card headers. |
+| Callout notes | `:::note` highlights terms or caveats the client should not miss. |
+| Options | Paragraphs beginning with bold `**Option 1, ...**` are converted into radio choices before the signature block. |
+| Signature | `::signature{name=... for=... option}`; add `required` to enforce selection and signature, or `options="A\|B"` to specify custom choices. |
 
-The words the page adds (For, From, Holds until, the keep button) are in `proposal.core.js`, and the tables' words in `price-table.core.js`.
+Page chrome labels (`For`, `From`, `Date`, `Valid until`, and the print button) live in `proposal.core.js`; table headings and notes live in `price-table.core.js`.
 
 ## Registers
 
-- **Quiet:** formal. Straight hairlines, no section numbers, no lift, the stamp square, the scene a still.
-- **Warm** (the default): rules drawn with a pen, section numbers lettered by hand, notes on raised paper.
-- **Playful:** the numbers in small accent discs, the rules in the accent, the stamp tilted a little more.
+- **Quiet:** Formal styling with straight hairlines, no section numbers, no elevation, a square stamp, and a static cover scene.
+- **Warm** (default): Inked divider strokes, hand-lettered section numbers, and elevated callout cards.
+- **Playful:** Accent-tinted rules, section numbers inside accent discs, and a slightly steeper stamp angle.
 
-## On paper
+## Print output
 
-Folio's print sheet sets the page (the reader's own paper, A4 or Letter), the running title and page numbers, and the seal. The proposal keeps each heading with what follows, keeps table rows, notes and the signing block whole, prints the options as circles to tick, the typed-name input as a line to sign on, a "Date signed" line, and a drawn signature if there is one.
+Folio's print stylesheet configures the page size (A4 or Letter based on the reader's paper), running headers, page numbers, and cryptographic seal notice. The proposal stylesheet keeps headings attached to their following content, prevents page breaks inside table rows, notes, and signature blocks, prints radio options as checkable circles, renders the name input as a signature line with a "Date signed" rule, and preserves any drawn signature.
 
 ## Without JavaScript
 
-Everything reads: the cover's words, the tables (written at build time), the plan as a numbered list, the options as radios and a line to type a name. What needs a script (trying other dates, walking the plan, drawing a signature, the keep button) is simply not there.
+All core content remains accessible without client scripts: the cover text, build-time price tables, ordered timeline list, radio options, and typed signature field all render in static HTML. Interactive enhancements (re-pricing dates, scrubbing the timeline, drawing a signature, and the print button) are hidden or omitted when JavaScript is unavailable.

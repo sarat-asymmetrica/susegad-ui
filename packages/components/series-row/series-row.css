@@ -1,0 +1,132 @@
+/* series-row: one dated line of a series, for a list.
+ *
+ *   <ul> <li><sg-series-row label="Diesel" value="198.58" unit="ppl" …>…</sg-series-row></li> … </ul>
+ *
+ * The change (▲ ▼, sign and words) is one rule for rises and for falls: the same size, the same colour, the same
+ * weight. There is no selector here for a direction, because the arrow and the sign carry it. The numerals are
+ * tabular (Mukta's default digits are proportional; its tnum is real). Nothing moves, so reduced motion changes
+ * nothing. At 390 px every piece of text is 18 px or more.
+ *
+ * Quiet is a hairline under the line. Warm leads the label to its value with a dotted line, as a ledger does.
+ * Playful sets the value on a small tinted tab and marks the line with a laterite dot. The text colours are the
+ * same three in every register; only the furniture differs. */
+
+:root,
+:is([data-register="quiet"], [register="quiet"]) {
+  --sg-row-leader: none;
+  --sg-row-value-bg: transparent;
+  --sg-row-value-pad: 0;
+  --sg-row-radius: 0;
+  --sg-row-dot: none;
+  --sg-row-dot-pad: 0;
+}
+:is([data-register="warm"], [register="warm"]) {
+  --sg-row-leader: var(--sg-hairline) dotted var(--sg-rule-strong);
+  --sg-row-value-bg: transparent;
+  --sg-row-value-pad: 0;
+  --sg-row-radius: 0;
+  --sg-row-dot: none;
+  --sg-row-dot-pad: 0;
+}
+:is([data-register="playful"], [register="playful"]) {
+  --sg-row-leader: none;
+  --sg-row-value-bg: color-mix(in srgb, var(--sg-accent) 9%, var(--sg-surface));
+  --sg-row-value-pad: 0.1em 0.5em;
+  --sg-row-radius: var(--sg-radius-3);
+  --sg-row-dot: radial-gradient(circle at 0.3em 0.78em, var(--sg-accent) 0 0.2em, transparent 0.21em);
+  --sg-row-dot-pad: 1.1em;
+}
+
+li:has(> sg-series-row:only-child) { list-style: none; }
+ul:has(> li > sg-series-row), ol:has(> li > sg-series-row) { list-style: none; margin: 0; padding: 0; }
+
+sg-series-row {
+  --sg-row-small: var(--sg-step--1);
+  --sg-row-body: var(--sg-step-0);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "label value" "trend trend" "source source" "follows follows";
+  column-gap: var(--sg-space-3);
+  align-items: baseline;
+  box-sizing: border-box;
+  padding-block: var(--sg-space-2);
+  border-block-end: var(--sg-hairline) solid var(--sg-rule);
+  color: var(--sg-text);
+  font-size: var(--sg-row-body);
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 30rem) {
+  sg-series-row { --sg-row-small: max(18px, var(--sg-step--1)); --sg-row-body: max(18px, var(--sg-step-0)); }
+}
+@media (min-width: 40rem) {
+  sg-series-row {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas: "label value trend" "source source source" "follows follows follows";
+  }
+}
+
+sg-series-row [data-part] { display: block; }
+sg-series-row [data-part="label"] {
+  grid-area: label;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  padding-inline-start: var(--sg-row-dot-pad);
+  background-image: var(--sg-row-dot);
+  background-repeat: no-repeat;
+  color: var(--sg-text);
+}
+/* warm: the leader runs from the label to the value */
+sg-series-row [data-part="label"]::after {
+  content: "";
+  flex: 1 1 1.5em;
+  min-inline-size: 1.5em;
+  border-block-end: var(--sg-row-leader);
+  align-self: end;
+  margin-block-end: 0.3em;
+}
+
+sg-series-row [data-part="value"] {
+  grid-area: value;
+  justify-self: end;
+  text-align: end;
+  font-size: var(--sg-step-1);
+  background-color: var(--sg-row-value-bg);
+  padding: var(--sg-row-value-pad);
+  border-radius: var(--sg-row-radius);
+  font-variant-numeric: tabular-nums;
+}
+/* with a hand (hand.css) the hand sets colour, slant and weight; without one, these */
+sg-series-row [data-part="value"]:not([hand]) { color: var(--sg-text); font-weight: var(--sg-weight-medium, 500); }
+@media (max-width: 30rem) { sg-series-row [data-part="value"] { font-size: max(18px, var(--sg-step-1)); } }
+
+/* one rule for the change, whichever way it went */
+sg-series-row [data-part="trend"] { grid-area: trend; color: var(--sg-text-soft); font-size: var(--sg-row-body); margin-block-start: 0.1em; }
+@media (min-width: 40rem) { sg-series-row [data-part="trend"] { justify-self: end; text-align: end; margin-block-start: 0; } }
+sg-series-row [data-part="trend"] > * { display: inline; }
+sg-series-row [data-part="change"] { color: var(--sg-text); font-weight: var(--sg-weight-medium, 500); }
+sg-series-row [data-part="arrow"] { display: inline-block; inline-size: 1.1em; text-align: center; }
+sg-series-row [data-part="since"] { color: var(--sg-text-soft); font-weight: 400; }
+
+sg-series-row [data-part="source"],
+sg-series-row [data-part="follows"] { color: var(--sg-text-soft); font-size: var(--sg-row-small); margin-block-start: 0.15em; }
+sg-series-row [data-part="source"] { grid-area: source; }
+sg-series-row [data-part="follows"] { grid-area: follows; }
+sg-series-row [data-part="refusal"] { grid-column: 1 / -1; grid-area: auto; }
+sg-series-row [data-part="follows"][data-none] { font-style: normal; }
+sg-series-row time { white-space: nowrap; }
+sg-series-row a { color: var(--sg-accent-text); text-decoration: underline; text-underline-offset: 0.15em; }
+sg-series-row a:active { color: var(--sg-text); text-decoration-thickness: 0.12em; }
+sg-series-row a:focus-visible { outline: var(--sg-focus-width, 2px) solid var(--sg-focus, currentColor); outline-offset: var(--sg-focus-offset, 2px); border-radius: var(--sg-radius-1); }
+
+/* a screen reader gets the words; the eye gets the symbol */
+sg-series-row [data-vh] {
+  position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; padding: 0; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+@media (forced-colors: active) {
+  sg-series-row { border-block-end-color: CanvasText; }
+  sg-series-row [data-part="value"] { background: none; }
+}

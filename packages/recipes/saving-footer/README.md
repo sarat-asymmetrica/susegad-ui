@@ -1,34 +1,34 @@
 # Saving footer
 
-A form that saves itself when the person pauses typing, with a footer that says what is happening: "Saving", "Saved at 14:32", or "Couldn't save. Check your connection and try again." When the connection drops, the footer shows the connection's state (fireflies, in warm and playful) and saves by itself once the connection is back.
+An auto-saving form footer that saves after the user pauses typing and displays clear transport state: `"Saving"`, `"Saved at 14:32"`, or `"Couldn't save. Check your connection and try again."` During an outage, the footer displays the connection status (fireflies in `warm` and `playful`) and retries automatically once connectivity returns.
 
-It composes four library pieces:
+It composes four library components:
 
-| Piece | Used for |
+| Component | Role |
 |---|---|
-| `<sg-loader>` | the picture while a save is in flight, and only then |
-| `<sg-badge>` | the settled state: "No changes yet", "Changes not saved yet", "Saved at 14:32", "Not saved" |
-| `<sg-toast-region>` | the error, which waits until dismissed and offers "Try again", and the note that the changes are safe once back online |
-| `<sg-connecting>` | the link while it is down, reconnecting, and for four seconds after it is back |
+| `<sg-loader>` | Busy indicator shown strictly while a save request is in flight |
+| `<sg-badge>` | Settled status label: `"No changes yet"`, `"Changes not saved yet"`, `"Saved at 14:32"`, `"Not saved"` |
+| `<sg-toast-region>` | Persistent error toast with a **Try again** button, plus a recovery toast once changes are saved |
+| `<sg-connecting>` | Connection state indicator while offline, reconnecting, and for 4 seconds after recovery |
 
 ## Files
 
-| File | What it is |
+| File | Role |
 |---|---|
-| `transport.js` | A fake network, pure and seeded: saves take a seeded time, fail if the link is down when they start or drops while they are in flight, and the link comes back through a reconnect handshake. Swap it for your `fetch` or websocket. |
-| `footer.core.js` | The state machine, the view and the words (`STRINGS`), pure. Also `createSession`, which joins the machine, a transport and the typing pause. |
-| `recipe.css` | The footer's own styles: its layout, and `hidden` for the components inside it. The status line uses `.sg-vh` from `tokens.css`. |
-| `recipe.js` | The wiring: `mountSavingFooter(form, { transport, toasts })`, plus `renderFooter` and `stillFooter` for the gallery. |
-| `index.html` | The demo: a live form, a network switch standing in for the world, and every state of the footer. Works in a builder's project too. |
-| `recipe.test.js` | Tests for the transport and the machine, driven by a virtual clock. |
+| `transport.js` | Pure, seeded mock network transport simulating latency, outages, and reconnect handshakes. Swap for your `fetch` or WebSocket client. |
+| `footer.core.js` | Pure state machine, view selector, copy dictionary (`STRINGS`), and `createSession` coordinating edits, debounce pauses, and transport polling. |
+| `recipe.css` | Layout rules and `[hidden]` visibility handling for footer children; status text uses `.sg-vh` from `tokens.css`. |
+| `recipe.js` | DOM wiring: `mountSavingFooter(form, { transport, toasts })`, `renderFooter`, and `stillFooter` for static previews. |
+| `index.html` | Interactive demo with a live form, offline toggle, and static state gallery. Works standalone in downstream projects. |
+| `recipe.test.js` | Virtual-clock unit tests for the mock transport and state machine. |
 
-## Put it on a page
+## Adding to a page
 
-Give your form a footer and mount it:
+Add a `<footer class="saving-footer"></footer>` inside your form and mount it:
 
 ```html
 <link rel="stylesheet" href="susegad/tokens/fonts.css">
-<link rel="stylesheet" href="susegad/tokens/tokens.css"> <!-- the tokens, and .sg-vh for the status line -->
+<link rel="stylesheet" href="susegad/tokens/tokens.css"> <!-- tokens + .sg-vh for the status line -->
 <link rel="stylesheet" href="susegad/components/loader/loader.css">
 <link rel="stylesheet" href="susegad/components/badge/badge.css">
 <link rel="stylesheet" href="susegad/components/toast/toast.css">
@@ -36,7 +36,7 @@ Give your form a footer and mount it:
 <link rel="stylesheet" href="susegad/recipes/saving-footer/recipe.css">
 
 <form id="notes">
-  <!-- your fields -->
+  <!-- form fields -->
   <footer class="saving-footer"></footer>
 </form>
 <sg-toast-region></sg-toast-region>
@@ -46,32 +46,32 @@ Give your form a footer and mount it:
   import { createTransport } from './susegad/recipes/saving-footer/transport.js';
   await customElements.whenDefined('sg-toast-region');
   mountSavingFooter(document.getElementById('notes'), {
-    transport: createTransport(),            // swap for your own, see below
+    transport: createTransport(),            // replace with your real transport
     toasts: document.querySelector('sg-toast-region'),
   });
 </script>
 ```
 
-The CLI also copies `index.html`, the demo: it links the tokens relatively and reads `?register`, `?theme` and `?palette`, so it opens in your project as it does here.
+The CLI also copies `index.html`, which links tokens via relative paths and reads `?register`, `?theme`, and `?palette`.
 
-## Use it with a real server
+## Integrating a real server
 
-`createSession` only needs an object with `request(at, bytes)` returning an id, and `poll(now)` returning the events that have happened: `{ type: 'saved' | 'failed', id, at }` and `{ type: 'link', state: 'down' | 'reconnecting' | 'up', at }`. Wrap your `fetch` so a finished request queues a `saved` event with the time it finished, a failed one queues `failed`, and `online`, `offline` and your reconnect logic queue `link` events.
+`createSession` requires a transport implementing `request(at, bytes)` (returning an ID) and `poll(now)` (returning `{ type: 'saved' | 'failed', id, at }` and `{ type: 'link', state: 'down' | 'reconnecting' | 'up', at }` events). Wrap `fetch` so completed requests queue `saved`, failed requests queue `failed`, and `online`/`offline` or reconnect events queue `link` transitions.
 
-## What moves, and why
+## Behaviour & guarantees
 
-- The footer changes only on the transport's events. There is no timer that pretends: the loader is shown exactly while a save is in flight, and "Saved at" is the time the save finished.
-- Edits made during a save are saved straight after it, never dropped.
-- One error toast per outage, however many tries fail. When the connection is back, the footer tries again by itself, clears the error and says so.
-- The typing pause (1.2 s) only decides when to start a save. It never shows progress.
+- Footer state updates strictly from transport events rather than optimistic timers: `<sg-loader>` stays visible only while a save is in flight, and `"Saved at"` reflects the completion timestamp reported by the transport.
+- Edits typed while a save is in flight are queued for the next flush and never dropped.
+- Only one error toast appears per outage regardless of retry count; once back online, the footer retries automatically, dismisses the error toast, and announces recovery.
+- The typing debounce (1.2 s) schedules when a save begins without faking upload progress.
 
 ## Accessibility
 
-- One polite status line (`role="status"`, visually hidden) says the footer's state. The loader and badge are its picture and are hidden from screen readers, so nothing is said twice.
-- The connection indicator has its own status line ("Connection: offline", "Connection: connecting", "Connection: connected").
-- The error toast is spoken through the region's alert line and stays until dismissed or resolved. Its "Try again" button is a real button.
-- "Save now" is a real submit button; Ctrl+S (Cmd+S) saves too.
-- A screen reader user who types steadily hears "Saving" and "Saved at…" each time they pause. For long writing, consider announcing only failures and a save after a longer pause.
+- A single visually hidden `role="status"` element announces settled outcomes while `<sg-loader>` and `<sg-badge>` sit inside `aria-hidden="true"` so screen readers do not double-announce.
+- `<sg-connecting>` exposes its own status line (`"Connection: offline"`, `"Connection: connecting"`, `"Connection: connected"`).
+- Error toasts announce via the alert region and stay open until dismissed or resolved, with a native **Try again** button.
+- **Save now** is a standard submit button, alongside `Ctrl+S` / `Cmd+S`.
+- Frequent pause-saves announce `"Saved at…"` after each pause; for long-form editors, consider increasing the debounce or announcing failures only.
 
 ## Verify
 

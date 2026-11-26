@@ -17,13 +17,13 @@ import { urlsToKeep } from './offline.core.js';
  */
 export async function registerOffline({ url = 'sw.js', scope = '/', max = 120 } = {}) {
   try {
-    if (!('serviceWorker' in navigator)) return { registered: false, kept: 0, why: 'this browser has no service workers' };
+    if (!('serviceWorker' in navigator)) return { registered: false, kept: 0, why: 'Service workers are not supported in this browser' };
     if (document.readyState !== 'complete') await new Promise(r => addEventListener('load', r, { once: true }));
     await new Promise(r => (globalThis.requestIdleCallback ? requestIdleCallback(r, { timeout: 2000 }) : setTimeout(r, 200)));
     const reg = await navigator.serviceWorker.register(url, { scope });
     const ready = await navigator.serviceWorker.ready;
     const worker = ready.active ?? reg.active;
-    if (!worker) return { registered: true, kept: 0, why: 'no active worker yet' };
+    if (!worker) return { registered: true, kept: 0, why: 'No active service worker yet' };
     const names = [location.href, ...performance.getEntriesByType('resource').map(e => e.name)];
     const urls = urlsToKeep(names, { origin: location.origin, scope, max });
     worker.postMessage({ type: 'keep', urls });

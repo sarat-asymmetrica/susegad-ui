@@ -36,7 +36,7 @@ const PAGE = (reg, extra = '') => `${server.url}/packages/components/wa-order/de
 const BREAKS = {
   'stale-link': [['wa-order.js', 'link.href = r.href;', 'link.href = link.getAttribute("href") || r.href;']],
   'no-notice': [['wa-order.core.js', 'else if (date < earliest)', 'else if (false)']],
-  'says-placed': [['wa-order.core.js', "written: \"Your order is written; send it in WhatsApp and we'll confirm.\"", "written: 'Your order is placed.'"]],
+  'says-placed': [['wa-order.core.js', "written: 'Opened in WhatsApp. Send the message to confirm.'", "written: 'Your order is placed.'"]],
   'empty-sends': [['wa-order.core.js', 'if (!usable(order.lines).length) p.push({ field: \'lines\', message: STRINGS.emptyCart });', ''], ['wa-order.core.js', 'if (!usable(order.lines).length) return empty;', '']],
   'no-focus': [['wa-order.js', 'if (first) { first.focus(); first.reportValidity?.(); }', '']],
   'touches-min': [['wa-order.js', 'if (f.date.min !== earliest) f.date.min = earliest;', 'f.date.min = earliest;']],
@@ -162,7 +162,7 @@ for (const reg of ['quiet', 'warm', 'playful']) {
 
   // the empty cart
   let v = await view(p);
-  check(`${reg}: an empty cart has no link, says why, and points back to the menu`, !v.href && v.disabled === 'true' && v.reason === 'Choose something from the menu first.' && v.empty && v.preview === 'Choose something from the menu and your message will appear here.' && v.menuLink === '#menu', JSON.stringify({ href: v.href, d: v.disabled, r: v.reason, m: v.menuLink }));
+  check(`${reg}: an empty cart has no link, says why, and points back to the menu`, !v.href && v.disabled === 'true' && v.reason === 'Select at least one item first.' && v.empty && v.preview === 'Select items from the menu to generate your message.' && v.menuLink === '#menu', JSON.stringify({ href: v.href, d: v.disabled, r: v.reason, m: v.menuLink }));
 
   // notice: the earliest day counts the hours
   check(`${reg}: the date field's earliest day respects the 24 hours of notice (now is 2 Oct, 2:30 pm)`, v.min === '2026-10-03', v.min);
@@ -174,7 +174,7 @@ for (const reg of ['quiet', 'warm', 'playful']) {
   await taken(p);
   v = await view(p);
   check(`${reg}: the dishes appear in the message as they are chosen, with units and tags`, v.preview.startsWith('Hello Sample Pasta Studio! I would like to order:\n\n2 × Fresh fettuccine (10 pieces, egg-less, veg): ₹900\n1 × Spinach ravioli (serves 2, veg): ₹520\n\nEstimated total: ₹1,420.') && !v.empty, JSON.stringify(v.preview.slice(0, 160)));
-  check(`${reg}: still missing the day and a name: no link yet, and it says what is first`, !v.href && v.disabled === 'true' && v.reason === 'Pick the day you want it.' && v.menuLink === null, JSON.stringify({ href: v.href, r: v.reason }));
+  check(`${reg}: still missing the day and a name: no link yet, and it says what is first`, !v.href && v.disabled === 'true' && v.reason === 'Select a date.' && v.menuLink === null, JSON.stringify({ href: v.href, r: v.reason }));
 
   // keyboard: the walk through the composer, ending on the link
   // the date input takes a Tab per day, month, year and picker where the engine has them (Chromium: four), one where it does not,
@@ -204,7 +204,7 @@ for (const reg of ['quiet', 'warm', 'playful']) {
   await p.keyboard.press('Enter');
   await p.waitForFunction(() => document.activeElement.name === 'date' && document.getElementById('order').hasAttribute('data-tried'), null, { timeout: 5000 }).catch(() => {}); // the clause reads it out below
   const early = await p.evaluate(() => ({ focus: document.activeElement.name, tried: document.getElementById('order').hasAttribute('data-tried'), msg: document.querySelector('#order [name=date]').validationMessage, opened: false }));
-  check(`${reg}: keyboard: pressing the link too early moves focus to the first missing field and says what is missing`, early.focus === 'date' && early.tried && early.msg === 'Pick the day you want it.', JSON.stringify(early));
+  check(`${reg}: keyboard: pressing the link too early moves focus to the first missing field and says what is missing`, early.focus === 'date' && early.tried && early.msg === 'Select a date.', JSON.stringify(early));
 
   // a day inside the notice
   await p.fill('#order [name=date]', '2026-10-02');
@@ -262,7 +262,7 @@ for (const reg of ['quiet', 'warm', 'playful']) {
   v = await view(p);
   const opened = await p.evaluate(() => window.__opened);
   check(`${reg}: the tap opens that exact link in WhatsApp's address`, popUrl === v.href, popUrl.slice(0, 60));
-  check(`${reg}: honest line: it says the order is written and must be sent, never that it is placed`, v.written === "Your order is written; send it in WhatsApp and we'll confirm." && !/placed|confirmed|received|booked/i.test(v.written + v.preview + (await p.evaluate(() => document.getElementById('order').textContent.replace(/\s+/g, ' ')))), v.written);
+  check(`${reg}: honest line: it says the order is written and must be sent, never that it is placed`, v.written === 'Opened in WhatsApp. Send the message to confirm.' && !/placed|confirmed|received|booked/i.test(v.written + v.preview + (await p.evaluate(() => document.getElementById('order').textContent.replace(/\s+/g, ' ')))), v.written);
   check(`${reg}: sg-wa-open tells the page what was handed over`, opened.length === 1 && opened[0].text === MESSAGE && opened[0].lines.length === 2 && opened[0].total === 1420 && opened[0].href === v.href, JSON.stringify(opened[0] && { n: opened[0].lines.length, t: opened[0].total }));
   await p.fill('#order [name=notes]', 'Ring twice please 🍝, and thank you');
   check(`${reg}: change the order after sending and the "written" line goes, since it no longer matches`, (await view(p)).written === '');
@@ -276,7 +276,7 @@ for (const reg of ['quiet', 'warm', 'playful']) {
   await p.click('#menu .sg-menu-clear');
   await taken(p);
   v = await view(p);
-  check(`${reg}: starting again in the menu empties the message and takes the link away`, !v.href && v.empty && v.reason === 'Choose something from the menu first.' && v.menuLink === '#menu', JSON.stringify({ href: v.href, r: v.reason }));
+  check(`${reg}: starting again in the menu empties the message and takes the link away`, !v.href && v.empty && v.reason === 'Select at least one item first.' && v.menuLink === '#menu', JSON.stringify({ href: v.href, r: v.reason }));
 
   // a register swap keeps what was typed
   await p.click('#menu [data-id=fettuccine] .sg-menu-plus');

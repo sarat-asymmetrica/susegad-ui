@@ -768,6 +768,53 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/erratum/erratum.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "SgErratum",
+          "tagName": "sg-erratum",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "register"
+            },
+            {
+              "name": "variant"
+            },
+            {
+              "name": "read"
+            }
+          ],
+          "events": [
+            {
+              "name": "sg-erratum-invalid",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "sg-erratum",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sg-erratum",
+          "declaration": {
+            "name": "SgErratum",
+            "module": "packages/components/erratum/erratum.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/event-card/event-card.js",
       "declarations": [
         {
@@ -1047,6 +1094,153 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/hand/hand.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "SgHandLine",
+          "tagName": "sg-hand-line",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "register"
+            },
+            {
+              "name": "hand"
+            },
+            {
+              "name": "signed"
+            }
+          ],
+          "events": [
+            {
+              "name": "sg-hand-invalid",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "sg-hand-rubout",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sg-hand-line",
+          "declaration": {
+            "name": "SgHandLine",
+            "module": "packages/components/hand/hand.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/holdup/holdup.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "SgHoldup",
+          "tagName": "sg-holdup",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "register"
+            },
+            {
+              "name": "label"
+            },
+            {
+              "name": "dialog-label"
+            }
+          ],
+          "events": [
+            {
+              "name": "sg-holdup-open",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "sg-holdup-close",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sg-holdup",
+          "declaration": {
+            "name": "SgHoldup",
+            "module": "packages/components/holdup/holdup.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/issue-card/issue-card.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "SgIssueCard",
+          "tagName": "sg-issue-card",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "register"
+            },
+            {
+              "name": "src"
+            },
+            {
+              "name": "demo"
+            },
+            {
+              "name": "data-render"
+            },
+            {
+              "name": "forbid"
+            }
+          ],
+          "events": [
+            {
+              "name": "sg-issue-card-refused",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "sg-issue-card",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sg-issue-card",
+          "declaration": {
+            "name": "SgIssueCard",
+            "module": "packages/components/issue-card/issue-card.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/lang/lang.js",
       "declarations": [
         {
@@ -1077,6 +1271,47 @@
           "declaration": {
             "name": "SgLang",
             "module": "packages/components/lang/lang.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/ledger-statement/ledger-statement.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "SgLedgerStatement",
+          "tagName": "sg-ledger-statement",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "register"
+            },
+            {
+              "name": "value"
+            },
+            {
+              "name": "currency"
+            }
+          ],
+          "events": [
+            {
+              "name": "sg-ledger-statement-invalid",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sg-ledger-statement",
+          "declaration": {
+            "name": "SgLedgerStatement",
+            "module": "packages/components/ledger-statement/ledger-statement.js"
           }
         }
       ]
@@ -1145,6 +1380,46 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/margin-figure/margin-figure.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "SgMarginFigure",
+          "tagName": "sg-margin-figure",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "register"
+            },
+            {
+              "name": "src"
+            },
+            {
+              "name": "alt"
+            },
+            {
+              "name": "for"
+            },
+            {
+              "name": "absent"
+            }
+          ],
+          "events": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sg-margin-figure",
+          "declaration": {
+            "name": "SgMarginFigure",
+            "module": "packages/components/margin-figure/margin-figure.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/menu/menu.js",
       "declarations": [
         {
@@ -1197,6 +1472,107 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/month-grid/month-grid.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "SgMonthGrid",
+          "tagName": "sg-month-grid",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "register"
+            }
+          ],
+          "events": [
+            {
+              "name": "sg-month-grid-invalid",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--sg-month-grid-measure"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sg-month-grid",
+          "declaration": {
+            "name": "SgMonthGrid",
+            "module": "packages/components/month-grid/month-grid.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/notice/notice.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "SgNotice",
+          "tagName": "sg-notice",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "register"
+            },
+            {
+              "name": "label"
+            },
+            {
+              "name": "level"
+            },
+            {
+              "name": "zone"
+            }
+          ],
+          "events": [
+            {
+              "name": "sg-notice-arrival",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "sg-notice-invalid",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "sg-notice",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--sg-notice-measure"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sg-notice",
+          "declaration": {
+            "name": "SgNotice",
+            "module": "packages/components/notice/notice.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/now-note/now-note.js",
       "declarations": [
         {
@@ -1228,6 +1604,64 @@
           "declaration": {
             "name": "SgNowNote",
             "module": "packages/components/now-note/now-note.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/ornament/ornament.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "SgOrnament",
+          "tagName": "sg-ornament",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "register"
+            },
+            {
+              "name": "kind"
+            },
+            {
+              "name": "src"
+            }
+          ],
+          "events": [
+            {
+              "name": "sg-ornament",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--sg-ornament-gap"
+            },
+            {
+              "name": "--sg-ornament-ink"
+            },
+            {
+              "name": "--sg-ornament-line"
+            },
+            {
+              "name": "--sg-ornament-size"
+            },
+            {
+              "name": "--sg-ornament-space"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sg-ornament",
+          "declaration": {
+            "name": "SgOrnament",
+            "module": "packages/components/ornament/ornament.js"
           }
         }
       ]
@@ -1286,6 +1720,56 @@
           "declaration": {
             "name": "SgOtp",
             "module": "packages/components/otp/otp.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/outcome/outcome.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "SgOutcome",
+          "tagName": "sg-outcome",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "register"
+            },
+            {
+              "name": "options"
+            },
+            {
+              "name": "name"
+            },
+            {
+              "name": "legend"
+            },
+            {
+              "name": "quiet"
+            },
+            {
+              "name": "value"
+            }
+          ],
+          "events": [
+            {
+              "name": "sg-outcome",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sg-outcome",
+          "declaration": {
+            "name": "SgOutcome",
+            "module": "packages/components/outcome/outcome.js"
           }
         }
       ]
@@ -1634,6 +2118,46 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/receipt/receipt.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "SgReceipt",
+          "tagName": "sg-receipt",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "register"
+            }
+          ],
+          "events": [
+            {
+              "name": "sg-receipt-invalid",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--sg-receipt-measure"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sg-receipt",
+          "declaration": {
+            "name": "SgReceipt",
+            "module": "packages/components/receipt/receipt.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/scroll-section/scroll-section.js",
       "declarations": [
         {
@@ -1669,6 +2193,45 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/seal/seal.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "SgSeal",
+          "tagName": "sg-seal",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "register"
+            },
+            {
+              "name": "seed"
+            }
+          ],
+          "events": [],
+          "cssProperties": [
+            {
+              "name": "--sg-seal-ink"
+            },
+            {
+              "name": "--sg-seal-size"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sg-seal",
+          "declaration": {
+            "name": "SgSeal",
+            "module": "packages/components/seal/seal.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/select/select.js",
       "declarations": [
         {
@@ -1696,6 +2259,34 @@
           "declaration": {
             "name": "SgSelect",
             "module": "packages/components/select/select.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/series-row/series-row.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "SgSeriesRow",
+          "tagName": "sg-series-row",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "register"
+            }
+          ],
+          "events": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sg-series-row",
+          "declaration": {
+            "name": "SgSeriesRow",
+            "module": "packages/components/series-row/series-row.js"
           }
         }
       ]
@@ -1864,6 +2455,50 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/slip/slip.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "SgSlip",
+          "tagName": "sg-slip",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "register"
+            },
+            {
+              "name": "tagline"
+            }
+          ],
+          "events": [
+            {
+              "name": "sg-slip-invalid",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "sg-slip",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sg-slip",
+          "declaration": {
+            "name": "SgSlip",
+            "module": "packages/components/slip/slip.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/sound-switch/sound-switch.js",
       "declarations": [
         {
@@ -1965,6 +2600,132 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/stat/stat.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "SgStat",
+          "tagName": "sg-stat",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "register"
+            },
+            {
+              "name": "label"
+            },
+            {
+              "name": "value"
+            },
+            {
+              "name": "unit"
+            },
+            {
+              "name": "dp"
+            },
+            {
+              "name": "as-at"
+            }
+          ],
+          "events": [
+            {
+              "name": "sg-stat-pair-invalid",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--sg-stat-bg"
+            },
+            {
+              "name": "--sg-stat-big"
+            },
+            {
+              "name": "--sg-stat-body"
+            },
+            {
+              "name": "--sg-stat-edge"
+            },
+            {
+              "name": "--sg-stat-mark"
+            },
+            {
+              "name": "--sg-stat-pad"
+            },
+            {
+              "name": "--sg-stat-radius"
+            },
+            {
+              "name": "--sg-stat-small"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sg-stat",
+          "declaration": {
+            "name": "SgStat",
+            "module": "packages/components/stat/stat.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/stat/stat.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "SgStatPair",
+          "tagName": "sg-stat-pair",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "register"
+            },
+            {
+              "name": "label"
+            },
+            {
+              "name": "value"
+            },
+            {
+              "name": "unit"
+            },
+            {
+              "name": "dp"
+            },
+            {
+              "name": "as-at"
+            }
+          ],
+          "events": [
+            {
+              "name": "sg-stat-pair-invalid",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sg-stat-pair",
+          "declaration": {
+            "name": "SgStatPair",
+            "module": "packages/components/stat/stat.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/stepper/stepper.js",
       "declarations": [
         {
@@ -2000,6 +2761,43 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/strike/strike.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "SgStrike",
+          "tagName": "sg-strike",
+          "customElement": true,
+          "attributes": [],
+          "events": [
+            {
+              "name": "sg-strike-invalid",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "sg-strike",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sg-strike",
+          "declaration": {
+            "name": "SgStrike",
+            "module": "packages/components/strike/strike.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/tabs/tabs.js",
       "declarations": [
         {
@@ -2029,6 +2827,37 @@
           "declaration": {
             "name": "SgTabs",
             "module": "packages/components/tabs/tabs.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/thumb-dock/thumb-dock.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "SgThumbDock",
+          "tagName": "sg-thumb-dock",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "register"
+            },
+            {
+              "name": "label"
+            }
+          ],
+          "events": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sg-thumb-dock",
+          "declaration": {
+            "name": "SgThumbDock",
+            "module": "packages/components/thumb-dock/thumb-dock.js"
           }
         }
       ]

@@ -3,7 +3,7 @@
   "type": "recipe",
   "stability": "experimental",
   "title": "Agenda",
-  "description": "A conference agenda across one or two days, with rooms and tracks, that knows what is on stage now. The page is plain HTML with every time written out in IST; with JavaScript each session may say 'Now on stage, until 11:15 am' or 'Next, at 2 pm' in words (never colour alone), finished ones go quiet but stay readable, and one calm status line follows the Indian clock once a minute. It never moves focus, never announces, and counts in Panjim's days whatever zone the visitor's machine is in.",
+  "description": "One- or two-day conference agenda with rooms and tracks that highlights live and upcoming sessions against IST. Semantic HTML displays every session and time without JavaScript; client scripts add 'Now on stage, until 11:15 am' and 'Next, at 2 pm' indicators alongside a calm summary status line updated once a minute without moving focus or interrupting screen readers.",
   "version": "0.1.0",
   "files": [
     "recipe.js",

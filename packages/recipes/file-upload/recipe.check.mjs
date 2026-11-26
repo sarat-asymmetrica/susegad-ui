@@ -59,10 +59,10 @@ for (const reg of ['quiet', 'warm', 'playful']) {
   await p.waitForTimeout(100);
   const posted = await p.evaluate(() => document.querySelector('#live .sg-post-lift')?.getAnimations().length ?? 0);
   s = await live();
-  check(`${reg}: a file too large is refused in the field note, the rest start uploading`, s.rows.length === 1 && s.rows[0].startsWith('veranda.jpg') && s.note.includes('drone-flyover.jpg') && s.note.includes('over the 10.0 MB limit') && !s.empty, JSON.stringify(s));
-  if (reg !== 'quiet') check(`${reg}: the letter is posted when the files are handed over`, posted > 0, `${posted}`);
+  check(`${reg}: an oversized file is rejected in the field note while valid files upload`, s.rows.length === 1 && s.rows[0].startsWith('veranda.jpg') && s.note.includes('drone-flyover.jpg') && s.note.includes('exceeds the 10.0 MB limit') && !s.empty, JSON.stringify(s));
+  if (reg !== 'quiet') check(`${reg}: the handoff animation plays when files are dropped`, posted > 0, `${posted}`);
 
-  // a drop on the zone: the session vets the type, in its own words
+  // a drop on the zone: the session vets the type
   await p.evaluate(() => {
     const dt = new DataTransfer();
     dt.items.add(new File(['x'.repeat(2048)], 'floor-plan.pdf', { type: 'application/pdf' }));
@@ -72,7 +72,7 @@ for (const reg of ['quiet', 'warm', 'playful']) {
   });
   await p.waitForTimeout(100);
   s = await live();
-  check(`${reg}: a drop on the zone adds its files; a wrong type is refused in the recipe's words`, s.rows.length === 2 && s.rows.some(r => r.startsWith('floor-plan.pdf')) && s.note.includes("setup.exe isn't a photo or a PDF"), JSON.stringify(s));
+  check(`${reg}: dropping files adds valid ones and rejects unsupported types in the field note`, s.rows.length === 2 && s.rows.some(r => r.startsWith('floor-plan.pdf')) && s.note.includes('setup.exe is not a supported image or PDF'), JSON.stringify(s));
   if (shots) await p.locator('#live').screenshot({ path: `.shots/file-upload/${reg}-uploading.png` });
 
   // the bars arrive, then the stamp

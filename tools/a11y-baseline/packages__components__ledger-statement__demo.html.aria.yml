@@ -1,0 +1,17 @@
+- main:
+  - heading "Ledger statement" [level=1]
+  - paragraph
+  - heading "A month in rupees" [level=2]
+  - paragraph
+  - paragraph
+  - paragraph
+  - paragraph
+  - heading "The same, in another currency" [level=2]
+  - paragraph
+  - paragraph
+  - heading "A plain count" [level=2]
+  - paragraph
+  - paragraph
+  - heading "Finished text, kept as written" [level=2]
+  - paragraph
+  - paragraph

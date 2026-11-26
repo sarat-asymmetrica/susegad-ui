@@ -1,0 +1,12 @@
+- main:
+  - heading "Orchard Lane Homestay" [level=1]
+  - paragraph
+  - paragraph
+  - heading "Breakfast and the rest of the day" [level=2]
+  - paragraph
+  - heading "Hidden when absent" [level=2]
+  - paragraph:
+  - paragraph
+  - heading "One to a page" [level=2]
+  - paragraph
+  - paragraph

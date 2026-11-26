@@ -11,7 +11,7 @@
     - radio "Warm" [checked]
     - radio "Playful"
   - checkbox "Dark"
-  - checkbox "Words on it" [checked]
-  - button "The year again"
-  - button "A new wall"
+  - checkbox "Overlay text" [checked]
+  - button "Replay"
+  - button "New seed"
   - paragraph

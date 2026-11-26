@@ -42,7 +42,7 @@ A bare `<sg-scene name="veranda">` mounts at once. Where the scene is not the fi
 
 ## Accessibility
 
-The drawing says nothing a person needs; the page text carries the message. Warm sways the lamp and drifts a little dust, and nothing more. In playful the drawing takes focus: the arrow keys move a hand left and right to move the sun, and Enter or Space puts it back. Quiet is a hairline still with nothing moving, and reduced motion shows the finished still with the lamp at rest.
+The drawing is decorative; the page text carries the message. Warm sways the lamp and drifts a little dust, and nothing more. In playful the drawing takes focus: the arrow keys move a hand left and right to move the sun, and Enter or Space puts it back. Quiet is a hairline still with nothing moving, and reduced motion shows the finished still with the lamp at rest.
 
 ## Credit
 

@@ -1,0 +1,21 @@
+- main:
+  - heading "Outcome chips" [level=1]
+  - paragraph
+  - group "How did the call go":
+    - radio "Booked a visit"
+    - radio "Asked for a call back"
+    - radio "Said no"
+    - radio "Nothing happened"
+  - paragraph
+  - group "How did the visit go":
+    - radio "Signed"
+    - radio "Wants a second visit"
+    - radio "Not interested"
+    - radio "Nothing happened" [checked]
+  - paragraph
+  - group "Text is data":
+    - radio "<img src=x onerror=alert(1)>"
+    - radio "javascript:alert(1)"
+  - paragraph
+  - button "Save"
+  - status

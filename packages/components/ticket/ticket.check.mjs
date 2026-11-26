@@ -68,10 +68,10 @@ async function own({ width = 1000, height = 800, init = '', reduced = false, lan
   check('the facts carry the deck’s labels and the time in words, read in IST', JSON.stringify(t.facts) === JSON.stringify([['Name', 'Maria Fernandes'], ['Event', 'Mandovi Conclave'], ['Time (IST)', 'Saturday 21 November, 9:30 am']]), JSON.stringify(t.facts));
   check('the time is a <time> with its IST datetime', t.time === '2026-11-21T09:30', t.time);
   check('the code’s value is the id and nothing else', t.qrValue === 'K7QD-M3PX', t.qrValue);
-  check('the code is named, and says it holds the id and nothing else', t.qrLabel === 'QR code for ticket K7QD-M3PX. It holds the ticket id and nothing else.', t.qrLabel);
-  check('the words beside the code are the id and what to do at the door', t.qrText === 'Ticket id K7QD-M3PX Show this code at the door. If it will not scan, read out the ticket id beside it.', t.qrText);
+  check('the code is named, and says it holds the id and nothing else', t.qrLabel === 'Ticket K7QD-M3PX QR code', t.qrLabel);
+  check('the words beside the code are the id and what to do at the door', t.qrText === 'Ticket id K7QD-M3PX Show this code at entry, or quote the ticket ID.', t.qrText);
   check('the matrix the page drew decodes to the id beside it (an independent decoder)', t.rows && decodeRows(t.rows) === 'K7QD-M3PX', `version ${t.version}`);
-  check('the closing line, the offline line and the "kept on this device" line are on the card', t.done === 'You are on the list. See you there.' && t.offline.startsWith('After you have opened this page once') && t.local === 'This ticket is kept on this device only. Nothing was sent to a server.', `${t.done} | ${t.local}`);
+  check('the closing line, the offline line and the "kept on this device" line are on the card', t.done === 'Registration confirmed.' && t.offline === 'Available offline after first load.' && t.local === 'This ticket is kept on this device only. Nothing was sent to a server.', `${t.done} | ${t.local}`);
   check('no console or page errors', !errors.length, errors.join(' | '));
   await ctx.close();
 }
@@ -91,7 +91,7 @@ async function own({ width = 1000, height = 800, init = '', reduced = false, lan
   check('the id is made on the device in the shape XXXX-XXXX', /^[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}$/.test(s.id), s.id);
   check('it is kept in localStorage with the four facts and no email address', (() => { try { const o = JSON.parse(s.stored); return o.id === s.id && o.name === 'Maria Fernandes' && o.event === 'Mandovi Conclave' && o.at === '2026-11-21T09:30' && !/@/.test(s.stored) && Object.keys(o).sort().join() === 'at,event,id,issued,name,v'; } catch { return false; } })(), s.stored);
   check('focus is on the ticket’s heading', s.focus === 'sg-ticket-heading', s.focus);
-  check('one sentence is said, once: the closing line and the id a character at a time', s.said.length === 1 && s.said[0] === `You are on the list. See you there. Ticket id: ${[...s.id.split('-')[0]].join(' ')}, ${[...s.id.split('-')[1]].join(' ')}.`, JSON.stringify(s.said));
+  check('one sentence is said, once: the closing line and the id a character at a time', s.said.length === 1 && s.said[0] === `Registration confirmed. Ticket id: ${[...s.id.split('-')[0]].join(' ')}, ${[...s.id.split('-')[1]].join(' ')}.`, JSON.stringify(s.said));
   await page.reload();
   await page.waitForFunction(() => window.__ready === true);
   await page.waitForTimeout(400);
@@ -286,7 +286,7 @@ for (const register of ['quiet', 'warm', 'playful']) {
   await page.waitForFunction(() => document.getElementById('t').hidden);
   await page.waitForTimeout(500);
   const after = await page.evaluate(() => ({ stored: localStorage.getItem('sg-ticket'), said: window.__said.slice(), focus: document.activeElement?.id, hidden: document.getElementById('t').hidden }));
-  check('forgetting removes it from the device, hides the card, says so once, and moves focus on', after.stored === null && after.hidden && after.said.length === 2 && after.said[1] === 'Forgotten. The ticket is no longer on this device.' && after.focus === 'after', JSON.stringify(after));
+  check('forgetting removes it from the device, hides the card, says so once, and moves focus on', after.stored === null && after.hidden && after.said.length === 2 && after.said[1] === 'Ticket removed from this device.' && after.focus === 'after', JSON.stringify(after));
   await page.reload();
   await page.waitForFunction(() => window.__ready === true);
   check('after a reload there is no ticket', await page.evaluate(() => document.getElementById('t').hidden));

@@ -11,10 +11,44 @@
 //     stack is shared by every worktree, so one agent's pop can land in another's run (12 October,
 //     a `git stash -q` / `git stash pop -q` pair left an agent's edits in another agent's worktree).
 //     `git stash list` and `git stash show` only read, and pass.
+//   - `git worktree add` anywhere but bench2 (Two Benches, decision 0032, RUNBOOK §3): by 5 November
+//     slice and scratch trees had reached 25, and a shared node_modules junction joined them;
+//   - and, through agentVerdict for the Agent tool (.claude/hooks/guard-agent.mjs), `isolation: "worktree"`.
 // The permission deny rules in .claude/settings.json catch the plain forms; this also catches them
 // inside compound commands. Returns the reason to show the agent, or null to let the call through.
 
 const AT = String.raw`(?:^|[;&|(])\s*`; // a command in command position: the start, or after ; & | or (
+
+/** The one second checkout allowed (RUNBOOK §3). Matched by its folder name, whatever the path's spelling. */
+export const BENCH2 = 'susegad-bench2';
+
+/** The paths a command asks `git worktree add` to create (flags and their values skipped). */
+export function worktreeAdds(command) {
+  const c = ` ${String(command ?? '').replace(/\s+/g, ' ')} `;
+  const out = [];
+  for (const m of c.matchAll(new RegExp(String.raw`${AT}git (?:-C \S+ )?worktree add ([^;&|]*)`, 'g'))) {
+    const words = m[1].trim().split(' ').filter(Boolean);
+    for (let i = 0; i < words.length; i++) {
+      if (['-b', '-B', '--reason'].includes(words[i])) { i++; continue; }
+      if (words[i].startsWith('-')) continue;
+      out.push(words[i].replace(/^["']|["']$/g, ''));
+      break;
+    }
+  }
+  return out;
+}
+
+/** Whether a path names bench2: its last segment is the bench's folder name. */
+export function isBench2(p) {
+  return String(p).replace(/[\\/]+$/, '').split(/[\\/]/).pop().toLowerCase() === BENCH2;
+}
+
+/** The Agent tool's input: a worktree-isolated agent is a checkout of its own, so it is refused. */
+export function agentVerdict(toolInput) {
+  if (toolInput?.isolation === 'worktree')
+    return `Refused: isolation: "worktree" makes a third checkout. Since 5 November this repo runs on two benches (RUNBOOK §3, decision 0032): workers share bench2 and its branch, with disjoint write boundaries. Dispatch without isolation, and put the shared-checkout line from RUNBOOK §5.1 in the brief.`;
+  return null;
+}
 
 /** The paths a command asks `git worktree remove` to remove. */
 export function worktreeRemovals(command) {
@@ -37,6 +71,9 @@ export function shellVerdict(command, { linksIn } = {}) {
   if (new RegExp(String.raw`${AT}ln (-\S+ )*\S+ (\S*/)?node_modules/? `).test(c) || /\bmklink \/[jd] \S*node_modules\b/i.test(c)
     || /\bNew-Item\b[^;&|]*-ItemType (Junction|SymbolicLink)\b[^;&|]*node_modules/i.test(c))
     return 'Refused: a link named node_modules. A worktree removal follows it on Windows and empties what it points at (12 October: the main checkout lost node_modules, packages/cli and packages/mcp this way). A tree under .worktrees/ already resolves the shared .worktrees/node_modules with no link of its own; elsewhere, run `npm ci` (RUNBOOK §10).';
+  for (const p of worktreeAdds(command))
+    if (!isBench2(p))
+      return `Refused: \`git worktree add ${p}\`. This repo keeps two checkouts, home and ${BENCH2} (RUNBOOK §3, decision 0032). A slice shares bench2 and its branch, a review reads main with \`git show main:<path>\`, and a baseline of main runs in home with the command center's go-ahead.`;
   if (linksIn) for (const p of worktreeRemovals(command)) {
     const links = linksIn(p);
     if (links.length) return `Refused: ${p} holds ${links.length === 1 ? 'a link' : 'links'} (${links.slice(0, 4).join(', ')}${links.length > 4 ? ', …' : ''}). On Windows a worktree removal follows a link and empties its target, even without --force (12 October). Delete each link itself first with \`cmd //c rmdir <path>\`, then remove the tree.`;

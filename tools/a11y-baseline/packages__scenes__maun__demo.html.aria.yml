@@ -11,13 +11,13 @@
     - radio "Warm" [checked]
     - radio "Playful"
   - checkbox "Dark"
-  - checkbox "Words on it" [checked]
+  - checkbox "Overlay text" [checked]
   - combobox "Palette":
-    - option "Let the seed choose" [selected]
+    - option "Seed default" [selected]
     - option "Turmeric"
     - option "Monsoon"
     - option "Kokum"
     - option "Indigo on lime"
-  - button "Paint it again"
-  - button "New painting"
+  - button "Replay"
+  - button "New seed"
   - paragraph

@@ -1,8 +1,8 @@
 # Sound bake
 
-Bake and reflow for sound: read the spectrum once, then every frame is arithmetic.
+Pre-compute audio spectrum tables once so per-frame animation drivers reduce to table lookups.
 
-A scene that moves with the sound does not need an FFT every frame. It needs "how loud is this moment, from 0 to 1?". `bakeFrames()` and `bakeBuffer()` take the spectrum once and keep it as a small table (plain JSON, 16 bands by time). `drive()` is the per-frame half: it reads the table at a time and gives back a number.
+Audio-reactive scenes do not need a per-frame FFT. `bakeFrames()` and `bakeBuffer()` analyse the spectrum once into a compact JSON table (16 frequency bands over time), and `drive()` samples that table at a given timestamp to return a normalized `0..1` intensity.
 
 ```js
 import { bakeBuffer, drive, follow } from './bake.core.js';
@@ -18,26 +18,26 @@ function frame(ms, dt) {
 }
 ```
 
-Under reduced motion `drive` returns `still(cache)`, one steady value for the whole chapter, so nothing pulses. It is the median moment, a typical one: `still(cache, { of: 'mean' })` gives the average level instead, which on a spiky chapter sits well above what the scene shows most of the time.
+Under `prefers-reduced-motion: reduce`, `drive()` returns `still(cache)`, a single steady value for the entire segment so nothing pulses. By default `still()` returns the median frame; pass `{ of: 'mean' }` for the arithmetic mean (which sits higher on transient-heavy tracks).
 
 ## Consent
 
-This does not change who may make a sound (decision 0015). Baking reads numbers: no AudioContext is created, resumed or started, and the sound switch is never read. A buffer or an analyser is something the page already has under its own consent. Attach `capture` to what the page plays, never to a microphone: a microphone's spectrum is not output sound and decision 0015's consent does not cover it. When the sound switch is off the visitor is not hearing the track, so a scene should not move with it: paint the `still`, or stay quiet. `capture(analyser)` reads an analyser while a segment that already has consent is playing, and returns `null` if the analyser's context is not running; it will not resume one.
+Audio baking complies with the audio consent model (decision 0015). Baking operates strictly on numeric buffers without creating, resuming, or starting an `AudioContext` and without reading the sound switch. Callers supply an existing buffer or analyser created under valid playback consent. Attach `capture()` only to page audio output, never to microphone input (which is outside decision 0015 consent). When the global sound switch is off and the user cannot hear the track, scenes should render `still(cache)` or remain static. `capture(analyser)` reads from a playing `AnalyserNode` and returns `null` if its `AudioContext` is not running, without attempting to resume it.
 
 ```js
 import { capture } from './capture.js';
 const chapter = await capture(analyser, { frames: 40, hopMs: 50 }); // null if nothing is playing
 ```
 
-## Reading a table
+## API
 
-- `drive(cache, atMs, { band, bands, floor, ceil, reducedMotion })`: 0..1. A time that is not a number counts as the start; a `bands` range may be given in either order. `band` is one band (0 is the lowest), `bands: [lo, hi]` a range, neither means all. `floor` and `ceil` are the energies that read as 0 and 1.
-- `still(cache, opts)`: the segment's median frame as one steady value (`of: 'mean'` for the average).
-- `follow(prev, target, dtMs, { attackMs, releaseMs })`: one step of an envelope that rises fast and falls slowly. You keep `prev`.
-- `segment(cache, startMs, endMs)`: bake a whole track once, take its chapters by arithmetic.
-- Bands are log-spaced from 60 Hz to 16 kHz, valued on the analyser's own decibel window (-100 to -30 dB read as 0 to 1), so a table from a buffer and one from an analyser read alike.
+- **`drive(cache, atMs, { band, bands, floor, ceil, reducedMotion })`:** Returns a `0..1` intensity at `atMs` (non-numeric timestamps default to `0`). Pass `band` for a single band (`0` is lowest), `bands: [lo, hi]` for a range (in either order), or omit both to average all bands. `floor` and `ceil` clamp the energy mapping.
+- **`still(cache, opts)`:** Returns the segment's median intensity (`{ of: 'mean' }` for the mean).
+- **`follow(prev, target, dtMs, { attackMs, releaseMs })`:** Advances an attack/release envelope filter by one step; callers retain `prev`.
+- **`segment(cache, startMs, endMs)`:** Slices a sub-range from an existing baked track by index arithmetic.
+- **Band layout:** Bands are log-spaced from 60 Hz to 16 kHz across a -100 to -30 dB window (`0..1`), matching `AnalyserNode` scaling so buffer and analyser tables behave identically.
 
 ## Files
 
-- `bake.core.js`: pure, runs in Node. `bakeFrames`, `bakeBuffer`, `drive`, `still`, `follow`, `segment`, `bandEdges`.
-- `capture.js`: the analyser reader. Its only side effects are reads and a timer between them.
+- **`bake.core.js`:** Pure Node-compatible functions (`bakeFrames`, `bakeBuffer`, `drive`, `still`, `follow`, `segment`, `bandEdges`).
+- **`capture.js`:** Browser `AnalyserNode` sampler whose only side effects are reading frequency data and scheduling interval timers.

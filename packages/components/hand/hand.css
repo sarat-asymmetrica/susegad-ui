@@ -1,0 +1,121 @@
+/* hand: who wrote a line. Three hands, set by an attribute on any element, no JavaScript needed:
+ *
+ *   <p hand="printed">  upright, sourced: a public series
+ *   <p hand="pencil">   grey italic, signed: written by a machine
+ *   <p hand="ink">      dark upright, a little heavier: the person's own words
+ *
+ * Told apart by style and weight as well as colour, so they hold in greyscale.
+ * Every colour is a text token, 4.5:1 or more on every surface (hand.test.js reads this file and checks).
+ * Nothing here moves, so reduced motion changes nothing. */
+
+[hand] {
+  /* Mukta's default figures are proportional; its tnum is real (docs/research/2026-11-almanac-facts.md, 1) */
+  font-variant-numeric: tabular-nums;
+}
+
+[hand="printed" i] { color: var(--sg-text-soft); font-style: normal; font-weight: 400; }
+[hand="pencil" i]  { color: color-mix(in srgb, var(--sg-text-faint) 70%, var(--sg-text)); font-style: italic; font-weight: 400; }
+[hand="ink" i]     { color: var(--sg-text); font-style: normal; font-weight: 500; }
+
+/* ── the grain: warm and playful lay a faint pencil hatch under pencil lines only. A still background.
+   One layer, and its alpha (4%) is the GRAIN_ALPHA in hand.core.js: the test checks pencil on its own grain.
+   The register is read by inheritance: the nearest container that names one decides. ── */
+:root { --sg-hand-grain: repeating-linear-gradient(112deg, color-mix(in srgb, currentColor 4%, transparent) 0 1px, transparent 1px 4px); }
+:is([data-register="warm"], [data-register="playful"], [register="warm"], [register="playful"]) { --sg-hand-grain: repeating-linear-gradient(112deg, color-mix(in srgb, currentColor 4%, transparent) 0 1px, transparent 1px 4px); }
+:is([data-register="quiet"], [register="quiet"]) { --sg-hand-grain: none; }
+[hand="pencil" i] {
+  background-image: var(--sg-hand-grain, none);
+  background-position: var(--sg-hand-grain-x, 0) var(--sg-hand-grain-y, 0);
+}
+
+/* ── a pencil line with no sg-hand-line around it still wears its signature (from `signed`, else "(AI)").
+   Generated text is a safety net: the element, which owns the real text, is what guarantees it. ── */
+[hand="pencil" i]:not(tr, sg-hand-line, sg-hand-line *)::after { content: " (AI)"; }
+[hand="pencil" i][signed]:not(tr, sg-hand-line, sg-hand-line *, [signed=""])::after { content: " " attr(signed); }
+/* a table row cannot take generated content as a child (it becomes a stray cell): its last cell carries the signature, "(AI)" only; `signed` on a row is not read. For another signature put a span.sg-hand-sig in the last cell, and the generated one steps aside */
+tr[hand="pencil" i]:not(sg-hand-line *) > :last-child:not(:has(.sg-hand-sig))::after { content: " (AI)"; }
+
+/* ── sg-hand-line ── */
+sg-hand-line { display: block; }
+
+/* The signature is real text, and the ordinary ways of hiding it are reset: show, ink, size, position, box, clip, filter, transform.
+   The selector carries two id-weights (:not(#a):not(#b)) so a consumer's own #id rule does not out-rank it. What this cannot beat:
+   an !important rule inside a cascade layer, an inline !important set by script (the element removes inline style from the signature
+   on the next frame), or the page removing the stylesheet. hand.docs.md says so. */
+sg-hand-line > span.sg-hand-sig:not(#a):not(#b) {
+  display: inline !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  content-visibility: visible !important;
+  color: inherit !important;
+  -webkit-text-fill-color: currentcolor !important;
+  text-shadow: none !important;
+  font-size: 0.9em !important;
+  position: static !important;
+  inset: auto !important;
+  float: none !important;
+  width: auto !important;
+  height: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  overflow: visible !important;
+  clip: auto !important;
+  clip-path: none !important;
+  mask: none !important;
+  filter: none !important;
+  transform: none !important;
+  translate: none !important;
+  rotate: none !important;
+  scale: none !important;
+  text-indent: 0 !important;
+  line-height: inherit !important;
+  letter-spacing: normal !important;
+  user-select: text !important;
+  zoom: 1 !important;
+  font-size-adjust: none !important;
+  -webkit-text-stroke: 0 !important;
+  paint-order: normal !important;
+  background: none !important;
+  margin-block: 0 !important;
+  margin-inline: 0.4em 0 !important;
+  font-style: italic;
+  /* the signature wraps at its spaces, and a long word breaks, so a long `signed` reflows at 400% text (1.4.10) */
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* The source: where the line comes from. Small, upright, after the line. */
+sg-hand-line [slot="source"] {
+  display: block;
+  margin-block-start: 0.2em;
+  font-size: 0.8125em;
+  line-height: 1.4;
+  font-style: normal;
+  font-weight: 400;
+  color: var(--sg-text-faint);
+}
+sg-hand-line [slot="source"] a { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+sg-hand-line [slot="source"] a:active { color: var(--sg-text); text-decoration-thickness: 0.12em; }
+sg-hand-line [slot="source"] a:focus-visible { outline: var(--sg-focus-width, 2px) solid var(--sg-focus, currentColor); outline-offset: var(--sg-focus-offset, 2px); }
+
+/* A line that mixes hands keeps its words and wears a dashed outline, so the one who wrote it sees it. */
+sg-hand-line[data-invalid] { outline: 1px dashed currentColor; outline-offset: 3px; }
+
+/* playful: a small laterite dot before the signature, a pseudo-element with no text, so nothing a consumer does to the signature's own background touches it. Legibility is untouched. */
+sg-hand-line[data-skin="playful"] > .sg-hand-sig::before {
+  content: "";
+  display: inline-block;
+  inline-size: 0.34em;
+  block-size: 0.34em;
+  margin-inline-end: 0.3em;
+  border-radius: 50%;
+  background: var(--sg-accent, currentColor);
+  vertical-align: 0.12em;
+}
+
+/* paper has no grain */
+@media print { [hand="pencil" i] { background-image: none; } }
+
+/* an element inside a line is in the line's hand: it takes none of the line's grain a second time */
+sg-hand-line [hand] { background-image: none; }

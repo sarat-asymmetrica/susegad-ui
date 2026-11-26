@@ -1,0 +1,57 @@
+- main:
+  - heading "Receipt" [level=1]
+  - paragraph
+  - heading "Credits, newest first" [level=2]
+  - paragraph
+  - list "Credits, newest first":
+    - listitem:
+    - listitem:
+    - listitem:
+    - listitem:
+    - listitem:
+  - paragraph
+  - heading "Points at a bakery" [level=2]
+  - paragraph
+  - list "Loyalty points at the bakery":
+    - listitem:
+    - listitem:
+    - listitem:
+  - paragraph
+  - heading "Nothing yet" [level=2]
+  - paragraph
+  - paragraph
+  - heading "A single receipt: a deletion" [level=2]
+  - paragraph
+  - term
+  - definition:
+  - term
+  - definition
+  - term
+  - definition
+  - term
+  - definition
+  - heading "A single receipt: a purchase" [level=2]
+  - paragraph
+  - term
+  - definition:
+  - term
+  - definition
+  - term
+  - definition
+  - paragraph
+  - heading "The credits list and the purchase again, drawn by the element" [level=2]
+  - paragraph
+  - list "Credits, newest first":
+    - listitem:
+    - listitem:
+    - listitem:
+    - listitem:
+    - listitem:
+  - paragraph
+  - term
+  - definition:
+  - term
+  - definition
+  - term
+  - definition
+  - paragraph:

@@ -28,4 +28,4 @@
     - option "none"
   - checkbox "Show progress"
   - slider "Order made" [disabled]: "40"
-  - button "Make it again"
+  - button "Replay"

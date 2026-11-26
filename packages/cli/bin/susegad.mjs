@@ -23,8 +23,8 @@ export async function run(argv, { cwd = process.cwd(), out = s => console.log(s 
     if (args.help || !args.command || args.command === 'help') { out(HELP); return args.command && args.command !== 'help' ? 1 : 0; }
     const command = COMMANDS[args.command];
     if (!command) {
-      err(`I do not know the command "${args.command}". I can list, info, add, diff, create, skill and check.`);
-      err('Run susegad --help for the details.');
+      err(`Unknown command "${args.command}". Available commands: list, info, add, diff, create, skill, check.`);
+      err('Run susegad --help for usage.');
       return 1;
     }
     if (!args.ref) return await command(args, { cwd, out, registry: args.registry });
@@ -34,8 +34,8 @@ export async function run(argv, { cwd = process.cwd(), out = s => console.log(s 
     return await command(args, { cwd, out, registry: snap.dir });
   } catch (e) {
     if (e instanceof CliError) { err(snap ? e.message.split(snap.dir).join(`${snap.top} at ${snap.commit.slice(0, 7)}`) : e.message); return 1; }
-    err(`Something went wrong that I did not expect: ${e.stack ?? e}`);
-    err('Please report it with the command you ran.');
+    err(`Unexpected error: ${e.stack ?? e}`);
+    err('Report this error along with the command you ran.');
     return 2;
   } finally {
     snap?.cleanup();

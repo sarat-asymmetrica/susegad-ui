@@ -1,0 +1,22 @@
+/* <sg-seal>. A still ring of laterite ink. The ink is the text step of laterite
+   (4.5:1 or more on the page's own surface in light and dark), never the raw pigment. */
+
+sg-seal {
+  --sg-seal-ink: var(--sg-accent-text);
+  display: inline-block;
+  inline-size: var(--sg-seal-size, 10rem);
+  max-inline-size: 100%;
+  aspect-ratio: 1;
+  line-height: 0;
+  vertical-align: middle;
+  color: var(--sg-seal-ink);
+}
+sg-seal > svg { display: block; inline-size: 100%; block-size: 100%; }
+sg-seal[data-invalid] { display: none; }
+
+@media (forced-colors: active) {
+  sg-seal { --sg-seal-ink: CanvasText; }
+}
+@media print {
+  sg-seal { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}

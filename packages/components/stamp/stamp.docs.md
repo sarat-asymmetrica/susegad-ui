@@ -59,11 +59,11 @@ Reduced motion shows the landed stamp in every register.
 
 ## Accessibility
 
-- A stamp that pictures news the page already says in words (the Form's answer, a gallery) takes `role="none"` on the element: its words stay on it, in a plain paragraph, and are not a live region, so the news is heard once.
+- A stamp that confirms status already printed on the page (a form answer, a gallery) takes `role="none"` on the element: its text stays in a plain paragraph without a live region, so the announcement happens once.
 - The words are text in a `role="status"` live region, announced once per landing.
 - Every tone meets 4.5:1 on every surface. The texture sits on the frame and on Latin big words only; the detail line is never textured.
 - All decoration is `aria-hidden`. No stamp takes focus; it is a status, not a control.
-- Without JavaScript you get the quiet look, and `pending` stays hidden, so only render `pending` when a script will land it.
+- Without JS, the quiet register renders and `pending` stays hidden, so render `pending` only when a script will land it.
 
 ### Conformance (WCAG 2.2 AA)
 
@@ -83,7 +83,7 @@ Reduced motion shows the landed stamp in every register.
 **The page author owns:**
 
 - The words, in the language of the page: a short word and a detail line, and `lang` on a passage in another language (3.1.2). The demo carries Marathi, Kannada and Konkani stamps.
-- Rendering `pending` only when a script will land it (`stamp()`), and `role="none"` on a stamp that pictures news the page says in words elsewhere.
+- Rendering `pending` only when a script will call `stamp()`, and `role="none"` on a stamp that repeats a status printed elsewhere on the page.
 - Where a playful stamp is nearly as wide as the screen, stopping the invisible halo from widening the page (for example `overflow-x: clip` on its container) until the component does it (1.4.10).
 
 ## Budget

@@ -33,12 +33,12 @@ test('transport: each event is delivered once, in time order', () => {
   assert.equal(t.busy(), false);
 });
 
-test('vet: too large and wrong kinds are refused in plain words', () => {
+test('vet: rejects oversized and unsupported files with clear messages', () => {
   const v = vet([photo('ok.jpg', 1 * MB), photo('huge.jpg', 14.2 * MB), photo('notes.txt', 200, 'text/plain')]);
   assert.deepEqual(v.ok.map(f => f.name), ['ok.jpg']);
-  assert.match(v.note, /huge\.jpg is 14\.2 MB, over the 10\.0 MB limit/);
-  assert.match(v.note, /notes\.txt isn't a photo or a PDF/);
-  assert.match(vet([photo('a.jpg', 11 * MB), photo('b.jpg', 12 * MB)]).note, /^2 files are over the 10\.0 MB limit/);
+  assert.match(v.note, /huge\.jpg \(14\.2 MB\) exceeds the 10\.0 MB limit/);
+  assert.match(v.note, /notes\.txt is not a supported image or PDF/);
+  assert.match(vet([photo('a.jpg', 11 * MB), photo('b.jpg', 12 * MB)]).note, /^2 files exceed the 10\.0 MB limit/);
   assert.equal(vet([photo('ok.jpg', MAX_BYTES)]).note, '', 'exactly at the limit is fine');
 });
 
@@ -70,7 +70,7 @@ test('a dropped upload says so, can be tried again, and the stamp waits for ever
   const failed = effects.find(e => e.tone === 'error');
   assert.equal(failed.message, STRINGS.toastFailed('menu.pdf'));
   assert.equal(s.view().stamp.show, false, 'no stamp while a file is missing');
-  assert.ok(s.view().rows[1].label.endsWith("didn't upload"));
+  assert.ok(s.view().rows[1].label.endsWith('upload failed'));
   assert.ok(!effects.some(e => e.tone === 'success'), 'no success toast while a file failed');
   s.retry(failed.retry, 60_000);
   const after = s.tick(200_000);

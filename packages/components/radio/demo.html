@@ -21,7 +21,7 @@
 <body>
 <main>
   <h1>Radio group</h1>
-  <p class="lede">A real fieldset of native radios. The arrow keys move and choose, as they always have; the register only changes how the circles are drawn.</p>
+  <p class="lede">Native radio group inside a fieldset. Arrow keys navigate and select options as usual; the register changes only how the radio circles render.</p>
 
   <form id="form" action="" method="get">
     <input type="hidden" name="sent" value="1">
@@ -41,7 +41,7 @@
       <sg-radio-group>
         <fieldset>
           <legend>Arriving by</legend>
-          <label><input type="radio" name="arrive" value="car" required> Car. There is covered parking for two cars under the arches.</label>
+          <label><input type="radio" name="arrive" value="car" required> Car (covered parking for two cars under the arches)</label>
           <label><input type="radio" name="arrive" value="train" required> Train to Thivim, 20 minutes away</label>
           <label><input type="radio" name="arrive" value="air" required> Air to Mopa (GOX), 35 minutes away</label>
           <label><input type="radio" name="arrive" value="boat" required disabled> Boat (the river landing is closed in the monsoon)</label>
@@ -62,6 +62,20 @@
           <label lang="kok-Latn"><input type="radio" name="lang" value="kok-latn"> Konknni (Romi)</label>
         </fieldset>
       </sg-radio-group>
+    </div>
+
+    <div class="card" id="pill-card">
+      <sg-radio-group look="pill">
+        <fieldset>
+          <legend>Collect your loaf at</legend>
+          <label><input type="radio" name="slot" value="8" checked> 8 am</label>
+          <label><input type="radio" name="slot" value="10"> 10 am</label>
+          <label><input type="radio" name="slot" value="12"> 12 noon</label>
+          <label><input type="radio" name="slot" value="2" disabled> 2 pm, all sold</label>
+          <label><input type="radio" name="slot" value="after"> After closing, from the side door on the lane behind the bakery</label>
+        </fieldset>
+      </sg-radio-group>
+      <p class="hint">Pill look: every option shares identical styling rules, with the selected pill filled and ticked.</p>
     </div>
 
     <button type="submit" class="demo-button">Send</button>

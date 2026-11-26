@@ -29,9 +29,13 @@ Looking straight down into a Goan pool at noon. The sun throws a moving net of l
 | `renderer` | `auto`, `webgl`, `2d` | `auto` uses the shader and paints in 2D when WebGL is missing, its context is lost, or frames stay very slow. `2d` always paints on the canvas. `webgl` keeps the shader even when frames are slow. |
 | `seed` | any number or word | Same seed, same pool, same flowers. |
 
-**Registers.** Quiet is a still of the tiles under a soft, slow net of light, with no flower and no loop. Warm has a slow swell and an occasional flower. Playful answers touch: a press drops a firm ring, a moving pointer trails soft ones, and the arrow keys move a small inked ring that Enter or Space drops into the water. With reduced motion every register shows the finished still: the first flower down, its ring a second old.
+### Registers
 
-**Text on the water.** Slotted text reports its boxes. Near them the swell and the rings drop away, the net of light flattens into an even glow, and flowers steer round the words.
+Quiet is a still of the tiles under a soft, slow net of light, with no flower and no loop. Warm has a slow swell and an occasional flower. Playful answers touch: a press drops a firm ring, a moving pointer trails soft ones, and the arrow keys move a small inked ring that Enter or Space drops into the water. With reduced motion every register shows the finished still: the first flower down, its ring a second old.
+
+### Text on the water
+
+Slotted text reports its boxes. Near them the swell and the rings drop away, the net of light flattens into an even glow, and flowers steer round the words.
 
 ## The prompt
 

@@ -3,7 +3,7 @@
   "type": "component",
   "stability": "experimental",
   "title": "One-time code",
-  "description": "A one-time code entry. The native path is one input with autocomplete=\"one-time-code\" and the number pad, which submits, takes SMS autofill and works without JavaScript. With JavaScript the same input lies transparently over a row of aria-hidden boxes: typing over a box replaces it, backspace works back across them, and a paste keeps just the digits. Quiet is plain boxes; warm stamp boxes that ink each digit; playful a stamp per digit.",
+  "description": "One-time passcode input. Falls back to a single native input with autocomplete=\"one-time-code\" and numeric keypad when JavaScript is disabled. When active, the input sits transparently over aria-hidden digit boxes supporting overwrite, backspace navigation, and digit-only paste across Latin and Indic numerals. Quiet uses plain boxes; warm uses double-frame stamp boxes; playful tilts each digit stamp.",
   "version": "0.1.0",
   "files": [
     "otp.js",

@@ -58,7 +58,7 @@ test('::scene and :::scene, with Markdown slotted over the drawing', () => {
 
 test('::price-table writes a readable fallback and checks its dates', () => {
   assert.equal(md('::price-table{from=kernels-booking arrival=2026-11-16 departure=2026-11-20}'),
-    '<sg-price-table from="kernels-booking" arrival="2026-11-16" departure="2026-11-20" guests="2">\n<p class="folio-fallback">Prices for 16 to 20 November 2026, for 2 guests, are worked out from the rate card when this document opens.</p>\n</sg-price-table>');
+    '<sg-price-table from="kernels-booking" arrival="2026-11-16" departure="2026-11-20" guests="2">\n<p class="folio-fallback">Pricing for 16 to 20 November 2026, 2 guests, is calculated from the rate card when JavaScript runs.</p>\n</sg-price-table>');
   assert.deepEqual(problems('Intro\n\n::price-table{from=kernels-booking arrival=2026-11-20 departure=2026-11-16}').map(p => [p.line, p.message]),
     [[3, '::price-table: departure must be after arrival']]);
   assert.match(problems('::price-table{from=kernels-booking arrival=2026-02-30 departure=2026-03-02}')[0].message, /arrival must be a real date written YYYY-MM-DD/);
@@ -145,7 +145,7 @@ test('renderers write a directive at build time, and their problems keep documen
   const src = '# T\n\n:::diagram{title=Flow}\n\nA -> B\nB ->\n:::\n\n::price-table{from=kernels-booking arrival=2026-11-16 departure=2026-11-20}\n';
   let err;
   try { render(src, { renderers }); } catch (e) { err = e; }
-  assert.deepEqual(err.problems, [{ line: 6, message: ':::diagram: An arrow needs a name at each end, like Guest -> Portal.' }], 'line 2 of the source is line 6 of the document, checked by the grammar before any renderer');
+  assert.deepEqual(err.problems, [{ line: 6, message: ':::diagram: An arrow needs a node at each end, such as Guest -> Portal.' }], 'line 2 of the source is line 6 of the document, checked by the grammar before any renderer');
   const ok = render('::price-table{from=kernels-booking arrival=2026-11-16 departure=2026-11-20}\n\n:::timeline[Plan]\n- a: b\n:::', { renderers: { 'price-table': renderers['price-table'], timeline: ({ title }) => ({ html: `<sg-timeline label="${title}"></sg-timeline>` }) } });
   assert.match(ok.html, /<sg-price-table from="kernels-booking" arrival="2026-11-16" departure="2026-11-20" guests="2">\n<table data-nights="2026-11-16\/2026-11-20"><\/table>\n<\/sg-price-table>/);
   assert.match(ok.html, /<sg-timeline label="Plan"><\/sg-timeline>/, 'with a renderer, the timeline checks its own lines');
@@ -165,7 +165,7 @@ test('the real diagram renderer through the builder hook: id, direction, steps a
 
 test('::price-table view=bands takes no dates; a stay still needs both', () => {
   assert.equal(md('::price-table{from=kernels-booking view=bands}'),
-    '<sg-price-table from="kernels-booking" view="bands">\n<p class="folio-fallback">The rate card, season by season, is worked out from the booking kernels when this document opens.</p>\n</sg-price-table>');
+    '<sg-price-table from="kernels-booking" view="bands">\n<p class="folio-fallback">Seasonal rate card is calculated from the booking kernels when JavaScript runs.</p>\n</sg-price-table>');
   assert.deepEqual(problems('::price-table{from=kernels-booking}').map(p => p.message),
     ['::price-table: needs arrival, like ::price-table{arrival=2026-11-16}, or view=bands for the whole rate card', '::price-table: needs departure, like ::price-table{departure=2026-11-16}, or view=bands for the whole rate card']);
   assert.match(problems('::price-table{from=kernels-booking view=bands arrival=2026-11-16}')[0].message, /takes no arrival or departure/);
@@ -175,7 +175,7 @@ test('::signature for, and the option to sign for as native radios', () => {
   const doc = '**Option 1, the launch.** The site. ₹1.\n\n**Option 2, the launch & the engine.** More.\n\n::signature{name=Maria for="Casa Exemplo" option required}';
   const html = md(doc);
   assert.match(html, /<p class="folio-signature__for" id="folio-signature-1-for">Maria, for Casa Exemplo<\/p>/);
-  assert.match(html, /<div class="folio-signature">\n<fieldset class="folio-signature__options">\n<legend>The option you choose<\/legend>/);
+  assert.match(html, /<div class="folio-signature">\n<fieldset class="folio-signature__options">\n<legend>Select an option<\/legend>/);
   assert.match(html, /<input type="radio" id="folio-signature-1-option-1" name="option" value="1" required><label for="folio-signature-1-option-1">Option 1, the launch<\/label>/);
   assert.match(html, /value="2" required><label for="folio-signature-1-option-2">Option 2, the launch &amp; the engine<\/label>/);
   assert.ok(html.indexOf('</fieldset>') < html.indexOf('<sg-signature>'), 'the radios sit before the signature, whose first input is the name');
@@ -199,7 +199,7 @@ test(':::diagram is checked by its own grammar with or without a build, at docum
   let plain;
   try { render(src); } catch (e) { plain = e; }
   assert.deepEqual(lines(plain), [
-    [8, ':::diagram: An arrow needs a name at each end, like Guest -> Portal.'],
+    [8, ':::diagram: An arrow needs a node at each end, such as Guest -> Portal.'],
     [9, ':::diagram: Write one connection per line: A -> B, then B -> C on the next line.'],
   ], 'unbuilt Markdown reports the bad lines, not only a missing arrow');
   const { renderersFor } = await import('../build/renderers.mjs');

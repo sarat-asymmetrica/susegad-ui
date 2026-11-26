@@ -3,7 +3,7 @@
   "type": "component",
   "stability": "experimental",
   "title": "Quote",
-  "description": "A pull-quote or testimonial in a native figure: the words, who said them, their role and business, and an optional link to the source. Quiet sets the words beside a hairline with the name in small capitals; warm writes them in the hand as a margin note with a pencil bracket; playful sets them large under a hand-drawn quotation mark that inks in once.",
+  "description": "Pull-quote or testimonial inside a native <figure> displaying quote text, attribution, role, business, and an optional source link. Quiet pairs text beside a hairline rule with small-caps attribution; warm renders a handwritten margin note with a pencil bracket; playful enlarges the quote beneath a hand-drawn quotation mark that inks in once.",
   "version": "0.1.0",
   "files": [
     "quote.js",

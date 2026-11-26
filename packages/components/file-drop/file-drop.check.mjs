@@ -86,7 +86,7 @@ for (const reg of ['quiet', 'warm', 'playful']) {
   });
   await p.waitForTimeout(50);
   s = await read('plans');
-  check(`${reg}: a drop lands in the input; a wrong type is turned away, and said why`, s.count === 1 && s.files[0] === 'first-floor.pdf' && s.note.includes('setup.exe isn’t a PDF or JPG, so it wasn’t added.'), JSON.stringify(s));
+  check(`${reg}: a drop lands in the input; a wrong type is turned away, and said why`, s.count === 1 && s.files[0] === 'first-floor.pdf' && s.note.includes('setup.exe was skipped (accepted: a PDF or JPG).'), JSON.stringify(s));
   if (shots) await p.screenshot({ path: `.shots/file-drop/${reg}-dropped.png` });
 
   // too big, and too many for a single input
@@ -102,7 +102,7 @@ for (const reg of ['quiet', 'warm', 'playful']) {
     input.files = dt.files; input.dispatchEvent(new Event('change', { bubbles: true }));
   });
   s = await read('id');
-  check(`${reg}: a single-file box keeps the first of several, and says so`, s.count === 1 && s.files[0] === 'passport.jpg' && s.note.includes('Only one file can go here'), JSON.stringify(s));
+  check(`${reg}: a single-file box keeps the first of several, and says so`, s.count === 1 && s.files[0] === 'passport.jpg' && s.note.includes('Single file only; kept the first file.'), JSON.stringify(s));
 
   // remove, by keyboard
   await p.focus('[aria-label="Remove ground-floor.pdf"]');

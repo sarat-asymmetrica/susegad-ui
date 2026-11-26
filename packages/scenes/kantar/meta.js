@@ -10,7 +10,7 @@ export const meta = {
   id: 'kantar',
   word: 'Kantar',
   gloss: 'Konkani: a song sung between scenes in a tiatr',
-  title: 'A Song While the Set Changes',
+  title: 'A song while the set changes',
   caption:
     'A tiatr stage with a painted proscenium and the band in the pit. After each scene the curtain drops, a singer steps into the spotlight and sings a short kantar, and when the song ends the curtain rises on a new set: the church square, the beach at dusk, or a balcão at night. Click or tap to move to the next part. A study for interludes between long tasks, where waiting becomes part of the show.',
   alt:

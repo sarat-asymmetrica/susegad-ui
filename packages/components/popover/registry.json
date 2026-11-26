@@ -2,7 +2,7 @@
   "name": "popover",
   "type": "component",
   "title": "Popover",
-  "description": "A trigger and a native [popover], unchanged: popovertarget opens, closes, focuses and light-dismisses it with or without JavaScript. Quiet is a hairline card; warm is an inland-letter card with a folded corner; playful adds a dashed postmark. Placement uses CSS anchor positioning where supported, and a pure, tested fallback elsewhere.",
+  "description": "Trigger and native [popover] where popovertarget handles open, close, focus, and light-dismiss regardless of JavaScript. Quiet is a hairline card; warm is an inland-letter card with a folded corner; playful adds a dashed postmark. Uses CSS anchor positioning where supported with a pure placement() fallback.",
   "version": "0.1.0",
   "files": [
     "popover.js",

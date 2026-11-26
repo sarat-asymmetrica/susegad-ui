@@ -1,44 +1,44 @@
 # Greeting card
 
-A card with a flower of its own, for a guest, a speaker or a volunteer. Type a name and a bloom grows from it: the same name always gives the same flower, and no two names give the same one. The card is the name, a line of text and the flower on paper, drawn on one canvas and exported as a picture.
+A portrait greeting-card generator for guests, speakers, and volunteers. Enter a name to seed a unique deterministic marigold bloom rendered alongside the recipient's name and a message line on a canvas exported as PNG or JPG.
 
 It composes:
 
-| Piece | Used for |
+| Dependency | Used for |
 |---|---|
-| `<sg-bloom>` | the flower, seeded from the name (`seed-from`) and drawn off screen |
-| `packages/export/png.js` | the bloom's SVG to a bitmap, and the finished card to a PNG |
-| `engine/paper.js` | the paper the card is printed on |
+| `<sg-bloom>` | Seeded marigold artwork (`seed-from`), rendered off-screen |
+| `packages/export/png.js` | Rasterising the bloom SVG to bitmap and exporting the canvas to PNG |
+| `engine/paper.js` | Seeded paper background texture |
 
-## The prompt
+## Prompt
 
-Build a greeting-card maker for an event: a name field and a line-of-text field beside a live preview of a 4:5 portrait card. The card is warm paper with a marigold in the upper half, the name in the display face below it, a short rule, and the line in the body face, centred. The marigold is `<sg-bloom seed-from="the name">` drawn off screen and rasterised, so every name has its own flower and the same name always has the same one. The card is paper and ink, the same on a light page and a dark one and in every register except quiet, where the flower is a head of plain dots. Two buttons: Save as PNG (lossless, to keep) and Make a JPG to share (messaging apps handle JPG predictably; use the system share sheet with the file where the browser offers it, and a download where it does not). Every export reports the type it really produced, read from the file's first bytes, and names the file after those bytes (`greeting-card-maria-fernandes.png`), because a browser that cannot encode the type asked for hands back PNG. Say plainly what was made, in a status line: the file name, the format and its size. Nothing downloads or shares until a button is pressed. Redraw as the person types, after a short pause, and make the preview an image whose label names whose card it is and what it says. With no JavaScript, say the cards are made in the browser.
+Build a greeting-card generator for an event: a name input and message input beside a live 4:5 portrait card preview. Render warm paper with a marigold in the upper half, the name in the display typeface below it, a short divider rule, and the message line in the body typeface, all centred. Generate the marigold via `<sg-bloom seed-from="...">` off-screen and rasterise it onto the canvas so every name produces a consistent unique bloom. Keep card colours fixed (`PALETTE`) regardless of page theme, and switch to dots in the `quiet` register. Provide two actions: Download PNG (lossless) and Share JPG (uses `navigator.share` where supported, with download fallback). Inspect exported magic bytes to detect the actual image format and name the file accordingly (`greeting-card-maria-fernandes.png`), reporting the filename, format, and size in a status region. Never download or share until a button is clicked. Debounce live redraws, update the canvas `aria-label` with the recipient and message, and display a `<noscript>` notice when JavaScript is disabled.
 
 ## Words to code
 
-| When you say | Technique | What happens |
+| Requirement | Technique | Implementation |
 |---|---|---|
-| every name has its own flower | `seed-from` | `<sg-bloom seed-from="Asha">` hashes the text with the engine's `hashSeed`; the head is `vogel()` with a seeded turn, jitter and palette. The name is case sensitive. |
-| drawn off screen and rasterised | `svgToPng` | A hidden `<sg-bloom register="warm">` draws its head; its SVG is cloned, given a `color` for the quiet dots, rasterised by `export/png.js` and drawn onto the card. |
-| paper and ink, the same in every theme | `PALETTE` | The card's colours are fixed in `card.core.js`, not read from tokens: it is a thing to keep, not part of the page. |
-| lossless to keep, JPG to share | `exportCard(canvas, 'save' \| 'share')` | `save` asks for `image/png`, `share` for `image/jpeg` (decision 0023). |
-| the type it really produced | `sniff(bytes)` | The type is read from the first bytes of the file. `asked` is what was requested; `type` is what came back; `filename` takes its extension from `type`. |
-| the same name, the same card | seeds only | The bloom and the paper are seeded and nothing else varies, so one name makes the same pixels and, in one browser, the same bytes. The check proves it. |
-| nothing downloads until a button is pressed | consent | `make()` runs only from the two buttons. |
+| Deterministic bloom per name | `seed-from` | `<sg-bloom seed-from="Asha">` hashes the case-sensitive name with `hashSeed` for `vogel()` phyllotaxis. |
+| Off-screen SVG rasterisation | `svgToPng` | Renders hidden `<sg-bloom>`, clones SVG with `color`, rasterises via `export/png.js`, and draws onto canvas. |
+| Theme-independent card colours | `PALETTE` | Fixed hex palette in `card.core.js` rather than page theme tokens. |
+| Lossless PNG vs shareable JPG | `exportCard(canvas, 'save' \| 'share')` | Requests `image/png` for download and `image/jpeg` for share (decision 0023). |
+| Byte-verified file type | `sniff(bytes)` | Reads magic bytes to determine actual `type` and derive `filename` extension. |
+| Deterministic output per name | Seeded inputs | Paper and bloom depend solely on the seeded name, yielding identical pixels and per-engine bytes. |
+| Explicit export trigger | User action | `make()` executes only on button click. |
 
 ## Files
 
-| File | What it is |
+| File | Purpose |
 |---|---|
-| `index.html` | The page and the demo. Reads `?register`, `?theme` and `?palette`. |
-| `recipe.js` | `drawCard`, `exportCard`, `digest` and `mountCard`. |
-| `card.core.js` | The pure part: card size, palette, `sniff`, `slug`, `fileName`, `wrap`, `fitSize`, `layout`. |
-| `recipe.css` | The page around the maker. |
-| `recipe.test.js` | Node tests of `card.core.js`. |
-| `recipe.check.mjs` | The proof: three names make three different cards, one name twice makes the identical card, PNG is PNG and JPG is JPG by their bytes, a type the browser cannot encode is reported as what it became, the journey by keyboard, axe. `--cards` writes the three cards to `.shots/cards/`. |
+| `index.html` | Demo page reading `?register`, `?theme`, and `?palette`. |
+| `recipe.js` | `drawCard`, `exportCard`, `digest`, and `mountCard`. |
+| `card.core.js` | Pure core: dimensions, palette, `sniff`, `slug`, `fileName`, `wrap`, `fitSize`, `layout`. |
+| `recipe.css` | Layout around the card generator. |
+| `recipe.test.js` | Node unit tests for `card.core.js`. |
+| `recipe.check.mjs` | Playwright checks: distinct cards across names, deterministic output per name, byte-verified PNG/JPG export, fallback reporting, keyboard navigation, and axe. `--cards` saves samples to `.shots/cards/`. |
 
 ## Notes
 
-- Same name, same bytes holds within one browser and version. Encoders differ between engines, so the check also compares the decoded pixels, which hold whatever the encoder does.
-- The flower is a flower: do not place the card beside deity imagery or call it a puja element. See the bloom's docs.
-- Fonts: the card draws in Castoro and Mukta, loaded by `document.fonts.load` before drawing, because canvas text does not trigger a web-font download.
+- Byte-identical exports hold within a single browser version; pixel comparisons (`getImageData`) hold across encoders.
+- The marigold motif is purely botanical: do not pair it with deity imagery or label it as a puja element (see bloom docs).
+- Fonts (`Castoro` and `Mukta`) are explicitly loaded via `document.fonts.load` before drawing because canvas text does not trigger web-font downloads.

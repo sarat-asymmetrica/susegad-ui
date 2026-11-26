@@ -34,22 +34,22 @@
 <body>
 <main>
   <h1>File upload</h1>
-  <p class="lede">Send photos and PDFs for a booking. Each file has its own progress bar, and a bar reaches the end only when the server confirms it has the file. In the warm register, that is when the kolam closes.</p>
+  <p class="lede">Upload photos and PDFs for a booking. Each file has its own progress bar, reaching 100% only after the server confirms receipt (completing the kolam in the warm register).</p>
 
-  <h2 id="h-try">Try it</h2>
-  <p class="note">Choose your own files, or use the samples. Nothing leaves this page: a pretend server reports the bytes, at the pace a real connection might.</p>
+  <h2 id="h-try">Live upload demo</h2>
+  <p class="note">Select your own files or add the sample set below. Uploads run locally against a seeded mock transport.</p>
   <div class="demo-actions">
     <button type="button" id="samples">Add four sample files</button>
   </div>
   <section class="sheet" aria-labelledby="h-try"><div id="live"></div></section>
 
-  <h2 id="h-mid">Part way through</h2>
+  <h2 id="h-mid">In progress</h2>
   <section class="sheet" aria-labelledby="h-mid"><div id="mid"></div></section>
 
-  <h2 id="h-trouble">A file too large, and one that didn't arrive</h2>
+  <h2 id="h-trouble">Validation &amp; failed upload</h2>
   <section class="sheet" aria-labelledby="h-trouble"><div id="trouble"></div></section>
 
-  <h2 id="h-done">Everything received</h2>
+  <h2 id="h-done">All files uploaded</h2>
   <section class="sheet" aria-labelledby="h-done"><div id="done"></div></section>
 </main>
 <sg-toast-region></sg-toast-region>

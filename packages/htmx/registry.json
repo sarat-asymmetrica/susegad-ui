@@ -1,0 +1,26 @@
+{
+  "name": "htmx",
+  "type": "package",
+  "title": "htmx 4 adapter",
+  "description": "Server-driven Susegad pages with htmx 4. A client extension (htmx.registerExtension('susegad', …)) keeps each piece's own work, its roles, open state, focus and animation, through a morph: it remembers the markup the server last sent for a piece and, for each response, leaves the piece alone, patches only what the server changed, or rebuilds it with the person's place carried over. A pure core decides which, from the custom-elements manifest. Pure server helpers (no DOM, safe escaping, nothing at module scope, Node and Workers) build sg-* markup from data, <hx-partial> envelopes and server-sent event frames. htmx itself is a peer, never bundled.",
+  "version": "0.1.0",
+  "stability": "experimental",
+  "files": [
+    "htmx.core.js",
+    "htmx.client.js",
+    "htmx.server.js",
+    "htmx.docs.md",
+    "htmx.prompt.md"
+  ],
+  "prompt": "htmx.prompt.md",
+  "docs": "htmx.docs.md",
+  "budget": {
+    "jsBytes": 40960,
+    "reason": "An adapter, not a component (no register, no skins). Three files: htmx.core.js (pure decisions, 8 KB), htmx.client.js (the extension, 17 KB) and htmx.server.js (pure server helpers, 8 KB, never loaded in the browser). A page loads the core and the client, 25 KB of source with its comments."
+  },
+  "motif": {
+    "origin": "none",
+    "tier": "everyday",
+    "gloss": "No cultural motif; shared infrastructure, nothing drawn from a tradition."
+  }
+}

@@ -40,7 +40,7 @@ const type = async (page, text) => { await page.fill('#q', text); await page.wai
     };
   });
   check('no JS: all 7 cards show, unfiltered, and each reads (name, role, building, link)', r.cards === 7 && r.noneHidden && r.reads, JSON.stringify(r));
-  check('no JS: the field is still there, and the note says the filters do nothing', r.field && r.note.startsWith('Without JavaScript the filters do nothing'), r.note);
+  check('no JS: the field renders and the noscript note explains filters require JavaScript', r.field && r.note.startsWith('Filters require JavaScript'), r.note);
   check('no JS: no console or page errors', !errors.length, errors.join(' | '));
   await ctx.close();
 }
@@ -70,7 +70,7 @@ for (const register of ['quiet', 'warm', 'playful']) {
   check(`${register}: two words that match one person keep her; a third person's word drops her`, false === r.emptyShown && r.shown.filter(c => !c.hidden).length === 1, r.count);
   await type(page, 'priyanka fisherman');
   r = await at();
-  check(`${register}: two words that match different people leave nobody, and the empty state says the two fixes`, r.emptyShown && r.shown.every(c => c.hidden) && (await page.textContent('.sg-directory-empty')).includes('Try a shorter word, or a different track'), await page.textContent('.sg-directory-empty'));
+  check(`${register}: unmatched multi-word query leaves 0 results and displays empty-state suggestions`, r.emptyShown && r.shown.every(c => c.hidden) && (await page.textContent('.sg-directory-empty')).includes('Try a shorter query or choose another track'), await page.textContent('.sg-directory-empty'));
 
   // accents folded
   await page.fill('#q', '');

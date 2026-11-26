@@ -37,13 +37,13 @@
 </head>
 <body>
 <main>
-  <h1>Book a stay</h1>
-  <p class="lede">Four short steps: your dates, guests and room, your details, and a signature to hold the dates. The price is worked out night by night from the house's rate card, with GST on its own line.</p>
+  <h1>Book your stay</h1>
+  <p class="lede">Four steps: dates, guests and room, contact details, and confirmation. Pricing is calculated night by night from the rate card with GST itemised.</p>
 
   <div class="booking" id="booking">
     <sg-form>
-      <!-- Without JavaScript the browser checks the fields and posts them to held.html, which keeps nothing.
-           POST, never GET: a name, a number and a signature must not end up in the address bar. In your project, point action at your own endpoint. -->
+      <!-- Without JavaScript the browser validates the fields and posts them to held.html, which stores nothing.
+           POST, never GET: keep names, phone numbers, and signatures out of URLs. Point action at your backend endpoint. -->
       <form action="./held.html" method="post">
         <sg-stepper>
           <fieldset>
@@ -55,7 +55,7 @@
                 <div class="booking__date"><label>Departure <input type="date" name="departure" required min="2026-10-23" max="2027-07-01"></label></div>
               </div>
             </sg-date-range>
-            <p class="booking__note">Stays are at least 3 nights, and 4 over Christmas week.</p>
+            <p class="booking__note">Minimum stay is 3 nights (4 nights over Christmas week).</p>
           </fieldset>
 
           <fieldset>
@@ -68,7 +68,7 @@
                 </select>
               </sg-select>
               <sg-combobox>
-                <label for="from">Coming from</label>
+                <label for="from">Travelling from</label>
                 <input id="from" name="from" list="from-cities" autocomplete="address-level2">
                 <datalist id="from-cities">
                   <option value="Mumbai" data-aliases="Bombay, मुंबई"></option>
@@ -84,11 +84,11 @@
             <sg-radio-group>
               <fieldset>
                 <legend>Room</legend>
-                <!-- UNVERIFIED: room names and places are on the owner's list to confirm; see ROOMS in booking.core.js. -->
-                <label><input type="radio" name="room" value="whole" required checked> The whole house</label>
-                <label><input type="radio" name="room" value="sotao" required> Sotão, under the roof</label>
-                <label><input type="radio" name="room" value="balcao" required> Balcão, at the front of the house</label>
-                <label><input type="radio" name="room" value="quintal" required> Quintal, at the back of the house</label>
+                <!-- UNVERIFIED: room names and locations are pending host confirmation; see ROOMS in booking.core.js. -->
+                <label><input type="radio" name="room" value="whole" required checked> Whole house</label>
+                <label><input type="radio" name="room" value="sotao" required> Sotão (attic)</label>
+                <label><input type="radio" name="room" value="balcao" required> Balcão (front porch)</label>
+                <label><input type="radio" name="room" value="quintal" required> Quintal (courtyard)</label>
               </fieldset>
             </sg-radio-group>
           </fieldset>
@@ -107,24 +107,24 @@
             </div>
             <div class="booking__verify" hidden>
               <sg-otp>
-                <label for="code">Enter the 6-digit code we sent</label>
+                <label for="code">Enter the 6-digit verification code</label>
                 <input id="code" name="code" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6">
               </sg-otp>
             </div>
-            <noscript><p class="booking__note">Without JavaScript we confirm your number when we write back.</p></noscript>
+            <noscript><p class="booking__note">With JavaScript disabled, your number is confirmed by reply.</p></noscript>
           </fieldset>
 
           <fieldset>
             <legend>Confirm and hold</legend>
-            <sg-check><label><input type="checkbox" name="rules" value="yes" required data-summary-name="House rules"> I have read the house rules: no parties, quiet after 10 at night, and the pool is not guarded.</label></sg-check>
-            <sg-toggle><label><input type="checkbox" role="switch" name="breakfast" value="yes"> Breakfast each morning</label></sg-toggle>
-            <p class="booking__note">Breakfast is arranged with the house and is not in this price.</p>
+            <sg-check><label><input type="checkbox" name="rules" value="yes" required data-summary-name="House rules"> I agree to the house rules: no parties, quiet hours after 10 pm, and an unguarded pool.</label></sg-check>
+            <sg-toggle><label><input type="checkbox" role="switch" name="breakfast" value="yes"> Include daily breakfast</label></sg-toggle>
+            <p class="booking__note">Breakfast is arranged directly with the host and is not included in this total.</p>
             <sg-signature>
               <label for="sig">Type your full name to sign</label>
               <input id="sig" name="signature" autocomplete="name" required>
             </sg-signature>
-            <p class="booking__prototype">This is a prototype. Holding dates here holds nothing and charges nothing.</p>
-            <noscript><p class="booking__prototype">Without JavaScript this form sends your answers to a page that keeps nothing; the price and the hold need JavaScript.</p></noscript>
+            <p class="booking__prototype">Demo mode: holding dates here reserves nothing and charges nothing.</p>
+            <noscript><p class="booking__prototype">With JavaScript disabled, this form submits without saving your details; live pricing and holds require JavaScript.</p></noscript>
           </fieldset>
 
           <button class="booking__hold" type="submit">Hold these dates</button>
@@ -134,8 +134,8 @@
 
     <aside class="booking-quote" aria-labelledby="quote-title">
       <h2 id="quote-title">Your stay</h2>
-      <!-- the script fills the card; without it, the card says what happens instead of promising a price -->
-      <div class="booking-quote__body"><noscript><p class="booking-quote__empty">The house will send the price when they write back.</p></noscript></div>
+      <!-- Populated dynamically; noscript fallback avoids promising live pricing -->
+      <div class="booking-quote__body"><noscript><p class="booking-quote__empty">The host will confirm pricing in their reply.</p></noscript></div>
       <p class="booking-quote__said sg-vh" role="status"></p>
     </aside>
   </div>

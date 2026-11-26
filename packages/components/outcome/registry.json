@@ -1,0 +1,46 @@
+{
+  "name": "outcome",
+  "type": "component",
+  "stability": "experimental",
+  "title": "Outcome chips",
+  "description": "One-tap outcome chips built on a native radio <fieldset> with a <legend>, 48 px targets, native arrow-key navigation, and form submission without JavaScript. Accepts options as text (newline or pipe separated) or authored markup. A designated quiet option is marked via data-quiet without visual distinction: every chip shares identical colours in both unselected and selected states across all registers, palettes, and themes. Labels render as plain text, and registers adjust corner radius and border weight only.",
+  "version": "0.1.0",
+  "useFor": [
+    "outcome",
+    "one-tap",
+    "chips",
+    "radio-group",
+    "log-entry"
+  ],
+  "files": [
+    "outcome.js",
+    "outcome.core.js",
+    "outcome.css",
+    "skins/quiet.js",
+    "skins/warm.js",
+    "skins/playful.js",
+    "outcome.prompt.md",
+    "outcome.docs.md"
+  ],
+  "dependencies": [
+    "core-component",
+    "core",
+    "tokens"
+  ],
+  "registers": [
+    "quiet",
+    "warm",
+    "playful"
+  ],
+  "prompt": "outcome.prompt.md",
+  "docs": "outcome.docs.md",
+  "budget": {
+    "jsBytes": 12288,
+    "reason": "Decision 0005 allows 12 KB of behaviour plus 8 KB a skin. Today 9358 bytes: behaviour (outcome.js 5032 + outcome.core.js 3540) 8.6 KB, three skins of 262 bytes that mount nothing (the registers are corner and edge weight in outcome.css). The chips are CSS; the script adds the quiet mark, the event, the value property and the attribute-built fieldset."
+  },
+  "motif": {
+    "origin": "none",
+    "tier": "everyday",
+    "gloss": "No cultural motif; a row of chips, nothing drawn from a tradition."
+  }
+}

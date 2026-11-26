@@ -3,7 +3,7 @@
   "type": "recipe",
   "stability": "experimental",
   "title": "Speakers",
-  "description": "A grid of person-cards for an event's speakers: name, role and organisation, one line on the talk, and the talk's title as a link to its slot in the agenda. No photo: each speaker gets a small marigold grown from their name, as decoration, in the card's round disc (an `avatar` option swaps it). An optional row of track checkboxes narrows the grid, with the choice kept in the address so a filtered view can be shared. Without JavaScript every speaker shows and the links work.",
+  "description": "Responsive grid of <sg-person-card> components for event speakers: name, role and organisation, talk summary, and talk title linked to its agenda slot. Speakers without photos receive a deterministic zendu marigold (<sg-bloom>) seeded from their name (customisable via the avatar option). Optional track checkboxes filter the grid and sync to the URL query string. Without JavaScript, all speakers and session links remain visible.",
   "version": "0.1.0",
   "files": [
     "recipe.js",

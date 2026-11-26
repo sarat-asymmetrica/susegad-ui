@@ -1,0 +1,52 @@
+{
+  "name": "notice",
+  "type": "component",
+  "stability": "experimental",
+  "title": "Notice",
+  "description": "A dated notice slip showing issue date, effective date, summary, source with date, and a perforated 'Why you are seeing this' section built from the user's own settings. Static paper layout with no badge, count, or dismiss button. A withdrawn slip stays full-size with strikethrough text, a Withdrawn stamp and date, and sits directly beneath the correction that withdrew it, alongside a short note on what changed. New notices added to an existing tray are announced once through a polite status region; redraws, attribute updates, and corrections inserted above an existing slip stay silent. Renders as static HTML without JavaScript and has no border radius, shadow, or motion.",
+  "version": "0.1.0",
+  "useFor": [
+    "notice",
+    "notice-slip",
+    "dated-notice",
+    "withdrawn-notice",
+    "correction",
+    "why-you-are-seeing-this"
+  ],
+  "files": [
+    "notice.js",
+    "notice.core.js",
+    "notice.css",
+    "skins/quiet.js",
+    "skins/warm.js",
+    "skins/playful.js",
+    "fixtures/notices.json",
+    "fixtures/arriving.json",
+    "notice.prompt.md",
+    "notice.docs.md"
+  ],
+  "dependencies": [
+    "core-component",
+    "core",
+    "core-announce",
+    "core-intl",
+    "tokens",
+    "stamp"
+  ],
+  "registers": [
+    "quiet",
+    "warm",
+    "playful"
+  ],
+  "prompt": "notice.prompt.md",
+  "docs": "notice.docs.md",
+  "budget": {
+    "jsBytes": 22528,
+    "reason": "Decision 0005 allows 12 KB of behaviour plus 8 KB a skin. This piece is a still document: element and pure core (about 21 KB together, comments included: the core holds the finished markup a server shares, the ordering and pairing, and the announce-once rule) and three skins of about 0.2 KB each that mount nothing (the registers are paper, a top rule and the stamp's still tilt in notice.css). It imports the stamp, which carries its own budget."
+  },
+  "motif": {
+    "origin": "none",
+    "tier": "everyday",
+    "gloss": "No cultural motif; a dated paper slip with a perforation, nothing drawn from a tradition."
+  }
+}

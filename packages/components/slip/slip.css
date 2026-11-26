@@ -1,0 +1,114 @@
+/* <sg-slip>: one line of a public figures card, sealed on its own. A document, not UI:
+ * no radius, no shadow, no motion, in any register. The registers differ in paper and ink only.
+ * Every piece of text is --sg-text on the slip's paper (7:1 or more, AAA, in every palette and both themes;
+ * slip.check.mjs reads the computed styles), so the hand's softer greys are lifted to full ink here, on purpose.
+ * Numerals are tabular (Mukta's tnum is real; its default digits are proportional). 18px floor at 390px.
+ * Load this with hand.css and qr.css. The A7 page size is the page's: put
+ *   @page { size: 74mm 105mm; margin: 0 }
+ * in a print stylesheet; this file never sets @page, which would reach every page that loads it. */
+
+sg-slip {
+  --slip-base: max(18px, 1.125rem);
+  --slip-paper: var(--sg-surface);
+  --slip-edge: var(--sg-rule-strong);
+  --slip-rule: var(--sg-rule-strong);
+  display: block;
+  box-sizing: border-box;
+  inline-size: min(100%, 26rem);
+  color: var(--sg-text);
+  font: 400 var(--slip-base) / 1.45 var(--sg-font-body);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  overflow-wrap: anywhere;
+}
+sg-slip *, sg-slip *::before, sg-slip *::after { border-radius: 0; box-shadow: none; }
+sg-slip[hidden] { display: none; }
+
+sg-slip .sg-slip-doc {
+  background: var(--slip-paper);
+  color: var(--sg-text);
+  border: var(--sg-hairline, 1px) solid var(--slip-edge);
+  padding: 1rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+/* ── paper and ink, by register (the skin sets data-skin) ── */
+sg-slip[data-skin="warm"] { --slip-paper: var(--sg-surface-raised); }
+sg-slip[data-skin="warm"] .sg-slip-doc { border-block-start: 3px double var(--sg-text); }
+sg-slip[data-skin="playful"] { --slip-paper: var(--sg-surface-raised); }
+sg-slip[data-skin="playful"] .sg-slip-doc { border-block-start: 4px solid var(--sg-accent); }
+sg-slip[data-skin="playful"] .sg-slip-seal { border-block-start-style: dashed; } /* the tear-off line */
+
+sg-slip .sg-slip-doc > p, sg-slip .sg-slip-doc p { margin: 0; }
+
+/* the issue it came from */
+sg-slip .sg-slip-issue { font-size: 1em; font-weight: 500; letter-spacing: 0.01em; }
+
+/* the printed line: the hand's own element, lifted to full ink */
+sg-slip sg-hand-line[hand] { display: grid; gap: 0.5rem; color: var(--sg-text); font-style: normal; font-weight: 400; }
+sg-slip .sg-slip-id { white-space: nowrap; }
+sg-slip .sg-slip-label { font-size: 1.1em; font-weight: 600; }
+sg-slip .sg-slip-now { font-size: 2.1em; line-height: 1.1; font-weight: 600; letter-spacing: -0.01em; }
+
+/* spoken-only text: the figure's words for a screen reader (the drawn figure is aria-hidden) */
+sg-slip .sg-slip-sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* the two windows. A rise and a fall are made exactly alike: same size, same weight, same ink. */
+sg-slip .sg-slip-windows { display: grid; gap: 0.25rem; margin: 0; }
+sg-slip .sg-slip-win { display: grid; grid-template-columns: 5.5em 1fr; gap: 0 0.5em; align-items: baseline; }
+sg-slip .sg-slip-win dt { font-weight: 500; }
+sg-slip .sg-slip-win dd { margin: 0; display: flex; flex-wrap: wrap; gap: 0 0.5em; align-items: baseline; }
+sg-slip .sg-slip-arrow { display: inline-block; inline-size: 1em; text-align: center; font-size: 1em; line-height: 1; }
+sg-slip .sg-slip-delta { font-weight: 600; }
+sg-slip .sg-slip-words, sg-slip .sg-slip-flag { font-weight: 400; }
+sg-slip .sg-slip-flag { font-style: italic; }
+
+/* the source line (the hand's slot, restored to full size and ink) */
+sg-slip sg-hand-line .sg-slip-source,
+sg-slip sg-hand-line [slot="source"] { display: block; margin: 0.25rem 0 0; font-size: 1em; line-height: 1.4; font-style: normal; font-weight: 400; color: var(--sg-text); }
+sg-slip .sg-slip-source a, sg-slip .sg-slip-verify a { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+sg-slip .sg-slip-source a { display: inline-block; min-block-size: 24px; }
+
+/* the seal line: sealed time, check code, the link, the QR. A hairline above it, as the slip's cut line. */
+sg-slip .sg-slip-seal {
+  display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: flex-start;
+  border-block-start: var(--sg-hairline, 1px) solid var(--slip-rule);
+  padding-block-start: 0.75rem;
+}
+sg-slip .sg-slip-seal-text { flex: 1 1 10rem; min-inline-size: 0; display: grid; gap: 0.25rem; }
+sg-slip .sg-slip-verify a { display: inline-flex; align-items: center; min-block-size: 44px; }
+sg-slip sg-qr { --sg-qr-size: 6.5rem; flex: none; display: block; padding: 0; margin: 0; }
+sg-slip sg-qr .sg-qr-plate { border-radius: 0; box-shadow: none; }
+
+sg-slip .sg-slip-tagline { font-weight: 500; }
+sg-slip .sg-slip-refusal { padding: 1rem; border: var(--sg-hairline, 1px) solid var(--slip-edge); background: var(--slip-paper); }
+
+sg-slip a:active { background: var(--sg-surface-sunk); text-decoration-thickness: 0.12em; }
+sg-slip a:focus-visible { outline: var(--sg-focus-width, 2px) solid var(--sg-focus, currentColor); outline-offset: var(--sg-focus-offset, 2px); }
+
+@media (forced-colors: active) {
+  sg-slip .sg-slip-doc { border-color: CanvasText; }
+}
+
+/* ── print: ink on paper. At A7 (74 x 105 mm) the slip is the page. ── */
+@media print {
+  sg-slip {
+    --slip-base: 7.5pt;
+    --slip-paper: #fff;
+    inline-size: 100%;
+    color: #000;
+    break-inside: avoid;
+    print-color-adjust: economy;
+  }
+  sg-slip .sg-slip-doc { color: #000; border: 0.25mm solid #000; border-block-start-width: 0.25mm; border-block-start-style: solid; padding: 3.5mm; gap: 2mm; background: #fff; }
+  sg-slip, sg-slip * { color: #000 !important; }
+  sg-slip .sg-slip-label { font-size: 1.1em; }
+  sg-slip .sg-slip-now { font-size: 20pt; }
+  sg-slip .sg-slip-win { grid-template-columns: 14mm 1fr; }
+  sg-slip .sg-slip-seal { padding-block-start: 2mm; gap: 2mm 3mm; border-block-start: 0.25mm solid #000; }
+  sg-slip .sg-slip-seal-text { flex-basis: 30mm; }
+  sg-slip .sg-slip-verify a { min-block-size: 0; }
+  sg-slip sg-qr { --sg-qr-size: 26mm; }
+  sg-slip a { text-decoration: underline; }
+}

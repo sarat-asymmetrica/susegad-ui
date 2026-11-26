@@ -3,7 +3,7 @@
   "type": "component",
   "stability": "experimental",
   "title": "Stepper",
-  "description": "A long form walked one step at a time. Without JavaScript every step is a visible fieldset with one submit. With it, Back and Next, focus on each step's legend, progress in words, and nothing typed ever lost. Quiet is numbered stations; warm is a walk on a survey map, the road found round the hills with A*; playful adds footprints.",
+  "description": "Multi-step form pattern that renders every step as a visible fieldset by default and upgrades to Back/Next navigation with focus on each step's legend, spoken progress, and preserved field values. Quiet uses numbered stations; warm plots a path across a survey map with A*; playful adds footprints.",
   "version": "0.1.0",
   "files": ["stepper.js", "stepper.core.js", "stepper.css", "skins/map.js", "skins/quiet.js", "skins/warm.js", "skins/playful.js", "stepper.prompt.md", "stepper.docs.md"],
   "dependencies": ["core-component", "core", "engine", "tokens", "sound"],

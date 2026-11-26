@@ -6,8 +6,8 @@
 export const STRINGS = {
   copy: 'Copy number',
   copied: 'Copied',
-  copiedLine: value => `Copied ${value}. Paste it into WhatsApp or your phone.`,
-  failedLine: value => `Couldn't copy. The number is ${value}; select it to copy it.`,
+  copiedLine: v => `Copied ${v}.`,
+  failedLine: v => `Copy failed. Number: ${v}`,
 };
 
 /** The digits of a phone number, with the country code, for wa.me: "+91 98765 43210" → "919876543210". */

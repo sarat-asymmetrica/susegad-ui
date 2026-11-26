@@ -1,7 +1,7 @@
 {
   "name": "@susegad/mcp",
   "version": "0.1.0",
-  "description": "MCP stdio server for Susegad UI: search the registry, preview posters, add pieces and diff what you copied.",
+  "description": "MCP stdio server for Susegad UI: search the registry, preview posters, add items, and diff local copies.",
   "license": "MIT",
   "type": "module",
   "bin": {

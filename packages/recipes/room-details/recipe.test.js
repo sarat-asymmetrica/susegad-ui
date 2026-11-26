@@ -99,7 +99,7 @@ test('view: the skeleton stays until the details arrive, and never claims an arr
   const v = view(loaded);
   assert.deepEqual(v.skeleton, { busy: false, hidden: false });
   assert.equal(v.room.price, '₹1,25,000');
-  assert.equal(v.room.per, 'a week');
+  assert.equal(v.room.per, 'per week');
   assert.equal(v.room.badge.text, 'Fully booked');
   assert.equal(v.room.action, STRINGS.askOther);
   assert.equal(v.error, null);

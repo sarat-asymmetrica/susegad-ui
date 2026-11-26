@@ -97,7 +97,7 @@ test('dates print as words, in IST, in the page’s language', () => {
 test('the words: English is the base and each Konkani script has every key', () => {
   const keys = Object.keys(BY_LANG.en);
   for (const tag of ['gom-Deva', 'gom-Latn']) assert.deepEqual(Object.keys(BY_LANG[tag]), keys, tag);
-  assert.equal(strings(BY_LANG, 'en-IN').dismiss, 'Dismiss this announcement');
+  assert.equal(strings(BY_LANG, 'en-IN').dismiss, 'Dismiss announcement');
   assert.equal(strings(BY_LANG, 'gom-Deva').dismiss, 'ही सूचना बंद करचीं');
   assert.equal(strings(BY_LANG, 'gom-Latn').label, 'Suchona', 'Romi never borrows Devanagari');
   assert.equal(strings(BY_LANG, 'hi').label, 'Announcement', 'a language with no words reads in English');

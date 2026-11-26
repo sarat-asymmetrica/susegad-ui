@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<script src="/tools/harness/demo.js"></script>
+<link rel="stylesheet" href="/packages/tokens/fonts.css">
+<link rel="stylesheet" href="/packages/tokens/tokens.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="demo-ready" content="manual">
+<title>Erratum</title>
+<link rel="stylesheet" href="./erratum.css">
+<style>
+  body { margin: 0; background: var(--sg-surface); color: var(--sg-text); font: var(--sg-step-0) / var(--sg-leading-body) var(--sg-font-body); }
+  main { max-width: 46rem; margin: 0 auto; padding: var(--sg-space-5) 16px var(--sg-space-6); }
+  h1 { font: 400 var(--sg-step-4) / var(--sg-leading-tight) var(--sg-font-display); margin: 0 0 var(--sg-space-2); }
+  h2 { font: var(--sg-weight-medium) var(--sg-step-0) / 1.3 var(--sg-font-body); margin: var(--sg-space-5) 0 var(--sg-space-3); }
+  .lede, .note { margin: 0; max-width: var(--sg-measure); }
+  .note { margin-block-start: var(--sg-space-2); }
+  .page h3 { font: var(--sg-weight-medium) var(--sg-step-0) / 1.3 var(--sg-font-body); margin: 0 0 var(--sg-space-2); }
+  .page p { margin: 0; }
+</style>
+<style media="print">
+  @page { margin: 12mm; }
+  body { background: #fff; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Erratum</h1>
+  <p class="lede">A correction slip overlaid on a page: previous statement, corrected text, reason, impact, issuer, and date. Mark as read collapses it while keeping the page underneath intact.</p>
+
+  <section aria-labelledby="h-page">
+    <h2 id="h-page">A correction on a page</h2>
+    <sg-erratum id="page">
+      <dl>
+        <dt>Previously stated</dt><dd data-field="said">Reception opens at 9 am.</dd>
+        <dt>Corrected to</dt><dd data-field="true">Reception opens at 10 am.</dd>
+        <dt>Reason</dt><dd data-field="why">The winter timetable started on 1 Nov.</dd>
+        <dt>Impact</dt><dd data-field="changes">Early arrivals wait in the courtyard until 10.</dd>
+        <dt>Issued by</dt><dd data-field="by">Asha, front desk</dd>
+        <dt>Issued on</dt><dd data-field="date"><time datetime="2026-11-08">8 Nov 2026</time></dd>
+      </dl>
+      <div data-field="original" class="page" id="original">
+        <h3>Arrival</h3>
+        <p>Reception opens at 9 am. Keys are given out at the desk, and the courtyard gate is open all day.</p>
+      </div>
+    </sg-erratum>
+  </section>
+
+  <section aria-labelledby="h-read">
+    <h2 id="h-read">Already read (the read attribute)</h2>
+    <sg-erratum id="already" read>
+      <dl>
+        <dt>Previously stated</dt><dd data-field="said">Breakfast is included.</dd>
+        <dt>Corrected to</dt><dd data-field="true">Breakfast is ₹350 per guest.</dd>
+        <dt>Reason</dt><dd data-field="why">The listing was written before the new rate card.</dd>
+        <dt>Impact</dt><dd data-field="changes">Bookings made before 1 Nov are charged ₹350 per guest per day.</dd>
+        <dt>Issued by</dt><dd data-field="by">Asha, front desk</dd>
+        <dt>Issued on</dt><dd data-field="date"><time datetime="2026-11-03">3 Nov 2026</time></dd>
+      </dl>
+    </sg-erratum>
+  </section>
+
+  <section aria-labelledby="h-public">
+    <h2 id="h-public">Public variant: a printed correction on a document page</h2>
+    <sg-erratum id="public" variant="public">
+      <dl>
+        <dt>Previously stated</dt><dd data-field="said">Diesel averaged 201.2p/l in the week of 26 Oct.</dd>
+        <dt>Corrected to</dt><dd data-field="true">Diesel averaged 199.8p/l in the week of 26 Oct.</dd>
+        <dt>Reason</dt><dd data-field="why">The first figure used a provisional table that the source later replaced.</dd>
+        <dt>Impact</dt><dd data-field="changes">The one-year change on this line moves from up 2.4 per cent to up 1.7 per cent.</dd>
+        <dt>Issued by</dt><dd data-field="by">The editor</dd>
+        <dt>Issued on</dt><dd data-field="date"><time datetime="2026-11-08">8 Nov 2026</time></dd>
+      </dl>
+    </sg-erratum>
+    <p class="note">Stays expanded and prints with the page; no toggle button is shown.</p>
+  </section>
+
+  <section aria-labelledby="h-text">
+    <h2 id="h-text">Markup in a field stays text</h2>
+    <sg-erratum id="hostile"></sg-erratum>
+  </section>
+
+  <section aria-labelledby="h-inc">
+    <h2 id="h-inc">A correction missing a field is marked, not drawn as a correction</h2>
+    <sg-erratum id="incomplete"></sg-erratum>
+  </section>
+</main>
+<script type="module">
+  import '/packages/components/erratum/erratum.js';
+  document.getElementById('hostile').data = { said: '<img src=x onerror=alert(1)>', true: 'javascript:alert(1)', why: '<b>bold</b>', changes: 'Nothing else.', by: '<script>alert(2)<\/script>', date: '2026-11-08' };
+  document.getElementById('incomplete').data = { said: 'Rooms are 4.', true: 'Rooms are 5.', date: '2026-11-08' };
+  await document.fonts.ready;
+  window.__demoReady();
+</script>
+</body>
+</html>

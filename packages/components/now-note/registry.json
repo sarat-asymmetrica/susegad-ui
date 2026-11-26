@@ -3,7 +3,7 @@
   "type": "component",
   "stability": "experimental",
   "title": "Now note",
-  "description": "A short, dated note of what someone is up to right now, with the availability as a badge in words. It adds how long ago it was updated and, past a stale-after limit, says plainly that it may be out of date. Quiet is a dated line; warm is a sticky note in the hand; playful is a café chalkboard in a wooden frame.",
+  "description": "Short dated status note with an availability badge, relative timestamp, and an automatic out-of-date warning once past its stale-after threshold. Quiet is a dated line; warm is a handwritten sticky note; playful is a framed café chalkboard.",
   "version": "0.1.0",
   "files": [
     "now-note.js",

@@ -39,21 +39,21 @@ One click sorts ascending, a second descending, a third returns the rows to the 
 | warm | a hand-drawn rule under the header (a seeded SVG wobble, drawn in code), the caption in the hand face. |
 | playful | a tinted zebra, the sorted column in the accent colour; the money stays in ink, because red figures in a ledger read as owed. |
 
-Reduced motion keeps every register still; there is nothing that needs to move.
+Reduced motion keeps every register static.
 
 ## Accessibility
 
-- The table is a native `<table>` with a `<caption>`; the scroll region is `role="region"` named by that caption, focusable so a keyboard user can scroll it.
-- Sorting is a native `<button>` in the th: Tab, Enter, Space; `aria-sort` tells the direction; the arrow is a shape, not only a colour.
-- The table sets `font-variant-numeric: tabular-nums`, so digits align.
-- Without JavaScript the table reads fully, in the written order, no wrapper, no buttons.
+- The table is a native `<table>` with a `<caption>`; the scroll region is `role="region"` named by that caption, focusable for keyboard scrolling.
+- Sorting uses a native `<button>` inside each `<th>` (Tab, Enter, Space); `aria-sort` announces direction, accompanied by a directional arrow shape.
+- Sets `font-variant-numeric: tabular-nums` so numeric columns align.
+- With JavaScript disabled, the table renders in document order with no scroll wrapper or sort buttons.
 
 ### Conformance (WCAG 2.2 AA)
 
 | Criterion | Status | How it was checked |
 |---|---|---|
 | 1.1.1 Non-text content | Meets | The sort arrow is a CSS shape on the button (`packages/components/data-table/data-table.css`, `.sg-table-sort::after`), and the direction is said by `aria-sort`, so nothing is lost without the picture. The table holds the author's own cells and images. |
-| 1.3.1 Info and relationships | Meets | A native `<table>` with a `<caption>`, `<th>` headers and `aria-sort` on the sorted one. `packages/components/data-table/data-table.check.mjs`: "Enter sorts ascending and writes aria-sort", "the scroll region is named by the caption and focusable", and "without JavaScript: no wrapper, no buttons, the written order". Whether `<th scope>` is right for a complex table is the author's markup. |
+| 1.3.1 Info and relationships | Meets | A native `<table>` with a `<caption>`, `<th>` headers, and `aria-sort` on the sorted column. `packages/components/data-table/data-table.check.mjs`: "Enter sorts ascending and writes aria-sort", "the scroll region is named by the caption and focusable", and "without JavaScript: no wrapper, no buttons, the written order". Complex tables should carry explicit `scope` attributes in author markup. |
 | 1.4.1 Use of color | Meets | The sorted column shows an arrow that turns for the direction and `aria-sort` says it; the sorted header's darker colour only repeats that (`packages/components/data-table/data-table.css`, `th[aria-sort]` rules). |
 | 1.4.3 Contrast (minimum) | Meets | `packages/components/data-table/data-table.check.mjs`: "axe, light, all three registers: 0 violations", the same in dark, and for each register on its own in dark, `color-contrast` included. Text roles are tested at 4.5:1 or more on every surface in `packages/tokens/tokens.test.js`. |
 | 1.4.4 Resize text | Meets | Manual test, 2026-10-06: the demo with the root font size at 200 percent in three registers (1280 px wide), the page does not scroll sideways and no text is clipped (throwaway Playwright script). |
@@ -61,7 +61,7 @@ Reduced motion keeps every register still; there is nothing that needs to move.
 | 1.4.11 Non-text contrast | Meets | The sort arrow is drawn in `currentColor` or `--sg-accent-text` (text roles, 4.5:1 or more) and the focus ring is `--sg-focus`; the row rules are decoration. `packages/tokens/tokens.test.js` tests the focus ring and `--sg-rule-strong` at 3:1 or more on every surface for every palette and theme. |
 | 1.4.12 Text spacing | Meets | Manual test, 2026-10-06: the WCAG text-spacing values (line height 1.5, letter 0.12em, word 0.16em, paragraph spacing 2em) injected on the demo in three registers, no clipped or overlapping text (throwaway Playwright script). No check in the repository asserts it yet. |
 | 2.1.1 Keyboard | Meets | `data-table.check.mjs`: in each register Tab reaches the first sort button with a focus ring, Enter sorts ascending then descending, Space clears the sort, and a second column starts again at ascending. The scroll region has `tabindex="0"`, checked in "the scroll region is named by the caption and focusable". |
-| 2.1.2 No keyboard trap | Meets | Manual test: `packages/components/data-table/data-table.js` binds no key handler of its own; the sort controls are native buttons and the region takes Tab and Shift+Tab as any focusable element does. |
+| 2.1.2 No keyboard trap | Meets | Manual test: `packages/components/data-table/data-table.js` binds no custom key handler; sort controls are native buttons and the scroll region handles Tab and Shift+Tab normally. |
 | 2.4.3 Focus order | Meets | Sort buttons come in header order and the scroll region comes before them in the page; `data-table.check.mjs` Tabs to the first sort button in each register. |
 | 2.4.7 Focus visible | Meets | `data-table.check.mjs`: "Tab reaches the first sort button (N presses) with a focus ring" in each register; the rules are `.sg-table-sort:focus-visible` and `.sg-table-wrap:focus-visible` in `packages/components/data-table/data-table.css`, and `tools/touch.check.mjs` requires a focus style as well. |
 | 2.4.11 Focus not obscured (minimum) | Meets with author's part | Manual test: `packages/components/data-table/data-table.css` has no `position: fixed` or `sticky`, so the component covers nothing. A sticky header or banner the page adds can cover a focused sort button or the region. |

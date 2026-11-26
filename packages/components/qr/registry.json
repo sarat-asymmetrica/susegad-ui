@@ -3,7 +3,7 @@
   "type": "component",
   "stability": "experimental",
   "title": "QR code",
-  "description": "A QR code as a picture with its words beside it: a UPI link, a ticket number, a Wi-Fi password. The encoder is in the component (numeric, alphanumeric and UTF-8 byte modes, versions 1 to 40, levels L to H, all eight masks) with no dependency, tested against the standard's example, a reference encoder and a decoder. The words are the builder's own text, selectable and wrapping; the code is one SVG path on a plate that stays light in dark mode and in forced colours. Quiet is a white plate; warm a paper plate with a hand-ruled frame; playful adds block-print studs and draws the frame on once. The modules never change.",
+  "description": "Zero-dependency QR code encoder and renderer (numeric, alphanumeric, and UTF-8 byte modes, versions 1-40, levels L-H, all eight masks) paired with selectable fallback text such as a UPI link, ticket ID, or Wi-Fi password. Renders a single SVG path on a high-contrast light plate in dark mode and forced colours. Quiet uses a white plate; warm draws a hand-ruled paper frame; playful adds block-print studs and animates the frame once.",
   "version": "0.1.0",
   "useFor": [
     "qr",

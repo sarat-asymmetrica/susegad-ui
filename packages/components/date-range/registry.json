@@ -3,7 +3,7 @@
   "type": "component",
   "stability": "experimental",
   "title": "Date range",
-  "description": "Arrival and departure over two native date inputs that submit without JavaScript. With it, a two-month calendar that knows taken nights and turnover mornings from the booking kernels, moves like the APG date grid, feeds the kernels' reasons into native validation, and in warm and playful inks your stay under a season ribbon.",
+  "description": "Check-in and check-out date range picker backed by two native date inputs that submit without JavaScript. When enhanced, renders a two-month APG date-grid calendar with availability, turnover days, and rate rules from the booking kernels, connects kernel validation reasons to native input validity, and draws selection ink and a season ribbon in warm and playful registers.",
   "version": "0.1.0",
   "files": [
     "date-range.js",

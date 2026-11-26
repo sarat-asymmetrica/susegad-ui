@@ -9,7 +9,7 @@ export const meta = {
   gloss: 'Marathi: the banyan, India’s national tree, and the village’s shade, meeting place and landmark',
   alt: 'A banyan in pen and ink on handmade paper: a wide umbrella of leafy limbs over a round stone platform, aerial roots hanging from the branches, a few thickened into pillar trunks, and a bicycle leaning on the platform.',
   caption:
-    'The branches are not drawn. They are grown: invisible points fill the shape of a canopy, and every branch tip reaches toward the points nearest it until the space is claimed. Then the banyan does what only a banyan does. Roots drop from its limbs, a few reach the ground and slowly thicken into new trunks, which is how one tree becomes a grove. Set progress and the tree grows exactly as far as the work has gone.',
+    'The branches grow algorithmically: invisible points fill the shape of a canopy, and every branch tip reaches toward the points nearest it until the space is claimed. Then the banyan does what only a banyan does. Roots drop from its limbs, a few reach the ground and slowly thicken into new trunks, which is how one tree becomes a grove. Set progress and the tree grows exactly as far as the work has gone.',
   keys: 'Enter or Space grows a new banyan.',
   W, H, seed: 1, stillTime: 90,
   tier: 'pan-Indian',

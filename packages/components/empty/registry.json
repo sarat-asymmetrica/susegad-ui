@@ -3,7 +3,7 @@
   "type": "component",
   "stability": "experimental",
   "title": "Empty state",
-  "description": "What a place shows before there is anything in it: your heading, sentence and action, named as a region. Quiet adds a hairline drawing; warm sets a scene (Paus, rain on a Goan window) beside the words, drifting slowly; playful lets you play with it. The scene loads only when a warm or playful page needs it.",
+  "description": "Displays an empty state with a heading, context on what will appear here, and a primary action, exposed as a named region. Quiet shows a hairline drawing; warm sets the Paus rain scene beside the text, drifting slowly; playful makes the scene interactive. The scene loads only when rendered in warm or playful.",
   "version": "0.1.0",
   "files": ["empty.js", "empty.core.js", "empty.css", "skins/quiet.js", "skins/warm.js", "skins/playful.js", "empty.prompt.md", "empty.docs.md"],
   "dependencies": ["core-component", "core", "scene-paus", "tokens"],

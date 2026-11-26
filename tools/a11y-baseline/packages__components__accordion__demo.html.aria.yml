@@ -1,6 +1,6 @@
 - main:
   - heading "Accordion" [level=1]
-  - paragraph
+  - paragraph:
   - 'region "Quiet: hairline rules, a thin chevron"':
     - heading "Quiet: hairline rules, a thin chevron" [level=2]
     - paragraph

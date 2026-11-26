@@ -72,7 +72,7 @@ const setup = await p.evaluate(() => {
   };
 });
 check('with JS: a pad (hidden from assistive tech) and help linked to the input', setup.pad && setup.described, JSON.stringify(setup));
-check('with JS: one text input, a hidden signature-path, two real buttons that never submit', setup.textboxes === 1 && setup.hidden === 'signature-path' && setup.buttons.join('|') === 'button:Undo last stroke|button:Start again', JSON.stringify(setup));
+check('with JS: one text input, a hidden signature-path, two real buttons that never submit', setup.textboxes === 1 && setup.hidden === 'signature-path' && setup.buttons.join('|') === 'button:Undo last stroke|button:Clear', JSON.stringify(setup));
 
 let s = await read();
 check('required: nothing signed is invalid, in our words', !s.valid && s.message === 'Sign in the box, or type your full name.', s.message);
@@ -96,7 +96,7 @@ await p.fill('#sig-name', '');
 await draw();
 s = await read();
 check('drawing signs: the path fills with SVG path data', s.method === 'drawn' && /^M[\d.]+ [\d.]+L.*Z$/.test(s.path), (s.path || '').slice(0, 40));
-check('drawing is announced once, in words', s.status === 'Signed by drawing. You can undo or start again.', s.status);
+check('drawing is announced once, in words', s.status === 'Signature drawn. Use Undo or Clear to revise.', s.status);
 check('a drawing satisfies required without a typed name', s.valid && !s.undo && !(await p.evaluate(() => document.getElementById('sig-name').required)));
 await p.click('#book button[type="submit"]');
 s = await read();

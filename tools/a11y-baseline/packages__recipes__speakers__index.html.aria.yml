@@ -17,7 +17,7 @@
           - paragraph
           - paragraph
           - paragraph:
-            - link "A storybook that reads aloud, in Konkani":
+            - link "Konkani voice-interactive storybook reader":
               - /url: ../agenda/index.html#storybook-reader
       - listitem:
         - article "Sarita Kamat":
@@ -25,7 +25,7 @@
           - paragraph
           - paragraph
           - paragraph:
-            - link "A voice calendar for people who would rather not look at a screen":
+            - link "Voice calendar for screen-free daily reminders":
               - /url: ../agenda/index.html#voice-calendar
       - listitem:
         - article "Melwyn Fernandes":
@@ -33,7 +33,7 @@
           - paragraph
           - paragraph
           - paragraph:
-            - link "A booking board for the village hall":
+            - link "Paper-to-web booking board for village halls":
               - /url: ../agenda/index.html#village-hall
       - listitem:
         - article "Deepa Shirodkar":
@@ -41,7 +41,7 @@
           - paragraph
           - paragraph
           - paragraph:
-            - link "One-page medicine reminders, in Konkani":
+            - link "One-page Konkani medication reminder cards":
               - /url: ../agenda/index.html#medicine-cards
       - listitem:
         - article "Fernanda D’Souza":
@@ -49,7 +49,7 @@
           - paragraph
           - paragraph
           - paragraph:
-            - 'link "Workshop: pricing for a one-oven bakery"':
+            - 'link "Workshop: pricing for a single-oven bakery"':
               - /url: ../agenda/index.html#bakery-pricing
       - listitem:
         - article "Aldrich Pinto":
@@ -57,7 +57,7 @@
           - paragraph
           - paragraph
           - paragraph:
-            - 'link "Moving to Goa as a builder: what actually works"':
+            - 'link "Relocating to Goa as a builder: practical notes"':
               - /url: ../agenda/index.html#moving-to-goa
       - listitem:
         - article "Roque Barros":
@@ -65,5 +65,5 @@
           - paragraph
           - paragraph
           - paragraph:
-            - link "A tide and catch log the whole family can read":
+            - link "High-contrast tide and catch log":
               - /url: ../agenda/index.html#tide-log

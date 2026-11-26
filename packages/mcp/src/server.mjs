@@ -17,7 +17,7 @@ export function createHandler({ name, version, instructions, tools }) {
 
   async function handleMessage(msg) {
     if (!msg || typeof msg !== 'object' || msg.jsonrpc !== '2.0') {
-      return err(null, -32600, 'Not a JSON-RPC 2.0 message.');
+      return err(null, -32600, 'Invalid Request: not a JSON-RPC 2.0 message.');
     }
     const isNotification = msg.id === undefined;
     const { method } = msg;
@@ -32,7 +32,7 @@ export function createHandler({ name, version, instructions, tools }) {
       }
       if (method === 'ping') return ok(msg, {});
       if (method === 'notifications/initialized' || method === 'notifications/cancelled') {
-        return isNotification ? null : err(msg.id, -32601, `The server does not answer ${method}: notifications expect no reply.`);
+        return isNotification ? null : err(msg.id, -32601, `Notifications (${method}) do not accept a response.`);
       }
       if (method === 'tools/list') {
         return ok(msg, {
@@ -42,10 +42,10 @@ export function createHandler({ name, version, instructions, tools }) {
       if (method === 'tools/call') {
         const toolName = msg.params?.name;
         const tool = byName.get(toolName);
-        if (!tool) return ok(msg, { content: [{ type: 'text', text: `I do not have a tool called "${toolName}". I have: ${[...byName.keys()].join(', ')}.` }], isError: true });
+        if (!tool) return ok(msg, { content: [{ type: 'text', text: `Unknown tool "${toolName}". Available tools: ${[...byName.keys()].join(', ')}.` }], isError: true });
         const result = await tool.run(msg.params?.arguments ?? {});
         if (result?.error !== undefined) {
-          // An honest failure inside a tool: text the harness can read, not a crash.
+          // Return tool errors to the client with isError: true rather than crashing.
           return ok(msg, { content: [{ type: 'text', text: result.error }], isError: true, structuredContent: result });
         }
         return ok(msg, {
@@ -53,7 +53,7 @@ export function createHandler({ name, version, instructions, tools }) {
           structuredContent: result,
         });
       }
-      return isNotification ? null : err(msg.id, -32601, `I do not know the method ${method}.`);
+      return isNotification ? null : err(msg.id, -32601, `Unknown method: ${method}.`);
     } catch (e) {
       return err(msg.id ?? null, -32603, e.message ?? String(e));
     }
@@ -64,7 +64,7 @@ export function createHandler({ name, version, instructions, tools }) {
 function ok(msg, result) { return { jsonrpc: '2.0', id: msg.id, result }; }
 function err(id, code, message) { return { jsonrpc: '2.0', id, error: { code, message } }; }
 
-/** A result becomes text the calling harness can show a person. */
+/** Format a tool result as text for the MCP client. */
 function renderResult(result) {
   if (typeof result?.output === 'string') return result.output || (result.code ? '' : 'Done.');
   return JSON.stringify(result, null, 2);
@@ -87,7 +87,7 @@ export async function serveStdio(info, { input = process.stdin, output = process
       if (!line.trim()) continue;
       let msg;
       try { msg = JSON.parse(line); }
-      catch { write(err(null, -32700, 'That line was not valid JSON.')); continue; }
+      catch { write(err(null, -32700, 'Parse error: invalid JSON.')); continue; }
       write(await handleMessage(msg));
     }
   }

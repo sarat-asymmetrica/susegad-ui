@@ -1,16 +1,10 @@
 # Speakers (recipe)
 
-A grid of `<sg-person-card>`s for an event's speakers, built after
-the `member-directory` recipe. Each card gives a name, a
-role and organisation, one line on the talk, and the **talk's title as a link to
-its slot in the `agenda` recipe**. An optional row of track
-checkboxes narrows the grid, and the choice lives in the address.
+A responsive grid of `<sg-person-card>` components for event speakers, adapted from `member-directory`. Each card displays a speaker's name, role and organisation, a one-line talk summary, and the **talk title linked to its slot in the `agenda` recipe**. An optional row of track checkboxes filters the grid and syncs the selection to the URL query string.
 
-The speakers, organisations and talks in `index.html` are **sample content**:
-invented for the demo, with made-up people. Replace them with your own, and only
-list a person who has said yes.
+The speakers, organisations, and talks in `index.html` are **sample content**. Replace them with confirmed speakers before publishing.
 
-## Mount it
+## Usage
 
 ```html
 <link rel="stylesheet" href="susegad/components/check/check.css">
@@ -21,7 +15,7 @@ list a person who has said yes.
 <section class="sg-speakers" id="speakers" aria-labelledby="speakers-h">
   <h2 id="speakers-h">Speakers</h2>
 
-  <!-- optional: delete this form and the grid is just a grid -->
+  <!-- optional: omit this form for an unfiltered speaker grid -->
   <form class="sg-speakers-tracks-form">
     <fieldset class="sg-speakers-tracks">
       <legend>Track</legend>
@@ -37,14 +31,14 @@ list a person who has said yes.
       <article aria-labelledby="sp1">
         <h3 id="sp1">Priyanka Naik</h3>
         <p class="sg-person-role">Teacher, Aldona Learning Circle</p>
-        <p class="sg-person-building">Reads Konkani picture books aloud and waits for the child to answer.</p>
-        <!-- the talk title, linked to its slot: the id of the agenda's <li class="sg-session"> -->
-        <p class="sg-person-link"><a href="#storybook-reader">A storybook that reads aloud, in Konkani</a></p>
+        <p class="sg-person-building">Reads Konkani picture books aloud and pauses for children to respond.</p>
+        <!-- talk title linked to its <li class="sg-session"> id in the agenda -->
+        <p class="sg-person-link"><a href="#storybook-reader">Konkani voice-interactive storybook reader</a></p>
       </article>
     </sg-person-card></li>
   </ul>
 
-  <div class="sg-speakers-empty" hidden><p>No speaker is on that track yet. Try another track, or clear them all.</p></div>
+  <div class="sg-speakers-empty" hidden><p></p></div>
 </section>
 
 <script type="module">
@@ -54,50 +48,36 @@ list a person who has said yes.
 </script>
 ```
 
-On a one-page event site the agenda and the speakers share the page, so the
-link is just `#storybook-reader`. The demo keeps them on two pages
-(`../agenda/index.html#storybook-reader`), which is why this recipe lists
-`agenda` as a dependency: the links should land somewhere.
+On a single-page event site, talk links point directly to `#storybook-reader`. The demo separates speakers and agenda across two pages (`../agenda/index.html#storybook-reader`), which is why `registry.json` lists `agenda` as a dependency.
 
-## How it behaves
+## Behaviour
 
-- **The track checkboxes** narrow to the tracks that are ticked; none ticked
-  means every speaker. The card declares its track with `data-track`, as in the
-  member directory.
-- **The address carries the choice**: `?track=AI%20for%20Kids,Tech%20for%20Good`
-  is a complete, shareable view, written with `history.replaceState` and read
-  back on load. Only `?track` is touched: `?register`, `?lang`, `?utm_*` and the
-  `#hash` stay (`urlWithTracks()`).
-- **The count** is a `role="status"` region (someone just ticked a box, so
-  hearing the new count once is the right amount of talk); the empty state is
-  the page's own kind words.
-- **Without JavaScript** every speaker shows, the talk links work, and a note
-  says the filter does nothing.
+- **Track filtering:** Checkboxes narrow the grid to matching `data-track` cards; when none are checked, all speakers appear.
+- **Shareable URL state:** `?track=AI%20for%20Kids,Tech%20for%20Good` updates via `history.replaceState` and hydrates on load without touching `?register`, `?lang`, `?utm_*`, or `#hash` (`urlWithTracks()`).
+- **Live count & empty state:** `.sg-speakers-count` uses `role="status"` to announce updated totals once per filter change, while `.sg-speakers-empty` displays the fallback message when zero speakers match.
+- **Without JavaScript:** All speakers remain visible, talk links work normally, and a `<noscript>` note explains that track filtering requires JavaScript.
 
-## No photo: a bloom
+## Default bloom avatars
 
-A speaker without a photo gets a small marigold, `<sg-bloom kind="zendu" seed-from="Priyanka Naik">`, in the person-card's round disc. It is grown from the name, so the same speaker always gets the same flower and two speakers get different ones. It is decoration: the bloom has no label and no words, so it is hidden from assistive technology, and the disc around it is `aria-hidden` anyway; the name is already the card's text. In quiet it is single-ink dots, in warm the marigold's own colours, in playful the same flower, which grows when first seen (and not under reduced motion).
+Speakers without a photo receive a deterministic zendu marigold (`<sg-bloom kind="zendu" seed-from="Priyanka Naik">`) inside the card's `aria-hidden` avatar disc. Because it is seeded by the speaker's name, each name renders a consistent, distinct flower. The bloom carries no label or accessible text because the speaker's name is already in the heading. In `quiet` it renders as monochrome stipple dots; `warm` uses marigold colours; `playful` animates growth on scroll into view (disabled under `prefers-reduced-motion`).
 
-A photo goes in only when the person gave it and their consent is recorded: write an `img.sg-person-photo` into their card (as the person-card docs say) and the disc, bloom and all, steps aside.
+Only add an `img.sg-person-photo` element (see `person-card` docs) when you have recorded photo consent; the bloom disc steps aside automatically when a real photo is present.
 
-With JavaScript off there is no disc at all (the person-card draws it), so the card is the name, the role, the talk line and the link, which is all the page needs.
+Without JavaScript, no avatar disc is generated, leaving the speaker's name, role, talk summary, and session link cleanly readable.
 
-To change the drawing, pass the hook:
+To customise or disable the avatar hook:
 
 ```js
-mountSpeakers(root, { avatar: (card, { name, seed }) => someDrawnNode }) // your own
-mountSpeakers(root, { avatar: null })                                     // initials everywhere
+mountSpeakers(root, { avatar: (card, { name, seed }) => customNode }) // custom avatar node
+mountSpeakers(root, { avatar: null })                                 // keep initials everywhere
 ```
 
-It is called once per card; a returned node goes in the disc in place of the letters, and returning `null` keeps this card's initials. Add `bloom.css` beside `person-card.css`.
+Returning `null` from `avatar()` preserves initials for that specific card.
 
 ## Registers
 
-The three registers come from the person-card (quiet: a hairline card and a
-plain disc; warm: a soft card, initials in the hand; playful: a colour disc and
-a small seeded tilt). The recipe only lays the cards in a grid (one column on a
-phone, as many as fit above) and gives the talk link a 44 px tall target.
+Visual styling comes from `<sg-person-card>` (`quiet`: hairline border and plain disc; `warm`: elevated card with handwritten initials; `playful`: tinted disc and subtle seeded tilt). The recipe adds only the responsive grid layout and ensures talk links meet the 44 px minimum tap target height.
 
-## Own the words, and the language
+## Localisation
 
-The count and the empty line are in `recipe.strings.js`, by language (decision 0025). They follow the nearest `lang`. A language whose table lacks a key shows the English and marks that text `lang="en"`, so a screen reader reads it in English's voice. The Konkani tables (`gom-Deva`, `gom-Latn`) are empty, for a Kathakar to write and a native reader to check. Leave `.sg-speakers-empty > p` blank and the recipe writes its line in the page's language. The speakers' own words (names, roles, talk titles, tracks) are yours, in your language. (`?lang=gom-Deva` on the demo page pretends the page is in Konkani.)
+The speaker count and empty-state strings live in `recipe.strings.js` (`BY_LANG`, covering `en`, `gom-Deva`, and `gom-Latn`, per decision 0025). Strings follow the nearest `lang` attribute; if a key is missing for a locale, it falls back to English tagged with `lang="en"` for screen-reader pronunciation. Leave `.sg-speakers-empty > p` empty in HTML so `mountSpeakers()` populates it in the active language. Speaker names, roles, talk titles, and tracks remain authored directly in your HTML (`?lang=gom-Deva` previews the Konkani UI strings on the demo page).

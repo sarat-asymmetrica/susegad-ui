@@ -62,7 +62,7 @@ async function promptText(reg, item) {
     const bytes = reg.remote ? await fetchRemoteFile(reg, item.prompt) : readFileSync(join(reg.root, item.prompt));
     return bytes?.toString('utf8') ?? null;
   } catch (err) {
-    if (err instanceof CliError) return `The prompt could not be read: ${err.message}`;
+    if (err instanceof CliError) return `Failed to read prompt: ${err.message}`;
     throw err;
   }
 }
@@ -130,11 +130,11 @@ export async function cliCommand(command, toolArgs = {}) {
 export const TOOLS = [
   {
     name: 'search',
-    description: 'Find Susegad UI pieces on the shelf. Searches names, titles and descriptions; narrow by kind (package, scene, surface, component, recipe, adapter, template) or register (quiet, warm, playful).',
+    description: 'Search Susegad UI registry items by name, title, and description; filter by kind (package, scene, surface, component, recipe, adapter, template) or register (quiet, warm, playful).',
     inputSchema: {
       type: 'object',
       properties: {
-        query: { type: 'string', description: 'Words to look for in names, titles and descriptions.' },
+        query: { type: 'string', description: 'Search terms matched against item names, titles, and descriptions.' },
         kind: { type: 'string', enum: KINDS },
         register: { type: 'string', enum: REGISTERS },
       },
@@ -145,15 +145,15 @@ export const TOOLS = [
   },
   {
     name: 'info',
-    description: 'One Susegad UI piece in full: its files and where susegad add puts them, its dependencies, registers, stability, and the prompt an agent should read before using it.',
+    description: 'Inspect a Susegad UI item: target file paths, dependencies, registers, stability, and the agent prompt.',
     inputSchema: {
       type: 'object',
-      properties: { name: { type: 'string', description: 'The registry name, for example scene-kolam.' } },
+      properties: { name: { type: 'string', description: 'Registry item name, for example scene-kolam.' } },
       required: ['name'],
     },
     run: async ({ name }, { reg }) => {
       const item = reg.index.items.find(i => i.name === name);
-      if (!item) return { error: `I do not have anything called "${name}". Call search first to see the shelf.` };
+      if (!item) return { error: `Unknown item "${name}". Call search to list available items.` };
       return {
         ...SUMMARY(item),
         dependencies: item.dependencies,
@@ -169,32 +169,32 @@ export const TOOLS = [
   },
   {
     name: 'preview',
-    description: 'The poster URLs for one piece, in each register (quiet, warm, playful) and theme (light, dark), so you can show a person what the piece looks like before adding it. Scenes and pieces with a demo page have posters.',
+    description: 'Return poster URLs for an item across registers (quiet, warm, playful) and themes (light, dark) so an agent or user can preview it before adding. Available for scenes and items with a demo page.',
     inputSchema: {
       type: 'object',
-      properties: { name: { type: 'string', description: 'The registry name, for example scene-kolam.' } },
+      properties: { name: { type: 'string', description: 'Registry item name, for example scene-kolam.' } },
       required: ['name'],
     },
     run: async ({ name }, { reg }) => {
       const item = reg.index.items.find(i => i.name === name);
-      if (!item) return { error: `I do not have anything called "${name}". Call search first to see the shelf.` };
+      if (!item) return { error: `Unknown item "${name}". Call search to list available items.` };
       const set = posterSet(item);
-      if (!set) return { error: `${name} has no poster: the site photographs scenes and pieces with a demo page, and this piece has neither.` };
+      if (!set) return { error: `${name} has no posters: posters are generated only for scenes and items with a demo page.` };
       return { name, ...set, page: item.type === 'scene' ? `${SITE}/scenes/${item.name.replace(/^scene-/, '')}` : null };
     },
   },
   {
     name: 'add',
-    description: 'Copy Susegad UI pieces into a project, with everything they depend on. Files become the project\'s own code. The target folder defaults to src/lib under the server\'s working directory; pass dir to choose another. The registry is the live site unless the server was started with --registry.',
+    description: 'Copy Susegad UI items and their dependencies into a project as editable local source files. Target directory defaults to src/lib under the server working directory; pass dir to override. Uses the local checkout registry if running inside the repo, or the live registry otherwise.',
     inputSchema: {
       type: 'object',
       properties: {
         items: { type: 'array', items: { type: 'string' }, description: 'Registry names, for example ["scene-kolam"].' },
-        dir: { type: 'string', description: 'Target folder under the project (default src/lib).' },
-        cwd: { type: 'string', description: 'The project folder. Default: the server\'s working directory.' },
-        dryRun: { type: 'boolean', description: 'Show what would happen and write nothing.' },
-        overwrite: { type: 'boolean', description: 'Replace files even if the project changed them.' },
-        registry: { type: 'string', description: 'A registry URL or path, instead of the server\'s default.' },
+        dir: { type: 'string', description: 'Target directory under the project (default src/lib).' },
+        cwd: { type: 'string', description: 'Project root directory. Defaults to the server working directory.' },
+        dryRun: { type: 'boolean', description: 'Preview changes without writing files.' },
+        overwrite: { type: 'boolean', description: 'Overwrite locally modified files.' },
+        registry: { type: 'string', description: 'Registry URL or path to override the server default.' },
       },
       required: ['items'],
     },
@@ -206,15 +206,15 @@ export const TOOLS = [
   },
   {
     name: 'diff',
-    description: 'Which copied files differ from the registry, and why: newer there, edited by you, gone. With no items it checks everything the project has added. Pass patch: true for the changed lines.',
+    description: 'Compare copied files against the registry (updated upstream, modified locally, missing, or removed). Without items, checks all entries in susegad.json. Pass patch: true to include line diffs.',
     inputSchema: {
       type: 'object',
       properties: {
-        items: { type: 'array', items: { type: 'string' }, description: 'Registry names. Default: everything in the project\'s lockfile.' },
-        dir: { type: 'string', description: 'Target folder under the project (default src/lib).' },
-        cwd: { type: 'string', description: 'The project folder. Default: the server\'s working directory.' },
-        patch: { type: 'boolean', description: 'Show the changed lines too.' },
-        registry: { type: 'string', description: 'A registry URL or path, instead of the server\'s default.' },
+        items: { type: 'array', items: { type: 'string' }, description: 'Registry names. Defaults to all items in susegad.json.' },
+        dir: { type: 'string', description: 'Target directory under the project (default src/lib).' },
+        cwd: { type: 'string', description: 'Project root directory. Defaults to the server working directory.' },
+        patch: { type: 'boolean', description: 'Include line-by-line patches.' },
+        registry: { type: 'string', description: 'Registry URL or path to override the server default.' },
       },
     },
     run: async (args, { reg }) => {
@@ -230,7 +230,7 @@ export const TOOL_NAMES = TOOLS.map(t => t.name);
 /** Run one tool by name with its arguments. Shared by the server and the tests. */
 export async function callTool(name, args = {}, env = {}) {
   const tool = TOOLS.find(t => t.name === name);
-  if (!tool) return { error: `I do not have a tool called "${name}". I have: ${TOOL_NAMES.join(', ')}.` };
+  if (!tool) return { error: `Unknown tool "${name}". Available tools: ${TOOL_NAMES.join(', ')}.` };
   if (tool.name === 'search' || tool.name === 'info' || tool.name === 'preview') {
     const { reg, location } = await registryFor(env.registry, env.cwd);
     return { ...(await tool.run(args, { reg })), registry: reg.file };

@@ -11,8 +11,8 @@
     - radio "Warm" [checked]
     - radio "Playful"
   - checkbox "Dark"
-  - checkbox "Words over the drawing" [checked]
+  - checkbox "Overlay text" [checked]
   - checkbox "Show progress"
   - slider "Progress" [disabled]: "0.4"
-  - button "Tell it again"
+  - button "Replay"
   - paragraph

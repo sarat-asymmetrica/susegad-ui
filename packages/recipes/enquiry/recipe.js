@@ -1,12 +1,11 @@
-// Ask the house: the Casa enquiry form, rebuilt from library parts.
+// Contact & enquiry form: the Casa Exemplo enquiry recipe built from library components.
 //
-// <sg-form> checks the fields and says what happens; <sg-field> draws each
-// line; <sg-field-note> says what is wrong. This is a prototype, so the
-// answer is immediate and plain: nothing is sent, and the page says so.
-// In your project, replace `answer` with a real send (see README.md).
+// <sg-form> validates fields and manages submission state; <sg-field> handles inputs;
+// <sg-field-note> displays validation and helper notes. In demo mode, submission resolves
+// immediately without sending data. Replace `answer` with a real POST in production (see README.md).
 //
-// Importing this file wires nothing: it defines the components and exports
-// the pieces. demo.js is what mounts the prototype on index.html.
+// Importing this module has no side effects beyond defining custom elements and exporting
+// helpers. demo.js mounts the demo handler on index.html.
 
 import '../../components/field/field.js';
 import '../../components/field-note/field-note.js';
@@ -15,12 +14,12 @@ import '../../components/select/select.js';
 import '../../components/combobox/combobox.js';
 import { toAsciiDigits } from '../../components/otp/otp.core.js';
 
-/** Every string a person reads here. Kathakar edits these. */
+/** UI copy for the enquiry form. */
 export const STRINGS = {
   stamp: 'Not sent',
-  detail: 'Prototype',
-  message: 'Prototype: nothing was sent. In the live site this goes to the house on WhatsApp and email.',
-  tooMany: "The house sleeps 6. Tell us more below and we'll see what's possible.",
+  detail: 'Demo',
+  message: 'Demo mode: nothing was sent. In production, this routes to the host via WhatsApp and email.',
+  tooMany: "The house sleeps 6. Add your details below and we will see what is possible.",
 };
 
 /**

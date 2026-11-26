@@ -16,7 +16,7 @@ if (input && list) {
       c.hidden = !hit;
       if (hit) shown++;
     }
-    count.textContent = `${shown} ${shown === 1 ? 'piece' : 'pieces'}${q ? ` for “${input.value.trim()}”` : ''}`;
+    count.textContent = `${shown} ${shown === 1 ? 'item' : 'items'}${q ? ` matching "${input.value.trim()}"` : ''}`;
     none.hidden = shown > 0;
   };
   input.addEventListener('input', apply);

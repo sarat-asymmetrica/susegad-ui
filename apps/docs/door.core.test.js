@@ -29,8 +29,8 @@ test('the accessibility section comes first under its heading: table, who owns w
   assert.ok(found);
   const at = s => html.indexOf(s);
   assert.ok(at('id="a11y"') > at('Usage') && at('id="a11y"') < at('id="doc-lineage"'), 'the section stays where Accessibility was');
-  assert.ok(at('a11y-counts') < at('<table') && at('<table') < at('The page author owns') && at('The page author owns') < at('How it behaves') && at('How it behaves') < at('Focus is trapped natively'));
-  assert.match(html, /<a href="\.\.\/accessibility">All 53 tables, and how the library tests<\/a>/);
+  assert.ok(at('a11y-counts') < at('<table') && at('<table') < at('The page author owns') && at('The page author owns') < at('Behaviour notes') && at('Behaviour notes') < at('Focus is trapped natively'));
+  assert.match(html, /<a href="\.\.\/accessibility">All 53 conformance tables<\/a>/);
   assert.equal((html.match(/<h2 id="doc-accessibility"/g) || []).length, 0, 'the old heading is replaced, not repeated');
   assert.deepEqual(headings(html).map(h => h.text), ['Usage', 'Accessibility', 'Lineage']);
 });
@@ -72,11 +72,11 @@ test('the real summary parses, and the page it makes names a gap when the summar
   const real = parseSummary(fs.readFileSync(new URL('../../docs/reference/accessibility.md', import.meta.url), 'utf8'));
   assert.ok(real.tables >= 53 && real.components.length === real.tables, `${real.tables} tables, ${real.components.length} rows`);
   const html = accessibilityPage(parseSummary(SUMMARY), new Set(['accordion', 'tooltip']));
-  assert.match(html, /Known gaps today: 1, tooltip \(1\.4\.13\)\. Each is listed with what fails\./);
+  assert.match(html, /Known gaps: 1, tooltip \(1\.4\.13\)\. Each entry documents the failing condition\./);
   assert.match(html, /href="components\/accordion#a11y">accordion</);
-  assert.match(html, /<title>Accessibility and browsers · Susegad UI<\/title>/);
+  assert.match(html, /<title>Accessibility &amp; browsers · Susegad UI<\/title>/);
   const none = accessibilityPage({ ...parseSummary(SUMMARY), gaps: [] }, new Set());
-  assert.match(none, /Known gaps today: none\./);
+  assert.match(none, /Known gaps: none\./);
 });
 
 test('Newest: the newest by the date they joined, the oldest left out, an undated one never listed', () => {
@@ -87,7 +87,7 @@ test('Newest: the newest by the date they joined, the oldest left out, an undate
   assert.match(html, /href="components\/c">C</);
   assert.match(html, /Component, added 7 October 2026/);
   assert.doesNotMatch(html, />D</);
-  assert.match(newestHtml([]), /will show here as they join the library/);
+  assert.match(newestHtml([]), /will appear here as they join the library/);
   assert.equal(longDate('2026-09-04T01:00:00+05:30'), '4 September 2026');
 });
 
@@ -98,8 +98,8 @@ test('git log to join dates: the oldest add wins', () => {
 
 test('the templates page: the event frame starts quiet, the toy has a labelled field and a status, and the npm note shows while create is not on npm', () => {
   const html = templatesExtras({ eventSrc: 'templates/event/site/', konkani: [] });
-  assert.match(html, /<iframe id="live-frame" title="The event template, live" src="templates\/event\/site\/\?register=quiet"/);
-  assert.match(html, /<label for="name">A name<\/label>/);
+  assert.match(html, /<iframe id="live-frame" title="Live event template" src="templates\/event\/site\/\?register=quiet"/);
+  assert.match(html, /<label for="name">Recipient name<\/label>/);
   assert.match(html, /id="status" class="toy-status" role="status"/);
   assert.match(html, /class="npm-note"/);
   assert.doesNotMatch(templatesExtras({ eventSrc: 'x/', createOnNpm: true }), /class="npm-note"/);

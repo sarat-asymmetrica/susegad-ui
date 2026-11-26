@@ -1,28 +1,28 @@
 # Storybook spread
 
-*Text beside a scene, bilingual, narrated, the current word marked as it plays.*
+*Bilingual narrated story spread with word-by-word highlighting, captions, and a phrase-synchronised scene.*
 
 ## The prompt
 
-Build one spread of a children's storybook: a scene the story lives inside (`<sg-scene name="paus">`, the register warm), the story's text in two languages with a switch between them, and each language's own narration, played from a plain `<audio controls>` with a native `<track kind="captions">` so captions and playback both work without any JavaScript, wrapped in a polished player once JavaScript runs. Wrap the visible text's words in spans once the page mounts, so a highlight driver has something to mark without the static markup ever looking like anything but plain paragraphs. Wire the narration's per-phrase event to the scene's params, using the same beat order the story script already gives both languages, so the window's rain answers what the words just said regardless of which language is playing, and never drifts out of sync when a reader pauses or replays. When a played-back media element and a separate word-highlight driver can both draw captions from the same track, pick one as the page's real captions and say why, rather than showing the same sentence twice with nothing between them. Say plainly, in both languages, that a screen without JavaScript still holds the whole story in words. Where no audio can be reached, fall back to the browser's own voice or, failing that, the text and captions already on the page.
+Build one spread of a children's storybook pairing an illustrated scene (`<sg-scene name="paus">` in the warm register) with bilingual story text (English and Marathi), a language switcher, and per-language audio narration. Render each narration track using a native `<audio controls>` element and `<track kind="captions">` so playback and captions work without JavaScript, enhanced by `<sg-player>` when scripts run. Wrap paragraph text nodes in `[data-word]` spans on mount so `<sg-narration>` can highlight words dynamically while keeping static HTML clean. Connect narration `sg-phrase` events to the scene's rain intensity via a shared beat-indexed cue array so scene intensity stays aligned with the story in either language even when paused or replayed. Suppress duplicate video-style caption overlays inside `<sg-player>` when the visible story paragraph serves as the primary caption text, and document why. Include a bilingual `<noscript>` note explaining that the full story text remains available without JavaScript, and fall back to browser speech synthesis (triggered only by explicit user click) or plain text when audio files fail to load.
 
 ## Words to code
 
-| When you say | Technique | What happens |
+| Requirement | Technique | Implementation |
 |---|---|---|
-| a highlight driver has something to mark without the static markup ever looking like anything but plain paragraphs | progressive enhancement | `wrapWords(el)` runs at mount time, splitting each paragraph's text nodes into `[data-word]` spans while leaving the HTML source as plain sentences. |
-| each language's own narration, played from a plain `<audio controls>` … wrapped in a polished player once JavaScript runs | progressive enhancement, not a replacement | `<sg-player>` wraps the native `<audio>`; without JavaScript the browser's own controls and captions are the whole experience; with it, a drawn bar takes over, the native element still underneath. |
-| the window's rain answers what the words just said … never drifts out of sync | beat-driven, not clock-driven | `sg-narration` fires `sg-phrase` with the phrase's index; `mountStorybookSpread` looks that index up in `story/spread.json`'s `scene_cues.cues` and calls `scene.set(cue.params)`, driven by which words are playing, never by elapsed time. |
-| regardless of which language is playing | one cue list, one beat order | Both languages' phrase arrays share the same beat order and count, so one `cues` array, indexed by position, drives the scene under either. |
-| pick one as the page's real captions and say why | one source of truth | `<sg-player>`'s own caption line and `<sg-narration>`'s word-highlighted paragraph both read the same `<track>`; `recipe.css` hides `.sg-player__captions` (the paragraph is always-visible page content, not an optional overlay, and the box is built for a video frame this audio player doesn't have) and says why in a comment at the top of `recipe.js`. |
-| fall back to the browser's own voice … the text and captions already on the page | graceful degradation | An `<audio>` `error` event calls `speakFallback()` from `packages/narration`; if that itself can't run, the paragraphs and native captions are already there. |
+| Highlight words without cluttering static HTML | Progressive enhancement | `wrapWords(el)` runs on mount, splitting text nodes into `[data-word]` spans while leaving HTML source as clean paragraphs. |
+| Enhanced player over native playback | Progressive enhancement | `<sg-player>` wraps `<audio>` and `<track>`; without JS, native controls and captions remain functional. |
+| Scene synchronised with story beats | Phrase-driven updates | `<sg-narration>` fires `sg-phrase` with the phrase index; `mountStorybookSpread` looks up `scene_cues.cues[index]` and calls `scene.set(cue.params)`. |
+| Shared cues across languages | Aligned beat index | Both language phrase arrays share the same beat count and order, allowing one cue list to drive the scene for both. |
+| Single visible caption source | CSS suppression | `recipe.css` hides `.sg-player__captions` because the visible story paragraph already displays and highlights every word; documented at the top of `recipe.js`. |
+| Graceful audio fallback | Error handling + TTS | An `<audio>` `error` listener invokes `speakFallback()` via a user-triggered button, leaving text and captions readable if TTS is unavailable. |
 
 ## Accessibility
 
-- Every state the scene or the highlight shows is also plain text: the story paragraphs, always visible; the captions, always present; the language names, spoken as words on the switch buttons.
-- The language switch is `<button aria-pressed>`, not a custom widget, so it needs no extra ARIA wiring.
-- Nothing autoplays. The player's own play press is the consent (decision 0015); it is the same press whether `<sg-player>` has enhanced the control or not.
+- All narrated content is visible DOM text with always-present captions and clear language toggle labels.
+- Language switching uses `<button aria-pressed>` inside a `role="group"` container.
+- Nothing autoplays; playback starts only on explicit user action (decision 0015).
 
 ## Credit
 
-The story itself, "The first rain", and its Marathi retelling are Kathakar's, in `story/spread.md` and `story/spread.json`, with open questions for a native speaker and for the owner flagged there. This recipe is the scaffolding around it, not the words.
+The story "The first rain" and its Marathi adaptation are in `story/spread.md` and `story/spread.json`, with open review questions for a native Marathi reader. This recipe provides the UI scaffolding around the story.

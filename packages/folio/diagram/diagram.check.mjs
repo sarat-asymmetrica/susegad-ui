@@ -37,7 +37,7 @@ const finite = el => el.getAnimations({ subtree: true }).filter(a => a.effect.ge
   check('no JS: every step is readable in an ordered list', await p.locator('#booking ol.sg-diagram-steps li').count() === 4);
   check('no JS: the picture is described by that list', await svg.getAttribute('aria-describedby') === 'booking-text' && await p.locator('#booking-text').count() === 1);
   check('no JS: no buttons that would do nothing', await p.locator('#booking button').count() === 0);
-  check('no JS: a diagram without steps has its text behind "Read the diagram as text"', await p.locator('#rain details.sg-diagram-text summary').textContent() === 'Read the diagram as text');
+  check('no JS: a diagram without steps has its text behind "View diagram as text"', await p.locator('#rain details.sg-diagram-text summary').textContent() === 'View diagram as text');
   check('no JS: flows show still dots', await p.locator('#rain .sg-d-dots circle').count() >= 9);
   await ctx.close();
 }

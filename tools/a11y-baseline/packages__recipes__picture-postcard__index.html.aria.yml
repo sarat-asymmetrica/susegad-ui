@@ -1,0 +1,21 @@
+- main:
+  - heading "Create a postcard from Goa" [level=1]
+  - paragraph
+  - textbox "Your name":
+    - /placeholder: Asha Naik
+  - combobox "Choose a scene":
+    - option "The old post office" [selected]
+    - option "The Mandovi ferry"
+    - option "The salt pans"
+    - option "The village square"
+    - option "Palms at dusk"
+    - option "A green door"
+    - option "The shore at dusk"
+  - button "Download PNG"
+  - button "Download GIF"
+  - button "Share PNG"
+  - button "Share GIF"
+  - status
+  - figure:
+    - img "A postcard for Maria Fernandes: the old post office in Fontainhas, with a red postbox and brass scales. Stamped Conclave 2026, postmarked Goa 22–23 Oct 2026."
+    - paragraph

@@ -34,21 +34,21 @@
 <body>
 <main>
   <h1>Room details</h1>
-  <p class="lede">A room card for a homestay. It keeps the card's shape until the details arrive, then shows them; in warm and playful it inks them in. The rate is in rupees with Indian digit grouping, availability is a badge, and if the details can't be loaded it says so and offers to try again.</p>
+  <p class="lede">Room booking card for a homestay. Holds layout dimensions with a skeleton while loading, formats rupee rates with Indian digit grouping, displays availability badges, and provides inline error recovery if loading fails.</p>
 
   <article class="room" id="live" data-room="garden"></article>
   <div class="world">
-    <button type="button" id="reload">Load it again</button>
-    <button type="button" id="drop">Make the next load fail</button>
-    <span class="note">These buttons stand in for the network, so you can see every path.</span>
+    <button type="button" id="reload">Reload</button>
+    <button type="button" id="drop">Simulate load failure</button>
+    <span class="note">Simulate network responses to preview loading, success, and error states.</span>
   </div>
 
-  <h2 class="section-title">Every state of the card</h2>
+  <h2 class="section-title">Card states</h2>
   <ul class="gallery">
-    <li><span class="caption">Waiting for the details</span><article class="room" data-still='{"phase":"loading"}' data-room="balcao"></article></li>
-    <li><span class="caption">Loaded, two rooms left</span><article class="room" data-still='{"phase":"loaded"}' data-room="balcao" data-left="2"></article></li>
-    <li><span class="caption">Fully booked, with the rate in lakh</span><article class="room" data-still='{"phase":"loaded"}' data-room="house" data-left="0"></article></li>
-    <li><span class="caption">Could not load</span><article class="room" data-still='{"phase":"failed"}' data-room="garden"></article></li>
+    <li><span class="caption">Loading</span><article class="room" data-still='{"phase":"loading"}' data-room="balcao"></article></li>
+    <li><span class="caption">Loaded (2 rooms left)</span><article class="room" data-still='{"phase":"loaded"}' data-room="balcao" data-left="2"></article></li>
+    <li><span class="caption">Fully booked (lakh-formatted rate)</span><article class="room" data-still='{"phase":"loaded"}' data-room="house" data-left="0"></article></li>
+    <li><span class="caption">Load failed</span><article class="room" data-still='{"phase":"failed"}' data-room="garden"></article></li>
   </ul>
 </main>
 <script type="module">

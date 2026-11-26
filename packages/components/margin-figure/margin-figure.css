@@ -1,0 +1,53 @@
+/* <sg-margin-figure>: one small drawing beside one line of text. No motion, no blend mode, no shadow, in any register.
+ * Without script it is a strip in the flow (the line stays readable). With script it stands in the margin when
+ * there is room beside the block it names, and otherwise stays a strip. It never overlays content: a strip is in
+ * the flow, and a margin figure is placed only where the measured margin holds a whole column. */
+
+sg-margin-figure {
+  display: flex;
+  align-items: center;
+  gap: var(--sg-space-3);
+  box-sizing: border-box;
+  margin-block: var(--sg-space-3);
+  max-inline-size: 100%;
+  color: var(--sg-text);
+  font: var(--sg-weight-regular, 400) var(--sg-step-0) / 1.4 var(--sg-font-body);
+  mix-blend-mode: normal;
+}
+sg-margin-figure *, sg-margin-figure *::before, sg-margin-figure *::after { mix-blend-mode: normal; box-shadow: none; }
+
+/* nothing at all: no box, no reserved space (absent), and a second one on a page (refused) */
+sg-margin-figure[absent], sg-margin-figure[data-state="absent"], sg-margin-figure[data-state="refused"] { display: none !important; }
+/* without script CSS can still keep one in the common case: a later sibling of one that shows */
+sg-margin-figure:not([absent]) ~ sg-margin-figure:not([absent]) { display: none !important; }
+
+sg-margin-figure .sg-mf-img { flex: none; display: block; inline-size: auto; block-size: 4.5rem; max-inline-size: 35%; object-fit: contain; background: none; }
+sg-margin-figure > [slot="line"] { min-inline-size: 0; overflow-wrap: anywhere; }
+
+/* in the margin: out of the flow, level with the top of the block, one column wide */
+sg-margin-figure[data-state="left"], sg-margin-figure[data-state="right"] {
+  position: absolute;
+  inset: auto;
+  inset-block-start: var(--sg-mf-top, 0px);
+  left: var(--sg-mf-left, 0px);
+  margin: 0;
+  inline-size: var(--sg-mf-column, 144px);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sg-space-2);
+}
+sg-margin-figure[data-state="left"] .sg-mf-img, sg-margin-figure[data-state="right"] .sg-mf-img { block-size: auto; inline-size: auto; max-inline-size: 100%; max-block-size: 9rem; }
+
+/* ── registers (the skin sets data-skin) ── */
+sg-margin-figure[data-skin="quiet"] > [slot="line"] { border-inline-start: var(--sg-hairline, 1px) solid var(--sg-rule-strong); padding-inline-start: var(--sg-space-3); }
+sg-margin-figure[data-skin="warm"] > [slot="line"] { font-family: var(--sg-font-display); font-style: italic; border-block-start: 3px double var(--sg-rule-strong); padding-block-start: var(--sg-space-2); }
+sg-margin-figure[data-skin="playful"] .sg-mf-img { rotate: -3deg; }
+sg-margin-figure[data-skin="playful"] > [slot="line"] { border-block-end: 2px dashed var(--sg-accent); padding-block-end: var(--sg-space-1); }
+sg-margin-figure[data-state="left"][data-skin="quiet"] > [slot="line"], sg-margin-figure[data-state="right"][data-skin="quiet"] > [slot="line"] { border-inline-start: 0; padding-inline-start: 0; border-block-start: var(--sg-hairline, 1px) solid var(--sg-rule-strong); padding-block-start: var(--sg-space-2); }
+sg-margin-figure[data-state="left"][data-skin="playful"] > [slot="line"], sg-margin-figure[data-state="right"][data-skin="playful"] > [slot="line"] { padding-block-end: var(--sg-space-2); }
+
+/* print: the margin does not exist on paper; every figure is a strip */
+@media print {
+  sg-margin-figure[data-state="left"], sg-margin-figure[data-state="right"] { position: static; inline-size: auto; flex-direction: row; align-items: center; margin-block: var(--sg-space-3); }
+  sg-margin-figure[data-state="left"] .sg-mf-img, sg-margin-figure[data-state="right"] .sg-mf-img { block-size: 4.5rem; max-inline-size: 35%; }
+}

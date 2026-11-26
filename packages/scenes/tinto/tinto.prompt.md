@@ -61,7 +61,7 @@ The drawing's name is its `alt`. Beside it, inside the element, is a list of all
 
 ## After
 
-After **Mario Miranda**: density that rewards looking, and affection for everyone in the frame. Left: his drawings, his people and his line; these figures are our own round little folk (HOMAGE.md, rule 1).
+Inspired by **Mario Miranda**: dense composition that rewards looking, with affection for everyone in the frame, rendered with original figures rather than his characters (HOMAGE.md, rule 1).
 
 ## Credit
 

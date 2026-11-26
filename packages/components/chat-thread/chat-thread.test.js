@@ -91,8 +91,8 @@ for (const name of Object.keys(palettes)) for (const theme of ['light', 'dark'])
 
 test('a reaction is read as words; unknown emoji still say something', async () => {
   const { reactionLabel } = await import('./chat-thread.core.js');
-  assert.equal(reactionLabel('❤️'), 'Reacted with a heart');
-  assert.equal(reactionLabel(' 👍 '), 'Reacted with a thumbs up');
+  assert.equal(reactionLabel('❤️'), 'Reacted with heart');
+  assert.equal(reactionLabel(' 👍 '), 'Reacted with thumbs up');
   assert.equal(reactionLabel('🦀'), 'Reacted with an emoji');
 });
 
@@ -102,6 +102,115 @@ test('renderThread writes a reply that says what it is, redacted, and a reaction
     { from: 'me', who: 'Studio', text: 'Will do', reply: { who: 'Maya', text: 'Call Rohan on 9876543210' }, reaction: '❤️' },
   ], { redact: { names: ['Rohan'] } });
   assert.match(html, /<blockquote class="sg-chat-reply"><span class="sg-chat-sr">Replying to: <\/span><span class="sg-chat-reply-who">Maya<\/span> <span class="sg-chat-reply-text">Call <span class="sg-redacted"/);
-  assert.match(html, /<span class="sg-chat-reaction" role="img" aria-label="Reacted with a heart"><span aria-hidden="true">❤️<\/span><\/span><\/li>/);
+  assert.match(html, /<span class="sg-chat-reaction" role="img" aria-label="Reacted with heart"><span aria-hidden="true">❤️<\/span><\/span><\/li>/);
   assert.ok(!/Rohan|9876543210/.test(html));
+});
+
+// ── the note variant, the channel line and the composer (GOAL-WRIGHT-PIECES, rung 2, S1) ──
+
+test('channelShown: the line shows on the first message and then only when the channel changes', async () => {
+  const { channelShown } = await import('./chat-thread.core.js');
+  const at = cs => channelShown(cs.map(channel => ({ from: 'me', channel })));
+  assert.deepEqual(at(['WhatsApp', 'WhatsApp', 'WhatsApp']), [true, false, false]);
+  assert.deepEqual(at(['WhatsApp', 'The app', 'The app', 'WhatsApp']), [true, true, false, true], 'every change shows, going back included');
+  assert.deepEqual(at(['WhatsApp', 'whatsapp ', 'WhatsApp']), [true, false, false], 'case and spacing are not a change');
+});
+
+test('channelShown: a message with no channel never shows a line and never resets the one before; a day divider does not reset it either', async () => {
+  const { channelShown } = await import('./chat-thread.core.js');
+  const out = channelShown([{ channel: 'WhatsApp' }, { from: 'them' }, { day: '2026-03-07' }, { channel: 'WhatsApp' }, { channel: '   ' }, { channel: 'The app' }]);
+  assert.deepEqual(out, [true, false, false, false, false, true]);
+  assert.deepEqual(channelShown([]), []);
+});
+
+test('renderThread: a note is a note on paper, signed through hand, with its source in the source slot and a grave rule only when asked', () => {
+  const html = renderThread([
+    { from: 'them', who: 'Studio', variant: 'note', text: 'The booking moved to Friday.', source: 'Booking sheet, 4 March 2026', signed: 'Studio (AI)', time: '2026-03-04T10:31' },
+    { from: 'them', who: 'Studio', variant: 'note', grave: true, text: 'The deposit was refused.', signed: 'Studio (AI)' },
+    { from: 'them', who: 'Studio', variant: 'note', text: 'Unsigned.' },
+    { from: 'me', who: 'Maya', text: 'Thank you', grave: true, signed: 'ignored on a bubble', source: 'ignored on a bubble' },
+  ]);
+  const lis = html.match(/<li [^>]*>[\s\S]*?<\/li>/g);
+  assert.match(lis[0], /^<li data-from="them" variant="note" signed="Studio \(AI\)">/);
+  assert.match(lis[0], /<small slot="source">Booking sheet, 4 March 2026<\/small>/);
+  assert.match(lis[0], /<span class="sg-chat-signed">Studio \(AI\)<\/span><\/li>$/, 'the signature is the last thing in the note, real text');
+  assert.ok(lis[0].indexOf('sg-chat-text') < lis[0].indexOf('slot="source"') && lis[0].indexOf('slot="source"') < lis[0].indexOf('sg-chat-signed'), 'words, then source, then signature');
+  assert.ok(!/ grave/.test(lis[0]) && / grave/.test(lis[1]), 'grave only where asked');
+  assert.ok(!/sg-chat-signed|signed=/.test(lis[2]), 'a note with no signed text invents no signature');
+  assert.ok(!/variant|grave|sg-chat-signed|slot="source"|signed=/.test(lis[3]), 'the other party keeps a plain bubble: note words on a bubble are ignored');
+});
+
+test('renderThread: a note that says nothing a person could read is signed with the library default, and a signature is escaped in its attribute', () => {
+  const html = renderThread([{ from: 'them', variant: 'note', text: 'x', signed: '​⁠ ' }, { from: 'them', variant: 'note', text: 'y', signed: '"><b>' }]);
+  assert.match(html, /<span class="sg-chat-signed">\(AI\)<\/span>/);
+  assert.match(html, /signed="&quot;&gt;&lt;b&gt;"/);
+  assert.ok(!html.includes('"><b>'), html);
+});
+
+test('renderThread: a note\'s signature, source and channel are redacted like every other word, in the attribute and in the page', () => {
+  const html = renderThread([{ from: 'them', variant: 'note', channel: 'Rohan\'s phone 9876543210', text: 'a', source: 'Ask Rohan, 9876543210', signed: 'Rohan 9876543210' }], { redact: { names: ['Rohan'] } });
+  assert.ok(!/Rohan|9876543210/.test(html), html);
+});
+
+test('renderThread: the channel line is written only where the channel changes, in the words of the library, and the item keeps its channel', () => {
+  const html = renderThread([
+    { day: '2026-03-04' },
+    { from: 'me', who: 'Maya', text: 'one', channel: 'WhatsApp' },
+    { from: 'them', who: 'Studio', text: 'two', channel: 'WhatsApp' },
+    { from: 'me', who: 'Maya', text: 'three', channel: 'The app' },
+  ]);
+  const lines = [...html.matchAll(/<span class="sg-chat-channel">([^<]*)<\/span>/g)].map(m => m[1]);
+  assert.deepEqual(lines, ['Via WhatsApp', 'Via The app']);
+  assert.equal((html.match(/ channel="/g) || []).length, 3, 'each item keeps its channel so the element can decide again when a server appends');
+  assert.match(html, /<li data-from="me" channel="WhatsApp"><span class="sg-chat-channel">Via WhatsApp<\/span>/);
+});
+
+test('renderComposer: three ways in, each a native control with a name, and nothing a person has not asked for', async () => {
+  const { renderComposer, STRINGS: S } = await import('./chat-thread.core.js');
+  const html = renderComposer({ action: '/say' });
+  assert.match(html, /<form class="sg-chat-composer" action="\/say" method="post" enctype="multipart\/form-data" aria-label="Write a message">/);
+  assert.match(html, /<label class="sg-chat-sr" for="sg-chat-say">Write a message<\/label>/);
+  assert.match(html, /<input id="sg-chat-say" name="message" type="text" autocomplete="off" enterkeyhint="send" placeholder="Write a message">/);
+  assert.match(html, /<button type="submit">Send<\/button>/);
+  assert.match(html, /<input type="file" name="photo" accept="image\/\*">/);
+  assert.match(html, /<input type="file" name="voice" accept="audio\/\*" capture>/);
+  assert.match(html, /<span class="sg-chat-way-text">Add a photo<\/span>/);
+  assert.match(html, /<span class="sg-chat-way-text">Add a voice note<\/span>/);
+  assert.equal(S.composer.send, 'Send');
+  assert.ok(!/autofocus/.test(html), 'a composer never takes focus on its own');
+  assert.ok(!/<script|on\w+=/i.test(html));
+});
+
+test('renderComposer: the words, the ids and the target are the builder\'s and are escaped; a way can be left out', async () => {
+  const { renderComposer } = await import('./chat-thread.core.js');
+  const html = renderComposer({ id: 'say-2', name: 'body', label: 'Message "to" <us>', send: 'Send it', photo: false, voice: 'Record', action: '/s?a=1&b=2' });
+  assert.match(html, /aria-label="Message &quot;to&quot; &lt;us&gt;"/);
+  assert.match(html, /id="say-2" name="body"/);
+  assert.match(html, /action="\/s\?a=1&amp;b=2"/);
+  assert.ok(!/name="photo"/.test(html) && /name="voice"/.test(html));
+  assert.match(html, /<span class="sg-chat-way-text">Record<\/span>/);
+});
+
+test('renderThread: a composer goes after the list, inside the element', () => {
+  const html = renderThread([{ from: 'me', text: 'hi' }], { composer: { action: '/say' } });
+  assert.match(html, /<\/ol>\n<form class="sg-chat-composer"[\s\S]*<\/form>\n<\/sg-chat-thread>$/);
+});
+
+test('the note\'s inks: text, soft text and faint text read at 4.5:1 on paper in every palette and theme', () => {
+  for (const name of Object.keys(palettes)) for (const theme of ['light', 'dark']) {
+    const r = resolveRoles(name, theme), c = k => toRgb(r[k].hex);
+    for (const ink of ['text', 'text-soft', 'text-faint']) {
+      assert.ok(contrast(c(ink), c('surface-raised')) >= 4.5, `${name} ${theme}: ${ink} on paper ${contrast(c(ink), c('surface-raised')).toFixed(2)}`);
+    }
+  }
+});
+
+test('runs: a note never continues a run and nothing continues it', () => {
+  assert.deepEqual(runs([{ from: 'them', who: 'A' }, { from: 'them', who: 'A', variant: 'note' }, { from: 'them', who: 'A' }, { from: 'them', who: 'A' }]), [false, false, false, true]);
+});
+
+test('a note signed in Devanagari, Persian or with an emoji keeps its joiners (the signature rule belongs to the hand piece)', async () => {
+  const { noteSignature } = await import('./chat-thread.core.js');
+  for (const w of ['क्ष\u200Dत्र', 'می\u200Cخواهم', '👩\u200D🍳 Asha']) assert.equal(noteSignature(w), w);
+  assert.equal(noteSignature('\u200D'), '(AI)');
 });

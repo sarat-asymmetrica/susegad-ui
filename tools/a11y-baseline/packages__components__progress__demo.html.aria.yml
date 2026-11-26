@@ -6,11 +6,11 @@
     - progressbar "Uploading photos"
     - progressbar "Sending your booking"
     - progressbar "Invoice saved"
-  - region "When the amount is not known":
-    - heading "When the amount is not known" [level=2]
+  - region "Indeterminate":
+    - heading "Indeterminate" [level=2]
     - progressbar "Waiting for the bank to confirm"
-  - region "Moves only when the value moves":
-    - heading "Moves only when the value moves" [level=2]
+  - region "Updates on value change":
+    - heading "Updates on value change" [level=2]
     - progressbar "Importing guests"
     - button "Import the next 10%"
   - region "No visible label":

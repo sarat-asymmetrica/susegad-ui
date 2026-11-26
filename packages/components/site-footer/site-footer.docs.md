@@ -34,7 +34,7 @@ The small print's copyright year is compared with the clock's year on load:
 | 2027 | 2026 | 2027. A year written ahead keeps; the footer never rolls back |
 | no year anywhere | any | nothing. The element never invents a year |
 
-Put the year in a `<time datetime="2026">2026</time>` and the element keeps the attribute and the text in step. Without a `<time>`, it rewrites the first year it finds in the line's own text. Without JavaScript nothing moves: what you wrote is what people read, so write the year you mean.
+Place the year inside `<time datetime="2026">2026</time>` to keep attribute and display text synchronized; without `<time>`, the first year in the text updates automatically. With JS disabled, static markup renders verbatim, so author the current year in HTML.
 
 ## Registers
 
@@ -51,16 +51,16 @@ Reduced motion keeps every register still: the hop is the only movement, and it 
 - A native `<footer>` (contentinfo) with a nav that carries its own label.
 - Links are plain links: they take Tab and show a 2 px focus ring; a chip is at least 44 px tall, so the playful stamp keeps its target size.
 - The pencil rule and the stamped angles are `aria-hidden` drawing; nothing is said only by the drawing.
-- Without JavaScript the written markup reads in full, in the quiet look.
+- When JS is disabled, authored markup displays in full using the quiet style.
 
 ### Conformance (WCAG 2.2 AA)
 
 | Criterion | Status | How it was checked |
 |---|---|---|
-| 1.1.1 Non-text content | Meets | The footer holds no images of its own. The warm pencil rule is an SVG set `aria-hidden="true"` (`packages/components/site-footer/skins/warm.js`) and the playful stamp angles are borders and shadows in CSS, so nothing is said only by the drawing. axe, 0 violations in every register (`packages/components/site-footer/site-footer.check.mjs`, "axe, light, all three registers: 0 violations"). |
-| 1.3.1 Info and relationships | Meets | A native `<footer>` (contentinfo) holding a `<nav>` that carries its own label and a `<ul>` of links. `site-footer.check.mjs`: "a labelled footer keeps its own label (the element adds one only when there is none)", and "without JavaScript: sign-off, every link and the small print show on all 3 footers". |
-| 1.4.1 Use of color | Meets with author's part | The footer's own links are a list inside a labelled `<nav>`, not links in running text, so they are found by position and by their list, and colour is not what sets them apart (`packages/components/site-footer/site-footer.css`: no underline at rest in quiet and warm, a bordered chip in playful). A link the page puts inside the small print is the author's, and must be underlined or otherwise marked. |
-| 1.4.3 Contrast (minimum) | Meets | Text is `--sg-text` and the small print the token text roles: `packages/tokens/tokens.test.js` ("AA: <palette> <theme>: every text role on every surface is 4.5:1 or more"). axe, 0 violations: `site-footer.check.mjs`, "axe, light, all three registers", "axe, dark, <register> on its own" and "axe without JavaScript". |
+| 1.1.1 Non-text content | Meets | Contains no semantic images. The warm pencil rule is SVG marked `aria-hidden="true"` (`packages/components/site-footer/skins/warm.js`), and playful chip tilt uses CSS borders and shadows. axe reports 0 violations across all registers (`packages/components/site-footer/site-footer.check.mjs`). |
+| 1.3.1 Info and relationships | Meets | Native `<footer>` (`contentinfo`) containing a labelled `<nav>` and a `<ul>` of links. `site-footer.check.mjs`: "a labelled footer keeps its own label (the element adds one only when there is none)", and "without JavaScript: sign-off, every link and the small print show on all 3 footers". |
+| 1.4.1 Use of color | Meets with author's part | Footer links sit in a list inside a labelled `<nav>`, separated structurally by layout rather than inline within prose (`packages/components/site-footer/site-footer.css`). Links placed inside small-print prose should remain underlined or clearly distinguished. |
+| 1.4.3 Contrast (minimum) | Meets | Body text uses `--sg-text` and small print uses token text roles (`packages/tokens/tokens.test.js`); `site-footer.check.mjs` verifies 0 axe violations across light, dark, and no-JS modes. |
 | 1.4.4 Resize text | Meets | Manual test, 2026-10-07: demo with the root font size at 200 percent in a 320 px wide window (stricter than 200 percent alone), three registers, page width 320, nothing clipped (throwaway Playwright script). Sizes are in `rem`, `em` and tokens, with `min-height` on the links: `packages/components/site-footer/site-footer.css`. |
 | 1.4.10 Reflow | Meets | `site-footer.check.mjs`: "at 390 px the <register> demo does not scroll sideways". Manual test, 2026-10-07: the demo at 320 CSS px, three registers, page width 320 (throwaway Playwright script). |
 | 1.4.11 Non-text contrast | Meets | The focus ring is `--sg-focus`, and the playful chip border and the warm rule are `--sg-text`: `packages/tokens/tokens.test.js` ("AA: <palette> <theme>: focus ring and control borders are 3:1 or more on every surface"). The quiet top rule is decoration. |

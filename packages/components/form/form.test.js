@@ -40,9 +40,9 @@ test('the summary counts and names what to fix', () => {
 });
 
 test('a failure says what happened and that nothing was lost', () => {
-  assert.equal(words('failed', { error: 'check your connection' }), "Couldn't send: check your connection. Your words are still here; try again when you're ready.");
-  assert.equal(STRINGS.failedToastMessage("the server answered 503."), 'The server answered 503. Your words are still in the form.');
-  assert.equal(STRINGS.failedToastMessage(''), 'Your words are still in the form.');
+  assert.equal(words('failed', { error: 'check your connection' }), "Couldn't send: check your connection. Your entries are preserved. Try again.");
+  assert.equal(STRINGS.failedToastMessage("the server answered 503."), 'The server answered 503. Your entries are preserved.');
+  assert.equal(STRINGS.failedToastMessage(''), 'Your entries are preserved.');
 });
 
 test('fast work never flashes a loader', () => {

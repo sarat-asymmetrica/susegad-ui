@@ -157,7 +157,7 @@ export class SgVerandaStage extends HTMLElement {
     this.#flowP = words.find(w => w.nodeType === 1 && w.hasAttribute('data-flow')) ?? null;
     panel.append(...words.filter(w => w !== this.#flowP));
     const lensView = Object.assign(document.createElement('canvas'), { className: 'lens-view' }); lensView.setAttribute('aria-hidden', 'true');
-    const lensBtn = Object.assign(document.createElement('button'), { type: 'button', className: 'lens-btn', textContent: 'Look through the glass' }); lensBtn.setAttribute('aria-pressed', 'false');
+    const lensBtn = Object.assign(document.createElement('button'), { type: 'button', className: 'lens-btn', textContent: 'Toggle lens' }); lensBtn.setAttribute('aria-pressed', 'false');
     panel.prepend(lensView); panel.append(lensBtn);
     lensBtn.addEventListener('click', () => this.#setLens({ '': 'monsoon', monsoon: 'dusk', dusk: '' }[this.#lens]));
     const notesLayer = Object.assign(document.createElement('div'), { className: 'notes' });
@@ -495,16 +495,16 @@ export class SgVerandaStage extends HTMLElement {
     if (mood === this.#lens) return;
     if (!mood) {
       this.#lens = ''; panel.classList.remove('lens'); cancelAnimationFrame(this.#lensRaf);
-      lensBtn.setAttribute('aria-pressed', 'false'); lensBtn.textContent = 'Look through the glass';
-      this.#say('The glass is clear again.'); this.#scheduleMask(); this.#arrangeSoon(); return;
+      lensBtn.setAttribute('aria-pressed', 'false'); lensBtn.textContent = 'Toggle lens';
+      this.#say('Lens off.'); this.#scheduleMask(); this.#arrangeSoon(); return;
     }
-    lensBtn.setAttribute('aria-busy', 'true');
+    lensBtn.setAttribute('aria-pressed', 'true');
     if (!this.#lensLooks.has(mood)) { const a = await verandaAssets({ mood }); this.#lensLooks.set(mood, a.look); a.release(); }
     lensBtn.removeAttribute('aria-busy');
     if (!this.#built || !this.hasAttribute('data-lens-ok')) return;
     this.#lens = mood; panel.classList.add('lens');
-    lensBtn.setAttribute('aria-pressed', 'true'); lensBtn.textContent = mood === 'monsoon' ? 'The monsoon. Press for dusk' : 'Dusk. Press for clear glass';
-    this.#say('Looking through the glass at the veranda ' + (mood === 'monsoon' ? 'in the monsoon' : 'at dusk') + '.');
+    lensBtn.setAttribute('aria-pressed', 'true'); lensBtn.textContent = mood === 'monsoon' ? 'Monsoon (switch to dusk)' : 'Dusk (turn lens off)';
+    this.#say('Lens set to ' + (mood === 'monsoon' ? 'monsoon' : 'dusk') + '.');
     this.#lensKey = ''; this.#lensLoop(); this.#arrangeSoon();
   }
   #lensLoop() {

@@ -3,7 +3,7 @@
   "type": "component",
   "stability": "experimental",
   "title": "Select",
-  "description": "The browser's own select, kept native: its keyboard, its screen-reader role and its place in the form are untouched. Where customizable select is supported, CSS draws the button, the caret and the picker: a hairline box and list in quiet; in warm the select is written on the paper, over the field's pencil rule, with a caret of two pencil strokes and ink over the rule under a chosen value; in playful a stamped box with an accent caret, and stamped chips.",
+  "description": "Native <select> wrapper preserving keyboard navigation, ARIA combobox semantics, and form submission. Where customizable select is supported, CSS styles the trigger, caret, and picker: quiet draws a hairline box and panel; warm sets the control over the field's hand-drawn pencil rule and underlines selected values; playful adds a stamped box with an accent caret and stamped option chips.",
   "version": "0.1.0",
   "files": [
     "select.js",

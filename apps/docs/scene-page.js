@@ -18,7 +18,7 @@ const done = () => { window.__ready = true; };
 // presses Play gets it anyway. The words and the poster read without any of this.
 let defined = false;
 if (lazy) {
-  try { await import(pkg('core/lazy.js')); defined = true; } catch (err) { console.warn('the scene loader did not load, so the poster stays', err?.message ?? err); }
+  try { await import(pkg('core/lazy.js')); defined = true; } catch (err) { console.warn('Scene loader failed to initialize; keeping static poster fallback.', err?.message ?? err); }
 }
 
 if (defined) {
@@ -34,7 +34,7 @@ if (defined) {
     show('pause', on || held); show('closer', on || held); show('replay', on); show('reseed', on);
     controls.setAttribute('aria-busy', String(loading));
     btn('pause').textContent = on && wants() ? 'Pause' : 'Play';
-    live.textContent = loading ? 'loading the scene' : on && wants() ? 'drawn live in your browser' : stage.dataset.userPaused ? 'paused' : held || on ? 'a still frame; press Play to run it' : '';
+    live.textContent = loading ? 'Loading scene...' : on && wants() ? 'Playing live' : stage.dataset.userPaused ? 'Paused' : held || on ? 'Paused on still frame; press Play to animate' : '';
   }
   lazy.addEventListener('sg-lazy', () => { sync(); if (started()) done(); else if (lazy.state === 'failed') done(); });
   stage.addEventListener('sg-ready', () => { sync(); done(); }, { once: true });
@@ -83,7 +83,7 @@ if (defined) {
     if (open) return;
     const hold = document.createElement('div');
     hold.className = 'stage-hold';
-    hold.textContent = 'looking closer';
+    hold.textContent = 'Expanded';
     hold.style.aspectRatio = `${W} / ${H}`;
     stage.style.viewTransitionName = 'closer-stage';
     morph(() => {

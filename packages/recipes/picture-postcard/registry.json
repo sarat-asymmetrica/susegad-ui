@@ -3,7 +3,7 @@
   "type": "recipe",
   "stability": "experimental",
   "title": "Picture postcard",
-  "description": "A postcard of Goa with a typed name on it: a 3:2 card with a picture drawn by one of the library's scenes, the name set under it in any script, a perforated stamp and a postmark with an event's words, and a line saying where to make your own. Saved as a PNG, or as a three-second looping GIF of 30 frames under 5 MB, or handed to the share sheet with the file where the browser has one. Everything is drawn in the browser: nothing is sent anywhere, the same name makes the same card, and the GIF is made a frame at a time, shows its progress, can be cancelled and never freezes the page. The event's words are one config file.",
+  "description": "Customisable Goan postcard generator rendered client-side on a 3:2 canvas: scene artwork, multi-script name typesetting, perforated stamp, and postmark driven by a single event config. Exports as PNG or a 30-frame looping GIF under 5 MB with progress and cancellation, or shares via Web Share.",
   "version": "0.1.0",
   "files": [
     "recipe.js",

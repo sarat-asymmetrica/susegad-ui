@@ -8,7 +8,7 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ask the house</title>
+<title>Contact &amp; enquiry</title>
 <link rel="stylesheet" href="../../tokens/fonts.css">
 <link rel="stylesheet" href="../../tokens/tokens.css">
 <link rel="stylesheet" href="../../components/field/field.css">
@@ -24,15 +24,15 @@
 <body>
 <main class="enquiry" id="enquire">
   <header class="enquiry__head">
-    <p class="enquiry__note">Ask the house</p>
-    <h1>A question, or dates we can't show yet?</h1>
-    <p class="enquiry__sub">Messages go straight to the house, not through a booking platform. We ask about the group and the occasion because it's a house in a village: it helps us say yes to the right stays.</p>
-    <!-- The house's front elevation, a still line drawing (facade.svg, from the Casa redesign's elevation). Warm and playful only; decoration, so hidden from assistive technology. -->
+    <p class="enquiry__note">Contact &amp; enquiry</p>
+    <h1>Questions or custom dates?</h1>
+    <p class="enquiry__sub">Messages go straight to the host rather than a booking platform. Share your group size and occasion so we can confirm the best fit for the house.</p>
+    <!-- Front elevation line drawing (facade.svg). Decorative in warm and playful registers; hidden from assistive technology. -->
     <div class="enquiry__facade" aria-hidden="true"></div>
   </header>
 
   <sg-form class="enquiry__form">
-    <!-- Without JavaScript the browser checks the fields and posts them to sent.html, which keeps nothing. In your project, point action at your own endpoint. -->
+    <!-- Without JavaScript the browser validates the fields and submits to sent.html, which stores nothing. Point action at your backend endpoint in production. -->
     <form id="enquire-form" action="./sent.html" method="post">
       <sg-field>
         <label for="f-name">Your name</label>
@@ -40,17 +40,17 @@
       </sg-field>
       <sg-field>
         <label for="f-contact">Phone or email</label>
-        <p class="enquiry__hint" id="f-contact-hint">The house replies on WhatsApp if you give a phone number.</p>
+        <p class="enquiry__hint" id="f-contact-hint">Include a mobile number for replies on WhatsApp.</p>
         <input id="f-contact" name="contact" autocomplete="email" required
           pattern="[^@\s]+@[^@\s]+\.[^@\s]+|\+?\p{Nd}[\p{Nd} \-]{7,15}"
-          title="A phone number like 98220 12345 or 98220-12345, or an email address like name@example.com"
+          title="Phone number such as 98220 12345 or 98220-12345, or an email address such as name@example.com"
           aria-describedby="f-contact-hint">
         <sg-field-note for="f-contact" validate
-          data-value-missing="Enter a phone number or an email address, so the house can reply."
-          data-pattern-mismatch="Enter a phone number like 98220 12345, or an email address like name@example.com."></sg-field-note>
+          data-value-missing="Enter a phone number or email address so the host can reply."
+          data-pattern-mismatch="Enter a phone number such as 98220 12345, or an email address such as name@example.com."></sg-field-note>
       </sg-field>
       <sg-combobox>
-        <label for="f-from">Where are you travelling from?</label>
+        <label for="f-from">Travelling from</label>
         <input id="f-from" name="from" list="f-from-places" autocomplete="off">
         <datalist id="f-from-places">
           <option value="Mumbai" data-aliases="Bombay, मुंबई">Maharashtra</option>
@@ -72,13 +72,13 @@
       </sg-combobox>
       <div class="enquiry__row">
         <sg-field>
-          <label for="f-dates">Rough dates</label>
+          <label for="f-dates">Preferred dates</label>
           <input id="f-dates" name="dates" placeholder="e.g. a week in November">
         </sg-field>
         <sg-select>
-          <label for="f-group">People</label>
+          <label for="f-group">Guests</label>
           <select id="f-group" name="group">
-            <option value="">Choose</option>
+            <option value="">Select</option>
             <option>1</option><option>2</option><option>3</option>
             <option>4</option><option>5</option><option>6</option>
             <option value="7+">More than 6</option>
@@ -87,16 +87,16 @@
         </sg-select>
       </div>
       <sg-field>
-        <label for="f-occasion">What's the occasion?</label>
-        <input id="f-occasion" name="occasion" placeholder="Family holiday, a birthday, a writing week…">
+        <label for="f-occasion">Occasion</label>
+        <input id="f-occasion" name="occasion" placeholder="Family holiday, milestone birthday, writing retreat…">
       </sg-field>
       <sg-field>
-        <label for="f-msg">Anything else</label>
+        <label for="f-msg">Additional notes</label>
         <textarea id="f-msg" name="message" rows="4"></textarea>
       </sg-field>
-      <p class="enquiry__prototype">This is a prototype. Nothing you type here is sent to the house.</p>
+      <p class="enquiry__prototype">Demo mode: nothing entered here is sent or stored.</p>
       <div class="enquiry__actions">
-        <button class="enquiry__send" type="submit">Send</button>
+        <button class="enquiry__send" type="submit">Send enquiry</button>
       </div>
     </form>
   </sg-form>

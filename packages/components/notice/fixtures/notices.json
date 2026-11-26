@@ -1,0 +1,45 @@
+[
+  {
+    "id": "ntc_water",
+    "issued": "2026-11-07",
+    "inForceFrom": "2026-11-14",
+    "title": "The water tank is cleaned on 14 November",
+    "body": "Water is off from 9 am to 1 pm on 14 November while the roof tank is cleaned. A bucket of drinking water is left at each door.",
+    "source": { "name": "Property manager", "date": "2026-11-08" },
+    "why": ["Your room is on the ground floor.", "Your stay includes 14 November."],
+    "status": "live"
+  },
+  {
+    "id": "ntc_ferry",
+    "issued": "2026-11-05",
+    "inForceFrom": "2026-11-20",
+    "title": "The ferry timetable changes on 20 November",
+    "body": "The first ferry to the island leaves at 8 am instead of 7 am from 20 November. The last one back still leaves at 6 pm.",
+    "source": { "name": "Ferry operator", "date": "2026-11-05", "url": "https://example.com/ferry-timetable" },
+    "why": ["You asked about the ferry to the island."],
+    "status": "live"
+  },
+  {
+    "id": "ntc_checkout_2",
+    "issued": "2026-11-09",
+    "inForceFrom": "2026-12-01",
+    "title": "Checkout is at 11 am from 1 December",
+    "body": "From 1 December guests check out by 11 am. Late checkout until 1 pm is available at the front desk on the day.",
+    "source": { "name": "House rules", "date": "2026-11-01", "url": "https://example.com/house-rules" },
+    "why": ["Your stay runs from 28 Nov to 3 Dec.", "Your checkout falls after 1 December."],
+    "status": "live",
+    "correctionOf": "ntc_checkout_1",
+    "correctionNote": "The notice of 2 Nov gave checkout as 10 am. The house rules say 11 am, so that notice is withdrawn."
+  },
+  {
+    "id": "ntc_checkout_1",
+    "issued": "2026-11-02",
+    "inForceFrom": "2026-12-01",
+    "title": "Checkout is at 10 am from 1 December",
+    "body": "From 1 December guests check out by 10 am. Late checkout until 1 pm is available at the front desk on the day.",
+    "source": { "name": "House rules", "date": "2026-11-01", "url": "https://example.com/house-rules" },
+    "why": ["Your stay runs from 28 Nov to 3 Dec.", "Your checkout falls after 1 December."],
+    "status": "withdrawn",
+    "correctedBy": "ntc_checkout_2"
+  }
+]

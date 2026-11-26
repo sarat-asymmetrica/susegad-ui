@@ -26,7 +26,7 @@ const TYPE_TITLE = { component: 'Components', recipe: 'Recipes', scene: 'Scenes'
 export function buildLlms(index, readTexts, opts = {}) {
   const items = Array.isArray(index?.items) ? index.items : [];
   const summary = opts.summary
-    ?? 'A front-end library for interfaces and documents that are beautiful and comfortable at the same time. Every component has three registers (quiet, warm, playful); each one ships with the prompt that could make it, and components copy into your project so you own the code, the way shadcn/ui works.';
+    ?? 'A front-end library for interfaces and documents that are visually distinctive and accessible. Every component supports three visual registers (quiet, warm, playful), ships with its source prompt, and copies directly into your project so you own the code.';
 
   const groups = TYPE_ORDER
     .map(type => ({ type, title: TYPE_TITLE[type], items: items.filter(i => i.type === type).sort((a, b) => a.name.localeCompare(b.name)) }))

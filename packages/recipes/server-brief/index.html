@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>
+  // ?register=quiet|warm|playful, ?theme=light|dark and ?palette=… set the page's look (the tools use them too).
+  for (const [k, v] of new URLSearchParams(location.search)) if (['register', 'theme', 'palette'].includes(k)) document.documentElement.setAttribute(`data-${k}`, v);
+  window.__ready = false;
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Server brief</title>
+<link rel="stylesheet" href="../../tokens/fonts.css">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="../../components/accordion/accordion.css">
+<link rel="stylesheet" href="../../components/badge/badge.css">
+<link rel="stylesheet" href="../../components/progress/progress.css">
+<link rel="stylesheet" href="../../components/tile-band/tile-band.css">
+<link rel="stylesheet" href="../../components/toast/toast.css">
+<link rel="stylesheet" href="./recipe.css">
+<style>
+  body { margin: 0; background: var(--sg-surface, Canvas); color: var(--sg-text, CanvasText); font: var(--sg-step-0, 1rem)/var(--sg-leading-body, 1.5) var(--sg-font-body, system-ui, sans-serif); }
+  main { max-width: 44rem; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font: 400 var(--sg-step-3, 1.8rem)/1.15 var(--sg-font-display, inherit); margin: 0 0 6px; }
+  .lede, .note { margin: 0 0 14px; max-width: var(--sg-measure, 62ch); color: var(--sg-text-soft, inherit); }
+  .note { font-size: var(--sg-step--1, 0.9rem); }
+  .note[hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Server-rendered weekly brief</h1>
+  <p class="lede">Weekly summary for a small business: cash-flow figures, open tasks, and live SSE updates. Expand "What the invoice covers", then click Check for updates. The progress bar advances with each server event, a new card joins the list, and your expanded details stay open. Click Mark done on any card to update that card, the summary figures, and the confirmation toast in a single response. Uses an in-page fetch handler in place of a remote server.</p>
+  <p class="note" id="adapter-note" hidden>Adapter disabled (<code>?adapter=off</code>): htmx morphs the DOM directly, resetting component internal state.</p>
+  <div id="brief" class="brief" aria-labelledby="brief-h"></div>
+</main>
+<sg-toast-region></sg-toast-region>
+<script type="module" src="./demo.js"></script>
+</body>
+</html>

@@ -1,11 +1,11 @@
 // susegad check: the lighter gate, one command (docs/requests/2026-10-02-lighter-gate.md, F).
 //
-//   susegad check scene-mithagar     the named pieces
-//   susegad check                    your diff's pieces (gate-tier names them)
+//   susegad check scene-mithagar     check named items
+//   susegad check                    check items touched in the current diff
 //
-// It runs gate-tier, the lints (motif, canvas text, copy) and review-pack against the
-// library's checkout this CLI lives in, and prints a plain summary. Only meaningful inside
-// the susegad-ui repo (or a checkout of it): the consumer's copied files have no harness.
+// Runs gate-tier, the lints (motif, canvas text, copy), and review-pack against
+// the susegad-ui checkout, and prints a summary. Only meaningful inside a
+// susegad-ui checkout: copied consumer files do not include the harness.
 import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -22,7 +22,7 @@ export async function check(args, ctx) {
   const root = reg.root ? resolve(reg.root) : null;
   const tools = ['gate-tier.mjs', 'motif-lint.mjs', 'canvas-text-lint.mjs', 'copy-lint.mjs', 'review-pack.mjs'];
   if (!root || !tools.every(t => existsSync(join(root, 'tools', t)))) {
-    throw new CliError('check runs the library\'s own gate tools, so it needs the susegad-ui checkout: run it from the repo (or pass --registry <repo folder>), not against a remote or copied-out registry.');
+    throw new CliError('susegad check runs the repository gate tools and must be executed from a susegad-ui checkout (or with --registry <repo-dir>).');
   }
 
   const out = ctx.out;
@@ -40,9 +40,9 @@ export async function check(args, ctx) {
 
   // 2. the lints
   const lints = [
-    ['motif-lint.mjs', [], 'the motif tier'],
-    ['canvas-text-lint.mjs', [], 'text on a canvas'],
-    ['copy-lint.mjs', [], 'the copy rules'],
+    ['motif-lint.mjs', [], 'motif tier'],
+    ['canvas-text-lint.mjs', [], 'canvas text'],
+    ['copy-lint.mjs', [], 'copy rules'],
   ];
   for (const [tool, argv, label] of lints) {
     const r = runTool(root, tool, argv);
@@ -57,13 +57,13 @@ export async function check(args, ctx) {
   out('');
   if (packLine) {
     out(`Pack at ${packLine[1]}`);
-    out('Open the contact sheet and look at it before you open a PR.');
+    out('Review the contact sheet before opening a PR.');
   } else {
     out(pack.out.trim());
   }
   if (!pack.ok) failed++;
 
-  if (failed) out(`\n${failed} step(s) failed; look at them before you open a PR.`);
-  else out('\nEverything green. Look at the contact sheet before you open a PR.');
+  if (failed) out(`\n${failed} step(s) failed; resolve them before opening a PR.`);
+  else out('\nAll checks passed. Review the contact sheet before opening a PR.');
   return failed ? 1 : 0;
 }

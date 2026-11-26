@@ -123,7 +123,7 @@ test('renderDiagram: a figure with a named SVG, its text alternative, and no inl
   assert.match(html, /<title id="bk-title">How a booking travels<\/title>/);
   assert.match(html, /id="bk-text"/);
   assert.match(html, /<figcaption>How a booking travels<\/figcaption>/);
-  assert.match(html, /<details class="sg-diagram-text"><summary>Read the diagram as text<\/summary>/);
+  assert.match(html, /<details class="sg-diagram-text"><summary>View diagram as text<\/summary>/);
   assert.doesNotMatch(html, /\sstyle=/, 'a strict CSP needs nothing for it');
   assert.doesNotMatch(html, /<script/);
   assert.equal(text, describe(parse(BOOKING)).text);

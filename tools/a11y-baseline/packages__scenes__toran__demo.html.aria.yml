@@ -11,7 +11,7 @@
     - radio "Warm" [checked]
     - radio "Playful"
   - checkbox "Dark"
-  - checkbox "Text over the doorway" [checked]
-  - button "New garland"
-  - button "Start again"
+  - checkbox "Overlay text" [checked]
+  - button "New seed"
+  - button "Restart"
   - paragraph

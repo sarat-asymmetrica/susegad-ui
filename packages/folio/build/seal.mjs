@@ -56,23 +56,22 @@ export const canonical = (text, digest) => (digest ? text.split(digest).join(ZER
 
 /** Seal a document whose markup already holds ZERO wherever the hash will be written. */
 export function seal(text) {
-  if (!text.includes(`sha256-${ZERO}`)) throw new Error('The document has no place for its seal: add the folio-integrity meta.');
+  if (!text.includes(`sha256-${ZERO}`)) throw new Error('Document is missing the folio-integrity placeholder required for sealing.');
   const digest = sha256(text, 'hex');
   return { text: text.split(ZERO).join(digest), digest };
 }
 
 /**
- * Check a sealed file. Returns { ok, digest, actual, reason }.
- * `reason` says in plain words what was found.
+ * Verify a sealed file. Returns { ok, digest, actual, reason }.
  */
 export function verify(text) {
   const m = MARK.exec(text);
-  if (!m) return { ok: false, digest: null, actual: null, reason: 'This file has no Folio seal, so it cannot be checked.' };
+  if (!m) return { ok: false, digest: null, actual: null, reason: 'No Folio integrity seal found in this file.' };
   const digest = m[1];
   const actual = sha256(canonical(text, digest), 'hex');
   return digest === actual
-    ? { ok: true, digest, actual, reason: 'The file matches its seal. It has not been changed since it was built.' }
-    : { ok: false, digest, actual, reason: 'The file does not match its seal. It has been changed since it was built.' };
+    ? { ok: true, digest, actual, reason: 'Verified: file matches its SHA-256 seal.' }
+    : { ok: false, digest, actual, reason: 'Verification failed: file contents do not match its SHA-256 seal.' };
 }
 
 /** Group a hex digest into fours so a person can read it aloud and compare it. */

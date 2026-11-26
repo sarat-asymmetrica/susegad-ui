@@ -36,10 +36,10 @@ test('the count says 1 member, 2 members', () => {
   assert.equal(STRINGS.shown(7), 'Showing 7 members');
 });
 
-test('the empty state is kind, not clever, and names the two fixes', () => {
-  assert.equal(STRINGS.empty, 'No one matches that yet. Try a shorter word, or a different track.');
+test('empty state gives clear corrective options', () => {
+  assert.equal(STRINGS.empty, 'No matching members found. Try a shorter query or choose another track.');
 });
 
-test('the share note explains that the view is in the address', () => {
-  assert.ok(STRINGS.queryNote.startsWith('This filtered view is in the address'));
+test('share note explains that the filtered view lives in the URL', () => {
+  assert.ok(STRINGS.queryNote.startsWith('This filtered view is saved in the URL'));
 });

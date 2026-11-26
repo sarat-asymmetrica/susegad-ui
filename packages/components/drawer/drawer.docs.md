@@ -25,8 +25,7 @@ the slide's start to the Teental stagger's first beat.
   logical, so a right-to-left page gets the mirror image for free.
 - A `<button commandfor="rooms-dialog" command="show-modal">` opens it with no script at all (`commandfor` names the native `<dialog>`'s `id`); the element still sees the opening, so the skin mounts and `sg-drawer-open` fires. Browsers without invoker commands get a click handler that does the same.
 - Same opener contract as Dialog: any element with `data-sg-drawer="<id>"`
-  opens it, upgraded from a real link's click; without JavaScript it is a
-  real link to a real page.
+  opens it on click; with JavaScript disabled it behaves as a standard link.
 - `dlg.show()` opens it; `dlg.close(value)` closes it; `dlg.open` is `true`
   while shown.
 - Events: `sg-drawer-open`, `sg-drawer-close` (`detail: { returnValue }`),
@@ -66,10 +65,10 @@ and `edge="bottom"` still trap focus and block the page exactly as
 | 1.4.10 Reflow | Meets | Manual test at 320 CSS px, three registers, 2026-10-07: the drawer opened, no sideways scroll, nothing past the viewport edge; the card scrolls inside itself when it is taller than the screen (`overflow: auto` in `packages/components/drawer/drawer.css`). |
 | 1.4.11 Non-text contrast | Meets | The card's button borders are `--sg-rule-strong` and the focus ring is `--sg-focus`, both tested 3:1 or more on every surface for every palette and theme in `packages/tokens/tokens.test.js`. |
 | 1.4.12 Text spacing | Meets | Manual test, 2026-10-07: the WCAG text-spacing values (line height 1.5, letter 0.12em, word 0.16em, paragraph spacing 2em) injected on the open drawer in three registers, no clipped or overlapping text (throwaway Playwright script). No check in the repository asserts it yet. |
-| 1.4.13 Content on hover or focus | Not applicable | The drawer opens when the reader presses the opener, not when the pointer hovers or focus lands, and it holds no hover or focus popups of its own. |
+| 1.4.13 Content on hover or focus | Not applicable | The drawer opens on explicit activation rather than hover or focus, and contains no nested hover popups. |
 | 2.1.1 Keyboard | Meets | `packages/components/drawer/drawer.check.mjs`: "clicking the opener shows the drawer modally" with Enter or a click, Escape closes it, and every control inside is a native button, link or field. |
 | 2.1.2 No keyboard trap | Meets | `drawer.check.mjs`: "Escape closes the drawer" and "focus returns to the opener", and "Tab never leaves the open drawer onto real page content"; Tab wraps inside it through the browser's own controls ("at most one transient body stop per wrap, never stuck"). Escape is always a way out. |
-| 2.2.2 Pause, stop, hide | Meets with author's part | In warm and playful a slow light (a drifting sun, `driftSun` in `packages/surfaces/carepa/model.js`) moves on the backdrop while the drawer is open. It is drawn once as a finished still under reduced motion (`reducedMotion: ctx.motion === 'still'` in `packages/components/drawer/skins/warm.js`) and quiet draws none. There is no on-page pause control, so a page that uses warm or playful owns offering the quiet register or a motion switch. |
+| 2.2.2 Pause, stop, hide | Meets with author's part | In warm and playful, ambient sunlight (`driftSun` in `packages/surfaces/carepa/model.js`) animates on the backdrop while open, rendering as a static frame under reduced motion (`reducedMotion: ctx.motion === 'still'` in `packages/components/drawer/skins/warm.js`) and omitted in quiet. Since no built-in pause control exists, pages using warm or playful should offer the quiet register or a motion setting. |
 | 2.3.1 Three flashes or below threshold | Meets | The backdrop is a slowly drifting light with no flashing (`packages/surfaces/carepa/model.js`). |
 | 2.4.3 Focus order | Meets | The order is the markup's inside a native modal `<dialog>`, and focus returns to the opener on close (`drawer.check.mjs`: "focus returns to the opener"). Manual test, 2026-10-07: Tab through the open drawer at 320 px visited its controls in reading order in all three registers. |
 | 2.4.7 Focus visible | Meets | `tools/touch.check.mjs` requires a focus style in every register; the rule is `:focus-visible` in `packages/components/drawer/drawer.css`. |

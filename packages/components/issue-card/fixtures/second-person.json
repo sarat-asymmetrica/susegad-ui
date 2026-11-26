@@ -1,0 +1,146 @@
+{
+  "id": "BK-BAK-ENG-2611",
+  "trade": "bakery",
+  "nation": "england",
+  "number": 3,
+  "sealedAt": "2026-11-04T09:00:00Z",
+  "nextIssueAt": "2026-12-02",
+  "windows": [
+    "m1",
+    "m3",
+    "y1"
+  ],
+  "lines": [
+    {
+      "key": "diesel",
+      "label": "Diesel for the delivery van",
+      "now": {
+        "value": 198.58,
+        "unit": "p/l",
+        "asAt": "2026-11-02",
+        "provisional": false
+      },
+      "m1": {
+        "amount": 4.1,
+        "unit": "p"
+      },
+      "m3": {
+        "amount": 9.2,
+        "unit": "p"
+      },
+      "y1": {
+        "amount": -3.4,
+        "unit": "p"
+      },
+      "source": {
+        "name": "DESNZ weekly road fuel prices",
+        "url": "https://www.gov.uk/government/statistics/weekly-road-fuel-prices",
+        "note": "Week of 2 Nov 2026",
+        "retrievedAt": "2026-11-04T07:30:00Z"
+      },
+      "placeholder": [
+        "m1",
+        "m3",
+        "y1"
+      ]
+    },
+    {
+      "key": "flour",
+      "label": "Strong white flour price index",
+      "now": {
+        "value": 118.2,
+        "unit": "index",
+        "asAt": "2026-09",
+        "provisional": true
+      },
+      "m1": null,
+      "m3": {
+        "amount": 2.1,
+        "unit": "percent"
+      },
+      "y1": {
+        "amount": -1.1,
+        "unit": "percent"
+      },
+      "source": {
+        "name": "Placeholder: a flour price index. Your miller sets the real price",
+        "url": null,
+        "note": "Sep 2026 (provisional)",
+        "retrievedAt": "2026-10-28T08:00:00Z"
+      },
+      "placeholder": true
+    },
+    {
+      "key": "borrowing",
+      "label": "Borrowing, small firms",
+      "now": {
+        "value": 6.55,
+        "unit": "percent",
+        "asAt": "2026-09",
+        "provisional": false
+      },
+      "m1": {
+        "amount": -0.08,
+        "unit": "points"
+      },
+      "m3": null,
+      "y1": null,
+      "source": {
+        "name": "Bank of England",
+        "url": "https://www.bankofengland.co.uk/boeapps/database/",
+        "note": "New loans to small firms, Sep 2026 (6.63% in Aug)",
+        "retrievedAt": "2026-11-02T08:00:00Z"
+      },
+      "placeholder": [
+        "m1"
+      ]
+    },
+    {
+      "key": "packaging",
+      "label": "Paper bags and boxes",
+      "now": {
+        "value": null,
+        "unit": "index",
+        "asAt": "2026-09",
+        "provisional": false
+      },
+      "m1": null,
+      "m3": {
+        "amount": 0,
+        "unit": "percent"
+      },
+      "y1": null,
+      "source": {
+        "name": "Placeholder: a packaging price index, to be named",
+        "url": null,
+        "retrievedAt": "2026-11-04T07:30:00Z"
+      },
+      "placeholder": true
+    }
+  ],
+  "notYet": [
+    {
+      "label": "Wages",
+      "reason": "Not yet on the card."
+    },
+    {
+      "label": "Public-liability insurance",
+      "reason": "No public series found."
+    },
+    {
+      "label": "What we could not find",
+      "reason": "No public series found."
+    }
+  ],
+  "seal": {
+    "hash": "bff6d511617a86456600df7ed73e8517faff29c2524ed2783ce84f5f7013eaee",
+    "verifyUrl": "https://cards.example/c/BK-BAK-ENG-2611"
+  },
+  "method": {
+    "text": "Figures are read from the sources named, and our method is public.",
+    "link": {
+      "text": "Method and corrections",
+      "href": "https://cards.example/method"
+    }
+  }
+}

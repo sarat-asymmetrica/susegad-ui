@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A booking site for the house at Aldona</title>
-<meta name="description" content="A short sample proposal, written in Markdown and built with the proposal recipe.">
+<meta name="description" content="Sample proposal written in Markdown and built with the proposal recipe.">
 <script>for (const [k, v] of new URLSearchParams(location.search)) if (['register', 'theme', 'palette'].includes(k)) { document.documentElement.setAttribute(`data-${k}`, v); if (k === 'register') addEventListener('DOMContentLoaded', () => document.querySelectorAll('sg-scene').forEach(s => s.setAttribute('register', v))); }</script>
 <link rel="stylesheet" href="../../tokens/fonts.css">
 <link rel="stylesheet" href="../../tokens/tokens.css">
@@ -27,33 +27,33 @@
 <div><dt>For</dt><dd>The owners, Casa Aldona</dd></div>
 <div><dt>From</dt><dd>The studio</dd></div>
 <div><dt>Date</dt><dd>November 2026</dd></div>
-<div><dt>Holds until</dt><dd><time datetime="2026-12-15">15 December 2026</time></dd></div>
+<div><dt>Valid until</dt><dd><time datetime="2026-12-15">15 December 2026</time></dd></div>
 </dl>
 </header>
 <div class="proposal-lede">
-<p>A sample proposal, to show what the recipe holds. The rates below come from the booking kernels' sample rate card, and every price is before GST.</p>
+<p>Sample proposal generated with the proposal recipe. Rates below come from the booking kernels' sample rate card; all prices exclude GST.</p>
 </div>
 <section class="proposal-section" aria-labelledby="where-things-stand" data-section="where-things-stand">
 <h2 id="where-things-stand">Where things stand</h2>
-<p><strong>The house is ready before its pages are.</strong> The rooms are finished and the first guests have asked for dates, but there is nowhere to send them except a phone number.</p>
-<p><strong>Direct bookings cost least.</strong> A booking taken on your own site costs you the payment fee and nothing else.</p>
+<p>The property is ready for guests, and inquiries are already arriving, yet visitors only have a phone number instead of a website with room details and rates.</p>
+<p>Taking direct bookings on your own site keeps costs down to the payment gateway fee, with no marketplace commissions.</p>
 </section>
 <section class="proposal-section" aria-labelledby="your-rate-card" data-section="your-rate-card">
 <h2 id="your-rate-card">Your rate card</h2>
 <sg-price-table from="kernels-booking" view="bands">
 <table class="price-table" data-view="bands">
-<caption>The rate card: whole house, a night, before GST</caption>
-<thead><tr><th scope="col">Season</th><th scope="col">When</th><th scope="col" class="num">Sunday to Thursday</th><th scope="col" class="num">Friday and Saturday</th><th scope="col">Shortest stay</th></tr></thead>
+<caption>Rate card: whole property per night, before GST</caption>
+<thead><tr><th scope="col">Season</th><th scope="col">Dates</th><th scope="col" class="num">Sunday to Thursday</th><th scope="col" class="num">Friday and Saturday</th><th scope="col">Minimum stay</th></tr></thead>
 <tbody>
-<tr data-band="launch"><th scope="row">Launch &amp; monsoon <span class="price-table__provisional">provisional</span></th><td data-label="When">1 April to 30 September</td><td class="num" data-label="Sunday to Thursday">₹12,000</td><td class="num" data-label="Friday and Saturday">₹16,000</td><td data-label="Shortest stay">3 nights</td></tr>
-<tr data-band="shoulder"><th scope="row">Shoulder <span class="price-table__provisional">provisional</span></th><td data-label="When">1 October to 19 December, 6 January to 31 January</td><td class="num" data-label="Sunday to Thursday">₹20,000</td><td class="num" data-label="Friday and Saturday">₹26,000</td><td data-label="Shortest stay">3 nights</td></tr>
-<tr data-band="peak" data-peak><th scope="row">Christmas week <span class="price-table__provisional">provisional</span></th><td data-label="When">20 December to 5 January</td><td class="num" data-label="Sunday to Thursday">₹40,000</td><td class="num" data-label="Friday and Saturday">₹48,000</td><td data-label="Shortest stay">4 nights</td></tr>
-<tr data-band="late"><th scope="row">Late season <span class="price-table__provisional">provisional</span></th><td data-label="When">1 February to 31 March</td><td class="num" data-label="Sunday to Thursday">₹20,000</td><td class="num" data-label="Friday and Saturday">₹26,000</td><td data-label="Shortest stay">3 nights</td></tr>
+<tr data-band="launch"><th scope="row">Launch &amp; monsoon <span class="price-table__provisional">provisional</span></th><td data-label="Dates">1 April to 30 September</td><td class="num" data-label="Sunday to Thursday">₹12,000</td><td class="num" data-label="Friday and Saturday">₹16,000</td><td data-label="Minimum stay">3 nights</td></tr>
+<tr data-band="shoulder"><th scope="row">Shoulder <span class="price-table__provisional">provisional</span></th><td data-label="Dates">1 October to 19 December, 6 January to 31 January</td><td class="num" data-label="Sunday to Thursday">₹20,000</td><td class="num" data-label="Friday and Saturday">₹26,000</td><td data-label="Minimum stay">3 nights</td></tr>
+<tr data-band="peak" data-peak><th scope="row">Christmas week <span class="price-table__provisional">provisional</span></th><td data-label="Dates">20 December to 5 January</td><td class="num" data-label="Sunday to Thursday">₹40,000</td><td class="num" data-label="Friday and Saturday">₹48,000</td><td data-label="Minimum stay">4 nights</td></tr>
+<tr data-band="late"><th scope="row">Late season <span class="price-table__provisional">provisional</span></th><td data-label="Dates">1 February to 31 March</td><td class="num" data-label="Sunday to Thursday">₹20,000</td><td class="num" data-label="Friday and Saturday">₹26,000</td><td data-label="Minimum stay">3 nights</td></tr>
 </tbody>
 </table>
-<p class="price-table__note">Prices are before GST; GST is added on its own line. Every rate marked provisional is a first figure the house has not confirmed yet.</p>
+<p class="price-table__note">Prices exclude GST; GST is itemised on its own line. Rates marked provisional are estimates pending confirmation.</p>
 </sg-price-table>
-<p>What a stay costs, worked out by the same code the booking engine will use:</p>
+<p>Sample stay breakdown, calculated by the same code used in the booking engine:</p>
 <sg-price-table from="kernels-booking" arrival="2026-11-16" departure="2026-11-20" guests="2">
 <table class="price-table" data-view="stay">
 <caption>Mon 16 Nov 2026 to Fri 20 Nov 2026: 4 nights, 2 guests</caption>
@@ -71,59 +71,59 @@
 <tr class="is-deposit"><th scope="row" colspan="2">Refundable deposit <span class="price-table__provisional">provisional</span></th><td class="num">₹15,000</td></tr>
 </tfoot>
 </table>
-<p class="price-table__note">Prices are before GST; GST is added on its own line. Figures marked provisional may change when the house confirms its rate card.</p>
+<p class="price-table__note">Prices exclude GST; GST is itemised on its own line. Figures marked provisional may change once the rate card is confirmed.</p>
 </sg-price-table>
 <aside class="folio-note" data-tone="info" role="note">
 <p class="folio-note__label">Note</p>
-<p><strong>GST.</strong> Every night at this rate carries GST, shown on its own line in each table.</p>
+<p>GST applies to every night at this rate and is itemised on its own line in each table.</p>
 </aside>
 </section>
-<section class="proposal-section" aria-labelledby="what-it-costs" data-section="what-it-costs">
-<h2 id="what-it-costs">What it costs</h2>
+<section class="proposal-section" aria-labelledby="scope-pricing" data-section="scope-pricing">
+<h2 id="scope-pricing">Scope &amp; pricing</h2>
 <div class="proposal-table"><table data-cols="2">
-<thead><tr><th>What you get</th><th>Price</th></tr></thead>
+<thead><tr><th>Deliverable</th><th>Price</th></tr></thead>
 <tbody>
-<tr><td data-label="What you get"><strong>Website.</strong> Your own domain, the rooms, the rate card and an enquiry form.</td><td data-label="Price">₹40,000</td></tr>
-<tr><td data-label="What you get"><strong>Booking engine.</strong> Live availability, payment and a confirmation that sends itself.</td><td data-label="Price">₹55,000</td></tr>
+<tr><td data-label="Deliverable">Website (custom domain, room details, rate card, and enquiry form)</td><td data-label="Price">₹40,000</td></tr>
+<tr><td data-label="Deliverable">Booking engine (live availability, payments, and automated confirmations)</td><td data-label="Price">₹55,000</td></tr>
 </tbody>
 </table></div>
-<p><strong>Option 1, the website.</strong> The site and the enquiry form. ₹40,000.</p>
-<p><strong>Option 2, the website with the booking engine.</strong> Everything in Option 1, and bookings taken on your own site. ₹95,000.</p>
+<p><strong>Option 1, the website.</strong> Custom site and enquiry form. ₹40,000.</p>
+<p><strong>Option 2, the website with the booking engine.</strong> Everything in Option 1, plus direct online bookings. ₹95,000.</p>
 </section>
-<section class="proposal-section" aria-labelledby="the-plan" data-section="the-plan">
-<h2 id="the-plan">The plan</h2>
+<section class="proposal-section" aria-labelledby="project-plan" data-section="project-plan">
+<h2 id="project-plan">Project plan</h2>
 <sg-timeline>
 <ol class="timeline">
-<li class="timeline__step" data-step="1"><strong class="timeline__title">You choose an option.</strong> <span class="timeline__text">Sign below, or reply with a message.</span></li>
-<li class="timeline__step" data-step="2"><strong class="timeline__title">The site goes live.</strong> <span class="timeline__text">Rooms, rates and enquiries, on your own domain.</span></li>
-<li class="timeline__step" data-step="3"><strong class="timeline__title">The booking engine.</strong> <span class="timeline__text">Availability and payment on your own site.</span></li>
+<li class="timeline__step" data-step="1"><strong class="timeline__title">Confirm an option.</strong> <span class="timeline__text">Sign below or message us to lock in your choice.</span></li>
+<li class="timeline__step" data-step="2"><strong class="timeline__title">Website launch.</strong> <span class="timeline__text">Rooms, rates, and enquiries live on your domain.</span></li>
+<li class="timeline__step" data-step="3"><strong class="timeline__title">Booking engine launch.</strong> <span class="timeline__text">Live availability and direct payments enabled.</span></li>
 </ol>
 </sg-timeline>
 </section>
-<section class="proposal-section" aria-labelledby="who-does-what" data-section="who-does-what">
-<h2 id="who-does-what">Who does what</h2>
+<section class="proposal-section" aria-labelledby="responsibilities" data-section="responsibilities">
+<h2 id="responsibilities">Responsibilities</h2>
 <div class="proposal-table"><table data-cols="3" data-row-heads>
-<thead><tr><th></th><th>You</th><th>Us</th></tr></thead>
+<thead><tr><th></th><th>Client</th><th>Studio</th></tr></thead>
 <tbody>
-<tr><td data-label="">Photographs</td><td data-label="You">Choosing them.</td><td data-label="Us">The shot list.</td></tr>
-<tr><td data-label="">Replies to guests</td><td data-label="You">Approving every reply.</td><td data-label="Us">Writing the first drafts.</td></tr>
+<tr><td data-label="">Photography</td><td data-label="Client">Select final images</td><td data-label="Studio">Prepare shot list</td></tr>
+<tr><td data-label="">Guest replies</td><td data-label="Client">Review and approve templates</td><td data-label="Studio">Draft initial copy</td></tr>
 </tbody>
 </table></div>
 </section>
 <section class="proposal-section" aria-labelledby="terms" data-section="terms">
 <h2 id="terms">Terms</h2>
 <ul>
-<li>Everything lives in your accounts from the start.</li>
-<li>You pay when a piece is working, not before.</li>
-<li>Either of us can stop after any piece, with nothing more owed.</li>
+<li>All domains, repositories, and third-party accounts stay in your name from day one.</li>
+<li>Payments are due only after each milestone is working, never upfront.</li>
+<li>Either party may pause or stop after any milestone with no further obligation.</li>
 </ul>
 </section>
-<section class="proposal-section" aria-labelledby="saying-yes" data-section="saying-yes">
-<h2 id="saying-yes">Saying yes</h2>
-<p>Choose an option and sign. Nothing is sent from this page: print it or save it to keep a copy.</p>
+<section class="proposal-section" aria-labelledby="approval-signature" data-section="approval-signature">
+<h2 id="approval-signature">Approval &amp; signature</h2>
+<p>Select an option and sign below. Nothing is submitted online; print or save this page as a PDF to keep a signed copy.</p>
 <div class="folio-signature">
 <fieldset class="folio-signature__options">
-<legend>The option you choose</legend>
+<legend>Select an option</legend>
 <div class="folio-signature__choice"><input type="radio" id="folio-signature-1-option-1" name="option" value="1"><label for="folio-signature-1-option-1">Option 1, the website</label></div>
 <div class="folio-signature__choice"><input type="radio" id="folio-signature-1-option-2" name="option" value="2"><label for="folio-signature-1-option-2">Option 2, the website with the booking engine</label></div>
 </fieldset>

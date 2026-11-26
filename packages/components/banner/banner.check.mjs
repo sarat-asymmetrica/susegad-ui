@@ -48,7 +48,7 @@ const read = page => page.evaluate(() => [...document.querySelectorAll('sg-banne
   const all = await read(page);
   const shop = all.find(b => b.id === 'shop'), latn = all.find(b => b.id === 'shop-latn'), deva = all.find(b => b.id === 'event-deva'), quiet = all.find(b => b.id === 'demo-quiet');
   check('every banner is a named region with a named cross', all.length === 9 && all.every(b => b.role === 'region' && b.label && b.button && !b.hidden), JSON.stringify(all.map(b => [b.id, b.role, b.label, b.button])));
-  check('English: "Announcement" and "Dismiss this announcement"', quiet.label === 'Announcement' && quiet.button === 'Dismiss this announcement', `${quiet.label} | ${quiet.button}`);
+  check('English: "Announcement" and "Dismiss announcement"', quiet.label === 'Announcement' && quiet.button === 'Dismiss announcement', `${quiet.label} | ${quiet.button}`);
   check('Konkani follows the page’s lang, in either script', deva.label === 'सूचना' && deva.button === 'ही सूचना बंद करचीं' && latn.label === 'Suchona' && latn.button === 'Hi suchona bond korchi', `${deva.label} ${deva.button} | ${latn.label} ${latn.button}`);
   check('an empty <time> is written in words (IST, no weekday)', quiet.text === 'Doors open at 9:30 am on 21 November. Please bring your ticket, on your phone or on paper.', quiet.text);
   check('back="" adds the line in the page’s order: English', shop.text === 'Closed for the monsoon. Back 1 October', shop.text);

@@ -7,10 +7,10 @@
   - button "Focus on the plate"
   - slider "Focus depth": "0.21"
   - status
-  - slider "Camera in": "0"
+  - slider "Camera dolly": "0"
   - status
   - paragraph
   - paragraph:
-  - heading "The same picture in a wide frame" [level=2]
+  - heading "Wide crop" [level=2]
   - img "The same drawing, cropped wide, with the plate in focus and the sea soft behind it."
   - paragraph:

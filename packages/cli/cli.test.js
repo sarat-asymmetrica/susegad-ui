@@ -42,8 +42,8 @@ test('add copies the item and its dependencies, keeping the tree', async t => {
   }
   assert.equal(readFileSync(join(lib, 'susegad/engine/src/draw.js'), 'utf8'),
     readFileSync(join(repo, 'packages/engine/src/draw.js'), 'utf8'));
-  assert.match(r.out, /Adding scene-dot, with the 3 pieces it needs: engine, tokens and core\./);
-  assert.match(r.out, /Copied 10 files into src\/lib\/susegad\. They are yours now/);
+  assert.match(r.out, /Adding scene-dot, plus 3 dependencies: engine, tokens and core\./);
+  assert.match(r.out, /Copied 10 files into src\/lib\/susegad\. Edit them locally as needed\./);
   assert.match(r.out, /import '\.\/src\/lib\/susegad\/scenes\/dot\/index\.js';/);
   assert.match(r.out, /<sg-scene name="dot"><\/sg-scene>/);
   assert.ok(!existsSync(join(project, 'susegad')), 'nothing lands outside --dir');
@@ -62,7 +62,7 @@ test('--base makes the "to use it on a page" hint relative to the page\'s own we
 
   const withBase = await cli('add', 'scene-dot', '--dir', 'other/vendor', '--base', 'other');
   assert.equal(withBase.code, 0, withBase.err);
-  assert.match(withBase.out, /To use it on a page served from other\/:/);
+  assert.match(withBase.out, /To use on a page served from other\/:/);
   assert.match(withBase.out, /import '\.\/vendor\/susegad\/scenes\/dot\/index\.js';/);
   assert.doesNotMatch(withBase.out, /site\/vendor/);
 });
@@ -79,8 +79,8 @@ test('a recipe lands in susegad/recipes/ and its imports resolve inside the copy
   assert.ok(existsSync(fileURLToPath(new URL('../../tokens/tokens.css', pathToFileURL(join(lib, 'susegad/recipes/hello/recipe.css'))))));
   assert.match(r.out, /<link rel="stylesheet" href="\.\/src\/lib\/susegad\/recipes\/hello\/recipe\.css">/);
   assert.match(r.out, /import '\.\/src\/lib\/susegad\/recipes\/hello\/recipe\.js';/);
-  assert.match(r.out, /How to mount hello: \.\/src\/lib\/susegad\/recipes\/hello\/README\.md/);
-  assert.match(r.out, /A working page to start from: \.\/src\/lib\/susegad\/recipes\/hello\/index\.html/);
+  assert.match(r.out, /Mount guide for hello: \.\/src\/lib\/susegad\/recipes\/hello\/README\.md/);
+  assert.match(r.out, /Example page: \.\/src\/lib\/susegad\/recipes\/hello\/index\.html/);
 });
 
 test('the lockfile records names, versions, hashes and what was asked for', async t => {
@@ -105,7 +105,7 @@ test('adding twice changes nothing, and asking for a dependency later keeps it r
   const before = readFileSync(join(lib, 'susegad.json'), 'utf8');
   const again = await cli('add', 'scene-dot');
   assert.equal(again.code, 0);
-  assert.match(again.out, /Everything was already here and up to date/);
+  assert.match(again.out, /All files in src\/lib\/susegad are already up to date/);
   assert.equal(readFileSync(join(lib, 'susegad.json'), 'utf8'), before);
 
   await cli('add', 'core');
@@ -118,7 +118,7 @@ test('--dir puts things elsewhere, and --dry-run writes nothing', async t => {
   const dry = await cli('add', 'engine', '--dir', 'vendor', '--dry-run');
   assert.equal(dry.code, 0);
   assert.match(dry.out, /new {5}vendor\/susegad\/engine\/src\/draw\.js/);
-  assert.match(dry.out, /Dry run, so nothing was written\. Without --dry-run I would write 2 files/);
+  assert.match(dry.out, /Dry run: no files were written\. Without --dry-run, 2 files would be written/);
   assert.ok(!existsSync(join(project, 'vendor')));
   assert.equal((await cli('add', 'engine', '--dir', 'vendor')).code, 0);
   assert.ok(existsSync(join(project, 'vendor/susegad/engine/src/draw.js')));
@@ -135,7 +135,7 @@ test('a file the builder changed is never overwritten without --overwrite', asyn
 
   const r = await cli('add', 'scene-dot');
   assert.equal(r.code, 1);
-  assert.match(r.out, /You have changed 1 file that this would replace, so I have left everything as it was/);
+  assert.match(r.out, /Aborted: 1 locally modified file would be overwritten\. No files were changed/);
   assert.match(r.out, /src\/lib\/susegad\/scenes\/dot\/model\.js/);
   assert.match(r.out, /susegad diff scene-dot/);
   assert.match(r.out, /susegad add scene-dot --overwrite/);
@@ -144,7 +144,7 @@ test('a file the builder changed is never overwritten without --overwrite', asyn
 
   const forced = await cli('add', 'scene-dot', '--overwrite');
   assert.equal(forced.code, 0);
-  assert.match(forced.out, /1 of yours replaced/);
+  assert.match(forced.out, /1 overwritten/);
   assert.doesNotMatch(readFileSync(mine, 'utf8'), /my tweak/);
   assert.ok(existsSync(join(lib, 'susegad/engine/index.js')));
 });
@@ -156,7 +156,7 @@ test('a file the builder has not touched is updated when the registry moves on',
   rebuild();
   const r = await cli('add', 'scene-dot');
   assert.equal(r.code, 0, r.out);
-  assert.match(r.out, /engine\s+0\.1\.0\s+1 updated, 1 already here/);
+  assert.match(r.out, /engine\s+0\.1\.0\s+1 updated, 1 unchanged/);
   assert.match(readFileSync(join(lib, 'susegad/engine/src/draw.js'), 'utf8'), /version = 2/);
 });
 
@@ -184,7 +184,7 @@ test('a stale index is refused before anything is written', async t => {
   appendFileSync(join(repo, 'packages/scenes/dot/model.js'), '// newer\n');
   const r = await cli('add', 'scene-dot');
   assert.equal(r.code, 1);
-  assert.match(r.err, /is out of date:\n {2}packages\/scenes\/dot\/model\.js has changed since the index was built/);
+  assert.match(r.err, /is out of date:\n {2}packages\/scenes\/dot\/model\.js changed after the index was built/);
   assert.match(r.err, /node registry\/build\.mjs/);
   assert.ok(!existsSync(join(project, 'src')));
 });
@@ -193,10 +193,10 @@ test('unknown items get a suggestion; a missing registry says how to build one',
   const { cli, project } = workspace(t);
   const r = await cli('add', 'scene-dat');
   assert.equal(r.code, 1);
-  assert.match(r.err, /I do not have anything called "scene-dat"\. Did you mean scene-dot\?/);
+  assert.match(r.err, /Unknown item "scene-dat"\. Did you mean scene-dot\?/);
   const err = [];
   assert.equal(await run(['list', '--registry', join(project, 'nowhere')], { cwd: project, out: () => {}, err: s => err.push(s) }), 1);
-  assert.match(err.join('\n'), /could not find the registry index[\s\S]*node registry\/build\.mjs/);
+  assert.match(err.join('\n'), /Registry index not found[\s\S]*node registry\/build\.mjs/);
 });
 
 test('--registry accepts a file URL to the index', async t => {
@@ -222,28 +222,28 @@ test('--registry accepts an http(s) URL: list and info fetch it, and a 404 says 
   const infoOut = [];
   const infoCode = await run(['info', 'scene-dot', '--registry', url], { cwd: project, out: s => infoOut.push(s), err: s => infoOut.push(s) });
   assert.equal(infoCode, 0, infoOut.join('\n'));
-  assert.match(infoOut.join('\n'), /Depends on: {2}core, engine/);
+  assert.match(infoOut.join('\n'), /Dependencies: {5}core, engine/);
 
   const badOut = [], badErr = [];
   const badCode = await run(['list', '--registry', `${server.url}/registry/no-such-index.json`], { cwd: project, out: s => badOut.push(s), err: s => badErr.push(s) });
   assert.equal(badCode, 1);
-  assert.match(badErr.join('\n'), /answered 404/);
+  assert.match(badErr.join('\n'), /returned 404/);
 });
 
 test('list groups by type; info shows files, dependencies, budget and prompt', async t => {
   const { cli } = workspace(t);
   const l = await cli('list');
   assert.equal(l.code, 0);
-  assert.match(l.out, /on the shelf \(5 items\)/);
+  assert.match(l.out, /Registry items \(5 items\):/);
   assert.ok(l.out.indexOf('Packages') < l.out.indexOf('Scenes'));
   assert.match(l.out, /scene-dot {2}Fixture scene/);
 
   const i = await cli('info', 'scene-dot');
   assert.equal(i.code, 0);
-  assert.match(i.out, /Depends on: {2}core, engine/);
-  assert.match(i.out, /All it pulls in: {2}engine, tokens, core/);
-  assert.match(i.out, /Budget: {6}\d+ of 4000 JS bytes \(\d+ without comments\), 16\.7 ms per frame/);
-  assert.match(i.out, /Prompt: {6}packages\/scenes\/dot\/dot\.prompt\.md/);
+  assert.match(i.out, /Dependencies: {5}core, engine/);
+  assert.match(i.out, /All dependencies: engine, tokens, core/);
+  assert.match(i.out, /Budget: {11}\d+ of 4000 JS bytes \(\d+ without comments\), 16\.7 ms per frame/);
+  assert.match(i.out, /Prompt: {11}packages\/scenes\/dot\/dot\.prompt\.md/);
   assert.match(i.out, /packages\/scenes\/dot\/model\.js\s+-> susegad\/scenes\/dot\/model\.js/);
 
   const j = JSON.parse((await cli('info', 'scene-dot', '--json')).out);
@@ -252,7 +252,7 @@ test('list groups by type; info shows files, dependencies, budget and prompt', a
 
 test('diff shows which copied files differ, and why', async t => {
   const { repo, lib, cli, rebuild } = workspace(t);
-  assert.match((await cli('diff')).out, /Nothing from Susegad UI has been added/);
+  assert.match((await cli('diff')).out, /No Susegad UI items have been added/);
   assert.match((await cli('diff', 'scene-dot')).out, /scene-dot has not been added/);
   await cli('add', 'scene-dot');
 
@@ -267,10 +267,10 @@ test('diff shows which copied files differ, and why', async t => {
 
   const r = await cli('diff', '--patch');
   assert.equal(r.code, 1);
-  assert.match(r.out, /edited {3}susegad\/scenes\/dot\/model\.js\s+you changed this; \+1 -0 lines/);
+  assert.match(r.out, /edited {3}susegad\/scenes\/dot\/model\.js\s+modified locally; \+1 -0 lines/);
   assert.match(r.out, /\+ \/\/ mine/);
   assert.match(r.out, /missing {2}susegad\/scenes\/dot\/dot\.prompt\.md/);
-  assert.match(r.out, /older {4}susegad\/engine\/src\/draw\.js\s+the registry has moved on/);
+  assert.match(r.out, /older {4}susegad\/engine\/src\/draw\.js\s+updated upstream/);
   assert.match(r.out, /core 0\.1\.0\n {2}All 3 files match/);
 });
 
@@ -314,7 +314,7 @@ test('--ref reads a branch or an older commit, and diff can use it too', { skip:
   assert.doesNotMatch(readFileSync(join(lib, 'susegad/engine/src/draw.js'), 'utf8'), /version = 2/);
   const d = await cli('diff', 'engine', '--ref', 'HEAD');
   assert.equal(d.code, 1);
-  assert.match(d.out, /older {4}susegad\/engine\/src\/draw\.js\s+the registry has moved on/);
+  assert.match(d.out, /older {4}susegad\/engine\/src\/draw\.js\s+updated upstream/);
   assert.equal((await cli('add', 'scene-dot', '--ref', 'HEAD')).code, 0);
   assert.match(readFileSync(join(lib, 'susegad/engine/src/draw.js'), 'utf8'), /version = 2/);
 });
@@ -323,10 +323,10 @@ test('--ref says plainly when the ref or the repository is not there', { skip: !
   const { cli } = gitWorkspace(t);
   const r = await cli('add', 'scene-dot', '--ref', 'no-such-branch');
   assert.equal(r.code, 1);
-  assert.match(r.err, /I could not find no-such-branch in .+\. Give a commit, branch or tag that exists there\./);
+  assert.match(r.err, /Unknown git ref "no-such-branch" in .+\. Pass an existing commit, branch, or tag\./);
 
   const plain = workspace(t), errs = [];
   const code = await run(['add', 'scene-dot', '--ref', 'HEAD', '--registry', plain.repo], { cwd: plain.project, out: () => {}, err: s => errs.push(s) });
   assert.equal(code, 1);
-  assert.match(errs.join('\n'), /--ref needs the registry to be a git repository/);
+  assert.match(errs.join('\n'), /--ref requires a git repository/);
 });

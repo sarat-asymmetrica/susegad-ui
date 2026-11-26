@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<script src="/tools/harness/demo.js"></script>
+<link rel="stylesheet" href="/packages/tokens/fonts.css">
+<link rel="stylesheet" href="/packages/tokens/tokens.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strike</title>
+<link rel="stylesheet" href="./strike.css">
+<style>
+  body { margin: 0; background: var(--sg-surface); color: var(--sg-text); font: var(--sg-step-0) / var(--sg-leading-body) var(--sg-font-body); }
+  main { max-width: 46rem; margin: 0 auto; padding: var(--sg-space-5) 16px var(--sg-space-6); }
+  h1 { font: 400 var(--sg-step-4) / var(--sg-leading-tight) var(--sg-font-display); margin: 0 0 var(--sg-space-2); }
+  h2 { font: var(--sg-weight-medium) var(--sg-step-0) / 1.3 var(--sg-font-body); margin: var(--sg-space-5) 0 var(--sg-space-3); }
+  .lede, .note { margin: 0; max-width: var(--sg-measure); }
+  .note { margin-block-start: var(--sg-space-2); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Strike</h1>
+  <p class="lede">An old line with a line through it, and the correction beneath it with its own date. The old text stays; nothing is edited in place.</p>
+
+  <section aria-labelledby="h-basic">
+    <h2 id="h-basic">A line corrected</h2>
+    <sg-strike id="basic"><del>Reception opens at 9 am.</del><ins datetime="2026-11-08">Reception opens at 10 am.</ins></sg-strike>
+  </section>
+
+  <section aria-labelledby="h-long">
+    <h2 id="h-long">A longer line</h2>
+    <sg-strike id="long"><del>The deposit is ₹3,000 and is held until the end of the stay, then returned to the card it was paid with within seven working days.</del><ins datetime="2026-11-08">The deposit is ₹3,500 and is held until the end of the stay, then returned to the card it was paid with within five working days.</ins></sg-strike>
+  </section>
+
+  <section aria-labelledby="h-text">
+    <h2 id="h-text">Markup in the text stays text</h2>
+    <sg-strike id="hostile"></sg-strike>
+  </section>
+
+  <section aria-labelledby="h-nodate">
+    <h2 id="h-nodate">Missing correction date shows a plain notice</h2>
+    <sg-strike id="nodate"><del>Rooms are 4.</del><ins>Rooms are 5.</ins></sg-strike>
+  </section>
+</main>
+<script type="module">
+  import '/packages/components/strike/strike.js';
+  document.getElementById('hostile').data = { old: '<img src=x onerror=alert(1)>', new: 'javascript:alert(1)', date: '2026-11-08' };
+  await document.fonts.ready;
+  window.__demoReady();
+</script>
+<meta name="demo-ready" content="manual">
+</body>
+</html>

@@ -1,26 +1,26 @@
 - main:
   - heading "Signature" [level=1]
   - paragraph
-  - heading "Sign the booking" [level=2]
+  - heading "Signature field" [level=2]
   - paragraph
   - button "Undo last stroke" [disabled]
-  - button "Start again" [disabled]
+  - button "Clear" [disabled]
   - textbox "Type your full name to sign"
   - button "Sign and send"
   - status
   - heading "Signed by drawing" [level=2]
   - paragraph
   - button "Undo last stroke"
-  - button "Start again"
+  - button "Clear"
   - textbox "Type your full name to sign"
   - heading "Signed by typing" [level=2]
   - paragraph
   - button "Undo last stroke" [disabled]
-  - button "Start again"
+  - button "Clear"
   - textbox "Type your full name to sign": Sarat Chandran
-  - heading "Not open for signing yet" [level=2]
+  - heading "Disabled" [level=2]
   - paragraph
   - button "Undo last stroke" [disabled]
-  - button "Start again" [disabled]
+  - button "Clear" [disabled]
   - textbox "Type your full name to sign" [disabled]
   - paragraph

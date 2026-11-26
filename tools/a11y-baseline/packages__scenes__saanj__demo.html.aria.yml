@@ -11,7 +11,7 @@
     - radio "Warm" [checked]
     - radio "Playful"
   - checkbox "Dark"
-  - checkbox "Words over the sky" [checked]
-  - checkbox "Words at the top"
-  - button "Start again"
-  - button "New evening"
+  - checkbox "Overlay text" [checked]
+  - checkbox "Align text top"
+  - button "Restart"
+  - button "New seed"

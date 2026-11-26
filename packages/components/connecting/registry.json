@@ -3,7 +3,7 @@
   "type": "component",
   "stability": "experimental",
   "title": "Connecting (FireflySync)",
-  "description": "A connection's state in words, read out as it changes. Quiet shows a static dot; warm and playful show fireflies that blink on their own while connecting and fall into step (Kuramoto coupling) only once connected. Offline, they dim.",
+  "description": "Live connection status indicator with spoken state announcements. Quiet shows a static dot; warm and playful animate fireflies that blink independently while connecting and synchronize via Kuramoto coupling once connected, dimming when offline.",
   "version": "0.1.0",
   "files": ["connecting.js", "connecting.core.js", "connecting.css", "skins/quiet.js", "skins/warm.js", "skins/playful.js", "skins/fireflies.js", "connecting.prompt.md", "connecting.docs.md"],
   "dependencies": ["core-component", "core", "engine", "tokens"],

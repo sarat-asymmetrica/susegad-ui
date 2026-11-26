@@ -35,7 +35,7 @@ Give the "select all" input no `name`, so it is not sent with the form. Without 
 | `controls` | space-separated ids of child checkboxes | none |
 | `seed` | any string, for the drawn marks | the label |
 | `register` | `quiet`, `warm`, `playful` | inherited |
-| `checked` (property) | boolean; setting it fires `change` | the input's |
+| `checked` (property) | boolean; setting it fires `change` | matches the input |
 
 ## Registers
 
@@ -75,7 +75,7 @@ Reduced motion: marks appear with no movement. Forced colours: the system checkb
 | 2.5.3 Label in name | Meets | The accessible name is the visible label text, because the label wraps the input and the component adds no `aria-label` (`check.check.mjs` reads the box by that label in the accessibility tree). |
 | 2.5.8 Target size (minimum) | Meets | Manual test, 2026-10-06: the click target is the whole `<label>`, not only the box. The box alone is 20.7 by 20.7 px at 1280 px and 18.5 by 18.5 px at 390 px, but the label is 28.8 px tall at 1280 px and 25.7 px tall at 390 px on one line, at least 90 px wide, in the demo (throwaway Playwright script). The label must stay around the input. |
 | 3.2.2 On input | Meets | `check.check.mjs`: the form submits only when the page's own button is pressed, and a "select all" box changes the children it names and nothing else, which its label says ("All extras"). |
-| 3.3.1 Error identification | Meets with author's part | `required` is the native attribute: `check.check.mjs`: "no JS: a required box left clear stops the form" and "no JS: the browser marks it invalid". The browser says why in its own words; a page that writes its own error message owns putting it in text next to the box. |
+| 3.3.1 Error identification | Meets with author's part | `required` is the native attribute: `check.check.mjs`: "no JS: a required box left clear stops the form" and "no JS: the browser marks it invalid". The browser displays its native validation message; a page that writes a custom error message must render it as text next to the box. |
 | 3.3.2 Labels or instructions | Meets with author's part | The native `<label>` is the name (`packages/components/check/check.check.mjs` reads each box by its label). The label text and any instruction are the author's. |
 | 4.1.2 Name, role, value | Meets | `check.check.mjs`: a checkbox with its label, `mixed` for a select-all box with some children on, and `checked` as the native one; axe: 0 violation(s), `tools/axe.mjs --url /packages/components/check/demo.html`, 2026-10-07. |
 

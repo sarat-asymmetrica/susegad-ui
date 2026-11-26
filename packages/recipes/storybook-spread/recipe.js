@@ -96,7 +96,7 @@ export function mountStorybookSpread(root, { cues, defaultLang = 'en' }) {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'spread__speak';
-      button.textContent = mr ? 'या उपकरणाच्या आवाजात ऐका' : "Read it aloud with this device's voice";
+      button.textContent = mr ? 'या उपकरणाच्या आवाजात ऐका' : 'Read aloud with device voice';
       button.addEventListener('click', () => {
         speechSynthesis.cancel();
         const text = [...region.querySelectorAll('[data-story-text]')].map(p => p.textContent).join(' ');

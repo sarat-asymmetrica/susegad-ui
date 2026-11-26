@@ -4,17 +4,17 @@
   - region "Quiet":
     - heading "Quiet" [level=2]
     - button "Play voice message, from Aaji's storybook, quiet"
-    - slider "Position in the voice message": "0"
+    - slider "Playback position": "0"
     - paragraph
   - region "Warm":
     - heading "Warm" [level=2]
     - button "Play voice message, from Aaji's storybook, warm"
-    - slider "Position in the voice message": "0"
+    - slider "Playback position": "0"
     - paragraph
   - region "Playful":
     - heading "Playful" [level=2]
     - button "Play voice message, from Aaji's storybook, playful"
-    - slider "Position in the voice message": "0"
+    - slider "Playback position": "0"
     - paragraph
   - paragraph:
   - region "In a chat thread, with a stand-in waveform":
@@ -22,7 +22,7 @@
     - list "A voice message from Aldona Organics":
       - listitem:
         - button "Play voice message, from Maya"
-        - slider "Position in the voice message": "0"
+        - slider "Playback position": "0"
         - paragraph
       - listitem:
         - paragraph

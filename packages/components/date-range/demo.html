@@ -24,9 +24,9 @@
 <body>
 <main>
   <h1>Date range</h1>
-  <p class="lede">Arrival and departure for a stay. Two native date inputs do the work, with or without JavaScript. With it, a calendar under them knows which nights are taken, where you can leave on the morning others arrive, and what each night costs.</p>
+  <p class="lede">Check-in and check-out date range over two native date inputs. Works with or without JavaScript; when enhanced, the calendar shows booked nights, turnover mornings, and nightly rates.</p>
 
-  <h2>A stay at the house</h2>
+  <h2>Property booking</h2>
   <form class="card" id="stay" action="#" method="get">
     <sg-date-range prices today="2026-10-20" blocks='[{"arrival":"2026-10-23","departure":"2026-10-27","kind":"booking"},{"arrival":"2026-11-13","departure":"2026-11-16","kind":"booking"},{"arrival":"2026-12-26","departure":"2027-01-01","kind":"booking"},{"arrival":"2027-01-15","departure":"2027-01-18","kind":"hold"}]'>
       <fieldset>
@@ -40,7 +40,7 @@
   </form>
 
   <h2>Already chosen</h2>
-  <p class="note">The inputs' values set the stay, so a server can render a chosen range and it shows the same with or without JavaScript.</p>
+  <p class="note">Input values initialize the range, keeping server-rendered and enhanced views aligned.</p>
   <div class="card">
     <sg-date-range prices today="2026-10-20" blocks='[{"arrival":"2026-11-13","departure":"2026-11-16","kind":"booking"}]'>
       <fieldset>

@@ -32,10 +32,16 @@ export class SgRadioGroup extends SgElement {
     if (!this.native) { console.warn('sg-radio-group: wrap the radios in a <fieldset> with a <legend>.'); return; }
     const onChange = e => { if (e.target.type === 'radio') { this.#changes++; this.update(); } };
     this.native.addEventListener('change', onChange);
+    // the keyboard moved the choice last (the pill look draws its ring from this where an engine reports no :focus-visible for an arrow key); a pointer press clears it
+    const keys = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']);
+    const onKey = e => { if (keys.has(e.key)) this.setAttribute('data-kbd', ''); };
+    const onPointer = () => this.removeAttribute('data-kbd');
+    this.native.addEventListener('keydown', onKey);
+    this.addEventListener('pointerdown', onPointer);
     // A server may swap the options (htmx): redraw for the new set.
     const mo = new MutationObserver(() => this.update());
     mo.observe(this.native, { childList: true, subtree: true });
-    this.#off = () => { this.native.removeEventListener('change', onChange); mo.disconnect(); };
+    this.#off = () => { this.native.removeEventListener('change', onChange); this.native.removeEventListener('keydown', onKey); this.removeEventListener('pointerdown', onPointer); mo.disconnect(); };
   }
   disconnected() { this.#off?.(); }
 

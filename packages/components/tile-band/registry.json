@@ -3,7 +3,7 @@
   "type": "component",
   "stability": "experimental",
   "title": "Tile band",
-  "description": "A band of hand-painted tiles for a border or a section divider: Goan azulejo, the blue-and-white tiles of the Portuguese-era houses and churches, with a majolica sister in cobalt, lemon yellow and leaf green. Four geometric and floral motifs (a rosette, a quatrefoil, quarter-circle corners, a vine) laid from a seed, painted once on a canvas and kept, crisp at any pixel ratio, running along the page or down it. Quiet is a cobalt hairline, flat; warm is a hand-painted glaze with brush variation and crackle; playful turns a tile a quarter when you touch it, and settles.",
+  "description": "Hand-painted Goan azulejo and majolica tile border or section divider rendered once on canvas at any DPR. Four geometric and floral motifs (rosette, quatrefoil, quarter-circle corners, vine) laid deterministically from a seed, horizontal or vertical. Quiet draws a flat cobalt hairline; warm paints glazed tiles with brush variation and crackle; playful rotates touched tiles a quarter turn and settles.",
   "version": "0.1.0",
   "useFor": ["divider", "section-break", "border"],
   "motif": {

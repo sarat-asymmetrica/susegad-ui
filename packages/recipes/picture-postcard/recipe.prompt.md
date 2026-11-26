@@ -1,33 +1,33 @@
 # Picture postcard
 
-*A postcard of Goa with a typed name on it, made in the browser, saved as a picture or a moving GIF.*
+*Goan postcard generator with a custom name, rendered locally on canvas and exported as a PNG or looping GIF.*
 
-## The prompt
+## Prompt
 
-Build a postcard maker for Goa, with an event's words if there is one, from Susegad UI parts. A name field and a picture picker sit beside a live preview of a 3:2 landscape postcard, drawn on one canvas at 1800 by 1200. The card is warm paper. On the left is a framed picture, which is the still of one of the library's scenes of Goa (the old post office, the ferry, the salt pans, a village square, a green door in a lime-washed wall, an evening at the shore), taken from the scene's own `model()` and `createRenderer()` and cropped to fill a 3:2 mat. Under it, in the display face, is the typed name, centred. On the right are a perforated stamp in the top corner that carries the event's words, a round postmark over its left edge with the place along the top, the dates along the bottom and cancellation waves trailing to the left, three ruled lines for a message, and, small in the corner, a line saying where to make your own. The event's words (stamp, place, dates, an optional line) live in one config file, not in the code. The card is paper and ink, the same on a light page and a dark one.
+Build a Goan postcard generator using Susegad UI packages. Place a name input and scene picker beside a live 3:2 landscape postcard preview rendered on a 1800×1200 canvas. Use warm paper colours regardless of light/dark page theme. On the left, render the selected Goan scene cropped into a 3:2 mat with the entered name centred underneath in the display typeface. On the right, draw a perforated stamp with event copy, an overlapping circular postmark with place and dates plus cancellation waves, three ruled lines for an optional message, and a small attribution URL in the corner. Load the event copy (`stamp`, `place`, `dates`, `line`) from a dedicated config file.
 
-The name is never corrected, only made to fit. It is set on one line as large as it can be (never smaller than 84 px there), then wrapped on two or three lines at a smaller size, and as a last resort broken inside a word, so a 60-letter name and a one-letter name both sit inside their place without touching the picture or the stamp. Names in Devanagari, Kannada, Malayalam, Tamil, Bengali and Urdu lay out the same way: the library's faces cover Latin, Devanagari and Kannada, any other script is drawn in the first system face that has it, and Urdu is set right to left. Cut a name at 60 characters, by grapheme, never inside a conjunct. Wait for the web fonts before drawing (canvas text does not trigger a font download) with `fontReady` from the type package, which gives up after four seconds.
+Never alter or autocorrect the user's name: scale it to fit on one line (down to 84 px), wrap to two or three lines at a smaller size if needed, and break inside words only as a last resort so 1-character and 60-character names both fit cleanly. Support Latin, Devanagari, Kannada, Malayalam, Tamil, Bengali, and RTL Urdu using `fontReady` (4-second timeout) before drawing, and truncate input at 60 grapheme clusters without splitting conjuncts.
 
-The same name and the same scene make the same card: the paper, the stamp's tilt, the postmark and the scene are all seeded from the name, and nothing on the card reads the clock. Three buttons do the work. Save picture writes a PNG. Save GIF makes a three-second looping GIF, ten frames a second, 900 by 600: the name, the stamp and the postmark are drawn once and the GIF encodes only the picture's rectangle after its first frame, so it stays under 5 MB (try fewer colours if it does not). Make the GIF a frame at a time with the page breathing between steps, show a progress bar and say the stage in a status line, move focus to a Cancel button, and let Cancel stop it at the next step and say so. Share sends the file to the system share sheet where the browser has one and falls back to a download. Every file reports what it really is: read the type from the first bytes and name the file after them, such as `postcard-asha-naik.png`. Say plainly what was made. Under reduced motion, offer the GIF but do not play it on the page. Nothing leaves the device: typing a name, making a card and saving it send no request. Make the preview an image whose label reads the card, for example "A postcard of the ferry across the river for Asha, stamped Goa, postmarked Panjim 22–23 Oct 2026." With no JavaScript, say that cards are drawn in the browser.
+Seed paper texture, stamp rotation, postmark, and scene selection deterministically from the name. Provide action buttons to download PNG, download a 3-second 10 fps 900×600 looping GIF under 5 MB (redrawing only the artwork rectangle after frame 1 and stepping down colour counts if needed), and share via `navigator.share` with download fallback. Yield between GIF encoding steps, update a progress bar and status region, focus the Cancel button during export, and support `AbortSignal` cancellation. Sniff output magic bytes to set the actual file extension. Respect `prefers-reduced-motion: reduce` by offering GIF download without auto-playing on the page. Keep all generation client-side with zero outbound network requests, provide descriptive canvas `alt`/`aria-label` text, and include a clear `<noscript>` fallback.
 
-Prove it with a check, in Chromium and in WebKit: the same name twice makes the same pixels and another name does not; long, one-letter, 60-letter and six-script names each sit inside their place and leave the rest of the card as it was; the PNG is a PNG and the GIF is a GIF89a of 30 frames under 5 MB whose first frame is the PNG's picture and whose name and stamp never move; no frame jumps from the one before; making the GIF never holds the page still for long and a cancel stops it; the keyboard journey; axe with the GIF in progress; no sideways scroll at 390 px; and not one network request after load.
+Verify in Chromium and WebKit: deterministic pixel output per name, multi-script and extreme-length layout bounds, valid PNG/GIF89a byte headers and frame counts, non-blocking GIF encoding and cancellation, keyboard navigation, axe compliance mid-export, zero horizontal overflow at 390 px, and zero outbound requests after load.
 
 ## Words to code
 
-| When you say | Technique | What happens |
+| Requirement | Technique | Implementation |
 |---|---|---|
-| a 3:2 postcard | `CARD`, `layout()` in `postcard.core.js` | 1800 by 1200. `layout({ name, scene, seed, event, measure })` returns where everything goes; it draws nothing and runs in Node. |
-| the picture is a scene's still | `SCENES` in `scenes.js`, `openPicture` | One line per scene. The scene's own `createRenderer` draws into an off-screen canvas; its still is cropped to the mat by `coverRect`. |
-| the event's words, in one file | `events/goa-oct-2026.js` | `{ stamp, place, dates, line }`. Another event is another file passed to `mountPostcard(root, { event })`. |
-| the name as large as it can be, then wrapped, then broken | `fitName`, `fitLines`, `breakLines` | One line down to 84 px, then two and three lines down to 56 px, then inside a word. Every line is within 1056 px. |
-| any script, Urdu right to left | `scriptOf`, `STACKS` | Names the script and whether it runs right to left; the canvas falls back glyph by glyph through the font stacks. |
-| cut at 60, never inside a conjunct | `normaliseName`, `graphemes` | `Intl.Segmenter` graphemes; controls and bidi overrides are removed; case is never changed. |
-| the same name, the same card | `seedFor`, `rng` | The name's hash seeds paper, tilt, postmark and scene. |
-| a stamp with holes, a postmark | `stampImage`, `postmarkInk` | The perforations are cut out of the stamp's own canvas; the postmark is lettered along arcs by `arcText`. |
-| a three-second looping GIF under 5 MB | `makeGif`, `GIF`, `gifTimes` | Draws the base once, the picture 30 times, one shared palette, then writes each frame; tries fewer colours if over budget. |
-| only the picture changes | `createGifEncoder().addFrame(indices, delay, rect)` | After the first full frame, each frame is just the picture's rectangle. |
-| a frame at a time, never freezing | `breathe`, `addFrameSliced`, `indexSliced` | A message-channel pause between steps; the large steps are cut into slices. |
-| show progress, let it be cancelled | `onProgress`, `AbortSignal` | `{ stage, done, total }` after each step; `signal` stops at the next step with an `AbortError`. |
-| the type it really is | `sniff`, `fileName` | PNG and GIF89a told apart by their first bytes; the extension follows. |
-| share where the browser can | `deliver(out, { share: true })` | `navigator.share({ files })` after `canShare`; a download otherwise; a closed sheet is "cancelled", not an error. |
-| nothing leaves the device | no request | The page only reads its own static files; the check watches the network. |
+| 3:2 postcard layout | `CARD`, `layout()` in `postcard.core.js` | 1800×1200 pure layout calculator returning coordinates in Node. |
+| Scene artwork inside mat | `SCENES` in `scenes.js`, `openPicture` | Renders scene into an off-screen canvas and crops via `coverRect`. |
+| Config-driven event copy | `events/goa-oct-2026.js` | `{ stamp, place, dates, line }` passed to `mountPostcard(root, { event })`. |
+| Adaptive name sizing and wrapping | `fitName`, `fitLines`, `breakLines` | Single line down to 84 px, 2–3 lines down to 56 px, word break fallback within 1056 px. |
+| Multi-script and RTL support | `scriptOf`, `STACKS` | Detects script and RTL direction; cascades through font stacks per glyph. |
+| Grapheme-safe 60-char cap | `normaliseName`, `graphemes` | Strips controls/bidi overrides and slices with `Intl.Segmenter`. |
+| Deterministic per-name output | `seedFor`, `rng` | Hashes the normalised name to seed paper, stamp tilt, postmark, and scene. |
+| Perforated stamp and postmark | `stampImage`, `postmarkInk` | Punches stamp perforations on an off-screen canvas and curves text with `arcText`. |
+| 3-second looping GIF under 5 MB | `makeGif`, `GIF`, `gifTimes` | Draws base once, renders 30 frames, builds a shared palette, and steps down colours if over budget. |
+| Artwork-only frame updates | `createGifEncoder().addFrame(indices, delay, rect)` | Encodes only the artwork bounding box after frame 1. |
+| Non-blocking export | `breathe`, `addFrameSliced`, `indexSliced` | Yields via `MessageChannel` between sliced encoding steps. |
+| Progress and cancellation | `onProgress`, `AbortSignal` | Reports `{ stage, done, total }` and aborts cleanly with `AbortError`. |
+| Byte-verified filenames | `sniff`, `fileName` | Inspects magic bytes for PNG/GIF89a and sets extension accordingly. |
+| Web Share with fallback | `deliver(out, { share: true })` | Uses `navigator.share({ files })` when supported, else triggers download. |
+| Client-side privacy | Zero network calls | Loads static assets only; verified by network listener in checks. |

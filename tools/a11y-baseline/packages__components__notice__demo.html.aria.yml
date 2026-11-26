@@ -1,0 +1,70 @@
+- main:
+  - heading "Notice" [level=1]
+  - paragraph
+  - heading "A tray of notices" [level=2]
+  - list "Notices":
+    - listitem:
+      - article "Checkout is at 11 am from 1 December":
+        - paragraph:
+        - heading "Checkout is at 11 am from 1 December" [level=3]
+        - paragraph
+        - note:
+          - paragraph
+          - paragraph
+        - paragraph:
+          - link "House rules":
+            - /url: https://example.com/house-rules
+        - paragraph
+        - list "Why you are seeing this":
+          - listitem
+          - listitem
+      - article "Checkout is at 10 am from 1 December":
+        - paragraph:
+        - paragraph:
+        - heading "Checkout is at 10 am from 1 December" [level=3]:
+        - paragraph:
+        - paragraph:
+          - link "House rules":
+            - /url: https://example.com/house-rules
+        - paragraph
+        - paragraph
+        - list "Why you are seeing this":
+          - listitem
+          - listitem
+    - listitem:
+      - article "The water tank is cleaned on 14 November":
+        - paragraph:
+        - heading "The water tank is cleaned on 14 November" [level=3]
+        - paragraph
+        - paragraph:
+        - paragraph
+        - list "Why you are seeing this":
+          - listitem
+          - listitem
+    - listitem:
+      - article "The ferry timetable changes on 20 November":
+        - paragraph:
+        - heading "The ferry timetable changes on 20 November" [level=3]
+        - paragraph
+        - paragraph:
+          - link "Ferry operator":
+            - /url: https://example.com/ferry-timetable
+        - paragraph
+        - list "Why you are seeing this":
+          - listitem
+  - paragraph
+  - heading "A notice that arrives" [level=2]
+  - paragraph
+  - button "Add a notice"
+  - button "Add a correction"
+  - paragraph
+  - list "New notices":
+    - listitem:
+      - article "Fresh towels are left every second day":
+        - paragraph:
+        - heading "Fresh towels are left every second day" [level=3]
+        - paragraph
+        - paragraph:
+        - paragraph
+        - list "Why you are seeing this":
+          - listitem

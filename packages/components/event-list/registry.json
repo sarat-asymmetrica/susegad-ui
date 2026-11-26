@@ -3,7 +3,7 @@
   "type": "component",
   "stability": "experimental",
   "title": "Event list",
-  "description": "A calendar of event cards that keeps itself honest: what is coming up is on top, soonest first; what has happened is put away in a closed \"Before\" drawer (a native details element); and when nothing is coming it says so in words, with your call to action beside it. When the clock passes an event while the page is open the card moves by itself, from a single timer that runs only while the list is on screen. Quiet is a plain ruled list; warm draws the empty state as a ticket with nothing printed on it yet; playful lets the hand show.",
+  "description": "Calendar of event cards that stays sorted by time: upcoming events appear at the top (soonest first), past events move into a collapsed Past events drawer (native details), and an empty calendar displays a message beside your call to action. A single visibility-aware timer moves cards automatically as events end. Quiet is a ruled list; warm renders the empty state as a blank ticket; playful uses the handwritten display style.",
   "version": "0.1.0",
   "files": [
     "event-list.js",

@@ -44,31 +44,31 @@
 <body>
 <main>
   <h1>Saving footer</h1>
-  <p class="lede">A form that saves itself when you pause typing. The footer says what is happening: saving, saved and when, or why it could not save. When the connection drops, it shows the connection's state until it is back, then saves by itself.</p>
+  <p class="lede">An auto-saving form footer that saves after you pause typing. It displays saving, timestamped saved, and error states, tracks connection status during outages, and retries automatically once back online.</p>
 
   <form id="notes" class="sheet" aria-label="Arrival notes for room 3">
     <div class="sheet__fields">
       <label>Guest name <input name="guest" autocomplete="off" value="Anjali Kamat"></label>
-      <label>Arriving <input name="arrival" autocomplete="off" value="Friday, after 4 in the afternoon"></label>
+      <label>Arriving <input name="arrival" autocomplete="off" value="Friday, after 4:00 PM"></label>
       <label>Notes for the house <textarea name="notes">Two adults and a small child. Please leave a kettle and a cot in the room.</textarea></label>
     </div>
     <footer class="saving-footer"></footer>
   </form>
 
   <div class="world">
-    <button type="button" id="network" aria-pressed="false">Turn the network off</button>
-    <span class="note">This switch stands in for the world, so you can see the footer when the connection drops.</span>
+    <button type="button" id="network" aria-pressed="false">Go offline</button>
+    <span class="note">Simulates a network outage so you can inspect offline and recovery states.</span>
   </div>
 
-  <h2>Every state of the footer</h2>
+  <h2>Footer states</h2>
   <ul class="gallery">
-    <li><span class="caption">Before any change</span><footer class="saving-footer" data-still='{}'></footer></li>
-    <li><span class="caption">Typing, not saved yet</span><footer class="saving-footer" data-still='{"phase":"unsaved"}'></footer></li>
+    <li><span class="caption">Initial (no changes)</span><footer class="saving-footer" data-still='{}'></footer></li>
+    <li><span class="caption">Unsaved changes</span><footer class="saving-footer" data-still='{"phase":"unsaved"}'></footer></li>
     <li><span class="caption">Saving</span><footer class="saving-footer" data-still='{"phase":"saving"}'></footer></li>
     <li><span class="caption">Saved</span><footer class="saving-footer" data-still='{"phase":"saved","savedAt":"now"}'></footer></li>
-    <li><span class="caption">Could not save, and offline</span><footer class="saving-footer" data-still='{"phase":"failed","link":"down"}'></footer></li>
+    <li><span class="caption">Save failed (offline)</span><footer class="saving-footer" data-still='{"phase":"failed","link":"down"}'></footer></li>
     <li><span class="caption">Reconnecting</span><footer class="saving-footer" data-still='{"phase":"failed","link":"reconnecting"}'></footer></li>
-    <li><span class="caption">Back online, saving again</span><footer class="saving-footer" data-still='{"phase":"saving","upAt":"now"}'></footer></li>
+    <li><span class="caption">Back online (retrying)</span><footer class="saving-footer" data-still='{"phase":"saving","upAt":"now"}'></footer></li>
   </ul>
 </main>
 <sg-toast-region></sg-toast-region>
@@ -94,7 +94,7 @@
     const off = net.getAttribute('aria-pressed') !== 'true';
     transport.setNetwork(!off, Date.now());
     net.setAttribute('aria-pressed', String(off));
-    net.textContent = off ? 'Turn the network on' : 'Turn the network off';
+    net.textContent = off ? 'Go online' : 'Go offline';
   });
   // ready once every tag the page uses is defined and the fonts are in
   await Promise.all(['sg-loader', 'sg-badge', 'sg-toast-region', 'sg-toast', 'sg-connecting'].map(t => customElements.whenDefined(t)));

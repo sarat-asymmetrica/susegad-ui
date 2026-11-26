@@ -50,8 +50,8 @@ Nothing a doodle builds uses a `<style>` element or a `style` attribute. Attribu
 
 ## Accessibility
 
-- Decoration is `aria-hidden`; with a `label` the element is one image with that name and the SVG inside stays hidden, so it is read once.
-- Nothing is in the tab order: there is nothing to operate.
+- Decoration is `aria-hidden`; with a `label` the element exposes `role="img"` and the SVG inside stays hidden so the label is read once.
+- Non-interactive: excluded from the tab order.
 - Reduced motion shows the finished drawing. The boil timer stops when the tab is hidden and while no doodle is on screen.
 - High-contrast mode draws in `CanvasText`.
 

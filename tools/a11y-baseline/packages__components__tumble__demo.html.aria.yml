@@ -9,7 +9,7 @@
     - heading "Fresh pasta, made on Thursdays" [level=3]
     - paragraph
     - heading "Supper club, first Saturday" [level=3]
-    - button "Play it again"
+    - button "Replay animation"
   - 'region "Warm: lines slide in from alternate sides and settle"':
     - heading "Warm: lines slide in from alternate sides and settle" [level=2]
     - paragraph
@@ -18,7 +18,7 @@
     - heading "Fresh pasta, made on Thursdays" [level=3]
     - paragraph
     - heading "Supper club, first Saturday" [level=3]
-    - button "Play it again"
+    - button "Replay animation"
   - 'region "Playful: letters drop with a little spin, bounce once and settle"':
     - heading "Playful: letters drop with a little spin, bounce once and settle" [level=2]
     - paragraph
@@ -27,5 +27,5 @@
     - heading "Fresh pasta, made on Thursdays" [level=3]
     - paragraph
     - heading "Supper club, first Saturday" [level=3]
-    - button "Play it again"
+    - button "Replay animation"
   - paragraph:

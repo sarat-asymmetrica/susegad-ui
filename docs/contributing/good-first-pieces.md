@@ -1,109 +1,45 @@
-# Good first pieces
+# Good first components
 
-Nine gaps in the library, each with a short note on what the piece needs. These
-are good first code contributions: each one is a piece on its own, following the
-contract in `references/building.md` and the pattern at
-`packages/components/event-card/`. Pick one, not nine.
+Nine open component gaps in the library, each scoped for a first code contribution. Follow the contract in `references/building.md` and use `packages/components/event-card/` as your structural template. Pick a single component to build.
 
-The register hint at the end of each paragraph is where most of the work will
-be. It is a hint, not a spec; your piece's check will tell you the real bar.
+The register note in each section highlights the primary design constraint; the component's `.check.mjs` test suite defines the full acceptance bar.
 
 ## Pagination
 
-Moving through a list of many items, such as the entries of a directory or the
-pages of a catalogue. Build on a native list with real links where you can, so
-back and forward still work; a form fallback covers the rest. The hard parts
-are the current page announced for screen readers, windowing so a long list
-never floods the page, and keeping the page number in the address so a link can
-be shared. Quiet register will be the most work, because the numbers and labels
-must stay legible at 390 px without shouting.
+Navigates multi-page lists such as member directories or product catalogues. Build on a native list with real `<a>` links so browser back/forward history works, with an optional form fallback for page jumps. Key constraints: announce the current page cleanly to screen readers, window long page lists so links never crowd the viewport, and preserve the page parameter in the URL for shareable links. Pay particular attention to the `quiet` register, where numbers and labels must remain legible at 390 px without visual clutter.
 
 ## Breadcrumbs
 
-The path back to where you came from, as on a recipe site where a dish sits
-under its course and its kitchen. Build on the native `<nav>` with an
-`aria-label`, and keep the current page as plain text rather than a link to
-itself. The hard parts are truncation when paths grow long, without hiding the
-middle steps from screen reader users, and choosing what to show on a phone.
-Warm register will be the most work: the separator and the home word should
-sound like the library and not like a filing cabinet.
+Shows the page hierarchy, such as a recipe nested under its course and kitchen. Wrap a native `<nav>` with an `aria-label`, rendering the current page as plain text rather than a self-link. Key constraints: truncate long paths without hiding intermediate steps from screen readers, and handle narrow mobile viewports cleanly. The `warm` register separator and root label should match the library's natural phrasing.
 
 ## Avatar
 
-A small face or name that stands for a person, as in a member list. Initials by
-default, not photos; the gallery piece already treats consent as the first
-question. Build on a native `<img>` with fallback text, and give initials real
-contrast against the token colours. The hard parts are the size steps across
-the tokens, handling names with one word or many (initials from a Kannada or
-Marathi name should not guess), and what the image fallback says when a photo
-is withheld. Warm register will be the most work, because an avatar that tries
-too hard turns a person into a decoration.
+Displays user initials or an optional photo in member lists. Default to initials; only support photos alongside the gallery component's explicit consent model. Build on a native `<img>` with a text fallback and verify token contrast for initial backgrounds. Key constraints: scale cleanly across token size steps, extract initials safely from single-word, multi-word, Kannada, or Marathi names without guessing, and provide clear fallback text when photos are omitted. Keep `warm` register styling restrained so member badges stay readable.
 
 ## Search
 
-Finding things in a local list or catalogue, without sending anyone's words to
-a server; the library's privacy rule is no tracking, so search stays client
-side. Build on a native `<input type="search">` and an `<output>` or live
-region for the count. The hard parts are the empty state ("nothing matched
-'poonam' here, try fewer letters") written in the copy rules, matching across
-Indian language scripts, and announcing result counts without interrupting.
-Quiet register will be the most work, since search is a tool and tools get
-calmer words.
+Filters a local list or catalogue client-side without sending user queries to a server (matching the library's zero-tracking rule). Build on `<input type="search">` paired with an `<output>` or live region for result counts. Key constraints: write clear empty states (e.g., `"Nothing matched 'poonam'; try fewer letters"`), support Indian-language script matching, and announce result counts without interrupting typing. Search is a utility, so keep `quiet` copy and styling minimal.
 
 ## Announcement banner
 
-One line at the top of a page: a workshop date, a closure notice, a new
-release. Build on native dismiss controls and remember the dismissal locally,
-without inventing a tracker. The hard parts are not pushing content down
-jerkily (respect reduced motion), announcing the banner once and not on every
-page turn, and a version that carries no colour weight at all. Playful register
-will be the most work, because a banner has three seconds of attention and a
-playful one must still be read first.
+Displays a single-line top-of-page notice (workshop dates, holiday closures, new releases). Use native dismiss controls and persist dismissal in `localStorage` without tracking cookies. Key constraints: avoid layout shifts on insertion or dismissal (respecting `prefers-reduced-motion`), announce the banner once rather than on every page navigation, and support a low-emphasis neutral variant. In `playful`, keep ornament light so visitors can scan the notice within three seconds.
 
 ## Pricing table
 
-Rates laid out side by side, in rupees, the way a homestay or a studio posts
-them. Build on a native `<table>` with a caption and `<th>` headers; this
-piece is cousin to the data-table pattern. The hard parts are lakh and crore
-grouping (1,25,000, never 125,000), tabular figures so the columns stay
-aligned, a marked highlight column that is not colour alone, and sideways
-scroll inside the table at 390 px, never on the page. Quiet register will be
-the most work: money is where the words get calmest.
+Compares rates in rupees for homestays, studios, or SaaS plans. Build on a native `<table>` with `<caption>` and `<th scope>` headers, sharing conventions with `data-table`. Key constraints: format numbers with Indian lakh/crore grouping (`1,25,000`, never `125,000`), use `font-variant-numeric: tabular-nums` for column alignment, mark highlighted columns semantically rather than by colour alone, and contain horizontal scrolling within the table at 390 px. Keep the `quiet` register crisp and unadorned for financial clarity.
 
 ## Product card
 
-One item offered for sale or shown in a list: picture, name, price, one action.
-Build on a real link wrapping the whole card, with the action as a button
-inside it only when it does something, not when it is decoration. The hard
-parts are the image frame when no photo is loaded yet, the price line with the
-rupee and Indian grouping, and the sold-out or withheld states written kindly.
-Warm register will be the most work; the card is the first handshake a product
-gets.
+Displays a single catalogue item: image, title, price, and primary action. Wrap the card cleanly around a real link, placing a `<button>` inside only when it triggers a distinct action. Key constraints: reserve image aspect ratio before load to prevent layout shift, format rupee prices with Indian grouping, and write clear sold-out or unavailable states. Make the `warm` register inviting without crowding the price and title.
 
 ## Slider
 
-Choosing a value on a range, such as how many guests a booking covers. Build on
-the native `<input type="range">` before anything else; the platform gives you
-keyboard, touch and screen reader steps for free. The hard parts are showing
-the chosen value as text at all times (a number a screen reader says, not only
-a position), mapping uneven steps such as quarter plates, and a still finish
-under reduced motion. Warm register will be the most work, because the value
-readout and its label are copy as much as control.
+Selects a numeric value within a range, such as guest count in a booking form. Wrap `<input type="range">` so native keyboard, touch, and screen-reader stepping work out of the box. Key constraints: display the selected value as visible text alongside the track, support non-uniform steps (such as quarter plates), and suppress motion under `prefers-reduced-motion`. Pair the `warm` value readout and label tightly so the units read naturally.
 
 ## Language switcher
 
-Moving the whole surface between languages, such as English, Konkani and
-Devanagari. Build on a native list of links or a `<select>`; each option is
-named in its own language and script, never translated into the current one.
-The hard parts are remembering the choice without a tracker, the moment of
-change (fonts, line lengths and layout shift all jump), and writing the switch
-label itself in every language it serves. Warm register will be the most work,
-because the switcher is often the first Indian-language string on the page and
-it sets the tone for the rest.
+Switches the site between locales such as English, Konkani (Romi), and Devanagari. Build on a native list of links or `<select>`, displaying each option in its own language and native script. Key constraints: persist user preference without tracking, handle font loading and line-length shifts cleanly across scripts, and localize the switcher's own accessible label in every supported language. Because the switcher is often the first Indic string a visitor encounters, get script typography and line height right across all registers.
 
 ## How to start
 
-Read `CONTRIBUTING.md`, fork, branch, and say in the issue or pull request
-which piece you picked. A new piece in a new family meets the Full gate, so
-write the prompt and the map with the same care as the code; the reviewer will
-read both.
+Read `CONTRIBUTING.md`, fork the repository, create a branch, and note which component you are claiming in an issue or pull request. Because a new component family requires a Full-tier review, write the generation prompt and words-to-code map with the same rigour as the implementation.

@@ -1,7 +1,7 @@
 - main:
   - heading "Ferry" [level=1]
   - paragraph
-  - img "How it goes"
+  - img "Project stage"
   - button "Pause animation"
   - status
   - list:
@@ -16,4 +16,4 @@
   - checkbox "Dark"
   - button "Previous step"
   - button "Next step"
-  - button "No step"
+  - button "Clear step"

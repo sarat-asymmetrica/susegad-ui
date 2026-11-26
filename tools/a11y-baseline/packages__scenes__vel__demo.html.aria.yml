@@ -11,6 +11,6 @@
     - radio "Warm" [checked]
     - radio "Playful"
   - checkbox "Dark"
-  - checkbox "Text over the wall" [checked]
-  - button "Another vine"
+  - checkbox "Overlay text" [checked]
+  - button "New seed"
   - paragraph

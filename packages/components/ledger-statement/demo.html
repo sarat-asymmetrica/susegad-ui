@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<script src="/tools/harness/demo.js"></script>
+<link rel="stylesheet" href="/packages/tokens/fonts.css">
+<link rel="stylesheet" href="/packages/tokens/tokens.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledger statement</title>
+<link rel="stylesheet" href="./ledger-statement.css">
+<style>
+  body { margin: 0; background: var(--sg-surface); color: var(--sg-text); font: var(--sg-step-0) / var(--sg-leading-body) var(--sg-font-body); }
+  main { max-width: 46rem; margin: 0 auto; padding: var(--sg-space-5) 16px var(--sg-space-6); }
+  h1 { font: 400 var(--sg-step-4) / var(--sg-leading-tight) var(--sg-font-display); margin: 0 0 var(--sg-space-2); }
+  h2 { font: var(--sg-weight-medium) var(--sg-step-0) / 1.3 var(--sg-font-body); color: var(--sg-text); margin: var(--sg-space-5) 0 var(--sg-space-3); }
+  .lede, .note { margin: 0; max-width: var(--sg-measure); color: var(--sg-text); }
+  .note { margin-block-start: var(--sg-space-3); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ledger statement</h1>
+  <p class="lede">A statement set as an entry in a ruled book: one sentence to a ruled line, with the one figure that matters in the display face and underlined twice, the way a column is totalled.</p>
+
+  <h2 id="h-rupees">A month in rupees</h2>
+  <sg-ledger-statement id="bakery"><!--stmt:bakery--><p>This month the bakery took in <span slot="figure">₹1,84,250</span> across 412 orders.</p><p>That is a little more than the month before.</p><p>Orders paid in cash are included.</p><!--/stmt:bakery--></sg-ledger-statement>
+  <p class="note">The figure is written from the number 184250 through the library's own rupee grouping, so it reads in lakhs. The page holds finished text, so the same statement reads with scripts off.</p>
+
+  <h2 id="h-dollars">The same, in another currency</h2>
+  <sg-ledger-statement id="dollars"><!--stmt:dollars--><p>The workshop invoiced <span slot="figure">$48,250</span> in the quarter.</p><p>Three invoices are still open.</p><!--/stmt:dollars--></sg-ledger-statement>
+
+  <h2 id="h-count">A plain count</h2>
+  <sg-ledger-statement id="count"><!--stmt:count--><p>Last week the studio welcomed <span slot="figure">1,250</span> visitors.</p><p>Most came on Saturday.</p><!--/stmt:count--></sg-ledger-statement>
+
+  <h2 id="h-text">Finished text, kept as written</h2>
+  <sg-ledger-statement id="text"><!--stmt:text--><p>Rent for the shop is <span slot="figure">£384</span>, as at 8 Nov.</p><!--/stmt:text--></sg-ledger-statement>
+  <p class="note">When the page passes its own words for the figure, they are drawn exactly as written.</p>
+</main>
+<script type="module">
+  import '/packages/components/ledger-statement/ledger-statement.js';
+</script>
+</body>
+</html>

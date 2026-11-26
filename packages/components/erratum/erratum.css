@@ -1,0 +1,112 @@
+/* <sg-erratum>: a correction slip pinned over a page. A document, not UI: no radius, no shadow, no motion,
+ * in any register. The registers differ in paper, ink and a still tilt: quiet is a ruled slip, warm pins it with a
+ * slight tilt, playful tilts it a little more and pins it in laterite. The tilt is a static transform, so it is the
+ * same under reduced motion; nothing animates or transitions. Legibility is the same in all three.
+ * Text is --sg-text, with --sg-text-soft for labels and the byline: both 4.9:1 or more on every surface in every
+ * palette and theme (erratum.test.js reads this file and checks it).
+ *
+ * With JavaScript off the authored markup is the slip: write the six fields as a <dl> with data-field on each <dd>
+ * and they read in place, in order. */
+
+sg-erratum {
+  --erratum-paper: var(--sg-surface);
+  display: block;
+  box-sizing: border-box;
+  padding: 0.5rem 0.5rem 0;
+  color: var(--sg-text);
+  font: 400 var(--sg-step-0, 1rem) / 1.5 var(--sg-font-body);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  animation: none;
+  transition: none;
+}
+sg-erratum *, sg-erratum *::before, sg-erratum *::after { animation: none; transition: none; border-radius: 0; box-shadow: none; }
+sg-erratum[hidden], sg-erratum [hidden] { display: none !important; }
+sg-erratum[data-skin="warm"], sg-erratum[data-skin="playful"] { --erratum-paper: var(--sg-surface-raised); }
+
+/* the slip */
+sg-erratum .sg-erratum-slip {
+  position: relative;
+  display: grid;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  max-inline-size: 34rem;
+  padding: 1rem;
+  background: var(--erratum-paper);
+  border: var(--sg-hairline, 1px) solid var(--sg-rule-strong);
+  border-block-start: 3px double var(--sg-text);
+}
+sg-erratum .sg-erratum-note { display: grid; gap: 0.75rem; color: var(--sg-text); }
+sg-erratum p, sg-erratum dl, sg-erratum dd, sg-erratum dt { margin: 0; }
+sg-erratum .sg-erratum-head { font-weight: 600; letter-spacing: 0.01em; }
+
+/* the four things it says, ruled like a form */
+sg-erratum .sg-erratum-body { display: grid; gap: 0; }
+sg-erratum .sg-erratum-row { display: grid; gap: 0.15rem; padding-block: 0.5rem; }
+sg-erratum .sg-erratum-row + .sg-erratum-row { border-block-start: var(--sg-hairline, 1px) solid var(--sg-rule); }
+sg-erratum .sg-erratum-label { color: var(--sg-text-soft); font-size: 0.9375em; }
+sg-erratum .sg-erratum-row dd { color: var(--sg-text); }
+sg-erratum .sg-erratum-by { color: var(--sg-text-soft); }
+sg-erratum .sg-erratum-by time { white-space: nowrap; }
+
+/* after Read: one line, and the way back to the whole of it */
+sg-erratum .sg-erratum-compact { color: var(--sg-text); }
+
+/* the original page content stays in the page, below the slip */
+sg-erratum [data-field="original"] { margin-block-start: 1rem; }
+
+/* Read: a native button, a 44 px target */
+sg-erratum .sg-erratum-read {
+  justify-self: start;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  padding: 0.25rem 1rem;
+  background: transparent;
+  color: var(--sg-text);
+  border: var(--sg-hairline, 1px) solid var(--sg-text);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+sg-erratum .sg-erratum-read:hover { background: var(--sg-surface-sunk); }
+sg-erratum .sg-erratum-read:active { background: var(--sg-text); color: var(--sg-surface); transition: none; }
+sg-erratum .sg-erratum-read:focus-visible { outline: var(--sg-focus-width, 2px) solid var(--sg-focus, currentColor); outline-offset: var(--sg-focus-offset, 2px); }
+
+/* a correction that is not complete says so, in plain sight, above what it could not vouch for */
+sg-erratum .sg-erratum-refusal {
+  padding-inline-start: 0.6em;
+  border-inline-start: 3px solid var(--sg-text);
+  color: var(--sg-text);
+  font-weight: 500;
+}
+
+/* ── registers: paper, ink, and a still tilt while pinned ── */
+sg-erratum[data-skin="warm"] .sg-erratum-slip { border-block-start-color: var(--sg-text); }
+sg-erratum[data-skin="warm"][data-pinned="true"]:not([data-variant="public"]) .sg-erratum-slip { transform: rotate(-0.7deg); transform-origin: 50% 0; }
+sg-erratum[data-skin="playful"] .sg-erratum-slip { border-block-start: 4px solid var(--sg-accent); }
+sg-erratum[data-skin="playful"][data-pinned="true"]:not([data-variant="public"]) .sg-erratum-slip { transform: rotate(1.2deg); transform-origin: 50% 0; }
+/* the pin: a small square, turned to a diamond, drawn from the slip's top edge (no radius, nothing text) */
+sg-erratum[data-skin="warm"][data-pinned="true"]:not([data-variant="public"]) .sg-erratum-slip::before,
+sg-erratum[data-skin="playful"][data-pinned="true"]:not([data-variant="public"]) .sg-erratum-slip::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -7px;
+  inset-inline-start: calc(50% - 5px);
+  inline-size: 10px;
+  block-size: 10px;
+  background: var(--sg-text);
+  transform: rotate(45deg);
+}
+sg-erratum[data-skin="playful"][data-pinned="true"]:not([data-variant="public"]) .sg-erratum-slip::before { background: var(--sg-accent); }
+
+/* reduced motion: nothing here moves, so there is nothing to drop; the tilt is a still transform and stays */
+@media (prefers-reduced-motion: reduce) { sg-erratum, sg-erratum *, sg-erratum *::before { animation: none; transition: none; } }
+
+/* print: a printed correction is flat, black on white; the Read button does not print */
+@media print {
+  sg-erratum { color: #000; }
+  sg-erratum .sg-erratum-slip, sg-erratum[data-skin] .sg-erratum-slip { transform: none !important; background: #fff; border-color: #000; border-block-start: 3px double #000; }
+  sg-erratum .sg-erratum-slip::before { display: none; }
+  sg-erratum .sg-erratum-note, sg-erratum .sg-erratum-label, sg-erratum .sg-erratum-by, sg-erratum .sg-erratum-row dd, sg-erratum .sg-erratum-compact { color: #000; }
+  sg-erratum .sg-erratum-read { display: none; }
+}

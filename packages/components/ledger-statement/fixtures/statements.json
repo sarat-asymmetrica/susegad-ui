@@ -1,0 +1,26 @@
+{
+  "bakery": {
+    "lines": [
+      { "before": "This month the bakery took in", "figure": { "value": 184250, "currency": "₹" }, "after": "across 412 orders." },
+      "That is a little more than the month before.",
+      "Orders paid in cash are included."
+    ]
+  },
+  "dollars": {
+    "lines": [
+      { "before": "The workshop invoiced", "figure": { "value": 48250, "currency": "$" }, "after": "in the quarter." },
+      "Three invoices are still open."
+    ]
+  },
+  "count": {
+    "lines": [
+      { "before": "Last week the studio welcomed", "figure": { "value": 1250 }, "after": "visitors." },
+      "Most came on Saturday."
+    ]
+  },
+  "text": {
+    "lines": [
+      { "before": "Rent for the shop is", "figure": "£384", "after": ", as at 8 Nov." }
+    ]
+  }
+}

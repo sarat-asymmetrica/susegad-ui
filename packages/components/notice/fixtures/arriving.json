@@ -1,0 +1,36 @@
+{
+  "start": [
+    {
+      "id": "ntc_towels",
+      "issued": "2026-11-06",
+      "inForceFrom": "2026-11-06",
+      "title": "Fresh towels are left every second day",
+      "body": "Towels are changed on alternate days to save water. Leave a towel on the floor if you would like it changed sooner.",
+      "source": { "name": "Housekeeping", "date": "2026-11-06" },
+      "why": ["Your stay is longer than three nights."],
+      "status": "live"
+    }
+  ],
+  "next": {
+    "id": "ntc_pool",
+    "issued": "2026-11-10",
+    "inForceFrom": "2026-11-12",
+    "title": "The pool closes for repair on 12 November",
+    "body": "The pool is closed from 12 to 15 November while the tiles are repaired. The beach path stays open.",
+    "source": { "name": "Property manager", "date": "2026-11-10" },
+    "why": ["You booked a room with pool access."],
+    "status": "live"
+  },
+  "wrong": {
+    "id": "ntc_towels_2",
+    "issued": "2026-11-11",
+    "inForceFrom": "2026-11-06",
+    "title": "Fresh towels are left every third day",
+    "body": "Towels are changed every third day to save water. Leave a towel on the floor if you would like it changed sooner.",
+    "source": { "name": "Housekeeping", "date": "2026-11-11" },
+    "why": ["Your stay is longer than three nights."],
+    "status": "live",
+    "correctionOf": "ntc_towels",
+    "correctionNote": "The notice of 6 Nov said every second day. The housekeeping rota says every third day, so that notice is withdrawn."
+  }
+}

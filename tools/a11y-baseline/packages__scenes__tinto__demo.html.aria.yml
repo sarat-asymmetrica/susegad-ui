@@ -33,7 +33,7 @@
     - radio "Warm" [checked]
     - radio "Playful"
   - checkbox "Dark"
-  - checkbox "Text over the square" [checked]
+  - checkbox "Overlay text" [checked]
   - combobox "Pinned line":
     - option "None: the round" [selected]
     - option "Two crows on the wire"

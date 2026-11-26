@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<script src="/tools/harness/demo.js"></script>
+<link rel="stylesheet" href="/packages/tokens/fonts.css">
+<link rel="stylesheet" href="/packages/tokens/tokens.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Receipt</title>
+<link rel="stylesheet" href="./receipt.css">
+<style>
+  body { margin: 0; background: var(--sg-surface); color: var(--sg-text); font: var(--sg-step-0) / var(--sg-leading-body) var(--sg-font-body); }
+  main { max-width: 46rem; margin: 0 auto; padding: var(--sg-space-5) 16px var(--sg-space-6); }
+  h1 { font: 400 var(--sg-step-4) / var(--sg-leading-tight) var(--sg-font-display); margin: 0 0 var(--sg-space-2); }
+  h2 { font: var(--sg-weight-medium) var(--sg-step-0) / 1.3 var(--sg-font-body); color: var(--sg-text); margin: var(--sg-space-5) 0 var(--sg-space-3); }
+  .lede, .note { margin: 0; max-width: var(--sg-measure); color: var(--sg-text); }
+  .note { margin-block-start: var(--sg-space-3); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Receipt</h1>
+  <p class="lede">A dated list of grants, purchases, and usage with a balance summary, plus a single time-stamped receipt for individual actions. The label on each line shows direction.</p>
+
+  <h2 id="h-credits">Credits, newest first</h2>
+  <sg-receipt id="credits"><!--rc:credits--><p class="sg-rc-balance">Balance: <span class="sg-rc-figure">186</span> credits</p><ol class="sg-rc-list" aria-label="Credits, newest first"><li data-kind="used"><time class="sg-rc-date" datetime="2026-11-09">9 November 2026</time> <span class="sg-rc-kind">Used</span> <span class="sg-rc-n">1</span> <span class="sg-rc-unit">credit</span> <span class="sg-rc-note">Reading a message</span></li><li data-kind="used"><time class="sg-rc-date" datetime="2026-11-08">8 November 2026</time> <span class="sg-rc-kind">Used</span> <span class="sg-rc-n">2</span> <span class="sg-rc-unit">credits</span> <span class="sg-rc-note">Reading of costs</span></li><li data-kind="used"><time class="sg-rc-date" datetime="2026-11-07">7 November 2026</time> <span class="sg-rc-kind">Used</span> <span class="sg-rc-n">3</span> <span class="sg-rc-unit">credits</span> <span class="sg-rc-note">Photo, renewal letter</span></li><li data-kind="bought"><time class="sg-rc-date" datetime="2026-11-03">3 November 2026</time> <span class="sg-rc-kind">Bought</span> <span class="sg-rc-n">50</span> <span class="sg-rc-unit">credits</span> <span class="sg-rc-note">Small pack</span></li><li data-kind="granted"><time class="sg-rc-date" datetime="2026-09-14">14 September 2026</time> <span class="sg-rc-kind">Granted</span> <span class="sg-rc-n">200</span> <span class="sg-rc-unit">credits</span> <span class="sg-rc-note">Given when the account was opened</span></li></ol><!--/rc:credits--></sg-receipt>
+  <p class="note">The three kinds of line have the same ink, the same weight and no sign. The dates are written in London time, the zone the data named.</p>
+
+  <h2 id="h-bakery">Points at a bakery</h2>
+  <sg-receipt id="bakery"><!--rc:bakery--><p class="sg-rc-balance">Balance: <span class="sg-rc-figure">1,250</span> points</p><ol class="sg-rc-list" aria-label="Loyalty points at the bakery"><li data-kind="used"><time class="sg-rc-date" datetime="2026-11-09">9 November 2026</time> <span class="sg-rc-kind">Used</span> <span class="sg-rc-n">400</span> <span class="sg-rc-unit">points</span> <span class="sg-rc-note">A loaf of sourdough</span></li><li data-kind="granted"><time class="sg-rc-date" datetime="2026-11-05">5 November 2026</time> <span class="sg-rc-kind">Granted</span> <span class="sg-rc-n">1,500</span> <span class="sg-rc-unit">points</span> <span class="sg-rc-note">Birthday week</span></li><li data-kind="bought"><time class="sg-rc-date" datetime="2026-10-28">28 October 2026</time> <span class="sg-rc-kind">Bought</span> <span class="sg-rc-n">150</span> <span class="sg-rc-unit">points</span></li></ol><!--/rc:bakery--></sg-receipt>
+  <p class="note">A unit that does not change with the number, a count grouped the Indian way, and a line with no note. The dates are written in Indian time.</p>
+
+  <h2 id="h-quiet">Nothing yet</h2>
+  <sg-receipt id="quiet"><!--rc:quiet--><p class="sg-rc-balance">Balance: <span class="sg-rc-figure">0</span> credits</p><p class="sg-rc-empty">No entries yet.</p><!--/rc:quiet--></sg-receipt>
+
+  <h2 id="h-deletion">A single receipt: a deletion</h2>
+  <sg-receipt id="deletion"><!--rc:deletion--><div class="sg-rc-single"><p class="sg-rc-title">Receipt for a deletion</p><dl><div><dt>Date &amp; time</dt><dd><time datetime="2026-11-09T08:31:07+00:00">Monday 9 November 2026, 08:31:07 UTC</time></dd></div><div><dt>Deleted</dt><dd>Entries dated March 2026: 6 entries, 2 photos and 9 messages</dd></div><div><dt>Copy taken</dt><dd>At 08:29:40 UTC, 3.1 MB</dd></div><div><dt>Left in backups</dt><dd>Until 9 December 2026</dd></div></dl></div><!--/rc:deletion--></sg-receipt>
+
+  <h2 id="h-purchase">A single receipt: a purchase</h2>
+  <sg-receipt id="purchase"><!--rc:purchase--><div class="sg-rc-single"><p class="sg-rc-title">Receipt for a purchase</p><dl><div><dt>Date &amp; time</dt><dd><time datetime="2026-11-03T16:20:44+05:30">Tuesday 3 November 2026, 16:20:44 UTC+05:30</time></dd></div><div><dt>Bought</dt><dd>A small pack of 50 credits</dd></div><div><dt>Paid</dt><dd>₹1,250 by card ending 4242</dd></div></dl></div><!--/rc:purchase--></sg-receipt>
+  <p class="note">The time is written to the second with its zone, whatever zone the reader is in.</p>
+
+  <h2 id="h-live">The credits list and the purchase again, drawn by the element</h2>
+  <sg-receipt id="live"></sg-receipt>
+  <sg-receipt id="liveone"></sg-receipt>
+  <p class="note">Both layouts above are server-rendered via <code>receiptMarkup()</code> and read identically with JavaScript off. Below, the same data is bound via the element's <code>data</code> property.</p>
+</main>
+<script type="module">
+  import '/packages/components/receipt/receipt.js';
+  const data = await (await fetch('./fixtures/receipts.json')).json();
+  document.getElementById('live').data = data.credits;
+  document.getElementById('liveone').data = data.purchase;
+</script>
+</body>
+</html>

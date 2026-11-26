@@ -45,7 +45,7 @@ test('an unknown dependency names who asked for it', () => {
     assert.deepEqual(err.chain, ['a', 'ghost']);
     return true;
   });
-  assert.throws(() => resolveOrder(graph({}), ['nope']), { kind: 'missing', message: /no item called nope/ });
+  assert.throws(() => resolveOrder(graph({}), ['nope']), { kind: 'missing', message: /Unknown item "nope"/ });
 });
 
 test('checkGraph finds every missing dependency and each cycle once', () => {

@@ -3,23 +3,23 @@
 
 import { formatMoney } from '../../core/intl.core.js';
 
-/** Every word a guest reads or hears. Kathakar owns these. */
+/** User-facing labels and messages for the room details card. */
 export const STRINGS = {
-  label: 'the room details',
-  failed: 'We couldn’t load the room details. Check your connection and try again.',
+  label: 'room details',
+  failed: 'Unable to load room details. Check your connection and try again.',
   retry: 'Try again',
-  perNight: 'a night',
-  perWeek: 'a week',
+  perNight: 'per night',
+  perWeek: 'per week',
   included: 'Included',
   sleeps: n => `Sleeps ${n}`,
   beds: ({ double = 0, single = 0 }) => [
     double && `${double} double ${double === 1 ? 'bed' : 'beds'}`,
     single && `${single} single ${single === 1 ? 'bed' : 'beds'}`,
   ].filter(Boolean).join(' and '),
-  // a whole house is one thing to book: it is available or it is not, never "1 room left"
+  // a whole-property booking is either available or fully booked, never "1 room left"
   left: (n, { whole = false } = {}) => (n === 0 ? 'Fully booked' : whole || n > 3 ? 'Available' : `${n} ${n === 1 ? 'room' : 'rooms'} left`),
-  book: 'Choose your dates',
-  askOther: 'Ask about other dates',
+  book: 'Select dates',
+  askOther: 'Enquire about other dates',
 };
 
 /** Rupees with Indian digit grouping, whole rupees: 3200 → ₹3,200, 125000 → ₹1,25,000, 12500000 → ₹1,25,00,000 (core-intl). */

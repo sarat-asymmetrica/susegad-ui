@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Get started · Susegad UI</title>
-  <meta name="description" content="Three ways in: work with an AI agent, build a site from a template, or add pieces to a project. Each ends with a page that works.">
+  <meta name="description" content="Three ways to get started: build with an AI agent, scaffold a starter site, or add components to an existing codebase.">
   <link rel="canonical" href="https://susegad.asymmetrica.ai/start">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Susegad UI">
   <meta property="og:title" content="Get started · Susegad UI">
-  <meta property="og:description" content="Three ways in: ask an AI agent, build a site from a template, or add pieces to a project you have. Each ends with a page that works.">
+  <meta property="og:description" content="Three ways to get started: build with an AI agent, scaffold a starter site, or add components to an existing codebase.">
   <meta property="og:url" content="https://susegad.asymmetrica.ai/start">
   <meta property="og:image" content="https://susegad.asymmetrica.ai/og.jpg?v=2">
   <meta property="og:image:width" content="1200">
@@ -37,49 +37,49 @@
     <section class="s-head" aria-labelledby="s-title">
       <p class="kicker">three ways in</p>
       <h1 id="s-title" class="s-title">Get started</h1>
-      <p class="lede">Pick the path that sounds like you. Each one ends with a page that works.</p>
+      <p class="lede">Choose the workflow that fits your project: an AI coding agent, a full site template, or individual components.</p>
     </section>
 
     <ul class="paths" role="list">
       <li class="path" id="path-agent">
-        <h2 class="path-title">I'm working with an AI agent</h2>
-        <p>No terminal needed: paste this into Claude, ChatGPT, Cursor or any agent that can read a web page, and change the words in brackets.</p>
+        <h2 class="path-title">Build with an AI agent</h2>
+        <p>No terminal required: paste this prompt into Claude, ChatGPT, Cursor, or any web-capable agent, and replace the bracketed details.</p>
         <div class="note-card">
-          <p class="note-text" id="agent-words">Make me a one-page website for [my homestay in Aldona] using Susegad UI. First read https://susegad.asymmetrica.ai/llms.txt and follow its "Start here" section. Use the warm look and a drawn scene that fits the place, and keep it easy to use on a phone. Ask me for anything you need. When it is ready, explain in plain words how I can put it online.</p>
-          <p class="note-acts"><button class="copy btn" type="button" data-copy="agent-words" data-announce="Copied. Paste it into your agent.">Copy this request</button></p>
+          <p class="note-text" id="agent-words">Build a one-page website for [my homestay in Aldona] using Susegad UI. First read https://susegad.asymmetrica.ai/llms.txt and follow its "Start here" section. Use the warm mood and a procedural scene that fits the business, keep it mobile-friendly, and ask me for any missing details. When finished, explain clearly how to deploy it online.</p>
+          <p class="note-acts"><button class="copy btn" type="button" data-copy="agent-words" data-announce="Prompt copied. Paste it into your agent.">Copy prompt</button></p>
         </div>
-        <p class="path-lead">If your agent can run commands on your computer, you can give it more to work with:</p>
-        <p>Give your agent the library's <code>SKILL.md</code> and say what you want, the way you would say it to a person. The skill teaches it the three looks, how to install each piece and how the scenes work. The MCP server lets it search the shelf, read a piece's prompt and add pieces itself.</p>
-        <p class="install"><code id="cmd-skill">npx @susegad/cli skill --harness claude --global</code> <button class="copy" type="button" data-copy-text="npx @susegad/cli skill --harness claude --global" aria-label="Copy the command">Copy</button></p>
-        <p class="path-lead">To add the MCP server to Claude Code:</p>
-        <p class="install"><code id="cmd-mcp">claude mcp add --transport stdio susegad -- npx -y @susegad/mcp</code> <button class="copy" type="button" data-copy-text="claude mcp add --transport stdio susegad -- npx -y @susegad/mcp" aria-label="Copy the MCP command">Copy</button></p>
-        <p class="path-note">It needs Node 22 or later. Run it from the project it should add pieces to.</p>
-        <p class="path-links"><a href="https://github.com/sarat-asymmetrica/susegad-ui/blob/main/SKILL.md" rel="noopener">Read SKILL.md</a> <a href="https://github.com/sarat-asymmetrica/susegad-ui/tree/main/packages/mcp" rel="noopener">Set up the MCP server</a></p>
+        <p class="path-lead">If your agent has terminal access, give it the full library context:</p>
+        <p>Provide your agent with <code>SKILL.md</code> so it knows the three registers, install commands, and scene contract. Connect the MCP server so your agent can search the registry, inspect prompts, and install components directly.</p>
+        <p class="install"><code id="cmd-skill">npx @susegad/cli skill --harness claude --global</code> <button class="copy" type="button" data-copy-text="npx @susegad/cli skill --harness claude --global" aria-label="Copy command">Copy</button></p>
+        <p class="path-lead">Add the MCP server to Claude Code:</p>
+        <p class="install"><code id="cmd-mcp">claude mcp add --transport stdio susegad -- npx -y @susegad/mcp</code> <button class="copy" type="button" data-copy-text="claude mcp add --transport stdio susegad -- npx -y @susegad/mcp" aria-label="Copy MCP command">Copy</button></p>
+        <p class="path-note">Requires Node 22 or later. Run from your target project directory.</p>
+        <p class="path-links"><a href="https://github.com/sarat-asymmetrica/susegad-ui/blob/main/SKILL.md" rel="noopener">Read SKILL.md</a> <a href="https://github.com/sarat-asymmetrica/susegad-ui/tree/main/packages/mcp" rel="noopener">Set up MCP server</a></p>
       </li>
       <li class="path" id="path-site">
-        <h2 class="path-title">I'm building a site</h2>
-        <p>One command makes a whole site from a template: an event page in English and in Konkani, with the pieces it uses copied in beside it. Change every word; the files are yours.</p>
-        <p class="install"><code id="cmd-create">npx @susegad/cli create my-site</code> <button class="copy" type="button" data-copy-text="npx @susegad/cli create my-site" aria-label="Copy the command">Copy</button></p>
-        <p class="npm-note" data-npm-note><code>create</code> arrives on npm with version 0.2.0. Until then, run it from a clone, as the handoff shows.</p>
-        <p class="path-links"><a href="handoff">Read the handoff</a> <a href="templates#event">The event page, running</a></p>
+        <h2 class="path-title">Scaffold a full site</h2>
+        <p>Generate a complete bilingual starter site (English and Konkani) from a template, with all dependencies copied locally. Edit any file directly.</p>
+        <p class="install"><code id="cmd-create">npx @susegad/cli create my-site</code> <button class="copy" type="button" data-copy-text="npx @susegad/cli create my-site" aria-label="Copy command">Copy</button></p>
+        <p class="npm-note" data-npm-note><code>create</code> ships to npm in v0.2.0. Until then, run it from a local clone as shown in the handoff guide.</p>
+        <p class="path-links"><a href="handoff">Read setup &amp; handoff</a> <a href="templates#event">Live event template</a></p>
       </li>
       <li class="path" id="path-add">
-        <h2 class="path-title">I'm adding pieces to a project</h2>
-        <p>Copy just the pieces you want into your own code with <code>add</code>, and everything they stand on comes too. Already using shadcn? The same pieces are served for it at <code>/r/</code>.</p>
-        <p class="install"><code id="cmd-add">npx @susegad/cli add scene-paus badge</code> <button class="copy" type="button" data-copy-text="npx @susegad/cli add scene-paus badge" aria-label="Copy the command">Copy</button></p>
-        <p class="install"><code id="cmd-shadcn">npx shadcn@latest add https://susegad.asymmetrica.ai/r/button.json</code> <button class="copy" type="button" data-copy-text="npx shadcn@latest add https://susegad.asymmetrica.ai/r/button.json" aria-label="Copy the shadcn command">Copy</button></p>
-        <p class="path-links"><a href="#walk">Follow a first page, step by step</a> <a href="r/registry.json">The shadcn index, /r/registry.json</a></p>
+        <h2 class="path-title">Add components to an existing project</h2>
+        <p>Install individual components and their dependencies into your codebase with <code>add</code>, or install directly via the shadcn CLI from <code>/r/</code>.</p>
+        <p class="install"><code id="cmd-add">npx @susegad/cli add scene-paus badge</code> <button class="copy" type="button" data-copy-text="npx @susegad/cli add scene-paus badge" aria-label="Copy command">Copy</button></p>
+        <p class="install"><code id="cmd-shadcn">npx shadcn@latest add https://susegad.asymmetrica.ai/r/button.json</code> <button class="copy" type="button" data-copy-text="npx shadcn@latest add https://susegad.asymmetrica.ai/r/button.json" aria-label="Copy shadcn command">Copy</button></p>
+        <p class="path-links"><a href="#walk">Step-by-step walkthrough</a> <a href="r/registry.json">shadcn registry index (/r/registry.json)</a></p>
       </li>
     </ul>
 
     <section class="prose" id="walk" aria-labelledby="walk-title">
-      <h2 id="walk-title">A first page, step by step</h2>
-      <p class="walk-lede">A homestay in Aldona: one page with a drawing, a badge and a footer. Do it by hand, with the CLI, or with an agent; each way arrives at the same page.</p>
-      <p>One file, <code>index.html</code>, in a folder with nothing else in it. When you are done, opening it shows the Paus drawing (rain on a window, drawn live), a small card of status, and a footer that says who made the page.</p>
+      <h2 id="walk-title">Step-by-step first page</h2>
+      <p class="walk-lede">Build a single-page site for a homestay in Aldona with an animated scene, a status badge, and a footer. Works with plain HTML, the CLI, or an AI agent.</p>
+      <p>Create a single <code>index.html</code> file in an empty folder. Opening it in a browser renders the live Paus monsoon scene, an availability badge, and a footer.</p>
 
-      <h3>Way 1: by hand</h3>
-      <p>Make an <code>index.html</code> and paste these lines into it:</p>
-      <pre class="use-code" tabindex="0" role="region" aria-label="The whole page, way one" id="by-hand"><code>&lt;!doctype html&gt;
+      <h3>Way 1: plain HTML</h3>
+      <p>Create <code>index.html</code> and paste this code:</p>
+      <pre class="use-code" tabindex="0" role="region" aria-label="Complete HTML page, way one" id="by-hand"><code>&lt;!doctype html&gt;
 &lt;html lang="en" data-register="warm"&gt;
 &lt;head&gt;
   &lt;meta charset="utf-8"&gt;
@@ -104,30 +104,30 @@
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
       <p><button class="copy" type="button" data-copy="by-hand">Copy</button></p>
-      <p>Save, open the file in a browser, and the rain falls. The <code>data-register</code> on <code>&lt;html&gt;</code> sets the mood for the whole page; change <code>warm</code> to <code>quiet</code> and the drawing stills into a frame.</p>
+      <p>Save and open in your browser to see the live rain effect. Setting <code>data-register</code> on <code>&lt;html&gt;</code> controls the mood across the entire page; switching <code>warm</code> to <code>quiet</code> freezes the scene into a static frame.</p>
 
       <h3>Way 2: with the CLI</h3>
-      <p>The command line copies the pieces into your project, where they become your code. Change anything you like afterwards.</p>
-      <pre class="use-code" tabindex="0" role="region" aria-label="The install command, way two" id="way-cli"><code>npx @susegad/cli add scene-paus badge --dir src/lib</code></pre>
+      <p>The CLI copies component files directly into your codebase so you own them completely.</p>
+      <pre class="use-code" tabindex="0" role="region" aria-label="Install command, way two" id="way-cli"><code>npx @susegad/cli add scene-paus badge --dir src/lib</code></pre>
       <p><button class="copy" type="button" data-copy="way-cli">Copy</button></p>
-      <p>Your folder now holds <code>src/lib/susegad/</code> with the scene, the badge and everything they stand on. The same page then reads:</p>
-      <pre class="use-code" tabindex="0" role="region" aria-label="The imports for your page, way two" id="way-cli-page"><code>&lt;script type="module"&gt;
+      <p>This creates <code>src/lib/susegad/</code> containing the scene, badge, and their dependencies. Update your imports to point locally:</p>
+      <pre class="use-code" tabindex="0" role="region" aria-label="Local imports, way two" id="way-cli-page"><code>&lt;script type="module"&gt;
   import "./src/lib/susegad/core/index.js";
   import "./src/lib/susegad/scenes/paus/index.js";
   import "./src/lib/susegad/components/badge/badge.js";
 &lt;/script&gt;</code></pre>
       <p><button class="copy" type="button" data-copy="way-cli-page">Copy</button></p>
-      <p><code>susegad list</code> shows everything on the shelf, and <code>susegad info scene-paus</code> explains one piece before you take it.</p>
+      <p>Run <code>susegad list</code> to browse the library index, or <code>susegad info scene-paus</code> to inspect a component before adding it.</p>
 
       <h3>Way 3: with an agent</h3>
-      <p>Give your coding agent the library's <code>SKILL.md</code> from the top of the repository and say what you want, the way you would say it to a person. The skill carries the register, the install lines and the scene contract, so the agent lands on the same page this walkthrough does. A prompt that works:</p>
+      <p>Point your coding agent to <code>SKILL.md</code> in the repository root. The skill documents the register system, install commands, and scene contract so your agent produces the same result:</p>
       <blockquote class="letter-body">
-        <p>Build me a single page for a homestay in Aldona. Use Susegad UI: the paus scene over the top, a badge for room availability, and a quiet footer. The register is warm.</p>
+        <p>Build a single-page website for a homestay in Aldona using Susegad UI: the paus scene at the top, an availability badge, and a quiet footer. Use the warm register.</p>
       </blockquote>
-      <p>The <code>susegad skill</code> command installs that skill into your agent's folder for you: <code>npx @susegad/cli skill --harness claude --global</code>. The MCP server lets your agent search the shelf and add pieces itself; its page says how to set it up.</p>
+      <p>Install the skill globally with <code>npx @susegad/cli skill --harness claude --global</code>. For direct search and installation, configure the MCP server.</p>
 
-      <h3>What you should see</h3>
-      <p>A page where rain runs down a window and your words sit calm inside it. A badge that says what is still happening. A footer with your name on it. From there: every piece has its own page on this site, with its prompt, its demo and its install line. Start with <a href="scenes">Scenes</a>, or look the techniques up in the <a href="pencil-box">pencil box</a>.</p>
+      <h3>Next steps</h3>
+      <p>Open the page to verify the monsoon scene, status badge, and footer. Each component and scene on this site includes an agent prompt, live demo, and install command. Explore <a href="scenes">Scenes</a> or browse <a href="pencil-box">Drawing techniques</a>.</p>
 
     </section>
   </main>
@@ -135,9 +135,9 @@
   <footer class="foot wrap">
     <p class="sig">made by Claude with Sarat, Asymmetrica, Goa, 2026</p>
     <p class="for"><a href="for-rafe.html">For Rafe</a>, who lent us his Activa and went fishing.</p>
-    <p class="src-line">The code, the prompts and the drawings are open on <a href="https://github.com/sarat-asymmetrica/susegad-ui" rel="noopener">GitHub</a>. Take what you like.</p>
-    <p class="foot-links"><a href="accessibility">Accessibility and browsers</a> <span aria-hidden="true">·</span> <a href="handoff">Handoff</a></p>
-    <p>MIT licensed code; documentation under CC BY 4.0. This page makes no requests to anyone else's servers and keeps your settings only in your own browser.</p>
+    <p class="src-line">Source code, agent prompts, and scenes are open on <a href="https://github.com/sarat-asymmetrica/susegad-ui" rel="noopener">GitHub</a>.</p>
+    <p class="foot-links"><a href="accessibility">Accessibility &amp; browsers</a> <span aria-hidden="true">·</span> <a href="handoff">Handoff</a></p>
+    <p>MIT-licensed code; documentation under CC BY 4.0. This site makes no third-party requests and stores preferences locally in your browser.</p>
   </footer>
 
   <p class="sr-only" id="announce" aria-live="polite"></p>

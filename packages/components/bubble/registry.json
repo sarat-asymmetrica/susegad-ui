@@ -3,7 +3,7 @@
   "type": "component",
   "stability": "experimental",
   "title": "Bubble",
-  "description": "A speech, thought or shout bubble around the page's own paragraph. Quiet is a hairline callout with a small tail in plain CSS text. Warm draws a hand-inked bubble and lays the words into its real shape, line by line, through the type tier; playful adds a bolder pen, a shadow, a tilt, a torn edge on a shout and a pop out of the tail. The words stay real text (one span per line inside the paragraph, or CSS shape-outside for the still), the speaker is named for screen readers, and a bubble that cannot hold the words at a legible size grows, then falls back to plain flow, and never clips.",
+  "description": "Speech, thought, and shout bubbles wrapping standard paragraphs. Quiet renders a hairline callout with a CSS tail. Warm draws a hand-inked bubble and flows text line by line into the shape via the type tier; playful adds a heavier stroke, shadow, tilt, torn shout edge, and tail pop. Text remains selectable DOM text (line spans or CSS shape-outside for reduced motion), speakers are labelled for screen readers, and oversized content grows or falls back to flow layout without clipping.",
   "version": "0.1.0",
   "files": [
     "bubble.js",

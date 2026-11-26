@@ -1,0 +1,156 @@
+- main:
+  - heading "Issue card" [level=1]
+  - paragraph
+  - paragraph:
+    - link "the A6 print page":
+      - /url: ./render.html?mode=a6
+    - link "the A4 print page":
+      - /url: ./render.html?mode=a4
+    - link "the 1080 by 1350 picture":
+      - /url: ./render.html?mode=png
+  - heading "A bakery's card: the level and three windows" [level=2]
+  - paragraph
+  - article "Cost card":
+    - heading "Cost card" [level=2]
+    - paragraph
+    - paragraph
+    - list:
+      - listitem:
+        - heading "Diesel for the delivery van" [level=3]
+        - term
+        - definition
+        - term
+        - definition
+        - term
+        - definition
+        - term
+        - definition
+        - paragraph:
+          - link "DESNZ weekly road fuel prices":
+            - /url: https://www.gov.uk/government/statistics/weekly-road-fuel-prices
+      - listitem:
+        - heading "Strong white flour price index" [level=3]
+        - term
+        - definition
+        - term
+        - definition
+        - term
+        - definition
+        - term
+        - definition
+        - paragraph
+      - listitem:
+        - heading "Borrowing, small firms" [level=3]
+        - term
+        - definition
+        - term
+        - definition
+        - term
+        - definition
+        - term
+        - definition
+        - paragraph:
+          - link "Bank of England":
+            - /url: https://www.bankofengland.co.uk/boeapps/database/
+      - listitem:
+        - heading "Paper bags and boxes" [level=3]
+        - term
+        - definition
+        - term
+        - definition
+        - term
+        - definition
+        - term
+        - definition
+        - paragraph
+    - paragraph:
+    - list:
+      - listitem:
+      - listitem:
+    - paragraph
+    - paragraph:
+      - link "Method and corrections":
+        - /url: https://cards.example/method
+    - paragraph
+    - paragraph:
+      - link "cards.example/c/BK-BAK-ENG-2611":
+        - /url: https://cards.example/c/BK-BAK-ENG-2611
+    - paragraph
+    - paragraph
+    - img "Verification page QR code"
+  - heading "The same card with a page's own artwork in the slots" [level=2]
+  - paragraph
+  - article "Cost card":
+    - heading "Cost card" [level=2]
+    - paragraph
+    - paragraph
+    - list:
+      - listitem:
+        - heading "Diesel for the delivery van" [level=3]
+        - term
+        - definition
+        - term
+        - definition
+        - term
+        - definition
+        - term
+        - definition
+        - paragraph:
+          - link "DESNZ weekly road fuel prices":
+            - /url: https://www.gov.uk/government/statistics/weekly-road-fuel-prices
+      - listitem:
+        - heading "Strong white flour price index" [level=3]
+        - term
+        - definition
+        - term
+        - definition
+        - term
+        - definition
+        - term
+        - definition
+        - paragraph
+      - listitem:
+        - heading "Borrowing, small firms" [level=3]
+        - term
+        - definition
+        - term
+        - definition
+        - term
+        - definition
+        - term
+        - definition
+        - paragraph:
+          - link "Bank of England":
+            - /url: https://www.bankofengland.co.uk/boeapps/database/
+      - listitem:
+        - heading "Paper bags and boxes" [level=3]
+        - term
+        - definition
+        - term
+        - definition
+        - term
+        - definition
+        - term
+        - definition
+        - paragraph
+    - paragraph:
+    - list:
+      - listitem:
+      - listitem:
+    - paragraph
+    - paragraph:
+      - link "Method and corrections":
+        - /url: https://cards.example/method
+    - paragraph
+    - paragraph:
+      - link "cards.example/c/BK-BAK-ENG-2611":
+        - /url: https://cards.example/c/BK-BAK-ENG-2611
+    - paragraph
+    - paragraph
+    - 'img "Seal: Bakery cost card, sealed 4 November 2026, number 0003, check code bff6 d511"': BAKERY COST CARD bff6·d511 4 NOV 2026 No. 0003
+  - heading "A card that speaks to the reader is refused" [level=2]
+  - paragraph:
+  - paragraph
+  - heading "A word the page keeps off the card" [level=2]
+  - paragraph:
+  - paragraph

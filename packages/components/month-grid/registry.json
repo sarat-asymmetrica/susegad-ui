@@ -1,0 +1,49 @@
+{
+  "name": "month-grid",
+  "type": "component",
+  "stability": "experimental",
+  "title": "Month grid",
+  "description": "Monthly counts across years rendered as a semantic HTML table: one row per year, one column per month, one numeric count per cell, and 'No figure' where the count is null. Displays exact input values without computed totals, averages, trend lines, shading, or default captions. On narrow viewports, month headers shorten to single letters visually while keeping full month names in visually hidden text for screen readers. Figures use tabular numerals and Indian grouping. Oversized grids scroll horizontally inside a focusable container. Renders as static HTML without JavaScript and has no motion in any register.",
+  "version": "0.1.0",
+  "useFor": [
+    "month-grid",
+    "counts-by-month",
+    "year-and-month-table",
+    "bookings-by-month",
+    "jobs-by-month",
+    "orders-by-month"
+  ],
+  "files": [
+    "month-grid.js",
+    "month-grid.core.js",
+    "month-grid.css",
+    "skins/quiet.js",
+    "skins/warm.js",
+    "skins/playful.js",
+    "fixtures/grids.json",
+    "month-grid.prompt.md",
+    "month-grid.docs.md"
+  ],
+  "dependencies": [
+    "core-component",
+    "core",
+    "core-intl",
+    "tokens"
+  ],
+  "registers": [
+    "quiet",
+    "warm",
+    "playful"
+  ],
+  "prompt": "month-grid.prompt.md",
+  "docs": "month-grid.docs.md",
+  "budget": {
+    "jsBytes": 12288,
+    "reason": "Decision 0005 allows 12 KB of behaviour plus 8 KB a skin. This piece is a still table: a small element (3.2 KB: it writes the table from data and makes a grid wider than its box reachable), a pure core (5.2 KB, comments included: the checks, the number words and the finished markup a server shares) and three skins of about 0.2 KB each that mount nothing (the registers are paper and a head rule in month-grid.css). Today 8.8 KB."
+  },
+  "motif": {
+    "origin": "none",
+    "tier": "everyday",
+    "gloss": "No cultural motif; a plain table of counts, nothing drawn from a tradition."
+  }
+}

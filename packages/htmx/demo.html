@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>htmx 4 adapter</title>
+<script src="/tools/harness/demo.js"></script>
+<meta name="demo-ready" content="manual">
+<link rel="stylesheet" href="../components/tabs/tabs.css">
+<link rel="stylesheet" href="../components/dialog/dialog.css">
+<link rel="stylesheet" href="../components/field/field.css">
+<link rel="stylesheet" href="../components/progress/progress.css">
+<link rel="stylesheet" href="../components/data-table/data-table.css">
+<style>
+  body { margin: 0; background: var(--sg-surface); color: var(--sg-text); font: var(--sg-step-0) / var(--sg-leading-body) var(--sg-font-body); }
+  main { max-width: 64rem; margin: 0 auto; padding: var(--sg-space-5) 16px var(--sg-space-6); }
+  h1 { font: 400 var(--sg-step-4) / var(--sg-leading-tight) var(--sg-font-display); margin: 0 0 var(--sg-space-2); }
+  h2 { font: var(--sg-weight-medium) var(--sg-step-0) / 1.3 var(--sg-font-body); color: var(--sg-text-soft); margin: 0 0 var(--sg-space-2); }
+  .lede, .note { margin: 0; max-width: var(--sg-measure); color: var(--sg-text-soft); }
+  .note { font-size: var(--sg-step--1); margin-top: var(--sg-space-2); }
+  .controls { display: flex; flex-wrap: wrap; gap: var(--sg-space-2); margin: var(--sg-space-4) 0; }
+  .layout { display: grid; gap: var(--sg-space-5); grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 52rem) { .layout { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } }
+  #app { display: grid; gap: var(--sg-space-4); align-content: start; }
+  #strip { display: grid; gap: var(--sg-space-2); }
+  #count, #neighbour p { margin: 0; color: var(--sg-text-soft); }
+  #neighbour { border-inline-start: var(--sg-hairline) solid var(--sg-rule); padding-inline-start: var(--sg-space-3); }
+  sg-scene { display: block; max-width: 22rem; }
+  #log { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--sg-space-2); font-size: var(--sg-step--1); }
+  #log li { border-block-start: var(--sg-hairline) solid var(--sg-rule); padding-block-start: var(--sg-space-2); }
+  #log b { font-weight: var(--sg-weight-medium); }
+  #log span { color: var(--sg-text-soft); }
+  .log-empty { color: var(--sg-text-soft); font-size: var(--sg-step--1); margin: 0; }
+  dialog textarea { width: 100%; box-sizing: border-box; margin-block: 0.4em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>A page the server draws</h1>
+  <p class="lede">A ledger desk built from Susegad pieces, drawn on a server and kept current by htmx 4. Choose the Invoices tab, open the dialog and type in it, or click into the name field. Then press a button: the page changes around you and your place stays. There is no server behind this page; a stand-in answers.</p>
+
+  <div class="controls">
+    <button class="demo-button" id="refresh" hx-get="/demo/refresh" hx-target="#app" hx-swap="innerMorph">Refresh the ledger</button>
+    <button class="demo-button" id="add" hx-post="/demo/invoice" hx-target="#app" hx-swap="innerMorph">Add an invoice</button>
+    <button class="demo-button" id="sync" hx-post="/demo/sync" hx-swap="none">Sync now</button>
+  </div>
+
+  <div class="layout">
+    <div id="app"></div>
+    <section aria-labelledby="log-h">
+      <h2 id="log-h">What the adapter did</h2>
+      <ol id="log"></ol>
+      <p class="log-empty" id="log-empty">Press a button above to see each piece's decision here.</p>
+      <p class="note">Unchanged pieces are left alone. A piece whose words changed is patched in place. A piece whose structure changed is rebuilt from the server's markup, and what you typed and where you were come with it.</p>
+    </section>
+  </div>
+</main>
+<script src="./vendor/htmx.min.js"></script>
+<script src="./vendor/hx-sse.min.js"></script>
+<script type="module" src="./demo.js"></script>
+</body>
+</html>

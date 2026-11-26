@@ -2,7 +2,7 @@
   "name": "link",
   "type": "component",
   "title": "Link",
-  "description": "A native <a href>, unchanged, with the register's underline drawn beneath it: quiet is a plain hairline underline; warm draws an ink line in on hover or focus and back out on leave; playful is the underline as a kolam line, one continuous wave with a small knotted loop. Forced colours bring back the browser's own underline.",
+  "description": "Wraps a native <a href> with a register-specific underline: quiet uses a hairline underline; warm animates an ink stroke on hover or focus; playful draws a continuous kolam wave with a knotted loop. Forced colours restore the browser default underline.",
   "version": "0.1.0",
   "files": [
     "link.js",

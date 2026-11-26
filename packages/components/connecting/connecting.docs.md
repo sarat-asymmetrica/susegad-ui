@@ -35,7 +35,7 @@ A server can swap the attribute instead (`state="connected"`); the element follo
 
 ## Registers
 
-- **Quiet:** the words and a static dot. A ring while connecting, filled in the success colour when connected, struck through in the danger colour when offline. Nothing moves; the dot changes in 140 ms. This is also what shows without JavaScript.
+- **Quiet:** status text beside a static dot (an outline ring while connecting, filled green when connected, struck through in red when offline). Static; transitions in 140 ms. Also renders this way with JavaScript disabled.
 - **Warm:** a 64 by 24 pixel slice of night with seven fireflies. They blink out of step while connecting, fall into step within about three seconds of connecting, and flash together after that. Offline, they slow and dim.
 - **Playful:** the same, 108 by 30 pixels, with fourteen brighter fireflies.
 
@@ -55,9 +55,9 @@ The fireflies are only ever in step when the state is `connected`. While connect
 
 | Criterion | Status | How it was checked |
 |---|---|---|
-| 1.1.1 Non-text content | Meets | The dot and the fireflies are decoration: the firefly canvas is `aria-hidden` (`packages/components/connecting/skins/fireflies.js`) and the dot is a CSS pseudo-element with no content (`packages/components/connecting/connecting.css`). The state is the words: `packages/components/connecting/connecting.test.js`: "the state is always in words". |
+| 1.1.1 Non-text content | Meets | The dot and fireflies are decorative: the firefly canvas is `aria-hidden` (`packages/components/connecting/skins/fireflies.js`) and the dot is a CSS pseudo-element with empty content (`packages/components/connecting/connecting.css`). Status is conveyed via visible text: `packages/components/connecting/connecting.test.js`: "the state is always in words". |
 | 1.3.1 Info and relationships | Meets | The words live in a `<span role="status">` that the element adds if the page leaves it out (`packages/components/connecting/connecting.js`). Manual test, 2026-10-07: the demo's element reads `role=status` with the text "Connecting", then "Connected" after the `state` attribute changed (throwaway Playwright script). |
-| 1.4.1 Use of color | Meets | The state is in words ("Connecting", "Connected", "Offline") and in the dot's shape: a ring, a filled dot, a dot struck through (`packages/components/connecting/connecting.css`, the comment above `sg-connecting::before`); `connecting.test.js`: "the state is always in words". |
+| 1.4.1 Use of color | Meets | State is conveyed in text ("Connecting", "Connected", "Offline") and by the indicator shape: an outline ring, a filled dot, or a struck-through dot (`packages/components/connecting/connecting.css`); `connecting.test.js`: "the state is always in words". |
 | 1.4.3 Contrast (minimum) | Meets | The words are `--sg-text`, tested at 4.5:1 or more on every surface in `packages/tokens/tokens.test.js`. `tools/axe.mjs --url /packages/components/connecting/demo.html`: 0 violation(s) across 6 run(s) (three registers, light and dark, desktop), nothing to review by hand, 2026-10-07. |
 | 1.4.4 Resize text | Meets | Manual test, 2026-10-06: the demo with the root font size at 200 percent in three registers (1280 px wide), no sideways scroll and no clipped text (throwaway Playwright script). |
 | 1.4.10 Reflow | Meets | Manual test at 320 CSS px, three registers, 2026-10-06: no sideways scroll and no element past the viewport (throwaway Playwright script). No check in the repository asserts it yet. |

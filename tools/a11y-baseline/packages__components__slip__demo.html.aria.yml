@@ -1,0 +1,42 @@
+- main:
+  - heading "Slip" [level=1]
+  - paragraph
+  - region "The diesel line":
+    - heading "The diesel line" [level=2]
+    - article "Diesel at the pump":
+      - paragraph
+      - paragraph
+      - paragraph
+      - term
+      - definition
+      - term
+      - definition
+      - img "Verification link QR code"
+      - paragraph
+      - paragraph:
+        - link "verify.example/s/ISS-0011-L01":
+          - /url: https://verify.example/s/ISS-0011-L01
+      - paragraph
+    - paragraph
+  - region "A longer label and a different closing line":
+    - heading "A longer label and a different closing line" [level=2]
+    - article "Diesel at the pump, all grades, UK average, including duty and VAT":
+      - paragraph
+      - paragraph
+      - paragraph
+      - term
+      - definition
+      - term
+      - definition
+      - link "DESNZ weekly road fuel prices, week of 2 Nov 2026. UK average.":
+        - /url: https://www.gov.uk/government/statistics/weekly-road-fuel-prices
+      - img "Verification link QR code"
+      - paragraph
+      - paragraph:
+        - link "verify.example/s/ISS-0011-L01":
+          - /url: https://verify.example/s/ISS-0011-L01
+      - paragraph
+  - region "A slip whose wording speaks to the reader is refused":
+    - heading "A slip whose wording speaks to the reader is refused" [level=2]
+    - paragraph
+    - paragraph:

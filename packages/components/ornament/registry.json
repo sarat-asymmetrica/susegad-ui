@@ -1,0 +1,50 @@
+{
+  "name": "ornament",
+  "type": "component",
+  "stability": "experimental",
+  "title": "Ornament",
+  "description": "A rule, repeating border, or still loading/status mark that renders custom SVG or image artwork, falling back to a plain 1 px hairline when no artwork is provided or loading fails. `kind=\"rule\"` centres a motif on a hairline; `kind=\"border\"` tiles whole motifs flush across the container width without clipping and recalculates on resize; `kind=\"still\"` reveals once on first intersection in at most 1.2 s without looping, or renders static immediately under `prefers-reduced-motion` and `quiet` (subsequent still instances in the same view stay static). Purely decorative (`aria-hidden=\"true\"`, non-focusable) with no bundled artwork.",
+  "version": "0.1.0",
+  "useFor": [
+    "ornament",
+    "section-rule",
+    "foot-border",
+    "loading-mark",
+    "calm-state",
+    "hairline"
+  ],
+  "files": [
+    "ornament.js",
+    "ornament.core.js",
+    "ornament.css",
+    "skins/quiet.js",
+    "skins/warm.js",
+    "skins/playful.js",
+    "fixtures/sprig.svg",
+    "fixtures/dash.svg",
+    "fixtures/wave.svg",
+    "ornament.prompt.md",
+    "ornament.docs.md"
+  ],
+  "dependencies": [
+    "core-component",
+    "core",
+    "tokens"
+  ],
+  "registers": [
+    "quiet",
+    "warm",
+    "playful"
+  ],
+  "prompt": "ornament.prompt.md",
+  "docs": "ornament.docs.md",
+  "budget": {
+    "jsBytes": 20480,
+    "reason": "Decision 0005 allows 12 KB of behaviour plus 8 KB a skin. This piece is element and pure core (15.3 KB together, comments included) and three skins of about 0.3 KB each that only name a reveal profile. Nothing runs per frame: a still starts its animations once and cancels them, a border observes its width."
+  },
+  "motif": {
+    "origin": "none",
+    "tier": "everyday",
+    "gloss": "No motif of its own: the piece takes the consumer's drawing. The demo's three placeholder drawings (a sprig, a dot and dash, a wave) are generic line art, drawn from no tradition."
+  }
+}

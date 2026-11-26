@@ -112,7 +112,7 @@ const headersFile = fs.readFileSync(path.join(OUT, '_headers'), 'utf8');
 const CSP = /Content-Security-Policy:\s*(.+)/.exec(headersFile)?.[1]?.trim() ?? '';
 site.server.prependListener('request', (req, res) => { if (CSP && !/\.(js|css|woff2?|avif|webp|jpe?g|png|gif|json|svg|txt|xml)(\?|$)/.test(req.url)) res.setHeader('Content-Security-Policy', CSP); });
 const registry = JSON.parse(fs.readFileSync(path.join(OUT, 'registry', 'registry.json'), 'utf8'));
-const WORDS = { try: 'Type your name first, then save your postcard.', still: 'This scene is a still picture, so it saves as a picture only. Choose another scene to make a GIF.', reduced: 'Your device is set to reduce motion, so a GIF will be saved but not played on this page.' };
+const WORDS = { try: 'Enter your name first to download or share.', still: 'This scene is static and exports as PNG only. Choose another scene to create a GIF.', reduced: 'Reduced motion is enabled on your device. GIFs can be downloaded, but will not play on this page.' };
 
 const SHARE_STUB = `(() => {
   window.__shared = [];
@@ -176,13 +176,13 @@ const ONLY_STATIC = /\.(js|css|woff2?|avif|webp|jpe?g|png|svg|json|html?)$/;
   const { ctx, page, errors, response } = await openPage();
   check('the page loads at /postcard under the deployed Content-Security-Policy, with no error in the console', response.status() === 200 && !errors.length && /connect-src 'self'/.test(response.headers()['content-security-policy'] ?? ''), `${response.status()}, ${errors.length} errors, CSP ${(response.headers()['content-security-policy'] ?? 'none').slice(0, 60)}`);
   const head = await page.evaluate(() => ({ title: document.title, h1: document.querySelector('h1')?.textContent, desc: document.querySelector('meta[name="description"]')?.content, header: !!document.querySelector('header.bar .brand'), footer: !!document.querySelector('footer.foot'), view: !!document.querySelector('#view-btn'), lang: document.documentElement.lang }));
-  check("the site's own header, footer and View control are there, and the words are Kathakar's", head.header && head.footer && head.view && head.title === 'Your postcard of Goa · Susegad UI' && head.h1 === 'Your postcard of Goa' && head.desc === 'Make a free postcard of Goa with your name on it, stamped Goa. It is drawn in your browser, so your name stays on your device.' && head.lang === 'en', JSON.stringify(head).slice(0, 200));
+  check("the site's own header, footer and View control are there", head.header && head.footer && head.view && head.title === 'Your postcard of Goa · Susegad UI' && head.h1 === 'Your postcard of Goa' && head.desc === 'Generate a custom Goan postcard with your name and a Goa postmark, rendered locally in your browser.' && head.lang === 'en', JSON.stringify(head).slice(0, 200));
   // the numbers come from the registry, not from the page's own typing
   const scenes = registry.items.filter(i => i.type === 'scene'), goan = scenes.filter(i => i.motif?.origin === 'goa').length;
   const about = await page.textContent('.pc-about');
-  check('the scene counts are read from the registry: "N scenes drawn in code, M of them from Goa" with N and M as the registry has them', about.includes(`with ${scenes.length} scenes drawn in code, ${goan} of them from Goa.`), `registry ${scenes.length} and ${goan}; page "${about.trim().slice(0, 100)}"`);
+  check('the scene counts are read from the registry: "featuring N generative scenes (M drawn from Goa)" with N and M as the registry has them', about.includes(`featuring ${scenes.length} generative scenes (${goan} drawn from Goa).`), `registry ${scenes.length} and ${goan}; page "${about.trim().slice(0, 100)}"`);
   const lines = await page.evaluate(() => [document.querySelector('.pc-privacy')?.textContent, document.querySelector('.pc-own')?.textContent, document.querySelector('.pc-own a')?.getAttribute('href')]);
-  check('the privacy line and the make-your-own line are on the page, and the address is a link', lines[0] === 'Your name stays on your device. The card is made right here in your browser, and nothing is sent or stored anywhere else.' && lines[1] === 'Know someone who would like one? They can make theirs at susegad.asymmetrica.ai/postcard' && lines[2] === 'postcard', JSON.stringify(lines).slice(0, 160));
+  check('the privacy line and the make-your-own line are on the page, and the address is a link', lines[0] === 'Generated locally in your browser; your name is never uploaded or stored.' && lines[1] === 'Want to share the maker? Anyone can create theirs at susegad.asymmetrica.ai/postcard' && lines[2] === 'postcard', JSON.stringify(lines).slice(0, 160));
   const map = await (await page.request.get(`${site.url}/sitemap.xml`)).text();
   check('the page is in the sitemap', map.includes('https://susegad.asymmetrica.ai/postcard<'), '');
   await ctx.close();
@@ -196,7 +196,7 @@ const ONLY_STATIC = /\.(js|css|woff2?|avif|webp|jpe?g|png|svg|json|html?)$/;
     return { value: n.value, placeholder: n.placeholder, label: lab?.textContent, hint: hint?.textContent, max: n.maxLength, auto: n.autocomplete, type: n.type, focusable: n.tabIndex === 0 };
   });
   check('the name field is EMPTY with the placeholder "Asha Naik", never a name filled in for the visitor', f.value === '' && f.placeholder === 'Asha Naik', JSON.stringify(f));
-  check('the name field has its label "Your name" and a hint linked to it (any script, up to 60 letters), and says it is a name for the browser', f.label === 'Your name' && f.hint === 'Any name, in any script, up to 60 letters. The card changes as you type.' && f.max === 60 && f.auto === 'name', JSON.stringify(f));
+  check('the name field has its label "Your name" and a hint linked to it (any script, up to 60 characters), and says it updates as you type', f.label === 'Your name' && f.hint === 'Any name, in any script, up to 60 characters. Preview updates as you type.' && f.max === 60 && f.auto === 'name', JSON.stringify(f));
   const byLabel = await page.getByLabel('Your name', { exact: true }).count();
   check('and a person finds it by its label', byLabel === 1, `${byLabel} field(s) labelled "Your name"`);
   const alt0 = await page.getAttribute('#card', 'aria-label');
@@ -356,7 +356,7 @@ const ONLY_STATIC = /\.(js|css|woff2?|avif|webp|jpe?g|png|svg|json|html?)$/;
   const atStart = await page.evaluate(() => ({ focus: document.activeElement.id, name: document.activeElement.getAttribute('aria-label'), bar: document.querySelector('#progress').getAttribute('aria-label'), live: document.querySelector('#status').getAttribute('role') }));
   await dl; await statusIs(page, /^Saved postcard-asha-naik\.gif/);
   const said = await page.evaluate(() => window.__said), drawing = said.filter(s => /^Drawing the frames: \d+%$/.test(s)), putting = said.filter(s => /^Putting the frames together: \d+%$/.test(s));
-  check('the GIF by keyboard: focus moves to "Cancel making the GIF", the bar is named, and the live region says it is starting, drawing (by quarters), putting the frames together, then saved', atStart.focus === 'cancel' && atStart.name === 'Cancel making the GIF' && atStart.bar === 'Making the GIF' && atStart.live === 'status' && said[0] === 'Making your GIF. It can take a little while on a phone.' && drawing.length >= 2 && putting.length >= 2 && /^Saved postcard-asha-naik\.gif/.test(said.at(-1)), `${said.length} announcements: ${said.slice(0, 3).join(' / ')} ... ${said.at(-1).slice(0, 40)}`);
+  check('the GIF by keyboard: focus moves to "Cancel GIF export", the bar is named, and the live region says it is starting, drawing (by quarters), putting the frames together, then saved', atStart.focus === 'cancel' && atStart.name === 'Cancel GIF export' && atStart.bar === 'Creating GIF' && atStart.live === 'status' && said[0] === 'Making your GIF. It can take a little while on a phone.' && drawing.length >= 2 && putting.length >= 2 && /^Saved postcard-asha-naik\.gif/.test(said.at(-1)), `${said.length} announcements: ${said.slice(0, 3).join(' / ')} ... ${said.at(-1).slice(0, 40)}`);
   check('focus comes back to Save GIF and the fields are free again', await page.evaluate(() => document.activeElement.id === 'save-gif' && !document.querySelector('#name').disabled && ![...document.querySelectorAll('input[name="scene-pick"]')].some(r => r.disabled)), await page.evaluate(() => document.activeElement.id));
   await page.focus('#save-gif'); await page.keyboard.press('Enter');
   await page.waitForFunction(() => !document.querySelector('#cancel').hidden && document.activeElement.id === 'cancel');
@@ -401,7 +401,7 @@ for (const width of [390, 1440]) {
   await ctx2.route('**/__check/nojs.html', r => r.fulfill({ contentType: 'text/html; charset=utf-8', body: html.replace('<head>', `<head><base href="${site.url}/">`) }));
   const p2 = await ctx2.newPage(); await p2.goto(`${site.url}/__check/nojs.html`); await p2.waitForLoadState('load');
   const v = await axe(p2); await ctx2.close();
-  check('without JavaScript the page says cards are drawn in the browser and asks to switch it on, and axe finds 0 violations in what is left', text.nojs?.trim() === 'Postcards are drawn in your browser, so this page needs JavaScript. Please switch it on and come back.' && text.h1 === 'Your postcard of Goa' && text.label && !v.length, `${text.nojs?.trim().slice(0, 40)}; ${v.join('; ') || '0 violations'}`);
+  check('without JavaScript the page says JavaScript is required, and axe finds 0 violations in what is left', text.nojs?.trim() === 'JavaScript is required to render the postcard canvas. Enable JavaScript and reload this page.' && text.h1 === 'Your postcard of Goa' && text.label && !v.length, `${text.nojs?.trim().slice(0, 40)}; ${v.join('; ') || '0 violations'}`);
 }
 
 // ═══ the kit: the email files, press and hold, and ?scene= ═══════════════════════════════════════

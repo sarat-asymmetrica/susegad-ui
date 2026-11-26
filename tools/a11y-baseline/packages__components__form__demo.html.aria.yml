@@ -30,4 +30,4 @@
 - alert:
   - paragraph
 - region "Notifications":
-  - button "Dismiss: Couldn't send. The house's inbox is not answering. Your word"
+  - button "Dismiss: Couldn't send. The house's inbox is not answering. Your entr"

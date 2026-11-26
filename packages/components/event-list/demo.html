@@ -23,7 +23,7 @@
 <body>
 <main>
   <h1>Event list</h1>
-  <p class="lede">A calendar of event cards that keeps itself honest: what is coming is on top, soonest first; what has happened is put away in a closed drawer called Before; and when nothing is coming it says so and offers a way to ask. When the clock passes an event while the page is open, the card moves by itself.</p>
+  <p class="lede">Calendar of event cards that stays sorted by time: upcoming events appear at the top (soonest first), past events move into a collapsed Past events drawer, and an empty calendar displays a message beside your call to action. Cards move automatically as events end.</p>
   <div class="page" id="page">
     <div class="pair">
 
@@ -127,7 +127,7 @@
 
     </div>
   </div>
-  <p class="note">Both lists count from a fixed time (the <code>now</code> attribute): the first from 20 December 2026, when every event is over, so it shows the empty state and the Before drawer; the second from 2 October 2026. Its cards are written out of order, with one that has already happened; the list sorts them. Remove <code>now</code> and a list reads the real clock and moves a card the moment it passes. Add <code>?register=quiet</code>, <code>warm</code> or <code>playful</code> to see one register on its own.</p>
+  <p class="note">Both lists count from a fixed time (the <code>now</code> attribute): the first from 20 December 2026, when every event is over, so it shows the empty state and the Past events drawer; the second from 2 October 2026. Its cards are written out of order, with one that has already happened; the list sorts them. Remove <code>now</code> and a list reads the real clock and moves a card the moment it passes. Add <code>?register=quiet</code>, <code>warm</code> or <code>playful</code> to see one register on its own.</p>
 </main>
 <script>
   // With no ?register, show the three registers one under the other (a copy for each).

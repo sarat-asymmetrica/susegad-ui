@@ -25,17 +25,24 @@ try { ({ opts } = parseArgs(process.argv.slice(2), { since: 'string', until: 'st
 const ms = (v, name) => { if (v === undefined) return undefined; const t = Date.parse(v); if (!Number.isFinite(t)) { console.error(`--${name} is not a date: ${v}`); process.exit(2); } return t; };
 const since = ms(opts.since, 'since'), until = ms(opts.until, 'until');
 
-/** Sessions run from the main checkout, so a worktree's own path is not the project: take the common git dir's parent. */
-function defaultProject() {
-  let root = process.cwd();
-  try { root = path.dirname(path.resolve(HERE, execFileSync('git', ['rev-parse', '--git-common-dir'], { cwd: HERE, encoding: 'utf8' }).trim())); } catch {}
+/** The transcript folder Claude Code keeps for a checkout at `root` (the drive letter's case varies: c: or C:). */
+function projectDir(root) {
   const base = path.join(os.homedir(), '.claude', 'projects'), slug = projectSlug(root);
   if (fs.existsSync(path.join(base, slug))) return path.join(base, slug);
-  const near = fs.existsSync(base) && fs.readdirSync(base).find(d => d.toLowerCase() === slug.toLowerCase()); // c: or C:
+  const near = fs.existsSync(base) && fs.readdirSync(base).find(d => d.toLowerCase() === slug.toLowerCase());
   return path.join(base, near || slug);
 }
-const dir = opts.project ? path.resolve(opts.project) : defaultProject();
-if (!fs.existsSync(dir)) { console.error(`no transcripts at ${dir} (pass --project)`); process.exit(2); }
+/** Both benches (RUNBOOK §3): home (the common git dir's parent, where the command center runs) and the
+ *  checkout this file is in (bench2, where the Sutradhar runs). Each keeps its own transcripts. */
+function defaultProjects() {
+  const git = args => path.resolve(HERE, execFileSync('git', args, { cwd: HERE, encoding: 'utf8' }).trim());
+  const roots = [];
+  try { roots.push(path.dirname(git(['rev-parse', '--git-common-dir']))); } catch { roots.push(process.cwd()); }
+  try { roots.push(git(['rev-parse', '--show-toplevel'])); } catch {}
+  return [...new Set(roots.map(projectDir))].filter(d => fs.existsSync(d));
+}
+const dirs = opts.project ? [path.resolve(opts.project)] : defaultProjects();
+if (!dirs.length || !dirs.every(d => fs.existsSync(d))) { console.error(`no transcripts at ${dirs.join(', ') || 'either bench'} (pass --project)`); process.exit(2); }
 
 function* walk(d) {
   for (const e of fs.readdirSync(d, { withFileTypes: true })) {
@@ -47,7 +54,7 @@ function* walk(d) {
 
 const results = [];
 let files = 0;
-for (const f of walk(dir)) {
+for (const dir of dirs) for (const f of walk(dir)) {
   if (since !== undefined && fs.statSync(f).mtimeMs < since) continue; // appended in time order: nothing in the window
   const rel = path.relative(dir, f).split(path.sep).join('/');
   let meta = null;

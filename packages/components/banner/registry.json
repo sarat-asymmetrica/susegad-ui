@@ -3,7 +3,7 @@
   "type": "component",
   "stability": "experimental",
   "title": "Banner",
-  "description": "An announcement across the top of a page: 'Closed for the monsoon, back 1 October'. The words are the site's own and sit in the element, so the page reads without script. A cross dismisses it, and the dismissal is remembered for that visitor in localStorage with a try/catch around every read and write, so it still renders and dismisses with no storage. Said once through announce(), never for a banner that arrives dismissed or out of date. An optional until date is read in IST (a date alone is through the end of that day) and after it the banner shows nothing; an empty <time datetime> is filled with the date in words in the page's language, in English or in Konkani through core-intl. Quiet is a strip with one hairline, warm a sheet with a seeded pencil rule, playful bunting strung along the bottom.",
+  "description": "Page-top announcement banner ('Closed for the monsoon, back 1 October'). Markup lives inside the element so content renders with JavaScript disabled. Dismissals persist per visitor in localStorage (wrapped in try/catch), and announce() speaks new banners once per session. Supports an IST expiry date (until) and automatic localized date formatting inside empty <time datetime> tags in English or Konkani via core-intl. Quiet is a hairline strip; warm draws a seeded pencil rule; playful adds paper bunting.",
   "version": "0.1.0",
   "files": [
     "banner.js",

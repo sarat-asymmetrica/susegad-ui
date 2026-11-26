@@ -3,7 +3,7 @@
   "type": "component",
   "stability": "experimental",
   "title": "Chat thread",
-  "description": "A conversation as a list of messages a screen reader can read, instead of a screenshot. Phone numbers, emails and names are taken out at build time and replaced by a marker that says what was removed. Quiet is a ruled transcript like a court record; warm puts each message in a hand-inked bubble on paper; playful uses bright bubbles that bounce in as they scroll into view. Replies quote the earlier message (\"Replying to:\" for screen readers) and reactions are read once, as words.",
+  "description": "Accessible message thread rendered as a semantic list with build-time redaction for phone numbers, emails, and names. Quiet is a ruled transcript; warm uses hand-inked speech bubbles on paper; playful bounces messages in on scroll. Supports paper note messages (with left rule, source line, footer signature, and grave variant), channel-change headers, quoted replies, spoken reactions, and a multipart composer that preserves focus across htmx swaps.",
   "version": "0.1.0",
   "files": [
     "chat-thread.js",
@@ -19,7 +19,8 @@
     "core-component",
     "core",
     "engine",
-    "tokens"
+    "tokens",
+    "hand"
   ],
   "registers": [
     "quiet",
@@ -30,7 +31,7 @@
   "docs": "chat-thread.docs.md",
   "budget": {
     "jsBytes": 36864,
-    "reason": "Decision 0005: 12 KB of behaviour plus 8 KB for each of three skins. Element 4.1 KB, pure core 10.2 KB (redaction, markup with replies and reactions, the bubble), skins quiet 0.3 KB, warm 2.5 KB, playful 1.1 KB."
+    "reason": "Decision 0005: 12 KB of behaviour plus 8 KB for each of three skins. Element 7.6 KB (channel lines, note signatures, chosen-file names), pure core 15.4 KB (redaction, markup with replies, reactions, notes and the composer, the bubble), skins quiet 0.3 KB, warm 2.6 KB, playful 1.2 KB; hand's core (3 KB, signatureFor) is imported for the note's signature."
   },
   "motif": {
     "origin": "none",

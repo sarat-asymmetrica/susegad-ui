@@ -41,11 +41,11 @@
       <label><input type="radio" name="register" value="playful"> Playful</label>
     </fieldset>
     <label><input type="checkbox" id="dark"> Dark</label>
-    <label><input type="checkbox" id="text" checked> Words on the leaf</label>
+    <label><input type="checkbox" id="text" checked> Overlay text</label>
     <label for="renderer">Renderer</label>
     <select id="renderer"><option>auto</option><option>webgl</option><option>2d</option></select>
-    <button type="button" id="lose">Lose the WebGL context</button>
-    <button type="button" id="replay">Start again</button>
+    <button type="button" id="lose">Simulate WebGL context loss</button>
+    <button type="button" id="replay">Restart</button>
   </form>
   <p class="note">Alu (taro) leaves shed rain as beads. In playful, tilt the leaf with the pointer or the arrow keys; Enter pours the cup off the tip.</p>
 </main>
@@ -78,9 +78,9 @@
   let ext = null;
   $('lose').addEventListener('click', () => {
     const c = el.shadowRoot.querySelector('.stage canvas');
-    if (ext) { ext.restoreContext(); ext = null; $('lose').textContent = 'Lose the WebGL context'; return; }
+    if (ext) { ext.restoreContext(); ext = null; $('lose').textContent = 'Simulate WebGL context loss'; return; }
     ext = c.getContext('webgl')?.getExtension('WEBGL_lose_context');
-    if (ext) { ext.loseContext(); $('lose').textContent = 'Restore the WebGL context'; }
+    if (ext) { ext.loseContext(); $('lose').textContent = 'Restore WebGL context'; }
   });
   const stage = el.shadowRoot.querySelector('.stage');
   const say = { webgl: 'the shader', '2d': 'the 2D painting', slow: 'the 2D painting (frames were too slow for the shader)' };

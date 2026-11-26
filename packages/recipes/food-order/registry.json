@@ -3,7 +3,7 @@
   "type": "recipe",
   "stability": "experimental",
   "title": "Food order",
-  "description": "A menu and the way to order from it, for a small food business that takes orders on WhatsApp: a short note on how ordering works, a menu with a stepper on every dish you can order, and a composer that writes the order as a plain message (day with notice, time of day, delivery or pickup, area, name, notes), shows the exact words, and opens WhatsApp with them already in the box. With no JavaScript the menu is a readable list and the page keeps one plain wa.me link. It never says an order is placed: the person sends the message and the shop confirms.",
+  "description": "Menu and WhatsApp order builder for small food businesses: a three-step ordering guide, an orderable dish list with quantity steppers and Clear order action, and an order composer (delivery or pickup date with notice check, time slot, fulfilment, area, name, and order notes) that previews the exact message and opens WhatsApp. Without JavaScript, the menu remains a readable list with a fallback wa.me link. Avoids claiming an order is placed until the business replies to confirm.",
   "version": "0.1.0",
   "files": [
     "index.html",

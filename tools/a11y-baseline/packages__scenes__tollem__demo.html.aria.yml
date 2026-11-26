@@ -12,7 +12,7 @@
     - radio "Warm" [checked]
     - radio "Playful"
   - checkbox "Dark"
-  - checkbox "Text on the water" [checked]
+  - checkbox "Overlay text" [checked]
   - slider "Swell": "0.5"
   - checkbox "Show progress"
   - slider "Progress" [disabled]: "0.4"
@@ -25,6 +25,6 @@
     - option "auto" [selected]
     - option "webgl"
     - option "2d"
-  - button "Lose the WebGL context"
-  - button "Start again"
-  - button "New pool"
+  - button "Simulate WebGL context loss"
+  - button "Restart"
+  - button "New seed"

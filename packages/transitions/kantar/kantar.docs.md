@@ -1,4 +1,4 @@
-# The Kantar interlude
+# Kantar interlude
 
 A curtain between two steps of a long flow, so waiting becomes part of the show instead of a stall.
 
@@ -63,45 +63,12 @@ Reduced motion takes the same plain path as quiet, in every register.
 - Skip is a real `<button>`, reachable and operable by keyboard, always present.
 - No sound plays on its own (decision 0015). Any sound is the Wave 4 vocabulary, under the global switch.
 
-## After, what we took, what we left
+## Origin and design
 
-*After* the sketchbook's Kantar plate: a tiatr stage where a singer stands in
-front of the curtain and sings while the set changes behind it, so the
-audience is never left staring at a stagehand.
+Inspired by the sketchbook's Kantar plate: a tiatr stage where a singer stands in front of the curtain and sings while the set changes behind it, so the audience is never left staring at a stagehand.
 
-*What we took*: the interlude as a structure, a three-phase timeline (down,
-wait, rise) where the middle phase is not a fixed song length, it genuinely
-tracks the real wait, and a skip always moves the show on. From the plate's
-own drawing, we took the curtain's folds and its hem's damped travelling
-ripple when it lands (`hemWave`, ported as arithmetic from the plate's
-`curtain()`), a gold pelmet trim standing in for the painted proscenium, the
-spotlight pool, and, in playful only, a singer's silhouette standing in it
-(`singerSilhouette`, the plate's own point-for-point figure, not a redrawn
-likeness). A first draft of this component left all of that out and drew a
-flat coloured box instead; it is back now,
-canvas-drawn every frame from these pure functions, phase-driven like
-everything else here. A second draft's own simplification of the figure
-(16 points instead of the plate's 21) quietly lost the shoulder, arm and
-hand detail that was Volume III's own second-round fix for "the singer
-read as a peg doll", restored verbatim after review, along with moving the spotlight line to a caption band below the stage
-floor, since the line and the figure's head shared the same centred anchor
-by construction and the line crossed the head every time. That fix still
-left the figure headless: the plate's `singer()` draws a head and a hair
-bun onto the same path as the body, a mic and stand, a blurred shadow
-thrown on the curtain, and a warm rim where the spot catches the edge:
-none of which the body's own 21 points include on their own. Restored
-verbatim in round 2 (`singerHead`, `singerBun`, `singerMic`), and the S3
-clearance check now measures the head and bun's own extent too, not only
-the body polygon, so "no overlap" means the whole figure, not part of it.
+The component preserves the three-phase timeline (down, wait, rise) where the middle phase tracks actual async work duration and a skip button always advances the flow. From the plate's drawing, it keeps the curtain folds and damped hem ripple (`hemWave`, ported directly from the plate's `curtain()`), a gold pelmet trim standing in for the painted proscenium, the spotlight pool, and, in playful only, the singer's silhouette (`singerSilhouette`, the plate's exact point-for-point figure). A first draft omitted these details and drew a flat coloured box; they were restored on canvas every frame from pure, phase-driven functions. A second draft simplified the figure (16 points instead of 21) and lost the shoulder, arm, and hand detail that Volume III's second round had added; that detail was restored verbatim, and the spotlight caption was moved to a band below the stage floor so it never crosses the figure's head. Round 2 also restored the plate's head, hair bun, mic and stand, blurred curtain shadow, and warm spotlight rim (`singerHead`, `singerBun`, `singerMic`), updating the S3 clearance check to measure the full figure including head and bun.
 
-*What we left*: the plate's full painted sets (the fields, hills and river
-behind the proscenium arch), and the tabla and the trumpet in the pit. This
-is a curtain, a pelmet, a spotlight and (in playful) the plate's own
-singer's silhouette, a stage implied, not fully built. A fuller staging
-remains a later, explicit decision.
+The plate's full painted sets (fields, hills, and river behind the proscenium arch) and pit band (tabla and trumpet) are left out, leaving a focused stage motif of curtain, pelmet, spotlight, and (in playful) the singer's silhouette.
 
-The lines this demo ships are English placeholders, marked for review by a
-Konkani ear before anything using them leaves the repo (HOMAGE rule 7). The
-tiatr itself, and the singers and stage painters who kept it going for more
-than a century, are named here as a tradition, not a person; whether any one
-of its patrons can be named directly is for the Goan reviewer to say (rule 4).
+The English lines shipped in this demo are placeholders awaiting Konkani review before release (HOMAGE rule 7). Tiatr and the singers and stage painters who sustained it for over a century are credited here as a collective tradition; naming individual patrons is left to the Goan reviewer (rule 4).

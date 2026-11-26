@@ -1,22 +1,26 @@
-# Ask the house
+# Contact & enquiry form
 
-*An enquiry form for a small guesthouse that works without JavaScript and says plainly what happens to your words.*
+*Accessible guesthouse enquiry form with full no-JS fallback and clear demo-mode behaviour.*
 
-## The prompt
+## Prompt
 
-Rebuild the Casa Exemplo "Ask the house" enquiry form from Susegad UI parts only. Next to the heading "A question, or dates we can't show yet?" and its short explanation, lay out a native form with `<sg-form>`, and one `<sg-field>` for each field: your name (required), phone or email (required; a pattern that accepts either, with a hint that the house replies on WhatsApp), where they are travelling from (an `<sg-combobox>` of cities that finds older names and other scripts: Bombay, मुंबई, Bangalore), rough dates, people (an `<sg-select>` of 1 to 6 or "More than 6"), the occasion, and anything else (a ruled textarea). Word the problems in the house's voice with field notes. When someone chooses "More than 6", answer as the house would, as a hint and not an error: "The house sleeps 6. Tell us more below and we'll see what's possible." The site is a prototype, so say plainly before Send that nothing is sent. When someone sends, answer at once with "Prototype: nothing was sent. In the live site this goes to the house on WhatsApp and email." and, in warm and playful, a "Not sent" stamp; never pretend to send. Without JavaScript, the form must still be checked by the browser and submitted: post it to a static page that keeps nothing and says so, never with GET, which would put people's details in the address bar. Let the page's register choose the look through the parts: in quiet, ruled lines and words only; in warm, the rules ink under the words and the stamp is block printed; in playful, wobbling accent ink and a stamp that presses down. Keep it complete by keyboard and screen reader: every field has its visible label and hint, a problem moves focus to the first field and its note says what is wrong, and the answer is said once in a polite status line. Use the Casa palette by default, keep every colour a token, and check it in quiet, with reduced motion, and with JavaScript off. In warm and playful, put the house's front elevation under the explanation as a still line drawing in the register's ink, harvested from the villa redesign's hero drawing: calm, never moving, hidden from assistive technology, and absent in quiet.
+Rebuild the Casa Exemplo contact & enquiry form using Susegad UI components. Place the heading ("Questions or custom dates?") and intro copy beside a native `<form>` wrapped in `<sg-form>` with `<sg-field>` inputs: name (required), phone or email (required, validated by pattern with a WhatsApp reply hint), travelling from (`<sg-combobox>` matching older city names and regional scripts such as Bombay, मुंबई, Bangalore), preferred dates, guests (`<sg-select>` for 1–6 or "More than 6"), occasion, and additional notes (ruled textarea).
+
+Provide custom `<sg-field-note>` validation messages. When "More than 6" is selected, display a non-blocking hint ("The house sleeps 6. Add your details below and we will see what is possible.") without marking the field invalid. Clearly label demo mode above the submit button, and on submission resolve immediately with a demo-mode message and a "Not sent" stamp in warm/playful registers without making network requests.
+
+With JavaScript disabled, validate natively and submit via `POST` (never `GET`) to a static demo confirmation page. Adapt styling to the active register (`quiet`, `warm`, `playful`) using the `casa` palette tokens, verify full keyboard and screen-reader navigation, and render the static house front-elevation SVG mask under the intro column in warm and playful registers (`aria-hidden="true"`, hidden in `quiet`).
 
 ## Words to code
 
-| When you say | Technique | What happens |
+| Requirement | Technique | Implementation |
 |---|---|---|
-| from Susegad UI parts only | composition | The page links the components' CSS and imports `field.js`, `field-note.js` and `form.js`. The recipe's own code is the pieces and the answer (`recipe.js`, which wires nothing when imported), the demo page's mount (`demo.js`), and the layout (`recipe.css`). |
-| a pattern that accepts either | native validation | `pattern="[^@\s]+@[^@\s]+\.[^@\s]+|\+?[0-9][0-9 ]{7,15}"`: the browser checks it with or without JavaScript. The field note words it; the `title` is the browser's hint when JavaScript is off. |
-| more than six … a hint and not an error | composition | People is a native `<select>` (so it cannot be invalid). `mountGroupHint()` calls `setMessage()` on a `tone="hint"` field note when "More than 6" is chosen, and clears it otherwise; the field is never marked invalid. |
-| finds older names and other scripts | combobox | Each `<option>` in the `<datalist>` carries `data-aliases` ("Bombay, मुंबई"). Without JavaScript the browser shows its own suggestions from the same list. |
-| say plainly before Send that nothing is sent | said before and after | A note above the button says it, and the answer says it again. The browser check confirms no request leaves the page when JavaScript is on. |
-| answer at once … never pretend to send | no pretend work | `answer()` resolves immediately, so the form goes straight to "sent". No "sending" state, because no work happens. |
-| post it to a static page that keeps nothing … never with GET | forms | `method="post"` to `sent.html`, which says the enquiry was not received. The check submits with JavaScript off and reads the request body. |
-| Let the page's register choose the look | registers | The recipe draws nothing of its own but the house (below). Field, Field note, Form and Stamp each read `data-register`, so one attribute on the page changes the whole form. |
-| the house's front elevation … a still line drawing | harvest, CSS mask | `facade.scene.mjs` is the villa elevation's `buildScene()`, copied with engine imports and without its tone and notes. `facade.bake.mjs` writes its strokes as one SVG (16 KB): integer points in relative moves, a little seeded noise for the hand, `vector-effect: non-scaling-stroke` so lines stay 0.5 to 1.5 px at any size, and one path per kind of line with its own weight and opacity. `.enquiry__facade` uses it as a `mask` over `--sg-ink` (warm) or `--sg-accent-text` (playful), so it follows the palette and theme with no JavaScript; `display: none` in quiet and in forced colours; `aria-hidden`. A unit test fails if `facade.svg` drifts from its bake. |
-| the Casa palette by default | tokens | `data-palette="casa"` on the root, which `?palette=` can change. Every colour in `recipe.css` is a `--sg-*` token. |
+| Susegad UI composition | Component imports | Imports `field.js`, `field-note.js`, and `form.js`; `recipe.js` exports side-effect-free helpers while `demo.js` mounts demo behaviour. |
+| Phone or email validation | Native pattern | `pattern="[^@\s]+@[^@\s]+\.[^@\s]+|\+?\p{Nd}[\p{Nd} \-]{7,15}"` works with and without JS; `<sg-field-note>` and `title` display hints. |
+| Non-blocking group hint | Advisory `<sg-field-note>` | `mountGroupHint()` updates a `tone="hint"` note for `7+` without setting invalid state. |
+| Alias & script search | Combobox datalist | `<option data-aliases="Bombay, मुंबई">` works in `<sg-combobox>` and native `<datalist>`. |
+| Clear demo-mode notice | Pre- and post-submit copy | Notice above Submit and status response both state no data is transmitted; checks assert zero POST requests. |
+| Immediate demo resolution | Synchronous promise | `answer()` resolves directly to `sent` with no artificial loading delay. |
+| Safe no-JS submission | `POST` form fallback | Posts to `sent.html` via `method="post"`, keeping PII out of URLs. |
+| Register-driven appearance | Token styling | Components read `data-register` automatically. |
+| Static house elevation | Baked SVG CSS mask | `facade.bake.mjs` compiles `facade.scene.mjs` into `facade.svg` (< 20 KB), styled via CSS mask over `--sg-ink` / `--sg-accent-text`. |
+| Default Casa palette | Theme tokens | `data-palette="casa"` on `<html>`, overridable via `?palette=`. |

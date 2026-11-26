@@ -80,12 +80,16 @@ export function ownerOf(p, items) {
   return best;
 }
 
+// The item's folder: the folder holding its own registry.json. A named manifest (intl.registry.json) shares its folder with
+// other items, so such an item owns by its files and the deepest folder they have in common, never the whole folder.
 function itemDir(item) {
-  const f = (item.files ?? [])[0];
-  if (!f) return '';
-  const fp = posix(f.path ?? f);
-  const i = fp.lastIndexOf('/');
-  return i < 0 ? '' : fp.slice(0, i);
+  const m = item.manifest ? posix(item.manifest) : '';
+  if (m && m.split('/').pop() === 'registry.json') { const k = m.lastIndexOf('/'); return k < 0 ? '' : m.slice(0, k); }
+  const dirs = (item.files ?? []).map(f => posix(f.path ?? f).split('/').slice(0, -1));
+  if (!dirs.length) return '';
+  let common = dirs[0];
+  for (const d of dirs) { let n = 0; while (n < common.length && n < d.length && common[n] === d[n]) n++; common = common.slice(0, n); }
+  return common.join('/');
 }
 function bestDir(item) { return itemDir(item) || item.name; }
 
@@ -199,7 +203,9 @@ export function classify(paths, registry, { newPaths = [], gateFullPaths = [] } 
 // before: a path that belongs to no item, the shared prefixes, the engine and export, and any item above experimental.
 // An item that other pieces import is shared too, whatever its stability, because one wrong primitive breaks them all.
 // A `Gate: standard` or `Gate: full` trailer raises the unit's tier (mergedSlices) and does not move it off the lane.
-const LANE_SHARED_PREFIXES = [...SHARED_PREFIXES, 'packages/engine', 'packages/export'];
+// SHARED_PREFIXES carry a trailing slash and the lane test below matches a folder, so the slash is stripped here (kept, a
+// path inside packages/core never matched and an item registered there could ride the cheap lane).
+const LANE_SHARED_PREFIXES = [...SHARED_PREFIXES.map(p => p.replace(/\/$/, '')), 'packages/engine', 'packages/export'];
 const A11Y_BASELINE = /^tools\/a11y-baseline\/(.+)\.aria\.yml$/;
 
 /** { lane: 'experimental' | 'shared', items: [names of the experimental items touched], shared: [paths that made it shared] } */
@@ -490,4 +496,45 @@ export function gateTrailerTier(message) {
     if (best === null || TIER_RANK[t] > TIER_RANK[best]) best = t;
   }
   return best;
+}
+
+/**
+ * The registry as the manifests at one commit say it is. The generated index is rebuilt after a builder commits, so at a
+ * commit it can lack an item whose manifest is already there, or carry an older stability or dependency list. Each
+ * manifest ({ path, json }, repo-rooted path) is an item: the index entry for it (by manifest path, else name) with
+ * stability, dependencies, motif and files taken from the manifest; absent from the index, an item built from the
+ * manifest alone. An index entry with no manifest in the list is kept as it stands; nothing is invented without a manifest.
+ */
+export function withManifests(registry, manifests) {
+  const items = normalise(registry).map(i => ({ ...i }));
+  const clean = p => p.split('/').reduce((acc, seg) => { if (seg === '..') acc.pop(); else if (seg !== '.') acc.push(seg); return acc; }, []).join('/');
+  for (const { path: mp, json: m } of manifests ?? []) {
+    if (!m || typeof m.name !== 'string') continue;
+    const dir = mp.includes('/') ? mp.slice(0, mp.lastIndexOf('/')) : '';
+    const files = (Array.isArray(m.files) ? m.files : []).filter(f => typeof f === 'string').map(f => ({ path: clean(dir ? `${dir}/${f}` : f) }));
+    const derived = { name: m.name, type: m.type, stability: m.stability ?? 'experimental', manifest: mp, files, dependencies: [...(m.dependencies ?? [])].sort() };
+    const at = items.findIndex(i => i.manifest === mp || i.name === m.name);
+    if (at < 0) items.push(m.motif ? { ...derived, motif: { ...m.motif } } : derived);
+    else { const { motif, ...rest } = items[at]; items[at] = { ...rest, ...derived, ...(m.motif && { motif: { ...m.motif } }) }; }
+  }
+  return { items };
+}
+
+const STABILITY_RANK = { experimental: 0, beta: 1, stable: 2 };
+const stabilityRank = s => STABILITY_RANK[s ?? 'experimental'] ?? 2;   // a stability we do not know is not the cheap one
+
+/**
+ * The manifests of a unit as its stricter reading: each manifest after the commit, matched by path (else name) to the same
+ * item at the unit's parent, with the higher stability and the union of dependencies. A commit then cannot move its own
+ * lane (demote an item, or drop a dependency on it, in the commit that changes it). An item with no parent counterpart is
+ * new and is read as it stands. Items that exist only at the parent are not carried.
+ */
+export function stricterManifests(after, before) {
+  return (after ?? []).map(a => {
+    const b = (before ?? []).find(x => x.path === a.path) ?? (before ?? []).find(x => x.json?.name === a.json?.name);
+    if (!b || !b.json || !a.json) return a;
+    const rank = stabilityRank(b.json.stability) > stabilityRank(a.json.stability) ? b.json.stability : a.json.stability;
+    const dependencies = [...new Set([...(a.json.dependencies ?? []), ...(b.json.dependencies ?? [])])];
+    return { ...a, json: { ...a.json, stability: rank, dependencies } };
+  });
 }

@@ -4,15 +4,15 @@
 
 ## What we are making
 
-Susegad UI is a front-end library for interfaces and documents that are beautiful and comfortable at the same time. Awe gets someone to look; comfort keeps them there.
+Susegad UI is a front-end library for interfaces and documents that balance visual craft with everyday comfort. Craft earns attention; comfort holds it.
 
-It grew out of the Susegad sketchbook, nineteen code-drawn studies of Goa and India, and a villa redesign, where drawings did real work: a facade elevation that registers on its photograph, a site plan you can walk, a booking calendar with a block-print stamp. The library turns that craft into parts a builder can pick up.
+The library grew out of the Susegad sketchbook (nineteen code-drawn studies of Goa and India) and a villa redesign where drawings did practical work: a facade elevation registered over its photograph, an interactive site plan, and a booking calendar stamped like a block print. Susegad UI turns that craft into reusable components and document patterns.
 
-Three ideas make it different from a conventional component library:
+Three architectural choices distinguish it from a conventional component library:
 
-1. **One component, three registers.** Every component has a `quiet`, `warm` and `playful` register, set globally the way colour mode is. The same progress bar is a pencil hairline for an ERP buyer, a kolam that closes for a homestay, and chai steam for a festival brand. One library serves the most conservative client and the most playful one.
-2. **Every component ships with its prompt.** Next to the code sits the prompt you could give an AI agent to make it, and a map from the words in that prompt to the techniques in the code. The library teaches as it serves.
-3. **Behaviour and skin are separate.** Accessibility and behaviour live in a headless core that is boringly correct. The theatre is a skin on top. The quiet skin must pass an audit without a single flourish.
+- **One component, three registers:** Every component supports `quiet`, `warm`, and `playful` registers, set globally like colour mode. The same progress bar renders as a hairline rule for an ERP buyer, a closing kolam for a homestay, or rising chai steam for a festival brand.
+- **Bundled prompt and code map:** Each component ships alongside the AI prompt that generates it and a map linking prompt phrases to code techniques.
+- **Separated behaviour and skin:** Accessibility and interaction live in a strict headless core. Visual craft sits in the skin layer, and the `quiet` skin passes enterprise audits without ornament.
 
 **Status:** internal. We build a critical mass of components, compose recipes from them, find what polish remains, and only then take it outside. MIT licensed from the first commit so the door is open.
 
@@ -34,9 +34,9 @@ Three ideas make it different from a conventional component library:
 |---|---|---|
 | **Tokens** | colour in OKLCH, type (including Indic scripts), spacing, radii, motion (named durations and easings), sound, the register | Plain CSS custom properties plus a JS mirror. A palette-from-photo tool derives colour tokens from a client's photographs. |
 | **Engine** | stage, loop, pointer, seeded rng, noise and fBm, ink, pencil, hatch, wash, paper, fields, shader helpers, the quality governor | Grown from `lib/sketch.js`. Pure functions tested in Node. |
-| **Scenes** | the plates, refactored: Paus, Kolam, Tollem and the rest | Each scene is a pure model plus a renderer, with parameters. See the scene contract. |
+| **Scenes** | the refactored visual scenes: Paus, Kolam, Tollem, and others | Each scene is a pure model plus a renderer, with parameters. See the scene contract. |
 | **Components** | Button, TextField, Select, Toggle, Progress, Toast, Dialog, Tabs, Table, Chart and so on | Headless behaviour plus one skin per register. |
-| **Moments** | small pieces of theatre: the kolam loader, the firefly sync indicator, the HELD stamp, the ink underline, rain on glass for an empty state | Harvested from real use, never invented in a vacuum. |
+| **Moments** | small interactive accents: the kolam loader, the firefly sync indicator, the HELD stamp, the ink underline, rain on glass for empty states | Extracted from live products and recipes. |
 | **Folio** | the document layer: single-file build, sealing, print, Markdown with directives, the diagram grammar | HTML as a better PDF. |
 | **Sound and AV** | synthesised UI sounds and soundscapes, narration with timing tracks, video treatments, a Susegad player | Off until the user opts in. |
 | **Recipes** | a booking flow, an enquiry form, a proposal, a storybook spread, an ERP dashboard header | Compositions for real business types. |
@@ -51,17 +51,17 @@ Three ideas make it different from a conventional component library:
 | Ornament | none; hairline pencil rules, generous space | hand-drawn detail visible up close | motifs, colour, delight |
 | Sound (when enabled) | none except confirmations | soft confirmations, optional ambience | full vocabulary |
 | Copy tone | plain and exact | plain and warm | plain and cheerful |
-| Who it is for | auditors, finance, ERP buyers, anyone who equates fun with carelessness | homestays, studios, restaurants, most small businesses | festivals, children, brands that want joy |
+| Who it is for | auditors, finance teams, ERP buyers, conservative enterprise UI | homestays, studios, restaurants, most small businesses | festivals, children, brands that want joy |
 
 Reduced motion (`prefers-reduced-motion`) always wins over the register: every register has a finished still. Save-Data and low-power devices step down one register automatically.
 
 ## The scene contract (v2)
 
-The Volume I and II plates are paintings. In the library, a scene is a surface, a state display or a responder, and often all three.
+The original Volume I and II scenes are standalone compositions. In the library, a scene serves as a surface, a state display, a responder, or all three.
 
-- **Scene as surface:** it hosts content in slots. It guarantees contrast (an automatic scrim behind text) and calm reading zones (motion quietens near anything meant to be read).
-- **Scene as state:** it reflects something real (upload progress, a project's phase, the time at a place). Used sparingly, as calm technology.
-- **Scene as response:** it answers the user (typing brings the fireflies into sync; submitting prints the stamp).
+- **Surface:** Hosts slotted content with automatic contrast scrims and calm reading zones where motion slows near text.
+- **State display:** Reflects real application state, such as upload progress, a project phase, or local time, used sparingly.
+- **Interactive response:** Answers user input directly: typing brings fireflies into sync, and form submission prints a stamp.
 
 Every scene is split into:
 
@@ -101,35 +101,41 @@ It is not done until:
 
 A Folio document is one self-contained `.html` file.
 
-- **Portable:** everything inlined; fonts subsetted and embedded; images compressed (AVIF data URIs); a size budget (default 3MB, a proposal should aim for under 1.5MB).
-- **Sealed:** no network requests, a strict Content-Security-Policy meta tag, and an integrity hash printed in the footer so a recipient can tell it was not altered. It never phones home: no analytics.
-- **Printable:** print CSS gives a clean PDF as a by-product; scenes render a high-resolution still for print.
-- **Authored in Markdown** with directives (`::scene{name=paus register=warm}`, `::diagram{…}`, `::price-table{…}`), so writers do not touch JavaScript.
-- **Alive where it helps:** live calculators (the Casa pricing kernels), step-through SVG diagrams, scrubbable numbers. Heavy parts (WebAssembly, SQLite, Pyodide) load lazily; a document must be readable without them.
+- **Portable packaging:** Everything is inlined, with fonts subsetted and embedded, images compressed as AVIF data URIs, and a size budget (3 MB default; proposals target under 1.5 MB).
+- **Sealed output:** Zero network requests, a strict Content-Security-Policy meta tag, and an integrity hash in the footer let recipients verify the file has not been altered, with zero analytics or outbound calls.
+- **Print-ready CSS:** Print styles produce a clean PDF as a by-product, and scenes render a high-resolution still for print.
+- **Markdown authoring:** Writers author in Markdown with directives (`::scene{name=paus register=warm}`, `::diagram{…}`, `::price-table{…}`) without touching JavaScript.
+- **Selective interactivity:** Live calculators (such as the Casa pricing kernels), step-through SVG diagrams, and scrubbable numbers run client-side. Heavy runtimes (WebAssembly, SQLite, Pyodide) load lazily, and every document remains readable without them.
 
 Genres, in order: the proposal, the storybook (bilingual, narrated, word-by-word highlighting), the lesson (explorable explanations), the essay (scroll-driven, margin notes). Later: menus, invitations, certificates, brochures.
 
 ## Sound and AV
 
-- **UI sound** is synthesised with Web Audio (no files): a small vocabulary of tick, confirm, complete and gentle-error, plus paired haptics on phones. Off by default. One global switch. Never on page load.
-- **Soundscapes** are procedural and tied to the visuals (each visible raindrop is an audible tick), seeded like everything else.
-- **Narration** is recorded or synthesised speech plus a WebVTT timing track that drives captions and word highlighting. Captions are always available.
-- **Video** passes through our look: a shader treatment (ink, halftone, duotone, risograph), ink annotations registered on the moving frame, a drawn scrubber, captions in our type, a drawing as the poster.
-- **Grading tokens** (colour grade, grain, the mount) apply to all media so photographs and video sit in the same world as the drawings.
-- **Export** runs the other way too: scenes render to PNG, GIF or video for social posts.
+- **UI audio:** Synthesised with Web Audio (no external audio files) across a small vocabulary of tick, confirm, complete, and gentle-error, paired with haptics on phones. Off by default behind one global switch, and never triggered on page load.
+- **Procedural soundscapes:** Tied directly to visuals (each visible raindrop triggers an audible tick) and seeded deterministically.
+- **Narration:** Recorded or synthesised speech paired with a WebVTT timing track for captions and word highlighting, with captions always available.
+- **Video treatment:** Footage runs through a shader pipeline (ink, halftone, duotone, risograph), ink annotations registered on moving frames, a drawn scrubber, captions in library typography, and a drawn poster frame.
+- **Grading tokens:** Shared colour grade, grain, and mount tokens keep photographs and video visually consistent with code-drawn scenes.
+- **Media export:** Scenes render to PNG, GIF, or video for social posts and decks.
 
 ## The non-negotiables
 
-1. **Accessibility first.** WCAG 2.2 AA. Keyboard and screen reader complete. Theatre never carries meaning on its own.
-2. **Honesty.** Motion marks something real. A determinate loader only moves when work moves. No fake progress.
-3. **Performance budgets.** Measured, not hoped for. Pause off screen, reduced-motion stills, the quality governor, a lite tier for budget phones and Save-Data.
-4. **Fallbacks everywhere.** No JavaScript, no WebGL, no fonts, no sound: each still gives a usable, dignified result.
-5. **Cultural respect.** Motifs sit in tiers: pan-Indian, shared practice with local forms, local, and sacred. Sacred motifs are used only when the client leads. Traditions and artisans are credited in the docs.
-6. **Harvested, not invented.** Nothing enters the library until it has been used in a real surface or a recipe.
-7. **India first.** Devanagari, Kannada and Konkani (in Romi and Devanagari) are tested, not afterthoughts. Lakh and crore formatting. The rupee.
-8. **Privacy.** No tracking in components or documents.
-9. **Every component teaches.** Prompt and map ship with the code.
+- **Accessibility first:** WCAG 2.2 AA compliance, full keyboard navigation, and screen reader support. Decorative visuals never carry meaning on their own.
+- **Truthful state:** Motion reflects real system state. A determinate loader advances only when work advances, with zero fake progress.
+- **Measured performance budgets:** Byte budgets and frame times are measured directly against baselines rather than assumed. Scenes pause off screen, provide reduced-motion stills, run a quality governor, and drop to a lite tier on budget phones or Save-Data.
+- **Graceful fallbacks:** Without JavaScript, WebGL, custom fonts, or audio, every page stays usable and readable.
+- **Cultural attribution:** Motifs sit in four tiers: pan-Indian, shared practice with local forms, local, and sacred. Sacred motifs appear only when the client leads, and documentation credits traditions and artisans.
+- **Proven in production:** Components and moments enter the library only after shipping in a real surface or recipe.
+- **Indian scripts and formatting:** Devanagari, Kannada, and Konkani (in Romi and Devanagari) are tested alongside English. Currency and numeric formatting support ₹, lakhs, and crores.
+- **Zero tracking:** Components and generated documents never include analytics or phone home.
+- **Bundled teaching artifacts:** Every component ships with its generation prompt and a words-to-code map.
 
 ## Copy standards
 
-Plain, warm, specific, active voice. Sentence case. No marketing adjectives. No em dashes in UI or document copy. Numbers stated plainly. Errors say what happened and how to fix it. Never announce honesty or transparency; just be accurate. The Humane Register Doctrine (`C:\Projects\kernel-eval\docs\HUMANE_REGISTER_DOCTRINE.md`) applies to every word a person will read.
+Use sentence case, plain numbers, and active voice across every surface, with zero em dashes (U+2014, U+2015, U+2012) and zero filler phrases announcing candour or accuracy. Write errors that state what failed and how to recover without blaming the user. Match tone and structure to the three surfaces:
+
+- **Screen and UI microcopy:** Keep buttons, labels, errors, status messages, empty states, and ARIA labels short, scannable, and verb-led (5 to 12 words), using crisp everyday adult wording with zero repetitive disclaimers.
+- **Website, Folio, and document prose:** Write in a warm, sharp, peer-to-peer Goan founder voice with active verbs, unhurried rhythm, and Indian commercial grounding (Rs/₹ lakhs and crores, GST, IST, WhatsApp). Avoid storybook passivity, contrast clichés, inline bold sentence-headers, and telegraphic fragments.
+- **Developer docs, CLI, and MCP:** Write direct technical prose using standard engineering nouns (`component`, `registry`, `dependencies`, `prefers-reduced-motion`, `user`) and natural contractions, with zero first-person CLI anthropomorphism.
+
+The Humane Register Doctrine (`C:\Projects\kernel-eval\docs\HUMANE_REGISTER_DOCTRINE.md`) informs reader-facing copy, while children's narrative inside `story/` keeps its storytelling register.

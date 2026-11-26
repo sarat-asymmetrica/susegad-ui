@@ -1,0 +1,135 @@
+/* <sg-receipt>: a dated list of what was granted, bought and used, or one time-stamped receipt. A paper object: no radius, no shadow,
+ * no motion, in any register.
+ *
+ * The list is the back pages of a book: a sentence that says the balance, a rule, and then one ruled line for each entry with the date
+ * in its own column behind a margin hairline. The kind of an entry is a word ("Granted", "Bought", "Used") and the word is all that
+ * tells one from another. Every entry has the one ink, the one ground and the one weight, so a gain and a spend cannot be told apart
+ * by colour, by a sign or by an icon (receipt.check.mjs reads the painted colours of two such lines and asserts they are equal).
+ *
+ * The columns. The list is a grid of five columns (date, kind, figure, unit, note) and each line is a subgrid of it, so the figures of
+ * every line stand in one column and line up on their right edge. The figures are set in Mukta with tabular figures (every digit the
+ * same width, which Mukta has in its `tnum` feature); the balance is one figure in the display face, Castoro, which has no tabular
+ * figures and needs none for a single number.
+ *
+ * In a narrow box (the box's own width, not the screen's) each line stacks: the date on a line of its own, then the kind and the
+ * figure and the unit as one phrase, then the note. The reading order never changes with the layout: the document order is the date,
+ * the kind, the figure, the unit and the note in both.
+ *
+ * Ink: everything is --sg-text apart from the dates and the labels of the single receipt (--sg-text-soft). The rules are --sg-rule
+ * and --sg-rule-strong. receipt.check.mjs reads the painted colours in every palette, theme and register. */
+
+sg-receipt {
+  --rc-ink: var(--sg-text);
+  --rc-soft: var(--sg-text-soft);
+  --rc-ground: transparent;
+  --rc-head-rule: var(--sg-ink, var(--sg-text));
+  --rc-head-rule-width: 1px;
+  --rc-row-rule: var(--sg-rule);
+  --rc-margin: var(--sg-rule-strong);
+  --rc-pad-y: 0.6em;
+
+  display: block;
+  position: relative; /* hidden text is absolutely placed: with this it stays inside the box */
+  box-sizing: border-box;
+  container-type: inline-size;
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: var(--sg-receipt-measure, 40rem);
+  color: var(--rc-ink);
+  background: var(--rc-ground);
+  font-family: var(--sg-font-body);
+  font-size: var(--sg-step-0, 1rem);
+  font-weight: 400;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  animation: none;
+  transition: none;
+}
+sg-receipt[hidden] { display: none; }
+sg-receipt *, sg-receipt *::before, sg-receipt *::after { animation: none; transition: none; border-radius: 0; box-shadow: none; filter: none; }
+sg-receipt p { margin: 0; }
+
+/* the balance: one sentence, with its figure in the display face */
+sg-receipt .sg-rc-balance { margin-block-end: 0.7em; }
+sg-receipt .sg-rc-figure {
+  font-family: var(--sg-font-display);
+  font-size: 1.6em;
+  font-variant-numeric: lining-nums;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  hyphens: none;
+}
+sg-receipt .sg-rc-empty { padding-block: var(--rc-pad-y); border-block-start: var(--rc-head-rule-width) solid var(--rc-head-rule); }
+
+/* the list */
+sg-receipt .sg-rc-list {
+  display: grid;
+  grid-template-columns: max-content max-content max-content max-content minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: var(--rc-head-rule-width) solid var(--rc-head-rule);
+}
+sg-receipt .sg-rc-list > li {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  align-items: baseline;
+  padding: 0;
+  border-block-end: 1px solid var(--rc-row-rule);
+}
+:where(sg-receipt .sg-rc-list > li > *) { padding-block: var(--rc-pad-y); padding-inline: 0.45em; }
+sg-receipt .sg-rc-date { grid-column: 1; padding-inline-start: 0; color: var(--rc-soft); border-inline-end: 1px solid var(--rc-margin); padding-inline-end: 0.8em; }
+sg-receipt .sg-rc-kind { grid-column: 2; padding-inline-start: 0.8em; font-weight: 500; }
+sg-receipt .sg-rc-n { grid-column: 3; text-align: end; padding-inline-end: 0.2em; font-variant-numeric: tabular-nums lining-nums; }
+sg-receipt .sg-rc-unit { grid-column: 4; padding-inline-start: 0.2em; }
+sg-receipt .sg-rc-note { grid-column: 5; padding-inline-start: 0.8em; }
+
+/* in a narrow box each line stacks, in the same order */
+@container (max-width: 34rem) {
+  sg-receipt .sg-rc-list { display: block; }
+  sg-receipt .sg-rc-list > li { display: block; padding-block: var(--rc-pad-y); }
+  :where(sg-receipt .sg-rc-list > li > *) { display: inline; padding: 0; border: 0; }
+  sg-receipt .sg-rc-date, sg-receipt .sg-rc-kind, sg-receipt .sg-rc-n, sg-receipt .sg-rc-unit, sg-receipt .sg-rc-note { padding: 0; border: 0; }
+  sg-receipt .sg-rc-date { display: block; font-size: var(--sg-step--1, 0.875rem); }
+  sg-receipt .sg-rc-note { display: block; }
+}
+
+/* the single receipt: one slip, a title and what it covered */
+sg-receipt .sg-rc-single { padding: 1em 1.1em; border: 1px solid var(--rc-margin); background: var(--rc-ground); }
+sg-receipt .sg-rc-title {
+  margin-block-end: 0.6em;
+  padding-block-end: 0.5em;
+  border-block-end: var(--rc-head-rule-width) solid var(--rc-head-rule);
+  font-family: var(--sg-font-display);
+  font-size: var(--sg-step-1, 1.2rem);
+  line-height: 1.2;
+}
+sg-receipt dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); margin: 0; column-gap: 1.2em; }
+sg-receipt dl > div { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; padding-block: 0.3em; }
+sg-receipt dt { color: var(--rc-soft); }
+sg-receipt dd { margin: 0; }
+@container (max-width: 30rem) {
+  sg-receipt dl { display: block; }
+  sg-receipt dl > div { display: block; padding-block: 0.4em; }
+  sg-receipt dt { display: block; font-size: var(--sg-step--1, 0.875rem); }
+}
+
+/* the registers: quiet is the whole design; warm and playful change the ground and the head rule */
+sg-receipt[data-skin="warm"] { --rc-ground: var(--sg-surface-raised); --rc-head-rule-width: 2px; padding-inline: 0.75rem; padding-block: 0.6rem; }
+sg-receipt[data-skin="playful"] { --rc-head-rule: var(--sg-accent); --rc-head-rule-width: 3px; }
+
+@media (prefers-reduced-motion: reduce) { sg-receipt, sg-receipt * { animation: none; transition: none; } }
+
+@media (forced-colors: active) {
+  sg-receipt, sg-receipt[data-skin] { --rc-head-rule: CanvasText; --rc-row-rule: GrayText; --rc-margin: GrayText; --rc-soft: CanvasText; }
+}
+
+/* print: black on white, the rules kept */
+@media print {
+  sg-receipt, sg-receipt[data-skin] {
+    --rc-ink: #000; --rc-soft: #333; --rc-head-rule: #000; --rc-row-rule: #999; --rc-margin: #666; --rc-ground: #fff;
+    break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+}

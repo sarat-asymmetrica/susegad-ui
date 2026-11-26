@@ -46,7 +46,7 @@ The drawing is decorative: its name is its `alt`, and it shows no state. The mak
 
 ## After
 
-After **V. S. Gaitonde**: silence as a working method, layers of translucent colour scraped back with the light coming from underneath. Left: his paintings, his forms and his marks; this is a process, not a picture of his (HOMAGE.md).
+Inspired by **V. S. Gaitonde**: layered translucent colour scraped back so light glows from underneath, adapting his working method without imitating his paintings (HOMAGE.md).
 
 ## Credit
 

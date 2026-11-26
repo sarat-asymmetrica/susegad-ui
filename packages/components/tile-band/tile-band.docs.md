@@ -1,6 +1,6 @@
 # Tile band
 
-`<sg-tile-band>` is a band of hand-painted tiles for a border or a divider. It is a decoration component and not a scene: its box is the band (a length and a thickness the page chooses, along the page or down it), and it has no loop. It is painted once on a canvas and kept.
+`<sg-tile-band>` renders a hand-painted tile band for borders or section dividers. As a layout-sized decoration rather than an animated scene, it paints once onto canvas and stops.
 
 ## Markup
 
@@ -10,7 +10,7 @@
 <sg-tile-band orientation="vertical" style="height: 20rem"></sg-tile-band>
 ```
 
-An `<hr>` inside makes it a divider: the `<hr>` is the separator for assistive technology and, without JavaScript, the cobalt hairline. Without one the band is `aria-hidden`.
+Placing an `<hr>` inside turns it into a semantic separator for assistive technology and provides a cobalt-hairline fallback; without an `<hr>`, the band is `aria-hidden`.
 
 ## Attributes and sizing
 
@@ -48,7 +48,7 @@ The band repaints only when something that changes the picture changes: its leng
 ## Accessibility
 
 - Decoration is hidden from assistive technology; a divider is a real `<hr>`.
-- Turning a tile is a flourish for pointer and touch; there is nothing to operate, so it is not in the tab order.
+- Turning a tile is a pointer/touch flourish with no control semantics, so it stays out of the tab order.
 - High-contrast mode replaces the canvas with a plain line.
 
 ### Conformance (WCAG 2.2 AA)
@@ -56,14 +56,14 @@ The band repaints only when something that changes the picture changes: its leng
 | Criterion | Status | How it was checked |
 |---|---|---|
 | 1.1.1 Non-text content | Meets | A band is decoration and is hidden from assistive technology: `packages/components/tile-band/tile-band.check.mjs`, "<register>: a decoration is aria-hidden; the divider keeps its <hr>". `packages/components/tile-band/tile-band.js` sets `aria-hidden="true"` on the element when it has no native `<hr>`, and the canvas is `aria-hidden` (`skins/band.js`). |
-| 1.3.1 Info and relationships | Meets | A band used as a divider is a real `<hr>`, so it is a separator for assistive technology; with the band painted the `<hr>` stays but takes no room, and without JavaScript it is a hairline: `tile-band.check.mjs`, "with the band painted the hr is still there for assistive technology, but takes no room" and "without JavaScript the divider is a cobalt hairline (the hr), and nothing else is drawn". |
+| 1.3.1 Info and relationships | Meets | Divider bands keep the native `<hr>` separator for assistive technology (collapsed visually once the canvas paints, or rendered as a cobalt hairline with JS off: `tile-band.check.mjs`). |
 | 1.4.1 Use of color | Not applicable | The band carries no meaning, in colour or otherwise. |
-| 1.4.3 Contrast (minimum) | Not applicable | The band holds no text. axe, 0 violations: `tile-band.check.mjs`, "axe, <theme>, all three registers", "axe, <palette> palette, <theme>" and "axe without JavaScript". |
+| 1.4.3 Contrast (minimum) | Not applicable | Contains no text; `tile-band.check.mjs` verifies 0 axe violations across all registers, themes, palettes, and static HTML. |
 | 1.4.4 Resize text | Meets | Manual test, 2026-10-07: demo with the root font size at 200 percent at 1280 px, three registers, nothing wider than the screen (throwaway Playwright script). The band is painted to whole square tiles at the size of its box and repainted when it changes (`tile-band.check.mjs`, "every band is painted with whole square tiles"). |
 | 1.4.10 Reflow | Meets | `tile-band.check.mjs`: "at 390 px the page does not scroll sideways". Manual test, 2026-10-07: the demo at 320 CSS px, three registers, page width 320 (throwaway Playwright script). |
 | 1.4.11 Non-text contrast | Not applicable | The band is pure decoration, hidden from assistive technology, and nothing in the page depends on seeing it. |
 | 1.4.12 Text spacing | Not applicable | The band holds no text. Manual test, 2026-10-07: the WCAG text-spacing values injected on the demo, three registers, page width 320, no change (throwaway Playwright script). |
-| 4.1.2 Name, role, value | Meets | The band has no name, role or state of its own to expose: the decoration is `aria-hidden` and the divider is an `<hr>` (`tile-band.check.mjs`, "a decoration is aria-hidden; the divider keeps its <hr>"). Turning a tile in playful is a flourish for pointer and touch, with nothing to operate, so it is not in the tab order. axe: 0 violations in every register, light and dark, in each palette and with JavaScript off (the same check file). |
+| 4.1.2 Name, role, value | Meets | The band exposes no name, role, or state: decorations are `aria-hidden` and dividers use an `<hr>` (`tile-band.check.mjs`, "a decoration is aria-hidden; the divider keeps its <hr>"). Playful tile turns are pointer/touch flourishes with no control semantics or tab stop. axe: 0 violations in every register, light and dark, in each palette and with JavaScript off. |
 
 **The page author owns:**
 

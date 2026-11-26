@@ -3,12 +3,12 @@
   - paragraph
   - form "Arrival notes for room 3":
     - textbox "Guest name": Anjali Kamat
-    - textbox "Arriving": Friday, after 4 in the afternoon
+    - textbox "Arriving": Friday, after 4:00 PM
     - textbox "Notes for the house": Two adults and a small child. Please leave a kettle and a cot in the room.
     - status
     - button "Save now"
-  - button "Turn the network off"
-  - heading "Every state of the footer" [level=2]
+  - button "Go offline"
+  - heading "Footer states" [level=2]
   - list:
     - listitem
     - listitem

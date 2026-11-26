@@ -24,7 +24,7 @@
 <body>
 <main>
   <h1>Kantar interlude</h1>
-  <p class="lede">The curtain drops, a line plays while the real work happens (however long it actually takes), and the curtain rises on the next step. Quiet and reduced motion fall back to a plain status line; a skip control is always there.</p>
+  <p class="lede">The curtain drops, a status line displays while async work runs (matching its actual duration), and the curtain rises on the next step. Quiet and reduced motion fall back to a plain status line; a skip button is always available.</p>
 
   <div class="stage" id="stage">
     <div id="step-slot">
@@ -39,8 +39,8 @@
   </div>
 
   <div class="row">
-    <button class="trigger" id="go-slow" type="button">Run again, with a 3s wait</button>
-    <button class="trigger" id="go-fast" type="button">Run again, instant work</button>
+    <button class="trigger" id="go-slow" type="button">Replay (3s wait)</button>
+    <button class="trigger" id="go-fast" type="button">Replay (instant)</button>
   </div>
   <div id="log" role="log"></div>
 </main>

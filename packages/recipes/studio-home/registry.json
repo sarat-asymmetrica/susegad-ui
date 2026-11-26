@@ -3,7 +3,7 @@
   "type": "recipe",
   "stability": "experimental",
   "title": "Studio home (a mock)",
-  "description": "A one-person studio's home page from the studio-site pieces: a site nav, a now note, postcards for the work, a client's quote beside the redacted conversation it came from with a voice note in it, and a contact block. All copy is placeholder and says so. Reads in full without JavaScript, in any register.",
+  "description": "Home page layout for an independent software studio composed from seven components: site navigation, now note, project postcards, a client quote paired with a build-time-redacted chat thread and voice note, and a contact block. Includes a top sample banner and reads cleanly without JavaScript in any register.",
   "version": "0.1.0",
   "files": [
     "index.html",

@@ -1,7 +1,7 @@
-// Browser checks for the studio home recipe: the seven studio-site pieces on
-// one page, in each register. axe with and without JavaScript, no sideways
-// scroll at 390 px, no redacted text in the page, nothing sounding before a
-// press, and every piece upgraded with its skin.
+// Browser checks for the studio-home recipe: all seven studio components on
+// one page across registers. Verifies axe with and without JavaScript, zero
+// horizontal overflow at 390 px, no redacted text in the DOM, no media
+// playback before user interaction, and every component skinned.
 //
 //   node packages/recipes/studio-home/recipe.check.mjs
 

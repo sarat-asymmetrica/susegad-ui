@@ -3,7 +3,7 @@
   "type": "component",
   "stability": "experimental",
   "title": "Site nav",
-  "description": "A site header that works with no JavaScript: the page links sit in a native details, a Menu button on narrow screens and a row on wide ones, with the current page in aria-current. No dialog or drawer. Quiet is plain links over a hairline rule; warm writes them in the hand with a pencil line under the current page; playful makes them stamped tabs.",
+  "description": "Zero-JS-capable site header placing page links inside a native <details> disclosure that collapses behind a Menu button on narrow viewports and lays out inline on wide screens with aria-current active marking. Quiet uses plain links over a hairline rule; warm adds handwritten styling and a pencil underline; playful styles links as stamped tabs.",
   "version": "0.1.0",
   "files": [
     "site-nav.js",

@@ -9,14 +9,14 @@ Colour, type, space, motion, sound and the register for Susegad UI, as CSS custo
 ```
 
 - `data-palette="susegad|casa|azulejo|haldi"`: the colour palette. Default `susegad`.
-- `data-theme="light|dark"`: leave it off to follow the reader's system setting.
+- `data-theme="light|dark"`: leave unset to follow the user's system setting.
 - `data-register="quiet|warm|playful"` (or `register="..."`): default `warm`.
 
-All three work on `:root` or on any element. Themes use `light-dark()`, so a theme is just `color-scheme`. Browsers without `light-dark()` get a hex fallback on `:root`.
+All three work on `:root` or on any element. Themes use `light-dark()`, so a theme resolves via `color-scheme`. Browsers without `light-dark()` receive a hex fallback on `:root`.
 
 ## What to read
 
-Components read the roles, never the pigments.
+Components reference semantic roles rather than raw pigments.
 
 | Role | Use |
 |---|---|
@@ -29,8 +29,8 @@ Components read the roles, never the pigments.
 | `--sg-rule`, `--sg-rule-strong` | hairlines, and control borders (3:1 or more) |
 | `--sg-scrim` | a translucent paper wash behind text on a scene |
 | `--sg-selection` | `::selection` background |
-| `--sg-lift` | the soft shadow under a raised card. Its colour, `--sg-shadow`, is the ink by day and near-black at night, so a lifted card never glows in the dark theme. Use it rather than a shadow of your own. |
-| `--sg-pencil` | drawing only: pencil strokes and construction lines that need no text contrast. Fainter than every text role, never text. In Casa light it is the redesign's own `#93897A`. |
+| `--sg-lift` | the soft shadow under a raised card. Its colour, `--sg-shadow`, is the ink by day and near-black at night, so a lifted card never glows in the dark theme. Use it rather than defining custom shadows. |
+| `--sg-pencil` | drawing only: pencil strokes and construction lines that need no text contrast. Fainter than every text role, never used for text. In Casa light, it matches `#93897A`. |
 
 Pigments (`--sg-laterite`, `--sg-kokum`, `--sg-pool` and so on) are for drawing and decoration.
 
@@ -52,26 +52,11 @@ Under `prefers-reduced-motion: reduce`, every movement duration becomes 0.01ms, 
 
 ## Teental: the sixteen-beat stagger
 
-A generic ease staggers a list by a flat multiple of the index: item by
-item, always the same wait. Teental staggers it by a cycle instead, so a
-list has phrasing rather than a metronome.
+A linear ease staggers a list by a flat multiple of the item index, giving every step the same wait. Teental staggers by a rhythmic cycle instead, giving lists natural phrasing rather than a metronome beat.
 
-*After* Khaprumama Parvatkar, and teental, the sixteen-beat rhythmic cycle
-of Hindustani music he played it in on the tabla and the ghumot.
+*After* Khaprumama Parvatkar and teental, the sixteen-beat Hindustani rhythmic cycle he played on tabla and ghumot. The stagger models timing as a recurring cycle: a strong first beat (sam), a three-beat rest two-thirds through (khali, where the bass drum drops out), and entries landing on the active beats between them. Nothing enters on a khali beat, mirroring the cycle's silent stroke. `talaDelay()` computes timing offsets only; no audio ships with it.
 
-*What we took*: timing as a cycle, not a straight line. A heavy first beat
-(sam), a three-beat hush two-thirds through (khali, where the bass drum
-falls silent), and everything else landing on the beats between. Nothing
-here enters on a khali beat, the way nothing in the cycle is struck there.
-
-*What we left*: his playing. `talaDelay()` counts out a rhythm; it does not
-attempt his hands, and no sound ships with it.
-
-`tala`, `talaBeats()` and `talaDelay()` live in `tokens.js` (see the comment
-above them there for how a list should use it), with `--sg-tala-beat` as
-the CSS duration of one beat for a pure-CSS stagger. Used in Drawer, Menu
-and the scroll sections. Ported from the sketchbook's Teental plate, per
-the Volume III harvest.
+`tala`, `talaBeats()` and `talaDelay()` live in `tokens.js` (see the inline comment there for usage in lists), with `--sg-tala-beat` setting the CSS beat duration for pure-CSS staggers. Used in Drawer, Menu, and scroll sections. Ported from the sketchbook's Teental study (Volume III).
 
 ## Utilities
 
@@ -89,20 +74,28 @@ They are defined in `tokens.js` (`utilities`) and generated like everything else
 
 ## The palettes
 
-**Susegad** is the sketchbook: monsoon-indigo ink on handmade cream, with the pigments the plates were drawn in. Laterite (Chiro) is the accent, kokum (Vel) is danger, haldi is warning, paddy (Shet) is success and the monsoon sea (Ghat) is info. At night the paper becomes the monsoon sky.
+### Susegad
 
-**Casa** is a Goan house palette, ported exactly: every light value is the original hex (the tests check this). Four changes were needed to pass AA on every surface:
+Monsoon-indigo ink on handmade cream, paired with the pigments from the sketchbook studies. Laterite (Chiro) is the accent, kokum (Vel) is danger, haldi is warning, paddy (Shet) is success, and the monsoon sea (Ghat) is info. In dark mode, the surface shifts to deep monsoon sky.
 
-- `ink-faint` was `#93897A`, 3.03:1, labels only. It is deepened to `#6D6456` (4.59:1 on paper-deep), and the original is kept as the pigment `--sg-casa-faint`.
-- `info` is pool deepened a touch to `#166E82`. The original `#1F7488` is 4.23:1 on paper-deep, which is fine for focus rings but not for text.
-- `danger` is laterite. The house kept laterite for decoration, but at 4.78:1 on the deepest ground it reads as text.
-- The selection wash and the scrim are new.
+### Casa
 
-Dark is the house's own night chapter: `#14161C` with `#E8E2D6` ink.
+A Goan house palette ported directly, with every light value matching its original hex (verified by tests). Four adjustments were needed to meet WCAG AA across every surface:
 
-**Azulejo** is the painted tile of Goa's Portuguese-era houses and churches, with its majolica cousin: a cream glaze, cobalt ink, and lemon and leaf green. It was made for the `tile-band` component and is a palette like the others: every text role passes AA on all three surfaces in both themes. Cobalt is the primary act and the focus ring by day; at night the ground is deep cobalt, the ink is cream, the accent is cobalt lifted to `#8FB2F2` and the focus ring is lemon. The tile pigments (`--sg-cobalt`, `--sg-cobalt-bright`, `--sg-lemon`, `--sg-leaf`, `--sg-glaze`, `--sg-wash`) are for drawing: lemon and leaf are never text on cream. Tiles keep their own colours in both themes, as a real tile would, so `tile-band` reads the pigments and not the page's grounds. Two choices to know: `warning` is lemon at night but a darkened mustard (`#7A5500`) by day, because lemon cannot be read on cream; and `danger` is a plain terracotta red, a colour azulejo itself does not have.
+- `ink-faint` was `#93897A` (3.03:1, labels only); deepened to `#6D6456` (4.59:1 on `paper-deep`), with the original preserved as `--sg-casa-faint`.
+- `info` deepens pool slightly to `#166E82` because the original `#1F7488` (4.23:1 on `paper-deep`) meets focus contrast but falls short for body text.
+- `danger` uses laterite; at 4.78:1 on the deepest ground, it meets text contrast requirements.
+- Selection wash and scrim tokens were added.
 
-**Haldi** is a kitchen poster: turmeric and marigold fields, curry-leaf green and tomato red for ink and accents, on warm cream, for food, festival, kids' and market brands that want warm and bright. Light is the poster by day. Dark is the same kitchen at night: deep curry-leaf green paper (`#183312`), cream ink, the yellows kept as pigment, and turmeric as the accent and the focus ring. The pigments (`--sg-turmeric`, `--sg-marigold`, `--sg-curry-leaf`, `--sg-tomato`, `--sg-cream`, `--sg-coral`, `--sg-leaf-bright`) are for drawing and fills; turmeric, marigold and coral are never text on cream. Set from the reference poster values, with these moves for contrast: `ink` is curry leaf taken darker (`#1F3A14`, 9.8:1 or more; the printed `#2F5D1E` stays as the pigment and is `success` and the focus ring by day); `warning` is marigold darkened to a burnt mustard (`#7A4A00`) by day, because marigold cannot be read on cream; `danger` is tomato taken deeper (`#9E1F18`) and `info` is a leaf-teal (`#2A5F57`), because the poster has no blue. Tomato (`#B3261E`, unmoved) is the primary act by day, 5.1:1 or more as text. At night `accent`, `accent-text`, `info` and `focus` are turmeric, `danger` is coral and `success` is `--sg-leaf-bright`.
+Dark mode follows the house's night palette: `#14161C` ground with `#E8E2D6` ink.
+
+### Azulejo
+
+Derived from the painted tiles of Goa's Portuguese-era houses and churches (plus majolica): cream glaze, cobalt ink, lemon, and leaf green. Created for the `tile-band` component, with every text role passing AA across all three surfaces in both themes. Cobalt serves as the primary accent and focus ring in light mode; dark mode uses deep cobalt ground, cream ink, lifted cobalt (`#8FB2F2`) accent, and lemon focus rings. Tile pigments (`--sg-cobalt`, `--sg-cobalt-bright`, `--sg-lemon`, `--sg-leaf`, `--sg-glaze`, `--sg-wash`) are strictly for drawing and fills, never text on cream. Tiles retain fixed colours in both themes by reading pigments rather than surface grounds. Note two palette choices: `warning` uses lemon at night and darkened mustard (`#7A5500`) in daylight for contrast on cream, while `danger` adds a terracotta red outside the traditional azulejo glaze.
+
+### Haldi
+
+Inspired by kitchen posters: turmeric and marigold grounds with curry-leaf green and tomato red for ink and accents on warm cream, built for food, festival, and market interfaces that need bright, warm colour. Dark mode shifts to deep curry-leaf green (`#183312`) with cream ink, keeping yellows as pigments and turmeric as accent and focus ring. Pigments (`--sg-turmeric`, `--sg-marigold`, `--sg-curry-leaf`, `--sg-tomato`, `--sg-cream`, `--sg-coral`, `--sg-leaf-bright`) are for drawing and fills; turmeric, marigold, and coral are never text on cream. Derived from reference poster values with these contrast adjustments: `ink` darkens curry leaf (`#1F3A14`, 9.8:1+, while the printed `#2F5D1E` stays as pigment, `success`, and daylight focus ring); `warning` darkens marigold to burnt mustard (`#7A4A00`) in daylight; `danger` deepens tomato (`#9E1F18`); and `info` adds leaf-teal (`#2A5F57`) as the reference poster lacks blue. Tomato (`#B3261E`, unchanged) is the primary daylight action at 5.1:1+. At night, `accent`, `accent-text`, `info`, and `focus` use turmeric, `danger` uses coral, and `success` uses `--sg-leaf-bright`.
 
 ### Lowest contrast of each text role, on its worst surface
 
@@ -129,7 +122,7 @@ This writes a `[data-palette="client"]` block in the same shape as the built-in 
 
 1. Sample every photo on an even grid and convert to OKLab.
 2. Cut the samples into 16 colours with median cut, then refine with Lloyd passes so each colour's share is real.
-3. Cut the chromatic pixels on their own, and sweep 15° hue bins, so something small and distinct (a red stair) is not lost among the walls.
+3. Cut the chromatic pixels on their own, and sweep 15° hue bins so small, distinct accents (such as a red stair) are preserved rather than averaged into wall tones.
 4. Take the paper's hue from the most common light surface and the ink's hue from the shadows. Lightness comes from the reading contract.
 5. Fit every text colour to 4.5:1 on all three grounds, starting light so it keeps as much colour as AA allows. Do the same for dark.
 
@@ -157,28 +150,28 @@ This writes a `[data-palette="client"]` block in the same shape as the built-in 
 | moss (success) | `#4C5A42` | `#616900` | 8.8 |
 | laterite (danger) | `#A4452C` | `#9F4A45` | 2.9 |
 
-Around 1 is a just-noticeable difference. The grounds, ink, faint ink and pool are the same palette in practice. The differences are choices a designer made:
+Around 1 is a just-noticeable difference. The grounds, ink, faint ink, and pool match closely in practice; the remaining deltas reflect explicit design choices:
 
-- **ink-soft:** the tool asks for 6:1 so it stays clearly apart from ink-faint. The hand value is 5.49:1.
-- **teak and tile:** the photos have one warm brown family, so the tool gives accent and warning the same hue. The designer split it into teak and tile by meaning.
-- **moss:** the tool takes the garden's green as it is. The designer greyed it down to a quiet "verified".
+- **Ink soft:** The extractor targets 6:1 to separate `ink-soft` from `ink-faint`, whereas the hand-picked value is 5.49:1.
+- **Teak and tile:** Because the photos share a single warm brown family, the extractor assigns one hue to both `accent` and `warning`; the designer split them by semantic role.
+- **Moss:** The extractor keeps the raw garden green, whereas the designer desaturated it for a quieter verified state.
 
-The tool gets you a sound, accessible start in one command. Meaning is still the designer's call. `--ground-hue` and hand edits to the output are how you make it.
+The CLI generates an accessible starting palette in one command; use `--ground-hue` and manual edits to refine semantic roles.
 
 ## Files
 
-| File | What |
+| File | Purpose |
 |---|---|
-| `tokens.css` | every token; generated, do not edit by hand |
-| `fonts.css`, `fonts/` | self-hosted WOFF2 (OFL), 15 files, 632 KB in all; generated by `tools/build-fonts.py` |
-| `tokens.js` | the source: palettes, type, space, motion, sound, registers, plus `readToken` and `readColor` for the browser |
-| `color.js` | OKLab and OKLCH, gamut mapping, WCAG contrast, `fitContrast` |
-| `palette.js` | palette from pixels (pure) |
-| `tools/build-css.mjs` | writes `tokens.css` from `tokens.js` (`--check` to verify) |
-| `tools/build-fonts.py` | downloads the fonts from google/fonts at a pinned commit, splits them by script, writes `fonts/` and `fonts.css` (needs `pip install fonttools brotli`) |
-| `tools/palette-from-photo.mjs` | the CLI above |
-| `tools/preview-shots.mjs` | screenshots of `preview.html` into `.shots/tokens/`, with console errors |
-| `preview.html` | every palette × theme × register with measured ratios, in Latin, Devanagari and Kannada |
+| `tokens.css` | Generated CSS custom properties; do not edit by hand |
+| `fonts.css`, `fonts/` | Self-hosted WOFF2 (OFL), 15 files (632 KB total), generated by `tools/build-fonts.py` |
+| `tokens.js` | Source definitions (palettes, type, space, motion, sound, registers) plus `readToken` and `readColor` |
+| `color.js` | OKLab/OKLCH conversion, gamut mapping, WCAG contrast, and `fitContrast` |
+| `palette.js` | Pure pixel-to-palette extractor |
+| `tools/build-css.mjs` | Generates `tokens.css` from `tokens.js` (`--check` to verify) |
+| `tools/build-fonts.py` | Downloads pinned google/fonts commits, subsets by script, and writes `fonts/` and `fonts.css` (requires `pip install fonttools brotli`) |
+| `tools/palette-from-photo.mjs` | Photo palette CLI |
+| `tools/preview-shots.mjs` | Captures `preview.html` screenshots into `.shots/tokens/` with console error logging |
+| `preview.html` | Matrix preview of every palette, theme, and register with measured ratios in Latin, Devanagari, and Kannada |
 
 After changing `tokens.js`, run `node packages/tokens/tools/build-css.mjs`. Then run the tests with `node --test packages/tokens/tokens.test.js` (or `npm test`).
 

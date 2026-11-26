@@ -8,7 +8,9 @@ import { sidewaysScroll } from '../../../tools/lib/overflow.mjs';
 
 const h = await harness({ axe: "tools/smoke.mjs axes /packages/components/field/demo.html once, at 1280 px in the default register and light theme; the other registers, the dark theme and the states this check opens are not axe-checked, and the pages it builds itself are in no axe check (docs/DEBT.md row 48)" });
 const { server, check } = h;
+const BREAK = (process.argv.find(a => a.startsWith('--break=')) ?? '').slice(8);
 
+if (!BREAK) {
 const PAGE = `
   <form id="f" action="/tools/harness/blank.html" method="get">
     <sg-field><label>Your name</label><input name="name" autocomplete="off"></sg-field>
@@ -235,4 +237,178 @@ for (const reduced of [false, true]) {
   await ctx.close();
 }
 
-await h.done();
+}
+
+// ════════════════════════════════════════════════════════════════════════════════════════════
+// look="paper" (GOAL-WRIGHT-PIECES, rung 2, S2): a field written on the page's paper, in its ink.
+//
+//   node packages/components/field/field.check.mjs --break=paper-ink|paper-well|paper-faint
+//   (a planted fault, served in place of the real stylesheet; the named clauses must go red)
+// ════════════════════════════════════════════════════════════════════════════════════════════
+
+/** Every planted fault is a literal needle that occurs once in the served file; the mutant guard reads this table. */
+const BREAKS = {
+  'paper-ink': ['field.css', '  color: var(--sg-ink, var(--sg-text, CanvasText));\n  background-color: var(--sg-paper, var(--sg-surface, Canvas));', '  color: var(--sg-text, CanvasText);\n  background-color: var(--sg-paper, var(--sg-surface, Canvas));'],
+  'paper-well': ['field.css', 'background-color: var(--sg-paper, var(--sg-surface, Canvas));', 'background-color: var(--sg-surface-sunk, Canvas);'],
+  'paper-faint': ['field.css', 'sg-field[look="paper"] :is(input, textarea, select)::placeholder { color: var(--sg-ink-faint, var(--sg-text-faint, GrayText)); opacity: 1; }', 'sg-field[look="paper"] :is(input, textarea, select)::placeholder { color: var(--sg-ink-faint, var(--sg-text-faint, GrayText)); opacity: 0.4; }'],
+};
+if (BREAK && !BREAKS[BREAK]) { console.error(`unknown --break=${BREAK}`); process.exit(2); }
+const tagged = s => (BREAK ? `[--break=${BREAK}] ${s}` : s);
+const planted = [];
+const paperDemo = `${server.url}/packages/components/field/demo.html`;
+
+async function paperContext(opts = {}) {
+  const c = await h.context(opts);
+  if (BREAK) {
+    const [file, needle, repl] = BREAKS[BREAK];
+    await c.route(`**/${file}`, async r => {
+      const res = await r.fetch(), text = await res.text();
+      if (!text.includes(needle)) { planted.push(`--break=${BREAK}: needle not found in ${file}`); return r.fulfill({ response: res, body: text }); }
+      r.fulfill({ response: res, body: text.split(needle).join(repl) });
+    });
+  }
+  return c;
+}
+
+/** In the page: what the paper fields look like, against the tokens by name and a plain field beside them. */
+const paperLook = () => {
+  const px = c => { const k = document.createElement('canvas').getContext('2d', { willReadFrequently: true }); k.clearRect(0, 0, 1, 1); k.fillStyle = c; k.fillRect(0, 0, 1, 1); const [r, g, b, a] = k.getImageData(0, 0, 1, 1).data; return [r, g, b, a / 255]; };
+  const lum = ([r, g, b]) => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return +((x + 0.05) / (y + 0.05)).toFixed(2); };
+  const over = (top, under) => top.slice(0, 3).map((v, i) => v * top[3] + under[i] * (1 - top[3]));
+  const probe = v => { const s = document.createElement('span'); s.style.color = v; document.body.append(s); const c = getComputedStyle(s).color; s.remove(); return c; };
+  const paper = px(probe('var(--sg-paper)')), tone = n => probe(`var(--sg-${n})`);
+  const field = id => document.getElementById(id), inputOf = id => field(id), label = id => document.querySelector(`label[for="${id}"]`);
+  const out = {};
+  for (const id of ['p-name', 'p-box', 'p-msg', 'p-town']) {
+    const i = inputOf(id), cs = getComputedStyle(i), ph = getComputedStyle(i, '::placeholder'), bg = px(cs.backgroundColor);
+    const ground = bg[3] === 0 ? paper : over(bg, paper);
+    out[id] = {
+      text: cs.color === tone('ink'), label: getComputedStyle(label(id)).color === tone('ink'),
+      bg: bg[3] === 0 ? 'clear' : cs.backgroundColor === tone('paper') ? 'paper' : cs.backgroundColor,
+      rule: id === 'p-msg' ? null : cs.borderBlockEndColor === tone('ink-soft'),
+      words: ratio(px(cs.color), ground),
+      placeholder: id === 'p-box' ? ratio(over([...px(ph.color).slice(0, 3), px(ph.color)[3] * parseFloat(ph.opacity)], ground), ground) : null,
+      ruleRatio: id === 'p-msg' ? null : ratio(px(cs.borderBlockEndColor), paper),
+      height: Math.round(i.getBoundingClientRect().height),
+    };
+  }
+  // warm and playful draw the rule in pencil, and the CSS rule steps aside: read the pencil's colour from the field itself
+  const pencilIn = id => { const f = document.getElementById(id).closest('sg-field'), s = document.createElement('span'); s.style.color = 'var(--field-pencil)'; f.append(s); const col = getComputedStyle(s).color; s.remove(); return col; };
+  out.pencil = pencilIn('p-name') === tone('ink');
+  out.pencilRatio = ratio(px(pencilIn('p-name')), paper);
+  out.pencilInvalid = pencilIn('p-bad') === tone('danger');
+  const plain = getComputedStyle(document.getElementById('name')), pb = px(plain.backgroundColor);
+  out.plainBg = pb[3] === 0 ? 'clear' : plain.backgroundColor === tone('surface-sunk') ? 'sunk' : plain.backgroundColor;
+  const bad = getComputedStyle(document.getElementById('p-bad'));
+  out.invalid = bad.borderBlockEndColor === tone('danger') && parseFloat(bad.borderBlockEndWidth) >= 2;
+  return out;
+};
+
+for (const theme of ['light', 'dark']) for (const register of ['quiet', 'warm', 'playful']) {
+  if (BREAK && !(theme === 'light' && register === 'quiet') && !(theme === 'dark' && register === 'quiet')) continue;
+  const c = await paperContext();
+  const q = await c.newPage();
+  const errs = [];
+  q.on('pageerror', e => errs.push(String(e)));
+  q.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
+  await q.goto(`${paperDemo}?register=${register}&theme=${theme}`);
+  await q.waitForFunction(() => window.__ready && document.querySelector('sg-field[data-skin]'));
+  await q.waitForTimeout(300);
+  const l = await q.evaluate(paperLook);
+  const tag = `paper, ${register}, ${theme}:`;
+  const ids = ['p-name', 'p-box', 'p-msg', 'p-town'];
+  check(tagged(`${tag} the words and the label are --sg-ink, read by name, in a line, a select and a textarea`), ids.every(i => l[i].text && l[i].label), JSON.stringify(ids.map(i => [i, l[i].text, l[i].label])));
+  check(tagged(`${tag} there is no sunk well: the control is the paper (or clear on it), where a plain field beside it is "${l.plainBg}"`), ids.every(i => l[i].bg === 'paper' || l[i].bg === 'clear') && (register === 'warm' || l.plainBg === 'sunk'), JSON.stringify(ids.map(i => [i, l[i].bg])) + ` plain ${l.plainBg}`);
+  check(tagged(`${tag} the rule is ${register === 'quiet' ? '--sg-ink-soft' : 'drawn in pencil of --sg-ink'}, and 3:1 or more on the paper`), register === 'quiet' ? ['p-name', 'p-box', 'p-town'].every(i => l[i].rule && l[i].ruleRatio >= 3) : l.pencil && l.pencilRatio >= 3, JSON.stringify(register === 'quiet' ? ['p-name', 'p-box', 'p-town'].map(i => [l[i].rule, l[i].ruleRatio]) : [l.pencil, l.pencilRatio]));
+  check(tagged(`${tag} the words are 4.5:1 or more on the paper and the placeholder too`), ids.every(i => l[i].words >= 4.5) && l['p-box'].placeholder >= 4.5, `words ${Math.min(...ids.map(i => l[i].words))}, placeholder ${l['p-box'].placeholder}`);
+  check(tagged(`${tag} the controls stay 44 px or taller, and an error still turns the rule to the danger colour`), ['p-name', 'p-box', 'p-town'].every(i => l[i].height >= 44) && (register === 'quiet' ? l.invalid : l.pencilInvalid), JSON.stringify([l['p-name'].height, l['p-box'].height, l['p-town'].height, l.invalid, l.pencilInvalid]));
+  if (!BREAK) check(`${tag} no console or page errors`, errs.length === 0, errs.join(' | '));
+  await c.close();
+}
+
+{
+  // the look reads the paper and ink tokens by name: re-ink the paper on the form, and the paper fields follow while a plain field does not
+  const c = await paperContext();
+  const q = await c.newPage();
+  await q.goto(`${paperDemo}?register=quiet&theme=light`);
+  await q.waitForFunction(() => window.__ready && document.querySelector('sg-field[data-skin]'));
+  const r = await q.evaluate(() => {
+    const form = document.getElementById('paper-form');
+    form.style.setProperty('--sg-paper', 'rgb(255, 247, 224)');
+    form.style.setProperty('--sg-ink', 'rgb(16, 32, 48)');
+    form.style.setProperty('--sg-ink-soft', 'rgb(40, 60, 80)');
+    const plain = document.createElement('sg-field');
+    plain.innerHTML = '<label for="x-plain">Plain</label><input id="x-plain" name="x">';
+    form.append(plain);
+    const i = document.getElementById('p-name'), x = document.getElementById('x-plain');
+    return { text: getComputedStyle(i).color, bg: getComputedStyle(i).backgroundColor, rule: getComputedStyle(i).borderBlockEndColor, label: getComputedStyle(document.querySelector('label[for="p-name"]')).color, plainText: getComputedStyle(x).color, plainBg: getComputedStyle(x).backgroundColor };
+  });
+  check(tagged('paper: re-inking --sg-paper, --sg-ink and --sg-ink-soft on the form re-inks the paper fields, and a plain field beside them keeps its own roles (the control that could fail)'), r.text === 'rgb(16, 32, 48)' && r.bg === 'rgb(255, 247, 224)' && r.rule === 'rgb(40, 60, 80)' && r.label === 'rgb(16, 32, 48)' && r.plainText !== 'rgb(16, 32, 48)' && r.plainBg !== 'rgb(255, 247, 224)', JSON.stringify(r));
+  await c.close();
+}
+
+if (!BREAK) {
+  // keyboard: Tab reaches a paper field, typing goes in, the focused rule is inked and the ring is 2 px
+  for (const register of ['quiet', 'warm']) {
+    const c = await h.context();
+    const q = await c.newPage();
+    await q.goto(`${paperDemo}?register=${register}&theme=light`);
+    await q.waitForFunction(() => window.__ready && document.querySelector('sg-field[data-skin]'));
+    await q.locator('#p-box').focus();
+    await q.keyboard.type('Happy birthday');
+    await q.waitForTimeout(100);
+    const k = await q.evaluate(() => { const i = document.getElementById('p-box'), cs = getComputedStyle(i); return { value: i.value, ring: cs.outlineStyle, width: parseFloat(cs.outlineWidth), on: i.matches(':focus-visible'), filled: i.closest('sg-field').hasAttribute('data-filled') }; });
+    check(`paper, ${register}: typing goes in, the field notices it, and the focus ring is 2 px`, k.value === 'Happy birthday' && k.filled && k.on && k.ring === 'solid' && k.width >= 2, JSON.stringify(k));
+    await c.close();
+  }
+  for (const [what, width, css] of [['390 px wide', 390, ''], ['320 px wide at 200% text', 320, 'html { font-size: 200% !important; }']]) {
+    const c = await h.context({ viewport: { width, height: 800 } });
+    const q = await c.newPage();
+    await q.goto(`${paperDemo}?register=warm&theme=light`);
+    await q.waitForFunction(() => window.__ready && document.querySelector('sg-field[data-skin]'));
+    if (css) await q.addStyleTag({ content: css });
+    await q.waitForTimeout(200);
+    const m = await q.evaluate(() => { const form = document.getElementById('paper-form'), f = form.getBoundingClientRect(); const els = [...form.querySelectorAll('sg-field, input, select, textarea, sg-field-note')].map(e => e.getBoundingClientRect()); return { inside: els.every(r => r.left >= f.left - 0.5 && r.right <= f.right + 0.5), clip: [...form.querySelectorAll('input, select, textarea')].filter(e => e.scrollWidth > e.clientWidth + 1 && e.localName !== 'input').length }; });
+    check(`paper, ${what}: every paper field and its note stay inside the form`, m.inside && m.clip === 0, JSON.stringify(m));
+    await c.close();
+  }
+  {
+    const c = await h.context({ forcedColors: 'active' });
+    const q = await c.newPage();
+    await q.goto(`${paperDemo}?register=quiet`);
+    await q.waitForFunction(() => window.__ready && document.querySelector('sg-field[data-skin]'));
+    const f = await q.evaluate(() => { const cs = getComputedStyle(document.getElementById('p-name')); return { rule: cs.borderBlockEndStyle, color: cs.borderBlockEndColor, width: parseFloat(cs.borderBlockEndWidth) }; });
+    check('paper, forced colours: the rule is still drawn, in the system text colour', f.rule === 'solid' && f.width >= 1 && f.color !== 'rgba(0, 0, 0, 0)', JSON.stringify(f));
+    await c.close();
+  }
+  {
+    // no JavaScript: the paper look is CSS alone, in both themes
+    for (const scheme of ['light', 'dark']) {
+      const c = await h.context({ javaScriptEnabled: false, colorScheme: scheme });
+      const q = await c.newPage();
+      await q.goto(paperDemo);
+      const l = await q.evaluate(paperLook);
+      const ids = ['p-name', 'p-box', 'p-msg', 'p-town'];
+      check(`paper, no JS, ${scheme}: CSS alone gives ink on paper, 4.5:1, with the rule in ink-soft`, ids.every(i => l[i].text && l[i].label && l[i].words >= 4.5) && l['p-box'].placeholder >= 4.5 && l['p-name'].rule && l['p-name'].ruleRatio >= 3, JSON.stringify(ids.map(i => [i, l[i].text, l[i].words])));
+      await c.close();
+    }
+  }
+  {
+    // axe on the demo with the paper fields at night, an error showing
+    const c = await h.context();
+    const q = await c.newPage();
+    await q.goto(`${paperDemo}?register=warm&theme=dark`);
+    await q.waitForFunction(() => window.__ready && document.querySelector('sg-field[data-skin]'));
+    await q.locator('#p-box').focus();
+    await q.waitForTimeout(300);
+    const v = await h.axe(q);
+    check('axe, paper fields focused, warm at night: 0 violations', !v.length, v.join('; '));
+    await c.close();
+    const nj = await h.axeNoJs('/packages/components/field/demo.html');
+    check('axe without JavaScript, paper fields included: 0 violations', !nj.length, nj.join('; '));
+  }
+}
+if (BREAK && planted.length) check(`--break=${BREAK}: the planted fault was applied`, false, planted.join(' | '));
+
+await h.done({ expectRed: !!BREAK });

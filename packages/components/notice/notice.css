@@ -1,0 +1,130 @@
+/* <sg-notice>: dated slips on a tray. A paper object: no radius, no shadow, no motion, in any register.
+ * The registers differ in paper, a top rule and the stamp's still tilt; quiet is the whole design and warm and playful are thin skins.
+ * Ink: every text is --sg-text, or --sg-text-soft for the dates, labels, the source and a withdrawn slip's struck words.
+ * Both are 4.5:1 or more on --sg-surface, --sg-surface-raised and --sg-surface-sunk in every palette and theme
+ * (notice.test.js reads this file and checks it; notice.check.mjs reads the painted pixels).
+ * Without JavaScript the markup is the slip. Load this with ../stamp/stamp.css, which the withdrawn stamp needs. */
+
+sg-notice {
+  display: block;
+  box-sizing: border-box;
+  color: var(--sg-text);
+  font: 400 var(--sg-step-0, 1rem) / 1.5 var(--sg-font-body);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  animation: none;
+  transition: none;
+}
+sg-notice *, sg-notice *::before, sg-notice *::after { animation: none; transition: none; border-radius: 0; box-shadow: none; }
+sg-notice[hidden] { display: none; }
+sg-notice p, sg-notice ul, sg-notice li, sg-notice h2, sg-notice h3, sg-notice h4, sg-notice h5, sg-notice h6 { margin: 0; }
+
+/* the tray: a list, a row for each slip or each correction with the slip it replaced */
+sg-notice .sg-notice-tray { list-style: none; padding: 0; display: grid; gap: 1.5rem; max-inline-size: var(--sg-notice-measure, 36rem); }
+sg-notice .sg-notice-row { display: grid; gap: 0.75rem; min-inline-size: 0; }
+
+/* the slip, in paper and ink; the register changes the paper and the top rule */
+sg-notice {
+  --notice-paper: var(--sg-surface);
+  --notice-stub: var(--sg-surface-sunk);
+  --notice-edge: var(--sg-rule-strong);
+  --notice-top: var(--sg-rule-strong);
+  --notice-perf: var(--sg-text-soft);
+}
+sg-notice[data-skin="warm"], sg-notice[data-skin="playful"] { --notice-paper: var(--sg-surface-raised); }
+sg-notice .sg-notice-slip {
+  display: grid;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  background: var(--notice-paper);
+  border: var(--sg-hairline, 1px) solid var(--notice-edge);
+  border-block-start: var(--sg-hairline, 1px) solid var(--notice-top);
+}
+sg-notice[data-skin="warm"] .sg-notice-slip { border-block-start: 3px double var(--sg-text); }
+sg-notice[data-skin="playful"] .sg-notice-slip { border-block-start: 4px solid var(--sg-accent); }
+/* withdrawn: sunk paper, kept at full size */
+sg-notice .sg-notice-slip[data-status="withdrawn"] { --notice-paper: var(--sg-surface-sunk); }
+
+/* the head: when it was issued, when it takes force; a withdrawn slip carries its stamp here */
+sg-notice .sg-notice-head {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; justify-content: space-between;
+  padding: 0.6rem 1rem;
+  border-block-end: var(--sg-hairline, 1px) solid var(--sg-rule-strong);
+  font-family: var(--sg-font-display);
+  font-style: italic;
+  color: var(--sg-text-soft);
+}
+sg-notice .sg-notice-dates { flex: 1 1 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; }
+sg-notice .sg-notice-issued, sg-notice .sg-notice-force { white-space: normal; }
+sg-notice .sg-notice-tag {
+  font-family: var(--sg-font-body); font-style: normal; font-weight: 600; font-size: 0.9375em;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--sg-text);
+}
+
+/* what changed */
+sg-notice .sg-notice-body { display: grid; gap: 0.6rem; padding: 1rem; }
+sg-notice .sg-notice-title { font: 400 var(--sg-step-1, 1.2rem) / 1.25 var(--sg-font-display); color: var(--sg-text); }
+sg-notice .sg-notice-text { color: var(--sg-text); }
+sg-notice .sg-notice-source { color: var(--sg-text-soft); }
+sg-notice .sg-notice-source a { display: inline-flex; align-items: center; vertical-align: middle; min-block-size: 44px; color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+sg-notice .sg-notice-replaced { color: var(--sg-text-soft); }
+
+/* the correction's ruled note: what was wrong */
+sg-notice .sg-notice-note { display: grid; gap: 0.15rem; padding-inline-start: 0.75rem; border-inline-start: 3px solid var(--sg-text); margin-block: 0.25rem; }
+sg-notice .sg-notice-note-head { font-family: var(--sg-font-display); font-style: italic; color: var(--sg-text-soft); }
+sg-notice .sg-notice-note p:last-child { color: var(--sg-text); }
+
+/* withdrawn: the words stay, struck, in the soft ink; the stamp says it in words */
+sg-notice .sg-notice-slip[data-status="withdrawn"] .sg-notice-title,
+sg-notice .sg-notice-slip[data-status="withdrawn"] .sg-notice-text { color: var(--sg-text-soft); }
+sg-notice del { text-decoration: line-through; text-decoration-thickness: 1px; text-decoration-color: currentColor; }
+
+/* below the perforation: why this reached the reader, from their own answers */
+sg-notice .sg-notice-why { position: relative; padding: 1rem; background: var(--notice-stub); }
+sg-notice .sg-notice-why::before {
+  content: ""; position: absolute; inset-inline: 0; inset-block-start: -1px; block-size: 2px;
+  background: repeating-linear-gradient(90deg, var(--notice-perf) 0 6px, transparent 6px 11px);
+}
+sg-notice[data-skin="playful"] .sg-notice-why::before { background: repeating-linear-gradient(90deg, var(--notice-perf) 0 9px, transparent 9px 14px); block-size: 3px; }
+sg-notice .sg-notice-why-head { font-family: var(--sg-font-display); font-style: italic; color: var(--sg-text); }
+sg-notice .sg-notice-why-list { list-style: none; padding: 0; margin-block-start: 0.5rem; display: grid; gap: 0.25rem; }
+sg-notice .sg-notice-why-list li { padding-inline-start: 0.6rem; border-inline-start: 2px solid var(--sg-text-soft); color: var(--sg-text); }
+
+/* a notice that could not be shown says so, in one plain line */
+sg-notice .sg-notice-invalid { padding: 0.75rem 1rem; border: var(--sg-hairline, 1px) solid var(--sg-rule-strong); border-inline-start: 3px solid var(--sg-text); background: var(--sg-surface); color: var(--sg-text); }
+
+/* the withdrawn stamp (the library's stamp, never edited): square, still, no shadow or ghost, and small enough for the head */
+sg-notice sg-stamp { --sg-stamp-ink: var(--sg-text-soft); margin: 0; max-inline-size: 100%; flex: none; }
+sg-notice sg-stamp[data-skin="playful"] { margin-inline: 0; max-inline-size: 100%; }
+sg-notice sg-stamp > .sg-stamp-words { padding: 0.3em 0.8em 0.35em; border-radius: 0; font-size: var(--sg-step-0, 1rem); font-style: normal; gap: 0.1em; }
+sg-notice sg-stamp > .sg-stamp-words > strong { font: 700 var(--sg-step-0, 1rem) / 1.15 var(--sg-font-body); }
+sg-notice sg-stamp[data-skin="warm"] > .sg-stamp-words > strong,
+sg-notice sg-stamp[data-skin="playful"] > .sg-stamp-words > strong { font: 700 var(--sg-step-0, 1rem) / 1.15 var(--sg-font-display); }
+sg-notice sg-stamp, sg-notice sg-stamp * { filter: none !important; }
+sg-notice sg-stamp .sg-stamp-frame, sg-notice sg-stamp .sg-stamp-frame::after { border-radius: 0; }
+sg-notice sg-stamp .sg-stamp-spread, sg-notice sg-stamp .sg-stamp-motif { display: none; }
+sg-notice sg-stamp[data-skin] { padding: 0.2em; }
+
+/* links: a press answers with colour and a thicker underline; a ring shows on focus */
+sg-notice a:hover { text-decoration-thickness: 0.1em; }
+sg-notice a:active { background: var(--sg-surface-sunk); color: var(--sg-text); text-decoration-thickness: 0.14em; transition: none; }
+sg-notice a:focus-visible { outline: var(--sg-focus-width, 2px) solid var(--sg-focus, currentColor); outline-offset: var(--sg-focus-offset, 2px); }
+
+/* reduced motion: nothing here moves; the stamp's own landing is cancelled in notice.js */
+@media (prefers-reduced-motion: reduce) { sg-notice, sg-notice *, sg-notice *::before { animation: none; transition: none; } }
+
+@media (forced-colors: active) {
+  sg-notice .sg-notice-slip, sg-notice .sg-notice-head { border-color: CanvasText; }
+  sg-notice .sg-notice-why::before { background: repeating-linear-gradient(90deg, CanvasText 0 6px, transparent 6px 11px); }
+  sg-notice .sg-notice-note, sg-notice .sg-notice-why-list li { border-color: CanvasText; }
+}
+
+/* print: black on white; a withdrawn slip keeps its strike and its stamp */
+@media print {
+  sg-notice, sg-notice * { color: #000 !important; }
+  sg-notice .sg-notice-slip, sg-notice[data-skin] .sg-notice-slip { background: #fff !important; border: 0.25mm solid #000; break-inside: avoid; }
+  sg-notice .sg-notice-why { background: #fff; }
+  sg-notice .sg-notice-why::before { background: repeating-linear-gradient(90deg, #000 0 1.6mm, transparent 1.6mm 2.8mm); }
+  sg-notice .sg-notice-head { border-block-end-color: #000; }
+}

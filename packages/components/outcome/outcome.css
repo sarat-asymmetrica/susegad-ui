@@ -1,0 +1,121 @@
+/* <sg-outcome>: one-tap chips over native radios. Works without JavaScript: the fieldset, legend and radios are the
+ * component; the element only adds the quiet mark and an event.
+ *
+ * One colour set. Every chip, the quiet one included, is drawn from the same custom properties below. Selected
+ * differs from unselected (ink fills the chip) and a filled dot says so as well, so colour is never the only cue.
+ * Nothing here reads [data-quiet]; outcome.check.mjs fails if any chip in a state differs from another.
+ * Each radio stretches over its whole chip: the input is the 48 px target. */
+
+sg-outcome[hidden] { display: none; }
+
+sg-outcome {
+  --outcome-fill: var(--sg-surface-raised, Canvas);
+  --outcome-ink: var(--sg-text, CanvasText);
+  --outcome-edge: var(--sg-rule-strong, CanvasText);
+  --outcome-fill-on: var(--sg-text, CanvasText);
+  --outcome-ink-on: var(--sg-surface, Canvas);
+  --outcome-radius: var(--sg-radius-1, 6px);
+  --outcome-edge-width: var(--sg-hairline, 1px);
+  display: block;
+  color: var(--sg-text, CanvasText);
+  font: var(--sg-step-0, 1rem) / var(--sg-leading-snug, 1.35) var(--sg-font-body, system-ui, sans-serif);
+}
+sg-outcome > fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sg-space-2, 0.5rem);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+sg-outcome > fieldset > legend {
+  padding: 0 0 var(--sg-space-2, 0.5rem);
+  font-weight: var(--sg-weight-medium, 500);
+}
+
+sg-outcome label:has(> input[type="radio"]) {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-block-size: 48px;
+  min-inline-size: 48px;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  padding: 0.5rem 1rem;
+  background: var(--outcome-fill);
+  color: var(--outcome-ink);
+  border: var(--outcome-edge-width) solid var(--outcome-edge);
+  border-radius: var(--outcome-radius);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--sg-dur-quick, 120ms) ease, color var(--sg-dur-quick, 120ms) ease;
+}
+/* the dot: a ring when open, a filled disc when chosen */
+sg-outcome label:has(> input[type="radio"])::before {
+  content: "";
+  flex: none;
+  box-sizing: border-box;
+  inline-size: 1em;
+  block-size: 1em;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+}
+sg-outcome label:has(> input[type="radio"]:checked) {
+  background: var(--outcome-fill-on);
+  color: var(--outcome-ink-on);
+  border-color: var(--outcome-fill-on);
+}
+sg-outcome label:has(> input[type="radio"]:checked)::before {
+  background: currentColor;
+  box-shadow: inset 0 0 0 2px var(--outcome-fill-on);
+}
+
+/* press: one fill for every chip (open or chosen), so the quiet option is pressed like the rest */
+sg-outcome label:has(> input[type="radio"]:active) {
+  background: var(--sg-surface-sunk, ButtonFace);
+  color: var(--sg-text, ButtonText);
+  border-color: var(--outcome-edge);
+  transition: none; /* press is instant; the easing back is the resting rule's */
+}
+/* a held arrow key moves the choice without animating (touch contract) */
+:root[data-sg-input="key"] sg-outcome *,
+:root[data-sg-input="key"] sg-outcome *::before,
+:root[data-sg-input="key"] sg-outcome *::after { transition: none !important; }
+
+/* the radio is the whole chip: invisible, native, the target, the focus holder and the form control */
+sg-outcome input[type="radio"] {
+  position: absolute;
+  inset: calc(-1 * var(--outcome-edge-width));
+  inline-size: calc(100% + 2 * var(--outcome-edge-width));
+  block-size: calc(100% + 2 * var(--outcome-edge-width));
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+sg-outcome label:has(> input[type="radio"]:focus-visible),
+sg-outcome[data-kbd] label:has(> input[type="radio"]:focus) {
+  outline: var(--sg-focus-width, 2px) solid var(--sg-focus, Highlight);
+  outline-offset: var(--sg-focus-offset, 2px);
+}
+sg-outcome label:has(> input[type="radio"]:disabled) { opacity: 0.55; cursor: not-allowed; }
+sg-outcome label:has(> input[type="radio"]:disabled) input { cursor: not-allowed; }
+
+/* registers: corner and edge only. The colours are the same in all three. */
+sg-outcome[data-skin="warm"] { --outcome-radius: var(--sg-radius-2, 10px); --outcome-edge-width: var(--sg-stroke, 1.5px); }
+sg-outcome[data-skin="playful"] { --outcome-radius: var(--sg-radius-pill, 999px); --outcome-edge-width: var(--sg-stroke-bold, 2px); }
+sg-outcome[data-skin="playful"] label:has(> input[type="radio"]) { padding-inline: 1.25rem; font-weight: var(--sg-weight-medium, 500); }
+
+sg-outcome[data-invalid] p { margin: 0; }
+
+@media (forced-colors: active) {
+  sg-outcome label:has(> input[type="radio"]) { background: Canvas; color: CanvasText; border-color: CanvasText; forced-color-adjust: none; }
+  sg-outcome label:has(> input[type="radio"]:checked) { background: Highlight; color: HighlightText; border-color: Highlight; }
+}
+@media (prefers-reduced-motion: reduce) {
+  sg-outcome label:has(> input[type="radio"]) { transition: none; }
+}

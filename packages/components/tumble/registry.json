@@ -3,7 +3,7 @@
   "type": "component",
   "stability": "experimental",
   "title": "Tumble",
-  "description": "A headline that arrives. It wraps a real heading and leaves it alone: the text stays one string in the page, read once, selectable and translatable, while an aria-hidden copy of its letters, laid exactly over it, moves for about a second. Quiet is still. Warm slides the lines in from alternate sides and settles them. Playful drops each letter from above with a little spin, bounces it once and settles it, one after another. It plays once, the first time it is seen, or when the page calls play() (manual), and it waits for the web fonts before it measures. The heading is never left hidden: not without JavaScript, not before it runs, not if anything throws. Works under a strict Content-Security-Policy.",
+  "description": "Animated heading entrance that preserves a single selectable, translatable text node while animating an aria-hidden letter overlay once fonts load. Quiet stays still; warm slides lines in from alternate sides; playful drops and bounces each letter. Renders safely on initial paint, on error, and with JS disabled; CSP-strict safe.",
   "version": "0.1.0",
   "useFor": ["headline", "heading", "hero", "section-heading"],
   "files": [

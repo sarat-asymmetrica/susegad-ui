@@ -4,7 +4,7 @@
   "stability": "experimental",
   "useFor": ["background","section-break"],
   "title": "Maun",
-  "description": "A colour field that paints itself in thin veils, rolled on and scraped back so a warm ground glows through, then rests with only a slow breath of light. Four palettes (turmeric, monsoon, kokum, indigo on lime); the same seed is always the same painting. A quiet background for words and a document cover; in playful, a click scrapes a band back. After V. S. Gaitonde's method, not his pictures.",
+  "description": "A colour field that paints itself in thin veils, rolled on and scraped back so a warm ground glows through, then rests with a slow drift of light. Four palettes (turmeric, monsoon, kokum, indigo on lime); the same seed always yields the same composition. A calm background for text or a document cover; in playful, a click scrapes a band back. Inspired by V. S. Gaitonde's layered method.",
   "version": "0.1.0",
   "files": ["index.js", "model.js", "render.js", "meta.js", "maun.prompt.md"],
   "dependencies": ["core", "core-lazy", "engine", "tokens"],

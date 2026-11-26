@@ -12,9 +12,9 @@
 // get to it. (announce() from core/announce.js is for a change someone just caused, such as
 // a total; here nobody pressed anything, so it stays out of it.)
 //
-// Why this is not built on <sg-event-list>: that list puts what has finished into a closed
-// "Before" drawer, and its cards say "Booking is closed" once they are over. An agenda keeps
-// the morning on the page, readable, so someone arriving at lunch can see what they missed.
+// Why this is not built on <sg-event-list>: that component collapses finished items into a closed
+// "Past events" drawer and marks past sessions as closed for booking. An agenda keeps earlier
+// sessions visible on the page so afternoon attendees can still review the morning schedule.
 // The clock work (IST, days, words) is core/intl.core.js, the same code the cards use.
 
 import { IST, parseWhen, clock, daysFrom, formatDate } from '../../core/intl.core.js';

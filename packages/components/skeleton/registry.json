@@ -3,7 +3,7 @@
   "type": "component",
   "stability": "experimental",
   "title": "Skeleton",
-  "description": "A placeholder for a region whose content is on its way. The region is aria-busy and says what is loading, then announces the arrival once. Quiet is flat sunk blocks; warm is a pencil sketch whose outlines ink in when the content arrives; playful adds colour washes and a wobble on twos while waiting.",
+  "description": "Loading placeholder managing aria-busy and visually hidden status announcements while content loads and once it arrives. Quiet renders flat recessed blocks; warm draws a pencil sketch whose outlines ink in on arrival; playful adds colour washes and a subtle waiting wobble.",
   "version": "0.1.0",
   "files": ["skeleton.js", "skeleton.core.js", "skeleton.css", "skins/draw.js", "skins/quiet.js", "skins/warm.js", "skins/playful.js", "skeleton.prompt.md", "skeleton.docs.md"],
   "dependencies": ["core-component", "core", "engine", "tokens"],

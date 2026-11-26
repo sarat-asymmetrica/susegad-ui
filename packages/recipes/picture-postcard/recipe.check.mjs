@@ -282,7 +282,7 @@ if (SHEET) {
   const noJs = await axeNoJs(PAGE);
   check('axe without JavaScript: 0 violations', !noJs.length, noJs.join('; '));
   const { ctx, page } = await openPage({ js: false });
-  check('with no JavaScript the page says cards are drawn in the browser', /needs JavaScript/.test(await page.locator('noscript').first().evaluate(n => n.textContent)));
+  check('with no JavaScript the page says cards are drawn in the browser', /JavaScript is required/i.test(await page.locator('noscript').first().evaluate(n => n.textContent)));
   await ctx.close();
 }
 
@@ -443,7 +443,7 @@ if (SHEET) {
   await page.evaluate(() => document.activeElement.blur?.());
   const order = [];
   for (let i = 0; i < 6; i++) { await page.keyboard.press('Tab'); order.push(await page.evaluate(() => document.activeElement.id)); }
-  check('Tab reaches the name, the picture, then Save picture, Save GIF, Share picture, Share GIF', order.join() === 'name,scene,save-png,save-gif,share-png,share-gif', order.join());
+  check('Tab reaches the name, the scene, then Download PNG, Download GIF, Share PNG, Share GIF', order.join() === 'name,scene,save-png,save-gif,share-png,share-gif', order.join());
   await page.fill('#name', 'Dev Kamat');
   const url0 = page.url(); await page.focus('#name'); await page.keyboard.press('Enter');
   check('Enter in the name field makes no request and changes nothing', page.url() === url0 && !downloads.length);
@@ -454,7 +454,7 @@ if (SHEET) {
   await page.focus('#save-png');
   const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 90000 }), page.keyboard.press('Enter')]);
   const pngPath = await dl.path(), pngBytes = fs.readFileSync(pngPath);
-  check('Enter on Save picture downloads postcard-dev-kamat.png, a PNG', dl.suggestedFilename() === 'postcard-dev-kamat.png' && pngBytes.subarray(1, 4).toString() === 'PNG', dl.suggestedFilename());
+  check('Enter on Download PNG downloads postcard-dev-kamat.png, a PNG', dl.suggestedFilename() === 'postcard-dev-kamat.png' && pngBytes.subarray(1, 4).toString() === 'PNG', dl.suggestedFilename());
   const SAVED_PNG = /^Saved postcard-dev-kamat\.png\. It should be in your downloads or your Files app\.$/;
   await page.waitForFunction(re => new RegExp(re).test(document.querySelector('#status').textContent), SAVED_PNG.source);
   check('and says plainly what was made', SAVED_PNG.test(await page.textContent('#status')), await page.textContent('#status'));
@@ -508,19 +508,19 @@ if (SHEET) {
   await page.evaluate(() => { window.__shareFail = 'NotAllowedError'; });
   const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 90000 }), page.click('#share-png')]);
   check('a share the browser refuses falls back to a download', dl.suggestedFilename() === 'postcard-dev-kamat.png');
-  const fell = await page.waitForFunction(() => /^This browser cannot share files, so the card was saved to your device instead\. Saved postcard-dev-kamat\.png\./.test(document.querySelector('#status').textContent), null, { timeout: 15000 }).then(() => true, () => false);
-  check('and says it was saved instead of shared, not just "Saved"', fell, await page.textContent('#status'));
+  const fell = await page.waitForFunction(() => /^This browser cannot share files directly, so the card was downloaded instead\. Saved postcard-dev-kamat\.png\./.test(document.querySelector('#status').textContent), null, { timeout: 15000 }).then(() => true, () => false);
+  check('and says it was downloaded instead of shared, not just "Saved"', fell, await page.textContent('#status'));
   await ctx.close();
   const plain = await openPage();
   const [d2] = await Promise.all([plain.page.waitForEvent('download', { timeout: 90000 }), plain.page.click('#share-png')]);
-  check('with no share sheet to hand, Share picture is a download', /^postcard-.*[.]png$/.test(d2.suggestedFilename()), d2.suggestedFilename());
+  check('with no share sheet available, Share PNG falls back to a download', /^postcard-.*[.]png$/.test(d2.suggestedFilename()), d2.suggestedFilename());
   await plain.ctx.close();
 }
 
-// ── reduced motion: the picture is the default, the GIF is offered and plays nothing ──
+// ── reduced motion: PNG is the default, GIF is offered without auto-playing ──
 {
   const { ctx, page } = await openPage({ reduced: true });
-  check('reduced motion: Save picture is first and Save GIF is offered, and nothing is playing at load', await page.evaluate(() => document.querySelectorAll('button')[0].id === 'save-png' && !document.querySelector('#save-gif').disabled && document.querySelector('#gif-preview').hidden));
+  check('reduced motion: Download PNG is first and Download GIF is offered, and nothing is playing at load', await page.evaluate(() => document.querySelectorAll('button')[0].id === 'save-png' && !document.querySelector('#save-gif').disabled && document.querySelector('#gif-preview').hidden));
   const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 180000 }), page.click('#save-gif')]);
   await page.waitForFunction(() => /^Saved postcard-/.test(document.querySelector('#status').textContent), null, { timeout: 60000 });
   check('reduced motion: the GIF is not shown on the page, though it is saved', dl.suggestedFilename().endsWith('.gif') && await page.evaluate(() => document.querySelector('#gif-preview').hidden));
@@ -547,7 +547,7 @@ if (SHEET) {
   const { ctx, page } = await openPage();
   await page.evaluate(() => { HTMLCanvasElement.prototype.toBlob = function (cb) { cb(null); }; });
   await page.click('#save-png');
-  const said = await statusIs(page, /^The picture could not be saved just now\. Please try again\.$/).then(() => true, () => false);
+  const said = await statusIs(page, /^Could not save the PNG right now\. Please try again\.$/).then(() => true, () => false);
   check('a picture that cannot be made says so, in plain words, and the page carries on', said && await page.evaluate(() => !document.querySelector('#save-png').disabled), await page.textContent('#status'));
   await ctx.close();
   // every GIF is "over budget" when the budget is 100 KB: the page says it is large and that the picture is smaller
@@ -560,7 +560,7 @@ if (SHEET) {
   await big.route('**/packages/recipes/picture-postcard/recipe.js*', r => r.fulfill({ contentType: 'text/javascript', body: served }));
   const p2 = await big.newPage(); await p2.goto(`${server.url}${PAGE}`); await p2.waitForFunction(() => window.__ready === true, null, { timeout: 90000 });
   await p2.click('#save-gif');
-  const large = await statusIs(p2, /This GIF is large \([\d.]+ (KB|MB)\), and some chat apps may not take it\. You can still save it, or save the picture, which is smaller\.$/, 180000).then(() => true, () => false);
+  const large = await statusIs(p2, /This GIF is [\d.]+ (KB|MB), which some messaging apps may reject\. You can still download it, or download the smaller PNG\.$/, 180000).then(() => true, () => false);
   check('a GIF over the size budget says so: it is large, some chat apps may not take it, and the picture is smaller', large, (await p2.textContent('#status')).slice(0, 120));
   await big.close();
 }
@@ -579,15 +579,15 @@ if (SHEET) {
     await page.focus(`#${id}`); await page.click(`#${id}`);
     says.push(await page.evaluate(() => [document.activeElement.id, document.querySelector('#status').textContent, document.querySelector('#progress').hidden].join('|')));
   }
-  check('Save and Share with no name move to the name field, say what to do in plain words, and start nothing', says.every(x => x === 'name|Type your name first, then save your postcard.|true') && !downloads.length && !(await page.evaluate(() => window.__shared.length)), says[0]);
+  check('Download and Share with no name focus the name field, display a clear prompt, and start nothing', says.every(x => x === 'name|Enter your name first to download or share.|true') && !downloads.length && !(await page.evaluate(() => window.__shared.length)), says[0]);
   // a name pasted past the limit (a paste can exceed maxlength) is cut and the person is told
   await page.evaluate(() => { const n = document.querySelector('#name'); n.value = 'x'.repeat(80); n.dispatchEvent(new Event('input', { bubbles: true })); });
-  await page.waitForFunction(() => document.querySelector('#status').textContent === 'Long names are shortened to 60 letters.' && document.querySelector('#card').getAttribute('aria-label').includes('x'.repeat(60) + ':'));
-  check('a name pasted past 60 letters is shortened and says so', (await page.getAttribute('#card', 'aria-label')).includes('x'.repeat(60) + ':') );
+  await page.waitForFunction(() => document.querySelector('#status').textContent === 'Names are capped at 60 characters.' && document.querySelector('#card').getAttribute('aria-label').includes('x'.repeat(60) + ':'));
+  check('a name pasted past 60 characters is capped and says so', (await page.getAttribute('#card', 'aria-label')).includes('x'.repeat(60) + ':') );
   await ctx.close();
 }
 
-// ── slow fonts: the card is drawn in a plain face after a moment, says so, and is drawn again when the faces arrive ──
+// ── slow fonts: draw in fallback typeface after timeout, announce status, and redraw when fonts arrive ──
 {
   const ctx = await browser.newContext(contextOptions(engine, { viewport: { width: 1280, height: 900 } }));
   for (const [pattern, handler] of faults) await ctx.route(pattern, handler);
@@ -596,7 +596,7 @@ if (SHEET) {
   const page = await ctx.newPage(), errors = [];
   page.on('pageerror', e => errors.push(String(e)));
   await page.goto(`${server.url}${PAGE}`, { waitUntil: 'domcontentloaded' });
-  const FONTS_SLOW = 'The lettering is slow to load, so your card is using a plain face for now. It will switch when the fonts arrive.';
+  const FONTS_SLOW = 'Fonts are still loading; using a fallback typeface until they arrive.';
   const said = await page.waitForFunction(t => document.querySelector('#status')?.textContent === t, FONTS_SLOW, { timeout: 20000 }).then(() => true, () => false);
   await page.waitForFunction(() => document.querySelector('#card')?.width === 1800, null, { timeout: 20000 }).catch(() => {});
   const before = await page.evaluate(() => { const c = document.querySelector('#card'); return { w: c.width, ink: c.getContext('2d').getImageData(0, 0, c.width, c.height).data.reduce((a, v, i) => (i % 97 ? a : (a * 31 + v) >>> 0), 7) }; });

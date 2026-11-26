@@ -2,7 +2,7 @@
   - heading "Posta" [level=1]
   - paragraph
   - img "Mail sorted"
-  - heading "The Sorting Desk" [level=2]
+  - heading "The sorting desk" [level=2]
   - paragraph
   - button "Pause animation"
   - status
@@ -15,5 +15,5 @@
   - checkbox "Dark"
   - checkbox "Drive progress"
   - slider "Cubbies sorted" [disabled]: "6"
-  - button "From the start"
-  - button "A new desk"
+  - button "Restart"
+  - button "New seed"

@@ -17,7 +17,7 @@ test('the plan puts what is to come first, soonest on top, and the rest in the d
   assert.deepEqual(p.upcoming.map(e => e.name), ['workshop', 'supper', 'class']);
   assert.deepEqual(p.past.map(e => e.name), ['gone']);
   assert.equal(p.empty, false);
-  assert.equal(p.before, 'Before (1)');
+  assert.equal(p.before, 'Past events (1)');
 });
 
 test('with nothing to come the plan is empty, and the drawer holds everything', () => {
@@ -25,7 +25,7 @@ test('with nothing to come the plan is empty, and the drawer holds everything', 
   assert.equal(p.empty, true);
   assert.equal(p.upcoming.length, 0);
   assert.equal(p.past.length, 4);
-  assert.equal(p.before, 'Before (4)');
+  assert.equal(p.before, 'Past events (4)');
 });
 
 test('an empty calendar is empty, with no drawer to open', () => {
@@ -54,7 +54,7 @@ test('sameOrder says whether anything needs to move', () => {
 });
 
 test('the default words for an empty calendar are plain and carry the ask', () => {
-  assert.equal(STRINGS.empty, 'Nothing on the calendar right now. Ask about a private session.');
-  assert.equal(STRINGS.before, 'Before');
-  assert.equal(STRINGS.beforeCount(3), 'Before (3)');
+  assert.equal(STRINGS.empty, 'No upcoming events. Contact us for private bookings.');
+  assert.equal(STRINGS.before, 'Past events');
+  assert.equal(STRINGS.beforeCount(3), 'Past events (3)');
 });

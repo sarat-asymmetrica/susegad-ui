@@ -29,21 +29,21 @@ const URL_ = `${server.url}/packages/recipes/enquiry/index.html`;
 
   const order = [];
   for (let i = 0; i < 8; i++) { await p.keyboard.press('Tab'); order.push(await p.evaluate(() => document.activeElement.id || document.activeElement.textContent.trim())); }
-  check('Tab walks the form in reading order', order.join(',') === 'f-name,f-contact,f-from,f-dates,f-group,f-occasion,f-msg,Send', order.join(','));
+  check('Tab walks the form in reading order', order.join(',') === 'f-name,f-contact,f-from,f-dates,f-group,f-occasion,f-msg,Send enquiry', order.join(','));
 
-  await p.keyboard.press('Enter'); // on Send
+  await p.keyboard.press('Enter'); // on Send enquiry
   await p.waitForTimeout(150);
   let s = await p.evaluate(() => ({ words: document.querySelector('.sg-form-words').textContent, focus: document.activeElement.id }));
-  check('Send with nothing filled in: a summary, and focus on the first problem', s.words === 'Check 2 fields: Your name, Phone or email.' && s.focus === 'f-name', JSON.stringify(s));
+  check('Send enquiry with nothing filled in: a summary, and focus on the first problem', s.words === 'Check 2 fields: Your name, Phone or email.' && s.focus === 'f-name', JSON.stringify(s));
   const contactNote = await p.evaluate(() => document.querySelector('sg-field-note[for="f-contact"]').textContent);
-  check("the contact note uses the house's words", contactNote === 'Error: Enter a phone number or an email address, so the house can reply.', contactNote);
+  check("the contact note uses the host's copy", contactNote === 'Error: Enter a phone number or email address so the host can reply.', contactNote);
 
   await p.keyboard.type('Sarat');
   await p.keyboard.press('Tab');
   await p.keyboard.type('sarat@');
   await p.keyboard.press('Tab');
   const contact = await p.evaluate(() => document.querySelector('sg-field-note[for="f-contact"]').textContent);
-  check('a half-written address gets the format message', contact === 'Error: Enter a phone number like 98220 12345, or an email address like name@example.com.', contact);
+  check('a half-written address gets the format message', contact === 'Error: Enter a phone number such as 98220 12345, or an email address such as name@example.com.', contact);
   await p.keyboard.press('Shift+Tab');
   await p.keyboard.press('End');
   await p.keyboard.type('example.com');
@@ -66,7 +66,7 @@ const URL_ = `${server.url}/packages/recipes/enquiry/index.html`;
   await p.selectOption('#f-group', '7+');
   await p.waitForTimeout(100);
   const group = await p.evaluate(() => ({ text: document.getElementById('f-group-note').textContent, invalid: document.getElementById('f-group').getAttribute('aria-invalid') }));
-  check("more than six people: the house's own answer, as a hint, not an error", group.text === "The house sleeps 6. Tell us more below and we'll see what's possible." && group.invalid === null, JSON.stringify(group));
+  check("more than six guests: the host's advisory note as a hint, not an error", group.text === "The house sleeps 6. Add your details below and we will see what is possible." && group.invalid === null, JSON.stringify(group));
   await p.selectOption('#f-group', '4');
   const cleared = await p.evaluate(() => document.getElementById('f-group-note').textContent);
   check('choosing four takes the hint away', cleared === '', cleared);
@@ -83,7 +83,7 @@ const URL_ = `${server.url}/packages/recipes/enquiry/index.html`;
     stamp: document.querySelector('.sg-form-art sg-stamp')?.textContent.replace(/\s+/g, ' ').trim(),
     kept: document.getElementById('f-msg').value,
   }));
-  check('a valid enquiry says, politely, that nothing was sent', s.state === 'sent' && s.words.startsWith('Prototype: nothing was sent.') && s.live === 'polite', s.words);
+  check('a valid enquiry says, politely, that nothing was sent', s.state === 'sent' && s.words.startsWith('Demo mode: nothing was sent.') && s.live === 'polite', s.words);
   check('warm: the stamp says "Not sent"', (s.stamp ?? '').startsWith('Not sent'), s.stamp);
   check('the words stay in the form', s.kept === 'Is the pool shallow at one end?');
   check('and nothing left the page: no POST, no sent.html', posts.length === 0, posts.join(', '));
@@ -119,7 +119,7 @@ const URL_ = `${server.url}/packages/recipes/enquiry/index.html`;
   const body = req.postData() ?? '';
   const page = await p.evaluate(() => ({ h1: document.querySelector('h1').textContent, text: document.body.textContent }));
   check('no JavaScript: a valid enquiry submits, every field included', /name=Sarat/.test(body) && /contact=sarat%40example\.com/.test(body) && /group=4/.test(body) && /from=Panaji/.test(body) && /message=/.test(body), body);
-  check('no JavaScript: the page it lands on says nothing was received', page.h1 === 'Not sent: this is a prototype' && page.text.includes('keeps nothing'), page.h1);
+  check('no JavaScript: the page it lands on says nothing was received', page.h1 === 'No enquiry sent (demo mode)' && page.text.includes('stores nothing'), page.h1);
   await ctx.close();
 }
 

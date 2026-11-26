@@ -1,0 +1,10 @@
+- main:
+  - heading "Stat" [level=1]
+  - paragraph
+  - heading "One stat" [level=2]
+  - heading "Two, side by side" [level=2]
+  - group "Takings and cost, two figures":
+  - paragraph
+  - heading "Rates and indices" [level=2]
+  - heading "Written by a server: no script needed" [level=2]
+  - heading "Not dated, and refused" [level=2]

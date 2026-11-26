@@ -7,13 +7,16 @@
 
 import { rng } from '../../engine/src/rng.js';
 import { makeNoise } from '../../engine/src/noise.js';
+import { signatureFor } from '../hand/hand.core.js';
 
 export const STRINGS = {
   label: 'Conversation',
   replyingTo: 'Replying to:',
   reacted: name => `Reacted with ${name}`,
-  reactions: { '❤️': 'a heart', '❤': 'a heart', '👍': 'a thumbs up', '😂': 'laughter', '🙏': 'folded hands', '😮': 'surprise', '😢': 'a tear', '🎉': 'a party popper', '🔥': 'fire' },
+  reactions: { '❤️': 'heart', '❤': 'heart', '👍': 'thumbs up', '😂': 'laughter', '🙏': 'folded hands', '😮': 'surprised', '😢': 'sad', '🎉': 'celebration', '🔥': 'fire' },
   anEmoji: 'an emoji',
+  via: channel => `Via ${channel}`,
+  composer: { label: 'Write a message', send: 'Send', photo: 'Add a photo', voice: 'Add a voice note' },
   status: { sent: 'Sent', delivered: 'Delivered', read: 'Read' },
   redacted: { phone: 'number removed', name: 'name removed', email: 'email removed', other: 'removed' },
   months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
@@ -88,7 +91,7 @@ export const reactionLabel = emoji => STRINGS.reacted(STRINGS.reactions[String(e
 export function runs(items) {
   let prev = null;
   return items.map(it => {
-    if (!it || 'day' in it) { prev = null; return false; }
+    if (!it || 'day' in it || it.variant === 'note') { prev = null; return false; }
     const key = `${it.from}|${it.who ?? ''}`;
     const cont = key === prev;
     prev = key;
@@ -96,29 +99,93 @@ export function runs(items) {
   });
 }
 
+/** Redacted text as plain text: kept runs as written, redacted runs as their label. For an attribute, which cannot hold a marker. */
+export const redactPlain = (text, opts) => redact(String(text ?? ''), opts).map(r => ('text' in r ? r.text : r.label)).join('');
+
+const channelKey = c => (typeof c === 'string' ? c.normalize('NFC').replace(/\s+/g, ' ').trim().toLocaleLowerCase('en') : '');
+
+/**
+ * Which messages name the channel they came by. The line shows on the first message that has a channel and
+ * after that only where the channel changes (so a thread that stays on one channel says it once). A message
+ * with no channel shows nothing and never resets the one before it, and neither does a day divider. Case and
+ * spacing are not a change.
+ * @param {({ day: string } | { channel?: string })[]} items
+ * @returns {boolean[]} one per item; a day divider is false
+ */
+export function channelShown(items) {
+  let prev = '';
+  return items.map(it => {
+    if (!it || 'day' in it) return false;
+    const key = channelKey(it.channel);
+    if (!key || key === prev) return false;
+    prev = key;
+    return true;
+  });
+}
+
+/**
+ * The words a note is signed with, or '' for a note that carries none. A note that gives `signed` is always
+ * signed with something a person can read: hand's own rule, so a blank or invisible signature becomes "(AI)".
+ * @param {unknown} signed
+ */
+export const noteSignature = signed => (signed == null || signed === false ? '' : signatureFor(String(signed)));
+
+/**
+ * The composer: three ways in, each a native control. Type (a text input and Send), photo and a voice note
+ * (file inputs a phone opens its camera or recorder for; a desktop opens a file picker). Without JavaScript it
+ * is an ordinary multipart form. `photo` and `voice` take the words of the way, or false to leave it out.
+ * @param {{ action?: string, method?: string, id?: string, name?: string, label?: string, send?: string, photo?: string|false, voice?: string|false }} [opts]
+ */
+export function renderComposer({ action, method = 'post', id = 'sg-chat-say', name = 'message', label = STRINGS.composer.label, send = STRINGS.composer.send, photo = STRINGS.composer.photo, voice = STRINGS.composer.voice } = {}) {
+  const way = (field, words, extra) => `<label class="sg-chat-way"><input type="file" name="${escapeHtml(field)}"${extra}><span class="sg-chat-way-text">${escapeHtml(words)}</span></label>`;
+  const ways = [photo !== false && way('photo', photo, ' accept="image/*"'), voice !== false && way('voice', voice, ' accept="audio/*" capture')].filter(Boolean);
+  const to = action ? ` action="${escapeHtml(action)}"` : '';
+  return `<form class="sg-chat-composer"${to} method="${escapeHtml(method)}" enctype="multipart/form-data" aria-label="${escapeHtml(label)}">
+<div class="sg-chat-composer-row"><label class="sg-chat-sr" for="${escapeHtml(id)}">${escapeHtml(label)}</label><input id="${escapeHtml(id)}" name="${escapeHtml(name)}" type="text" autocomplete="off" enterkeyhint="send" placeholder="${escapeHtml(label)}"><button type="submit">${escapeHtml(send)}</button></div>${ways.length ? `\n<div class="sg-chat-ways">${ways.join('')}</div>` : ''}
+</form>`;
+}
+
 /**
  * The thread's markup, for a build step: redaction happens here, before any
  * HTML exists. Messages are { from: 'me'|'them', who, text, time, status?,
- * reply?: { who, text }, reaction?: '❤️' }; a { day } item is a date divider.
+ * reply?: { who, text }, reaction?: '❤️', channel?, variant?: 'note', signed?,
+ * source?, grave? }; a { day } item is a date divider. A note (variant: 'note')
+ * is a note on paper with its source beneath a hairline and its signature at the
+ * foot; the other party keeps a plain bubble, so those fields are ignored on any
+ * other item. `composer` (the options of renderComposer, or true) adds the form.
  * @param {Record<string, any>[]} items
- * @param {{ label?: string, redact?: object, register?: string }} [opts]
+ * @param {{ label?: string, redact?: object, register?: string, composer?: object|boolean }} [opts]
  */
-export function renderThread(items, { label = STRINGS.label, redact: ro = {}, register } = {}) {
+export function renderThread(items, { label = STRINGS.label, redact: ro = {}, register, composer } = {}) {
   const cont = runs(items);
+  const shown = channelShown(items);
   const lis = items.map((it, i) => {
     if ('day' in it) return `  <li class="sg-chat-day"><time datetime="${escapeHtml(it.day)}">${escapeHtml(dayOf(it.day))}</time></li>`;
+    const note = it.variant === 'note';
     const attrs = [`data-from="${it.from === 'me' ? 'me' : 'them'}"`];
     if (it.status) attrs.push(`data-status="${escapeHtml(it.status)}"`);
     if (cont[i]) attrs.push('data-run="continue"');
+    const channel = channelKey(it.channel) ? redactPlain(String(it.channel).trim(), ro) : '';
+    if (channel) attrs.push(`channel="${escapeHtml(channel)}"`);
+    const sig = note ? noteSignature(it.signed) : '';
+    if (note) {
+      attrs.push('variant="note"');
+      if (it.grave) attrs.push('grave');
+      if (sig) attrs.push(`signed="${escapeHtml(redactPlain(sig, ro))}"`);
+    }
+    const via = shown[i] ? `<span class="sg-chat-channel">${escapeHtml(STRINGS.via(channel))}</span>` : '';
     const who = it.who ? `<span class="sg-chat-who">${redactHtml(it.who, ro)}</span> ` : '';
     const said = it.status ? statusWords(it.status) : '';
     const time = it.time ? ` <time class="sg-chat-time" datetime="${escapeHtml(it.time)}">${clockOf(it.time)}${said ? ` <span class="sg-chat-sr">${escapeHtml(said)}</span>` : ''}</time>` : '';
     const reply = it.reply ? `<blockquote class="sg-chat-reply"><span class="sg-chat-sr">${escapeHtml(STRINGS.replyingTo)} </span>${it.reply.who ? `<span class="sg-chat-reply-who">${redactHtml(it.reply.who, ro)}</span> ` : ''}<span class="sg-chat-reply-text">${redactHtml(it.reply.text, ro)}</span></blockquote>` : '';
     const reaction = it.reaction ? ` <span class="sg-chat-reaction" role="img" aria-label="${escapeHtml(reactionLabel(it.reaction))}"><span aria-hidden="true">${escapeHtml(it.reaction)}</span></span>` : '';
-    return `  <li ${attrs.join(' ')}>${who}${reply}<p class="sg-chat-text">${redactHtml(it.text, ro)}</p>${time}${reaction}</li>`;
+    const source = note && it.source ? `<small slot="source">${redactHtml(it.source, ro)}</small>` : '';
+    const signed = sig ? ` <span class="sg-chat-signed">${redactHtml(sig, ro)}</span>` : '';
+    return `  <li ${attrs.join(' ')}>${via}${who}${reply}<p class="sg-chat-text">${redactHtml(it.text, ro)}</p>${source}${time}${reaction}${signed}</li>`;
   });
   const reg = register ? ` register="${escapeHtml(register)}"` : '';
-  return `<sg-chat-thread${reg}>\n<ol aria-label="${escapeHtml(label)}">\n${lis.join('\n')}\n</ol>\n</sg-chat-thread>`;
+  const form = composer ? `\n${renderComposer(composer === true ? {} : composer)}` : '';
+  return `<sg-chat-thread${reg}>\n<ol aria-label="${escapeHtml(label)}">\n${lis.join('\n')}\n</ol>${form}\n</sg-chat-thread>`;
 }
 
 /**

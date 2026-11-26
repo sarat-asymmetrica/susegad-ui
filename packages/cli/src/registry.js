@@ -39,19 +39,19 @@ export function isHttpUrl(location) {
 export function remoteFileUrl(base, repoPath) {
   const p = String(repoPath).replace(/\\/g, '/');
   if (!p || p.startsWith('/') || /^[A-Za-z]:/.test(p)) {
-    throw new CliError(`${repoPath} is not a relative path inside the registry, so I cannot fetch it.`);
+    throw new CliError(`${repoPath} is not a relative path inside the registry; cannot fetch.`);
   }
   const parts = [];
   for (const seg of p.split('/')) {
     if (!seg || seg === '.') continue;
     if (seg === '..') {
-      if (!parts.length) throw new CliError(`${repoPath} points outside the registry, so I will not fetch it.`);
+      if (!parts.length) throw new CliError(`${repoPath} resolves outside the registry; cannot fetch.`);
       parts.pop();
       continue;
     }
     parts.push(seg);
   }
-  if (!parts.length) throw new CliError(`${repoPath} is empty after resolving, so there is no file to fetch.`);
+  if (!parts.length) throw new CliError(`${repoPath} is empty after resolving; cannot fetch.`);
   return new URL(parts.map(encodeURIComponent).join('/'), base.endsWith('/') ? base : base + '/').href;
 }
 
@@ -67,10 +67,10 @@ export async function fetchRemoteFile(reg, repoPath) {
   try {
     res = await fetch(url);
   } catch (err) {
-    throw new CliError(`I could not fetch ${url} (${err.message}). Check the URL and your network.`);
+    throw new CliError(`Failed to fetch ${url} (${err.message}). Check the URL and network connection.`);
   }
   if (res.status === 404) return null;
-  if (!res.ok) throw new CliError(`${url} answered ${res.status} ${res.statusText}. The index lists it, but the server does not have it.`);
+  if (!res.ok) throw new CliError(`${url} returned ${res.status} ${res.statusText}. Listed in index, but unavailable on the server.`);
   return Buffer.from(await res.arrayBuffer());
 }
 
@@ -81,18 +81,18 @@ function loadLocalRegistry(location, cwd) {
   const file = locateIndex(location, cwd);
   if (!existsSync(file)) {
     throw new CliError(
-      `I could not find the registry index at ${file}.\n` +
-      `If this is the Susegad UI repo, build it with: node registry/build.mjs\n` +
-      `Or point me at another one with --registry <path>.`);
+      `Registry index not found at ${file}.\n` +
+      `In a Susegad UI checkout, build it with: node registry/build.mjs\n` +
+      `Otherwise pass a registry path or URL with --registry <path>.`);
   }
   let index;
   try {
     index = JSON.parse(readFileSync(file, 'utf8'));
   } catch (err) {
-    throw new CliError(`The registry index at ${file} is not valid JSON (${err.message}). Rebuild it with node registry/build.mjs.`);
+    throw new CliError(`Invalid JSON in registry index at ${file} (${err.message}). Rebuild it with node registry/build.mjs.`);
   }
   if (index.format !== 1 || !Array.isArray(index.items)) {
-    throw new CliError(`${file} does not look like a Susegad UI registry index. Rebuild it with node registry/build.mjs.`);
+    throw new CliError(`Unrecognized registry index format at ${file}. Rebuild it with node registry/build.mjs.`);
   }
   const root = resolve(dirname(file), index.base ?? '..');
   return { file, root, index, items: new Map(index.items.map(i => [i.name, i])), remote: false };
@@ -111,17 +111,17 @@ async function loadRemoteRegistry(url) {
   try {
     res = await fetch(url);
   } catch (err) {
-    throw new CliError(`I could not reach ${url} (${err.message}). Check the URL and your network.`);
+    throw new CliError(`Failed to reach ${url} (${err.message}). Check the URL and network connection.`);
   }
-  if (!res.ok) throw new CliError(`${url} answered ${res.status} ${res.statusText}. Check the URL.`);
+  if (!res.ok) throw new CliError(`${url} returned ${res.status} ${res.statusText}. Check the URL.`);
   let index;
   try {
     index = await res.json();
   } catch (err) {
-    throw new CliError(`${url} did not answer with valid JSON (${err.message}).`);
+    throw new CliError(`Invalid JSON response from ${url} (${err.message}).`);
   }
   if (index.format !== 1 || !Array.isArray(index.items)) {
-    throw new CliError(`${url} does not look like a Susegad UI registry index.`);
+    throw new CliError(`Unrecognized registry index format at ${url}.`);
   }
   const root = new URL(index.base ?? '..', url).href;
   return { file: url, root, index, items: new Map(index.items.map(i => [i.name, i])), remote: true };

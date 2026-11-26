@@ -3,7 +3,7 @@
   "type": "component",
   "stability": "experimental",
   "title": "Menu",
-  "description": "A menu and price list a small food business can run on a phone. The page's own semantic list (sections of dishes, each with a name, price in rupees, unit, sauce line, tags as words and an available, sold-out or ask-first status) reads fine with no script; with it, `orderable` adds a quantity stepper per dish (native buttons, one polite live total) and an sg-change event with the lines and the total. Quiet is a typeset price list with leader dots and tabular figures; warm a menu card with a hand-ruled double frame and script section heads; playful price pills and chips where the count settles once when a dish is added.",
+  "description": "Mobile-ready menu and price list for food businesses. Renders a semantic HTML dish list with Indian rupee formatting, units, dietary tags, and availability status that works without JavaScript; adding orderable attaches native quantity steppers, a polite live total bar, and sg-change events. Quiet sets a typeset list with leader dots and tabular figures; warm adds a hand-ruled double frame and script headings; playful renders dish cards with price pills, tag chips, and animated count settles.",
   "version": "0.1.0",
   "files": [
     "menu.js",

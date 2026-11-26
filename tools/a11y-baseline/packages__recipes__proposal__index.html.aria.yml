@@ -16,19 +16,19 @@
   - paragraph
   - region "Where things stand":
     - heading "Where things stand" [level=2]
-    - paragraph:
-    - paragraph:
+    - paragraph
+    - paragraph
   - region "Your rate card":
     - heading "Your rate card" [level=2]
-    - 'table "The rate card: whole house, a night, before GST"':
+    - 'table "Rate card: whole property per night, before GST"':
       - caption
       - rowgroup:
-        - row "Season When Sunday to Thursday Friday and Saturday Shortest stay":
+        - row "Season Dates Sunday to Thursday Friday and Saturday Minimum stay":
           - columnheader "Season"
-          - columnheader "When"
+          - columnheader "Dates"
           - columnheader "Sunday to Thursday"
           - columnheader "Friday and Saturday"
-          - columnheader "Shortest stay"
+          - columnheader "Minimum stay"
       - rowgroup:
         - row "Launch & monsoon provisional 1 April to 30 September ₹12,000 ₹16,000 3 nights":
           - rowheader "Launch & monsoon provisional"
@@ -97,63 +97,63 @@
     - group
     - note:
       - paragraph
-      - paragraph:
-  - region "What it costs":
-    - heading "What it costs" [level=2]
+      - paragraph
+  - region "Scope & pricing":
+    - heading "Scope & pricing" [level=2]
     - table:
       - rowgroup:
-        - row "What you get Price":
-          - columnheader "What you get"
+        - row "Deliverable Price":
+          - columnheader "Deliverable"
           - columnheader "Price"
       - rowgroup:
-        - row "Website. Your own domain, the rooms, the rate card and an enquiry form. ₹40,000":
-          - cell "Website. Your own domain, the rooms, the rate card and an enquiry form.":
+        - row "Website (custom domain, room details, rate card, and enquiry form) ₹40,000":
+          - cell "Website (custom domain, room details, rate card, and enquiry form)"
           - cell "₹40,000"
-        - row "Booking engine. Live availability, payment and a confirmation that sends itself. ₹55,000":
-          - cell "Booking engine. Live availability, payment and a confirmation that sends itself.":
+        - row "Booking engine (live availability, payments, and automated confirmations) ₹55,000":
+          - cell "Booking engine (live availability, payments, and automated confirmations)"
           - cell "₹55,000"
     - paragraph:
     - paragraph:
-  - region "The plan":
-    - heading "The plan" [level=2]
-    - slider "Walk through the plan": "0"
+  - region "Project plan":
+    - heading "Project plan" [level=2]
+    - slider "Step through the plan": "0"
     - status
     - list:
       - listitem:
       - listitem:
       - listitem:
-  - region "Who does what":
-    - heading "Who does what" [level=2]
+  - region "Responsibilities":
+    - heading "Responsibilities" [level=2]
     - table:
       - rowgroup:
-        - row "You Us":
+        - row "Client Studio":
           - columnheader
-          - columnheader "You"
-          - columnheader "Us"
+          - columnheader "Client"
+          - columnheader "Studio"
       - rowgroup:
-        - row "Photographs Choosing them. The shot list.":
-          - cell "Photographs"
-          - cell "Choosing them."
-          - cell "The shot list."
-        - row "Replies to guests Approving every reply. Writing the first drafts.":
-          - cell "Replies to guests"
-          - cell "Approving every reply."
-          - cell "Writing the first drafts."
+        - row "Photography Select final images Prepare shot list":
+          - cell "Photography"
+          - cell "Select final images"
+          - cell "Prepare shot list"
+        - row "Guest replies Review and approve templates Draft initial copy":
+          - cell "Guest replies"
+          - cell "Review and approve templates"
+          - cell "Draft initial copy"
   - region "Terms":
     - heading "Terms" [level=2]
     - list:
       - listitem
       - listitem
       - listitem
-  - region "Saying yes":
-    - heading "Saying yes" [level=2]
+  - region "Approval & signature":
+    - heading "Approval & signature" [level=2]
     - paragraph
-    - group "The option you choose":
+    - group "Select an option":
       - radio "Option 1, the website"
       - radio "Option 2, the website with the booking engine"
     - paragraph
     - button "Undo last stroke" [disabled]
-    - button "Start again" [disabled]
+    - button "Clear" [disabled]
     - textbox "Type your full name to sign"
     - paragraph
     - status

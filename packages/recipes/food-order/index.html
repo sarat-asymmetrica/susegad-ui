@@ -20,23 +20,23 @@
 <main class="food-order">
   <header class="food-order__head">
     <p class="food-order__note">Sample Pasta Studio</p>
-    <h1>Order fresh pasta, in a few taps</h1>
-    <p class="food-order__sub">Everything is made to order, so we ask for a day's notice. Choose what you like, say when and where, and your order is written for you as a WhatsApp message. You read it, you send it, and we reply to confirm.</p>
+    <h1>Order fresh pasta</h1>
+    <p class="food-order__sub">Made to order with 24 hours' notice. Select your items, enter your delivery or pickup details, and send the pre-filled WhatsApp message.</p>
   </header>
 
   <!-- How ordering works: a plain ordered list, so it reads in order with or without the styling. -->
   <section class="food-order__how" aria-labelledby="how-h">
     <h2 id="how-h">How ordering works</h2>
     <ol>
-      <li><strong>Choose.</strong> Tap + beside each dish. Prices are for one of each unit.</li>
-      <li><strong>Say when and where.</strong> A day, a time of day, delivery or pickup, and your name.</li>
-      <li><strong>Send it in WhatsApp.</strong> We write the message; you press send. Nothing is final until we reply and confirm.</li>
+      <li><strong>Select items:</strong> Tap + beside each dish. Prices are per listed unit.</li>
+      <li><strong>Add delivery details:</strong> Pick a date, time slot, fulfilment option, and your name.</li>
+      <li><strong>Send on WhatsApp:</strong> We prepare the message; you send it. Nothing is final until we reply and confirm.</li>
     </ol>
   </section>
 
   <div class="food-order__cols">
     <section class="food-order__menu" aria-labelledby="menu-h">
-      <h2 id="menu-h">The menu</h2>
+      <h2 id="menu-h">Menu</h2>
       <sg-menu id="menu" orderable glyphs continue="#order" seed="sample-studio">
       <section class="sg-menu-section"><h3 class="sg-menu-section-title">Fresh pasta</h3><p class="sg-menu-section-note">Made to order. Rolled and cut the morning we cook it.</p><ul class="sg-menu-items">
             <li class="sg-menu-item" data-id="fettuccine" data-availability="available"><span class="sg-menu-name">Fresh fettuccine</span><span class="sg-menu-price"><data value="450">₹450</data> <span class="sg-menu-unit">10 pieces</span></span><span class="sg-menu-line">Plain wheat, rolled thin</span><div class="sg-menu-meta"><ul class="sg-menu-tags"><li class="sg-menu-tag" data-tag="egg-less">Egg-less</li><li class="sg-menu-tag" data-tag="veg">Veg</li></ul></div></li>
@@ -66,7 +66,7 @@
     </section>
   </div>
 
-  <p class="food-order__prototype">This is a sample. The studio, the dishes and the number are made up.</p>
+  <p class="food-order__prototype">Demo menu with sample pricing and placeholder contact details.</p>
 </main>
 
 <script type="module" src="./recipe.js"></script>

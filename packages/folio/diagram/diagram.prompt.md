@@ -1,8 +1,6 @@
 # Diagram
 
-*The sketch on the back of an envelope that explains how the thing works, made from a few lines of text.*
-
-Write `Guest -> Portal: books a stay` and get a diagram: hand-inked boxes and arrows that draw, flows with things moving along them, steps you can walk through, and the whole thing in words for anyone who cannot see it.
+*Plain-text flowcharts compiled to build-time SVG with inked geometry, animated flows, step-through navigation, and an accessible text alternative.*
 
 ```
 :::diagram{title="How a booking travels" steps}
@@ -14,25 +12,25 @@ Owner -> Guest: confirms
 
 ## The prompt
 
-Make a diagram grammar for documents. Read a small line grammar: `A -> B: label` for an arrow, `A => B` for a flow, `A <-> B` both ways, `A -- B` a plain line, `Name = Label`, `group Name: A, B`, `title:`, `direction: right|down`, `#` comments, and `>` lines that give the arrow above them a step description in prose. Report bad lines with their line numbers and draw the rest. Lay it out in layers: rank each box by its longest path from where the story starts, breaking cycles where they close; order boxes within a rank by their neighbours' positions, keeping groups together; join facing sides with cubic curves; loop arrows that go back beyond the boxes, and send arrows that skip a rank over the top. Keep boxes that are not in a group out of its frame. Work in rank and cross coordinates so the same code lays out rightward and downward. Render it as a string of SVG with no DOM, so a document build can seal it: classes and presentation attributes only, never inline styles. Make every diagram carry its text alternative from the same model: the parts and connections behind "Read the diagram as text", or the steps as an ordered list. Give it three registers. Quiet: hairline boxes and plain arrows. Warm: boxes drawn in four inked strokes that cross at the corners, and lines inked with the engine's wobble and pressure, returned as SVG outlines rather than painted. Playful: the same, with boxes tinted from the palette and flows in the accent colour. In the page, draw the arrows in once when the diagram comes into view with Web Animations on a stroke dash (through a mask for the inked ones), move dots along flows and pause them off screen, and add step-through with buttons, arrow keys and a polite live region that says each step. Leave flows as still dots in quiet and under reduced motion. Draw again if the register changes, and turn a rightward diagram downward on a narrow screen unless its author chose the direction.
+Build a text-to-SVG diagram system for Folio documents. Parse a compact line grammar (`A -> B: label`, `A => B` flow, `A <-> B` bidirectional, `A -- B` undirected, `Name = Label`, `group Name: A, B`, `title:`, `direction: right|down`, `#` comments, and `>` prose step lines), reporting syntax errors by line number without discarding valid lines. Lay out nodes in topological ranks (longest path from sources after breaking cycles), run barycentre ordering sweeps across ranks while keeping group members together, connect facing sides with cubic curves, route back-edges around the clear perimeter, and arc skip-rank edges clear of intermediate boxes. Compute layout in `(u, v)` rank/cross coordinates so the same engine handles both `right` and `down`. Render pure SVG strings with zero DOM dependencies and zero inline `style` attributes so strict Content-Security-Policy sealing works cleanly. Generate a structured text alternative from the same model (`<ol>` for stepped diagrams, `<details>` `"View diagram as text"` otherwise). Support `quiet` (hairlines and plain arrows), `warm` (four-stroke crossed ink boxes and wobbled ink paths), and `playful` (palette-tinted boxes and accent flows). On the client (`<sg-diagram>`), animate edge draw-in once on intersection, move flow dots along `=>` paths (pausing off-screen, static in `quiet` and `prefers-reduced-motion`), provide keyboard-accessible step-through with a `role="status"` announcement, re-render on register changes, and switch `right` diagrams to `down` on narrow viewports unless direction was explicitly specified.
 
 ## Words to code
 
-| When you say | Technique | What happens |
+| Requirement | Technique | Implementation |
 |---|---|---|
-| a small line grammar | parsing | `parse(src)` reads line by line with a handful of patterns. Arrows are tried before `Name = Label`, because `=>` contains `=`. A `>` line joins the arrow above it while only descriptions come between. |
-| rank each box by its longest path … breaking cycles where they close | layout | A depth-first walk from the sources, then from the order boxes first send an arrow, marks the edges that close a cycle. The others push each box's rank to one more than its predecessor's. |
-| order boxes … keeping groups together | layout | Six sweeps sort each rank by the mean position of its neighbours in other ranks. Grouped boxes sort by their group's mean, so they stay side by side. |
-| loop arrows that go back … over the top | layout | Back edges become a cubic curve out beyond the boxes, and beyond the labels on that side. Forward edges that would pass through a box in a middle rank arc over all the boxes instead. |
-| rank and cross coordinates | layout | Everything is placed in (u, v): u along the ranks, v across them. Only at the end is (u, v) mapped to (x, y) or (y, x). |
-| a string of SVG with no DOM | sealing | `renderDiagram` builds markup by hand and escapes every value. It uses no `style` attributes, so the Folio seal's Content-Security-Policy needs no extra hashes. |
-| its text alternative from the same model | accessibility | `describe(model)` writes the summary, the parts (with their groups) and every connection ("Booking portal sends to Owner: asks to hold."). The SVG is `role="img"`, named by its `<title>` and described by that list. |
-| four inked strokes that cross at the corners | ink | `inkBox` jitters the corners, bows each side a little and runs every stroke 2 to 5 units past its corner. `inkPath` is the engine's `ink()` recipe (resample, sideways noise wobble, breathing width, tapered ends), returned as the ribbon's outline. |
-| draw the arrows in … through a mask | motion | The plain centreline carries a stroke dash animated from its length to 0. For inked lines, a white stroke along the centreline in a `<mask>` reveals the ribbon. Each animation is cancelled when it finishes. |
-| move dots along flows and pause them off screen | motion | Each dot is a `<circle>` animated through 25 `translate()` keyframes sampled with `getPointAtLength`, looping, spread out by negative delays. An IntersectionObserver pauses and plays them. |
-| a polite live region that says each step | accessibility | A `role="status"` line reads "Step 2 of 4." and the step's words. The list item gets `aria-current="step"`. The lines that are not current fade back, but their words stay in the soft text colour. |
-| turn a rightward diagram downward on a narrow screen | layout | A ResizeObserver compares the element's width with the drawn width. Below about 72% it renders again with `direction: down`, unless the source or the options chose a direction. |
+| Line-by-line grammar | Pattern matching | `parse(src)` matches arrows before `Name = Label` (since `=>` contains `=`) and attaches `>` lines to the preceding edge. |
+| Topological ranking with cycles | DFS cycle breaking | Depth-first traversal marks back-edges, then assigns each node to `max(predecessor rank) + 1`. |
+| Grouped node ordering | Barycentre sweeps | Six sweeps order nodes within ranks by neighbour averages while sorting group members around their group centroid. |
+| Non-overlapping back & skip edges | Perimeter & arc routing | Back-edges route outside node and label bounds; skip-rank edges arc clear of intermediate ranks. |
+| Dual orientation | `(u, v)` coordinate transform | Layout computes in `(rank, cross)` coordinates and projects to `(x, y)` or `(y, x)` at output time. |
+| CSP-safe static SVG | String template + escaping | `renderDiagram` outputs escaped markup with classes and attributes only, requiring zero runtime CSP hashes. |
+| Accessible text alternative | `describe(model)` | Outputs summary, grouped node list, and connection sentences linked via `aria-labelledby` and `aria-describedby`. |
+| Hand-inked geometry | `inkBox` + `inkPath` | `inkBox` jitters and extends four box strokes past corners; `inkPath` builds wobbled, tapered ink ribbons. |
+| Masked draw-in animation | SVG `<mask>` + Web Animations | Animates `strokeDashoffset` on a white mask stroke to reveal inked ribbons, cancelling animations on finish. |
+| Off-screen-aware flow dots | `getPointAtLength` + `IntersectionObserver` | Samples 25 `translate()` keyframes per dot and pauses animations when out of view. |
+| Keyboard step-through | `role="status"` + `aria-current="step"` | Announces `"Step 2 of 4."` with prose text and dims inactive edges via muted tokens. |
+| Responsive orientation | `ResizeObserver` | Switches `right` to `down` below ~72% width unless direction was explicitly pinned. |
 
 ## Credit
 
-Grown from the Susegad engine's hand-inked line and from the old habit of explaining how something works by drawing boxes and arrows on whatever paper is to hand. Tier: pan-Indian.
+Inspired by Susegad's hand-inked line engine and architectural whiteboard sketches. Tier: pan-Indian.

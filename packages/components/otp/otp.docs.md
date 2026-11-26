@@ -1,6 +1,6 @@
 # One-time code
 
-`<sg-otp>` is the box you type a one-time code into. It enhances one `<input>`, which stays the only control: it submits with the form, takes the phone's code-from-messages suggestion and password managers, and works without JavaScript.
+`<sg-otp>` enhances a single `<input>` for entering a one-time code. Keeping one native input preserves form submission, SMS autofill, password managers, and full functionality even with JavaScript disabled.
 
 ## Use
 
@@ -18,11 +18,11 @@
 </form>
 ```
 
-Say in the label how many digits and where the code went. Keep `autocomplete="one-time-code"`, `inputmode="numeric"` and the `pattern`: they are what makes autofill, the number pad and native validation work, with or without JavaScript. (The element adds the first two if they are missing, but only once JavaScript runs.)
+State the digit count and destination in the label. Keep `autocomplete="one-time-code"`, `inputmode="numeric"`, and `pattern` so autofill, the numeric keypad, and native validation work regardless of JavaScript. (The component fills in the first two attributes on connect if omitted.)
 
-## What people see and do
+## Behaviour
 
-- Without JavaScript, or until a skin loads: one input with the digits spaced out.
+- With JavaScript disabled, or before the skin loads: a single spaced-digit input.
 - With a skin: a row of boxes, one per digit, grouped for reading (6 as 3 + 3, 8 as 4 + 4). The input lies over them, transparent, so every tap and keystroke still goes to the real input.
 - Typing fills the next box. Typing over a filled box replaces it. Tapping a filled box selects its digit.
 - Backspace empties the box before the caret and the rest move up. Arrow keys, Home and End move between boxes. Select all and delete clears them.
@@ -46,7 +46,7 @@ Say in the label how many digits and where the code went. Keep `autocomplete="on
 - `value`: the code (get and set; setting keeps digits only).
 - `complete` (read only): all boxes filled.
 - `sg-otp` event, bubbling, `detail: { value, complete }`, on every change. The input's own `input` event fires as usual, including for the edits the element makes.
-- Nothing submits by itself. Submitting when the last digit arrives would change the page under someone mid-typing (WCAG 3.2.2). Listen for `complete` if your flow really needs it, and say so in the label.
+- Never auto-submits when the final digit is entered, avoiding unexpected navigation mid-entry (WCAG 3.2.2). Listen for the `complete` event if your flow needs auto-submit, and document it in the field label.
 
 ## Errors
 

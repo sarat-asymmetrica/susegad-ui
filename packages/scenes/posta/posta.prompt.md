@@ -8,7 +8,7 @@ The sorting room of the old post office in Fontainhas: morning sun through oyste
 <script type="module" src="susegad/scenes/posta/index.js"></script>
 
 <sg-scene name="posta" register="warm">
-  <h2>The Sorting Desk</h2>
+  <h2>The sorting desk</h2>
   <p>Every dispatch finds its pigeonhole.</p>
 </sg-scene>
 ```

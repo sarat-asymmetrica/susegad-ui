@@ -7,12 +7,12 @@ const KINDS = { image: 'an image', audio: 'an audio file', video: 'a video', tex
 
 /** Every word a person reads or hears. Kathakar owns these. */
 export const STRINGS = {
-  cue: multiple => (multiple ? 'Drop files here, or choose them' : 'Drop a file here, or choose one'),
+  cue: multiple => (multiple ? 'Drop files here or browse' : 'Drop a file here or browse'),
   choose: multiple => (multiple ? 'Choose files' : 'Choose a file'),
   chosen: n => (n === 0 ? 'No file chosen yet' : n === 1 ? '1 file chosen' : `${n} files chosen`),
-  type: (name, allowed) => `${name} isn’t ${allowed}, so it wasn’t added.`,
+  type: (name, allowed) => `${name} was skipped (accepted: ${allowed}).`,
   size: (name, max) => `${name} is over ${max}, so it wasn’t added. Choose a smaller file.`,
-  count: () => 'Only one file can go here, so the first one was kept.',
+  count: () => 'Single file only; kept the first file.',
   remove: name => `Remove ${name}`,
   removed: name => `${name} removed.`,
 };

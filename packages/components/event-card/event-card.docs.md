@@ -6,9 +6,9 @@
 
 | Element | What it is |
 |---|---|
-| `p.sg-event-kind` | the kind, in words ("Workshop", "Supper club", "Pop-up", "Class"). Optional: with a `kind` attribute and no such element, one is added. |
+| `p.sg-event-kind` | event type ("Workshop", "Supper club", "Pop-up", "Class"). Optional: if omitted, generated from the `kind` attribute. |
 | a heading (`h2` to `h4`) | the title; the first heading directly in the article |
-| `p.sg-event-when` with `<time>` | the date and time. With `start` set, the element writes the text and `datetime` itself, so they cannot disagree with the clock; what you write is what people see without JavaScript, so write it the same way. |
+| `p.sg-event-when` with `<time>` | the date and time. With `start` set, the element populates the text and `datetime` to stay in sync with the clock; fallback markup renders when JavaScript is disabled. |
 | `p.sg-event-where` | `.sg-event-venue`, `.sg-event-area` and, if you like, a map `<a>` |
 | `section.sg-event-do`, `section.sg-event-eat` | "What you'll do or learn" and "What you'll eat", each a small heading and a `<ul>` |
 | `footer.sg-event-stub` | the foot of the card: the price, the seats line and the booking link. It is the stub of the ticket in warm and playful. |
@@ -16,7 +16,7 @@
 | `p.sg-event-cta` | the booking link: your own `<a>`, usually WhatsApp (build it with `waLink()` from `reach.core.js`). The card never writes a link. |
 | `[data-when="sold-out"]` | an optional `hidden` element, usually a link ("Ask about the next date"), shown only when the event is sold out |
 
-The element adds `p.sg-event-status` ("In 2 days", "Today at 11 am", "On now, until 1 pm", "This one has happened. Booking is closed.") after the date and, when `seats-left` is given, `p.sg-event-seats` in the foot.
+The element adds `p.sg-event-status` ("In 2 days", "Today at 11 am", "On now, until 1 pm", "Event ended. Booking closed.") after the date and, when `seats-left` is given, `p.sg-event-seats` in the foot.
 
 ## Attributes
 
@@ -40,14 +40,14 @@ Event: `sg-event-state` `{ phase, soldOut }`, when the clock moves the card on. 
 | coming up | "In 2 days", "Tomorrow", "In 3 weeks", then the date | shown | only if `seats-left` is a number |
 | today, before the start | "Today at 11 am" | shown | as above |
 | on now (needs an `end`) | "On now, until 1 pm" | shown | as above |
-| over | "This one has happened. Booking is closed." | gone | gone |
+| over | "Event ended. Booking closed." | gone | gone |
 | `seats-left="0"` | "Sold out" | replaced by `[data-when="sold-out"]` if you wrote one | "Sold out" |
 
 The start is inclusive and the end is not: at 11:00:00 it is on now, at 13:00:00 it is over. Days are the venue's days: at 00:30 in Goa, 19:00 UTC the evening before, an event that day is already "today".
 
 A seats line never appears unless you gave a number. A card with no `seats-left` says nothing about seats; it never guesses scarcity.
 
-On a static site you can compute all of this at build time with `describeEvent()` from `event.core.js`, so a reader without JavaScript sees the same words. Use one or the other: the element writes its own status line whatever the HTML already says.
+On static sites, precompute all phase and date text at build time via `describeEvent()` from `event.core.js` so users without JavaScript see the same wording. Use one approach or the other, as the element writes its own status line regardless of pre-existing HTML.
 
 ## Registers
 
@@ -65,15 +65,15 @@ Reduced motion keeps every register still.
 - The clock state is words with a shape beside it, not colour alone.
 - The booking link takes Tab, shows a focus ring, and leaves the tab order when the event is over.
 - The tear line is an `aria-hidden` drawing.
-- Without JavaScript the written markup reads fine and the quiet look applies.
+- With JavaScript disabled, the written markup renders in full under the quiet style.
 
 ### Conformance (WCAG 2.2 AA)
 
 | Criterion | Status | How it was checked |
 |---|---|---|
-| 1.1.1 Non-text content | Meets | The tear line and its holes are an `aria-hidden` drawing (`packages/components/event-card/event-card.js`, `.sg-event-perf`; `packages/components/event-card/event-card.css`), and the card holds no images of its own. Kind, date, venue and price are text. |
-| 1.3.1 Info and relationships | Meets | An `<article aria-labelledby>` with an `<h3>`, a real `<time datetime>` with the offset, `<section>`s with `<h4>`s and lists, and the booking link in the footer (`packages/components/event-card/event-card.js`, the markup in its header comment). `packages/components/event-card/event-card.check.mjs`: "without JavaScript: kind, title, date, venue, price and booking link all show on every card" and "the date the element writes is the date the plain markup already says". |
-| 1.4.1 Use of color | Meets | The clock state is words ("Today at 11 a.m.", "On now", "Over") and a sold-out card says so in words and swaps the booking link for the alternative (`event-card.check.mjs`: "clock <time>: <phase>, \"<status>\", booking link shown or gone", "<name>: seats line ..., sold out, booking replaced by the alternative"). |
+| 1.1.1 Non-text content | Meets | The tear line and its holes are an `aria-hidden` drawing (`packages/components/event-card/event-card.js`, `.sg-event-perf`; `packages/components/event-card/event-card.css`), and the card holds no standalone images. Kind, date, venue and price are text. |
+| 1.3.1 Info and relationships | Meets | `<article aria-labelledby>` with `<h3>`, `<time datetime>` carrying the offset, `<section>` groups with `<h4>` headings and lists, and a booking link in the footer (`packages/components/event-card/event-card.js`). `packages/components/event-card/event-card.check.mjs`: "without JavaScript: kind, title, date, venue, price and booking link all show on every card" and "the date the element writes is the date the plain markup already says". |
+| 1.4.1 Use of color | Meets | The clock state is text ("Today at 11 a.m.", "On now", "Event ended. Booking closed.") and a sold-out card displays "Sold out" and swaps the booking link for the alternative (`event-card.check.mjs`: "clock <time>: <phase>, \"<status>\", booking link shown or gone", "<name>: seats line ..., sold out, booking replaced by the alternative"). |
 | 1.4.3 Contrast (minimum) | Meets | `event-card.check.mjs`: "axe, light, all three registers: 0 violations", the same in dark, in each register on its own in dark (playful with reduced motion), and with JavaScript off, `color-contrast` included. Text roles are tested at 4.5:1 or more on every surface in `packages/tokens/tokens.test.js`. |
 | 1.4.4 Resize text | Meets | Manual test, 2026-10-07: the demo with the root font size at 200 percent in three registers (1280 px wide), no sideways scroll and no clipped text (throwaway Playwright script). |
 | 1.4.10 Reflow | Meets | `event-card.check.mjs`: "at 390 px the demo does not scroll sideways", and warm "at 390: the stub is a strip along the foot with a horizontal tear line, and the page does not scroll sideways". Manual test at 320 CSS px, three registers, 2026-10-07: no sideways scroll and no element past the viewport. |

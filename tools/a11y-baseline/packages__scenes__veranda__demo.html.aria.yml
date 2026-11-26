@@ -19,4 +19,4 @@
     - radio "Warm" [checked]
     - radio "Playful"
   - checkbox "Dark"
-  - button "Sun back where it was"
+  - button "Reset sun"

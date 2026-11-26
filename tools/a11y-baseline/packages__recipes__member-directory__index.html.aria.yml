@@ -1,7 +1,7 @@
 - main:
-  - heading "Members, building near Aldona" [level=1]
+  - heading "Member directory" [level=1]
   - paragraph
-  - searchbox "Search the members"
+  - searchbox "Search members"
   - group "Track":
     - checkbox "AI for Senior Citizens"
     - checkbox "AI for Kids"

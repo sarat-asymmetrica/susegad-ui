@@ -274,7 +274,7 @@ const probeContrast = page => page.evaluate(() => {
 // ── 4. findability ─────────────────────────────────────────────────────────
 {
   const ITEMS = ['words', 'Mercado', 'Padaria', 'Taverna'];
-  /** Keyboard stops from the control before the scene to each piece: Tab presses to its control (or past it), plus one press to open a detail. */
+  /** Keyboard stops from the control before the scene to each item: Tab presses to its control (or past it), plus one press to open a detail. */
   const stops = async (page, register) => {
     await page.locator('#dark').focus();
     const got = {};
@@ -309,7 +309,7 @@ const probeContrast = page => page.evaluate(() => {
   const warm = await stops(w.page, 'warm');
   await w.ctx.close();
   const fmt = a => ITEMS.map((s, i) => `${s} ${a[i]}`).join(', ');
-  check('findability: warm needs no more keyboard stops than the quiet list plus one, for every piece', warm.every((v, i) => v <= control[i] + 1), `warm: ${fmt(warm)}; quiet: ${fmt(control)}`);
+  check('findability: warm needs no more keyboard stops than the quiet list plus one, for every item', warm.every((v, i) => v <= control[i] + 1), `warm: ${fmt(warm)}; quiet: ${fmt(control)}`);
   const broken = await openAt(`${WORLD}&register=warm`, { patch: { 'render.js': [
     ['  host.after(list, live);\n  // words in the world: the board and the plaques (placed before the list, so they are read first)\n  const words = createWords({ host, scene: sceneEl, W, H, invalidate });',
       '  const words = createWords({ host, scene: sceneEl, W, H, invalidate });\n  host.after(list, live);\n  for (const li of ul.children) li.tabIndex = 0; // every person a stop before the shops'],

@@ -1,0 +1,50 @@
+{
+  "name": "slip",
+  "type": "component",
+  "stability": "experimental",
+  "title": "Slip",
+  "description": "Print-ready A7 verification slip for a single line from a public figures card. Renders the figure, two change windows (arrow, sign, and words with identical styling for rises and falls), source attribution, a seal line with check code, verification link, and QR code, the parent issue, and 'Standard verification slip.'. Uses flat static styling with no border radius, shadow, or motion in any register, tabular numerals, and AAA text contrast. Rejects second-person wording (you, we, our, us): production sets data-invalid and renders a single fallback line, while development mode throws without rendering.",
+  "version": "0.1.0",
+  "useFor": [
+    "slip",
+    "sealed-line",
+    "public-figure",
+    "verify",
+    "print-a7"
+  ],
+  "files": [
+    "slip.js",
+    "slip.core.js",
+    "slip.css",
+    "skins/quiet.js",
+    "skins/warm.js",
+    "skins/playful.js",
+    "fixtures/slip.json",
+    "slip.prompt.md",
+    "slip.docs.md"
+  ],
+  "dependencies": [
+    "core-component",
+    "core",
+    "core-intl",
+    "tokens",
+    "hand",
+    "qr"
+  ],
+  "registers": [
+    "quiet",
+    "warm",
+    "playful"
+  ],
+  "prompt": "slip.prompt.md",
+  "docs": "slip.docs.md",
+  "budget": {
+    "jsBytes": 16384,
+    "reason": "Decision 0005 allows 12 KB of behaviour plus 8 KB a skin. This piece is a still document (11.8 KB today: element 5.4 KB, pure core 5.9 KB): element and pure core only, three skins of about 0.2 KB each that mount nothing (the registers are paper and ink in slip.css). It imports hand and qr, which carry their own budgets."
+  },
+  "motif": {
+    "origin": "none",
+    "tier": "everyday",
+    "gloss": "No cultural motif; a printed slip with a seal line, nothing drawn from a tradition."
+  }
+}

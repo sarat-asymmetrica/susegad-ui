@@ -1,8 +1,8 @@
 # Nod
 
-*The small yes a person gives before anything goes out in their name (a working title).*
+*The explicit approval a user gives before anything is sent on their behalf (a working title).*
 
-A cutting chai steams on a marble café table beside a phone. A message arrives, a helper drafts the reply in a dashed card with an empty tick, and the draft waits. It goes out only when a person nods.
+A cutting chai steams on a marble café table beside a phone. A message arrives, a helper drafts the reply in a dashed card with an empty tick, and the draft waits until the user approves it.
 
 ```html
 <script type="module" src="susegad/scenes/nod/index.js"></script>
@@ -15,7 +15,7 @@ A cutting chai steams on a marble café table beside a phone. A message arrives,
 
 ## The prompt
 
-Draw a café table from the front on a canvas with no image files: a lime-washed wall with a darker dado, a white marble table top with grey veins, and on it a ribbed cutting-chai glass of milky tea at the left and a phone on a small wooden stand at the right. Let the steam rise as thin wisps that follow a curl-noise field, each wisp travelling up its streamline and fading. On the phone, show a chat drawn with scribble in place of words: a message arrives from the left, three dots show the helper typing, and a reply appears on our side as a draft in a dashed card, with a small pen nib and an empty tick circle. The draft waits. Nothing is sent until a person nods: in the warm register a finger comes up once and taps the tick, the tick fills green, and the draft becomes a sent bubble; after that only the steam moves. In playful, the draft waits for the viewer: a click, Enter or Space is the nod, and then the next message comes and the next draft waits. Write the whole conversation as a pure function of time and of the moments someone nodded, where a nod counts only while a draft is waiting. Redraw the glass's ink outline and the steam on twos so they boil like paper animation. Quiet is a hairline still of the phone with the draft waiting, unticked. Fade the steam where words sit over the drawing.
+Draw a café table from the front on a canvas with no image files: a lime-washed wall with a darker dado, a white marble table top with grey veins, and on it a ribbed cutting-chai glass of milky tea at the left and a phone on a small wooden stand at the right. Let the steam rise as thin wisps that follow a curl-noise field, each wisp travelling up its streamline and fading. On the phone, show a chat drawn with scribble in place of words: a message arrives from the left, three dots show the helper typing, and a reply appears on our side as a draft in a dashed card, with a small pen nib and an empty tick circle. The draft waits. Nothing is sent until the user approves: in the warm register a finger comes up once and taps the tick, the tick fills green, and the draft becomes a sent bubble; after that only the steam moves. In playful, the draft waits for the viewer: a click, Enter or Space is the nod, and then the next message comes and the next draft waits. Write the whole conversation as a pure function of time and of the moments someone nodded, where a nod counts only while a draft is waiting. Redraw the glass's ink outline and the steam on twos so they boil like paper animation. Quiet is a hairline still of the phone with the draft waiting, unticked. Fade the steam where words sit over the drawing.
 
 ## Words to code
 
@@ -35,7 +35,7 @@ A bare `<sg-scene name="nod">` mounts at once. Where the scene is not the first 
 
 ## Accessibility
 
-The drawing says nothing a person needs: the page text carries the message. In playful, the drawing takes focus and Enter or Space is the nod that sends a waiting draft; a nod at any other moment does nothing. Quiet and reduced motion show the phone with the draft waiting and the tick empty. The glass and phone keep still under slotted text, and the steam fades near it.
+The drawing is decorative: the page text carries the message. In playful, the drawing takes focus and Enter or Space is the nod that sends a waiting draft; a nod at any other moment does nothing. Quiet and reduced motion show the phone with the draft waiting and the tick empty. The glass and phone keep still under slotted text, and the steam fades near it.
 
 ## Credit
 

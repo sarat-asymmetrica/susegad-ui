@@ -3,7 +3,7 @@
   "type": "recipe",
   "stability": "experimental",
   "title": "Venue",
-  "description": "Where the event is, in words first: the name and address, landmark directions in plain speech, links out to a maps app (a geo: link on Android, Apple Maps on iPhones, and a plain web link everywhere, the only one on a desktop), how to get there by bus, ferry and car, and a short list of access notes that shows only the rows the author filled (white space counts as empty). A small drawn locator sits beside the words. No embedded map, no iframe, no third-party script. Reads in full without JavaScript.",
+  "description": "Venue directions, transit options, accessibility details, and device-aware map links without third-party embeds or external scripts. Generates geo: links on Android, Apple Maps links on iOS/iPadOS, and a universal web fallback, hides empty access rows automatically, and pairs with an optional inline SVG locator. Works in full without JavaScript.",
   "version": "0.1.0",
   "files": [
     "recipe.js",

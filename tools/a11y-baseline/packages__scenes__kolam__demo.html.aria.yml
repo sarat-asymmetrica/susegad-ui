@@ -13,5 +13,5 @@
   - checkbox "Dark"
   - checkbox "Show progress"
   - slider "Progress" [disabled]: "0.4"
-  - button "Draw again"
-  - button "New kolam"
+  - button "Replay"
+  - button "New seed"

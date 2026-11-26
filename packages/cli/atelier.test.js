@@ -68,8 +68,8 @@ test('add copies files over HTTP, with the same plan as a local registry', async
   const { repo, lib, cli } = httpWorkspace(t);
   const r = await cli('add', 'scene-dot', '--registry', await served(t, repo));
   assert.equal(r.code, 0, r.out + r.err);
-  assert.match(r.out, /Adding scene-dot, with the 3 pieces it needs: engine, tokens and core\./);
-  assert.match(r.out, /Copied 10 files into src\/lib\/susegad\. They are yours now/);
+  assert.match(r.out, /Adding scene-dot, plus 3 dependencies: engine, tokens and core\./);
+  assert.match(r.out, /Copied 10 files into src\/lib\/susegad\. Edit them locally as needed\./);
   for (const p of ['tokens/tokens.css', 'engine/src/draw.js', 'core/scene-element.js', 'scenes/dot/model.js']) {
     assert.ok(existsSync(join(lib, 'susegad', p)), `${p} was copied`);
   }
@@ -90,7 +90,7 @@ test('diff works over HTTP, and fetches only when something differs', async t =>
   appendFileSync(join(lib, 'susegad/scenes/dot/model.js'), '// mine\n');
   const edited = await cli('diff', 'scene-dot', '--patch', '--registry', await served(t, repo));
   assert.equal(edited.code, 1);
-  assert.match(edited.out, /edited {3}susegad\/scenes\/dot\/model\.js\s+you changed this; \+1 -0 lines/);
+  assert.match(edited.out, /edited {3}susegad\/scenes\/dot\/model\.js\s+modified locally; \+1 -0 lines/);
   assert.match(edited.out, /\+ \/\/ mine/);
 });
 
@@ -101,8 +101,8 @@ test('add refuses a file whose bytes do not match the recorded hash, naming it',
   appendFileSync(join(repo, 'packages/engine/src/draw.js'), '\n// someone changed this on the server\n');
   const r = await cli('add', 'scene-dot', '--registry', url);
   assert.equal(r.code, 1);
-  assert.match(r.err, /packages\/engine\/src\/draw\.js arrived with bytes the registry did not record/);
-  assert.match(r.err, /refuse to copy/);
+  assert.match(r.err, /packages\/engine\/src\/draw\.js: hash mismatch/);
+  assert.match(r.err, /Hash mismatch; aborted/);
   assert.ok(!existsSync(lib), 'nothing was written');
   assert.ok(!existsSync(join(project, 'susegad.json')), 'no lockfile either');
 });
@@ -112,19 +112,19 @@ test('add over HTTP still honours --dry-run and your edits', async t => {
   const url = await served(t, repo);
   const dry = await cli('add', 'tokens', '--registry', url, '--dry-run');
   assert.equal(dry.code, 0, dry.out + dry.err);
-  assert.match(dry.out, /Dry run, so nothing was written/);
+  assert.match(dry.out, /Dry run: no files were written/);
   assert.ok(!existsSync(join(project, 'src')));
   await cli('add', 'tokens', '--registry', url);
   appendFileSync(join(lib, 'susegad/tokens/tokens.css'), '/* mine */\n');
   const guard = await cli('add', 'tokens', '--registry', url);
   assert.equal(guard.code, 1);
-  assert.match(guard.out, /You have changed 1 file that this would replace/);
+  assert.match(guard.out, /Aborted: 1 locally modified file would be overwritten/);
   assert.match(readFileSync(join(lib, 'susegad/tokens/tokens.css'), 'utf8'), /mine/);
 });
 
 // the skill command ----------------------------------------------------------------
 
-test('every harness entry carries a source and an honest verdict', () => {
+test('every harness entry carries a source and a verified verdict', () => {
   for (const [name, h] of Object.entries(harnessTable())) {
     for (const slot of [h.global, h.project]) {
       if (!slot) continue;
@@ -154,7 +154,7 @@ test('skill copies SKILL.md and references/ into the asked-for folder', t => {
     const target = join(dir, 'skills', 'susegad-ui');
     assert.ok(existsSync(join(target, 'SKILL.md')));
     assert.ok(existsSync(join(target, 'references', 'scenes.md')));
-    assert.match(out.join('\n'), /Installed the susegad-ui skill into/);
+    assert.match(out.join('\n'), /Installed susegad-ui skill into/);
   });
 });
 
@@ -162,7 +162,7 @@ test('skill refuses an unverified harness instead of guessing, and asks for --di
   const errs = [];
   const code = await run(['skill', '--harness', 'codex', '--global'], { cwd: '.', out: () => {}, err: s => errs.push(s ?? '') });
   assert.equal(code, 1);
-  assert.match(errs.join('\n'), /Codex's documentation .* describes no skills folder/);
+  assert.match(errs.join('\n'), /Codex documentation .* does not define a skills directory/);
   assert.match(errs.join('\n'), /AGENTS\.md/);
   assert.match(errs.join('\n'), /--dir/);
 });
@@ -190,7 +190,7 @@ test('skill leaves an existing install alone unless --overwrite', async t => {
   const second = [];
   const code = await skill({ harness: 'claude', dir: dest, global: false, overwrite: false }, { cwd: dir, out: s => second.push(s ?? '') });
   assert.equal(code, 0);
-  assert.match(second.join('\n'), /left it alone/);
+  assert.match(second.join('\n'), /left unchanged/);
   assert.match(readFileSync(skillFile, 'utf8'), /mine/, 'the existing skill survives');
   const forced = [];
   await skill({ harness: 'claude', dir: dest, global: false, overwrite: true }, { cwd: dir, out: s => forced.push(s ?? '') });

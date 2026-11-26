@@ -4,7 +4,7 @@
   "stability": "experimental",
   "useFor": ["story"],
   "title": "Nod",
-  "description": "The helper that asks first: a cutting chai steams beside a phone on a marble café table; a message arrives, a helper drafts a reply in a dashed card with an empty tick, and it goes out only when a person nods. Warm plays one exchange with a finger's tap; playful waits for your click or Enter; quiet is the draft, waiting.",
+  "description": "The helper that asks first: a cutting chai steams beside a phone on a marble café table; a message arrives, a helper drafts a reply in a dashed card with an empty tick, and it sends only when the user approves. Warm plays one exchange with a finger's tap; playful waits for your click or Enter; quiet shows the waiting draft.",
   "version": "0.1.0",
   "files": ["index.js", "model.js", "render.js", "meta.js", "nod.prompt.md"],
   "dependencies": ["core", "core-lazy", "engine", "tokens"],
@@ -14,6 +14,6 @@
   "motif": {
     "origin": "goa",
     "tier": "everyday",
-    "gloss": "The helper that asks first: a cutting chai steams beside a phone on a marble café table; a message arrives, a helper drafts a reply in a dashed card with an empty tick, and it goes out only when a person nods."
+    "gloss": "The helper that asks first: a cutting chai steams beside a phone on a marble café table; a message arrives, a helper drafts a reply in a dashed card with an empty tick, and it sends only when the user approves."
   }
 }

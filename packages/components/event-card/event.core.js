@@ -15,7 +15,7 @@ export const ZONE = IST;
 export const KINDS = { workshop: 'Workshop', 'supper-club': 'Supper club', 'pop-up': 'Pop-up', class: 'Class' };
 
 export const STRINGS = {
-  over: 'This one has happened. Booking is closed.',
+  over: 'Event ended. Booking closed.',
   tomorrow: 'Tomorrow',
   inDays: n => `In ${n} days`,
   inWeeks: n => `In ${n} weeks`,
@@ -25,9 +25,9 @@ export const STRINGS = {
   soldOut: 'Sold out',
   seat: '1 seat left',
   seats: n => `${n} seats left`,
-  empty: 'Nothing on the calendar right now. Ask about a private session.',
-  before: 'Before',
-  beforeCount: n => `Before (${n})`,
+  empty: 'No upcoming events. Contact us for private bookings.',
+  before: 'Past events',
+  beforeCount: n => `Past events (${n})`,
 };
 
 // The zone and clock arithmetic lives in core/intl.core.js, shared with every page that

@@ -3,7 +3,7 @@
   "type": "component",
   "stability": "experimental",
   "title": "Doodle",
-  "description": "Single-line food drawings, as if done with a marker, in whatever colour the text around them is: a fork lifting a twirl of spaghetti, ravioli, gnocchi, a lemon, a tomato, basil, a whisk, a rolling pin, wheat and a steaming bowl. Inline SVG, one or two unfilled strokes each, with a band mode that lays a seeded row of them edge to edge as a section divider. Quiet is a still hairline; warm draws itself once as it scrolls into view and then boils a little; playful adds a bolder line and a wiggle when touched. Works under a strict Content-Security-Policy.",
+  "description": "Single-line marker-style food illustrations (spaghetti fork, ravioli, gnocchi, lemon, tomato, basil, whisk, rolling pin, wheat, steaming bowl) drawn in currentColor. Inline SVG with one or two unfilled strokes, plus a band mode for seeded section dividers. Quiet is a static hairline; warm draws itself in on scroll with a gentle boil; playful uses a bolder stroke and wiggles on interaction. Works under strict Content-Security-Policy.",
   "version": "0.1.0",
   "useFor": ["divider", "section-break", "spot-art", "food"],
   "files": [

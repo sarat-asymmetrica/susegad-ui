@@ -3,7 +3,7 @@
   "type": "component",
   "stability": "experimental",
   "title": "Radio group",
-  "description": "A real fieldset of native radios: arrow keys, one choice per name, required and submitting all stay the browser's, with or without JavaScript. Quiet is hairline circles drawn by CSS; warm draws pencil circles and circles the choice in ink, a leaning oval that runs past its start; playful turns the choice into a four-petalled kolam flower. Forced colours bring back the system radios.",
+  "description": "Native radio group inside a <fieldset> with standard arrow-key navigation, single selection per name, and form validation with or without JavaScript. Quiet draws hairline CSS circles; warm draws pencil circles and circles the selection in a leaning ink oval; playful renders a four-petalled kolam flower. Supports forced-colors fallback and look=\"pill\" for equal-weight 48 px pill targets.",
   "version": "0.1.0",
   "files": [
     "radio.js",
@@ -30,7 +30,7 @@
   "docs": "radio.docs.md",
   "budget": {
     "jsBytes": 36864,
-    "reason": "Decision 0005: 12 KB of behaviour plus 8 KB for each of three skins. Today 10824 bytes: behaviour (radio.js + radio.core.js) 6.2 KB, skins quiet 0.2 KB, warm 2.7 KB, playful 1.5 KB."
+    "reason": "Decision 0005: 12 KB of behaviour plus 8 KB for each of three skins. Today 11784 bytes: behaviour (radio.js + radio.core.js) 7.1 KB, skins quiet 0.2 KB, warm 2.7 KB, playful 1.5 KB. The pill look is CSS, and adds one small pure function (biasedSelectors) to the core."
   },
   "motif": {
     "origin": "none",

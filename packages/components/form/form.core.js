@@ -8,12 +8,12 @@
 
 /** Every string a person reads or hears, with register variants where the words change. Kathakar edits these. */
 export const STRINGS = {
-  sending: { quiet: 'Sending.', warm: 'Sending your message.', playful: 'Posting your letter.' },
+  sending: { quiet: 'Sending.', warm: 'Sending your message.', playful: 'Sending…' },
   sent: { quiet: 'Sent.', warm: 'Sent. Thank you.', playful: 'Sent. Thank you!' },
   stamp: 'Sent',
-  failed: detail => `Couldn't send${detail ? `: ${detail.replace(/\.$/, '')}` : ''}. Your words are still here; try again when you're ready.`,
+  failed: detail => `Couldn't send${detail ? `: ${detail.replace(/\.$/, '')}` : ''}. Your entries are preserved. Try again.`,
   failedToast: "Couldn't send",
-  failedToastMessage: detail => `${detail ? `${detail.charAt(0).toUpperCase()}${detail.slice(1).replace(/\.$/, '')}. ` : ''}Your words are still in the form.`,
+  failedToastMessage: detail => `${detail ? `${detail.charAt(0).toUpperCase()}${detail.slice(1).replace(/\.$/, '')}. ` : ''}Your entries are preserved.`,
   check: (n, labels) => {
     const list = labels.filter(Boolean);
     const what = n === 1 ? 'Check 1 field' : `Check ${n} fields`;

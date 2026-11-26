@@ -31,7 +31,7 @@ const put = (rel, text) => { mkdirSync(dirname(join(root, rel)), { recursive: tr
 const lib = 'susegad/recipes/offline';
 for (const f of ['offline.js', 'offline.core.js', 'retry.js', 'recipe.css']) { mkdirSync(join(root, lib), { recursive: true }); copyFileSync(join(here, f), join(root, lib, f)); }
 put('app.css', 'body { font-family: serif; } #hello { color: rgb(0, 128, 0); }');
-put('data.json', '{"someone": "a persons details"}');
+put('data.json', '{"user": "member details"}');
 put('secret.txt', 'not for the cache');
 put('app.js', "document.getElementById('hello').textContent = 'Hello from the script';");
 const page = title => `<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><title>${title}</title><link rel="stylesheet" href="app.css"><script type="module" src="app.js"></script></head><body><p id="hello">no script</p><script type="module">import { registerOffline } from './${lib}/offline.js'; window.__offline = registerOffline({ url: 'sw.js', scope: '/' });</script></body></html>`;

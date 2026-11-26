@@ -7,27 +7,27 @@ import { RATES } from '../../kernels/booking/rates.js';
 import { quote, rupees } from '../../kernels/booking/pricing.js';
 import { longDate, diffDays } from '../../kernels/booking/dates.js';
 
-/** Every word the tables use. Kathakar edits these. */
+/** Table headings, labels, and explanatory notes. */
 export const STRINGS = {
-  bandsCaption: 'The rate card: whole house, a night, before GST',
-  bandsCols: ['Season', 'When', 'Sunday to Thursday', 'Friday and Saturday', 'Shortest stay'],
+  bandsCaption: 'Rate card: whole property per night, before GST',
+  bandsCols: ['Season', 'Dates', 'Sunday to Thursday', 'Friday and Saturday', 'Minimum stay'],
   stayCaption: (from, to, n, guests) => `${from} to ${to}: ${n} ${n === 1 ? 'night' : 'nights'}, ${guests} ${guests === 1 ? 'guest' : 'guests'}`,
   stayCols: ['Night', 'Season', 'Rate'],
   run: (n, label, weekend) => `${n} ${weekend ? (n === 1 ? 'Friday or Saturday night' : 'Friday and Saturday nights') : (n === 1 ? 'weeknight' : 'weeknights')}`,
   beforeGst: 'Before GST',
   gst: rate => `GST at ${Math.round(rate * 100)}%`,
-  noGst: 'GST (none below ₹7,500 a night)',
+  noGst: 'GST (exempt below ₹7,500/night)',
   withGst: 'Total with GST',
   includesGst: 'Total, GST included',
   ofWhichGst: rate => `of which GST at ${Math.round(rate * 100)}%`,
   deposit: 'Refundable deposit',
   provisional: 'provisional',
   nights: n => `${n} ${n === 1 ? 'night' : 'nights'}`,
-  noteBands: 'Every rate marked provisional is a first figure the house has not confirmed yet.',
-  noteStay: 'Figures marked provisional may change when the house confirms its rate card.',
-  exclusive: 'Prices are before GST; GST is added on its own line.',
-  inclusive: 'Prices include GST; its share is shown on its own line.',
-  refused: 'This stay could not be booked as written:',
+  noteBands: 'Rates marked provisional are estimates pending confirmation.',
+  noteStay: 'Figures marked provisional may change once the rate card is confirmed.',
+  exclusive: 'Prices exclude GST; GST is itemised on its own line.',
+  inclusive: 'Prices include GST; the GST share is itemised on its own line.',
+  refused: 'This stay cannot be booked as specified:',
 };
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];

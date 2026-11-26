@@ -115,7 +115,7 @@ const status = p => p.evaluate(() => {
   s = await status(p);
   const toast = await p.evaluate(() => document.querySelector('.sg-toast-live[role=alert]')?.textContent ?? '');
   check('a failure says what happened and that the words are kept', s.state === 'failed' && s.text.startsWith("Couldn't send: the house's inbox is not answering.") && s.live === 'off', s.text);
-  check('the failure is also an error toast (an alert), said once', toast.includes("Error: Couldn't send. The house's inbox is not answering. Your words are still in the form."), toast);
+  check('the failure is also an error toast (an alert), said once', toast.includes("Error: Couldn't send. The house's inbox is not answering. Your entries are preserved."), toast);
   check('focus stays where it was, and the words are still in the form', await p.evaluate(() => document.activeElement.id === 'send' && document.getElementById('name').value === 'Sarat'));
 
   await p.click('#clear');

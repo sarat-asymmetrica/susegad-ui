@@ -8,7 +8,7 @@ The ancient salt pans of Ribandar along the Mandovi river: geometric clay bunds,
 <script type="module" src="susegad/scenes/mithagar/index.js"></script>
 
 <sg-scene name="mithagar" register="warm">
-  <h2>The White Fields of Ribandar</h2>
+  <h2>The white fields of Ribandar</h2>
   <p>Tidal salt harvested at the river mouth.</p>
 </sg-scene>
 ```

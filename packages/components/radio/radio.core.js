@@ -77,3 +77,23 @@ export function arrival(motion, kind) {
     timing: { duration: 320, easing: 'cubic-bezier(0.3, 0.7, 0.4, 1)' },
   };
 }
+
+// Selectors that single out one answer: by place (first, last, nth), by sibling order, or by what the
+// answer is called (value, id, name, lang). A pill look must have none of them in its own rules.
+const SINGLES_OUT = /:(?:first|last|only)-(?:child|of-type)|:nth-|\[\s*(?:value|id|for|name|lang|class)\b|[+~]/;
+
+/**
+ * The selectors in `css` that mention `scope` (the pill look by default) and single out one answer, so
+ * that one option could be dressed better than another. Pure: give it a stylesheet's text, get back
+ * the offending selectors (empty when every answer is styled by the same rules).
+ */
+export function biasedSelectors(css, scope = 'look="pill"') {
+  const out = [];
+  const bare = String(css).replace(/\/\*[\s\S]*?\*\//g, '');
+  for (const m of bare.matchAll(/([^{}]+)\{/g)) {
+    const sel = m[1].trim();
+    if (sel.startsWith('@') || !sel.includes(scope)) continue;
+    if (SINGLES_OUT.test(sel)) out.push(sel);
+  }
+  return out;
+}

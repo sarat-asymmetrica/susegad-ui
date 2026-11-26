@@ -5,7 +5,7 @@ import { quoteView, heldMessage, STRINGS, CODE_STRINGS, ROOMS, codeFor, spaced, 
 
 test('before dates: what to do next', () => {
   assert.deepEqual(quoteView(null, null), { state: 'empty', message: STRINGS.empty });
-  assert.deepEqual(quoteView('2026-11-16', null), { state: 'half', message: 'Arriving 16 Nov. Pick your departure to see the price.' });
+  assert.deepEqual(quoteView('2026-11-16', null), { state: 'half', message: 'Arriving 16 Nov. Select your departure date to see pricing.' });
 });
 
 test('a shoulder stay: nights grouped, GST on its own line, the deposit', () => {
@@ -18,7 +18,7 @@ test('a shoulder stay: nights grouped, GST on its own line, the deposit', () => 
     { label: 'Shoulder, 2 Friday and Saturday nights', detail: '2 × ₹26,000', amount: '₹52,000', provisional: true },
   ]);
   assert.deepEqual(v.subtotal, { label: 'Rooms', amount: '₹72,000' });
-  assert.deepEqual(v.gst, { label: 'GST at 18%', amount: '₹12,960' });
+  assert.deepEqual(v.gst, { label: 'GST (18%)', amount: '₹12,960' });
   assert.deepEqual(v.total, { label: 'Total', amount: '₹84,960', value: 84960 });
   assert.deepEqual(v.deposit, { label: 'Refundable deposit', amount: '₹15,000', provisional: true });
   assert.equal(v.gstNote, STRINGS.gstExclusive);
@@ -51,15 +51,15 @@ test('inclusive GST and no GST are said plainly', () => {
   assert.equal(inc.gstNote, STRINGS.gstInclusive);
   const cheap = { ...RATES, deposit: { ...RATES.deposit, provisional: false }, bands: [{ id: 'x', label: 'Any time', from: '01-01', to: '12-31', weekday: 7000, weekend: 7000, minNights: 1, provisional: false, tone: 'free' }] };
   const v = quoteView('2026-10-12', '2026-10-14', 1, cheap);
-  assert.deepEqual(v.gst, { label: 'GST', amount: 'none below ₹7,500 a night' });
+  assert.deepEqual(v.gst, { label: 'GST', amount: 'None below ₹7,500/night' });
   assert.equal(v.provisional, false, 'settled figures are not called provisional');
   assert.equal(v.guests, '1 guest');
   assert.equal(v.lines[0].label, 'Any time, 2 weeknights');
 });
 
-test('the Held stamp says the stay and that it is a prototype', () => {
+test('the Held stamp says the stay and that it is demo mode', () => {
   const v = quoteView('2026-11-16', '2026-11-20', 2);
-  assert.equal(heldMessage(v), '16 Nov to 20 Nov, 4 nights, 2 guests, the whole house. Prototype: nothing is held and nothing is charged.');
+  assert.equal(heldMessage(v), '16 Nov to 20 Nov, 4 nights, 2 guests, the whole house. Demo mode: no reservation or charge was made.');
   for (const w of Object.values(STRINGS)) {
     const text = typeof w === 'function' ? w('a', 'b', 2) : w;
     assert.ok(!String(text).includes(String.fromCharCode(0x2014)));
@@ -81,17 +81,17 @@ test('the phone code: seeded, six digits, a new one each time, read in any scrip
   assert.equal(codeMatches('४८२ ९१३', '482913'), true);
   assert.equal(codeMatches('482914', '482913'), false);
   assert.equal(codeMatches('482913', null), false, 'nothing sent, nothing matches');
-  assert.equal(CODE_STRINGS.sent('98220 12345', '482 913'), 'Prototype: nothing leaves this page. The code we would have texted to 98220 12345 is 482 913.');
+  assert.equal(CODE_STRINGS.sent('98220 12345', '482 913'), 'Demo mode: nothing is sent. Verification code for 98220 12345 is 482 913.');
   for (const w of Object.values(CODE_STRINGS)) assert.ok(!String(typeof w === 'function' ? w('a', 'b') : w).includes(String.fromCharCode(0x2014)));
 });
 
 test('a single room gets no figure the card does not have', () => {
   const v = quoteView('2026-11-16', '2026-11-20', 2, undefined, 'sotao');
   assert.equal(v.state, 'room');
-  assert.equal(v.message, 'The rate card prices the whole house. The house will confirm the price for the Sotão when they write back.');
+  assert.equal(v.message, 'Standard rates cover the whole house. The host will confirm pricing for the Sotão in their reply.');
   assert.equal(v.lines, undefined, 'no lines');
   assert.equal(v.total, undefined, 'no total');
-  assert.equal(heldMessage(v), '16 Nov to 20 Nov, 4 nights, 2 guests, the Sotão. Prototype: nothing is held and nothing is charged.');
+  assert.equal(heldMessage(v), '16 Nov to 20 Nov, 4 nights, 2 guests, the Sotão. Demo mode: no reservation or charge was made.');
   assert.deepEqual(quoteView('2026-12-22', '2026-12-25', 2, undefined, 'quintal').reasons, ['The Christmas band has a 4-night minimum.'], 'the stay rules still apply to a room');
   assert.equal(quoteView('2026-11-16', '2026-11-20', 2, undefined, 'whole').total.amount, '₹94,400');
   assert.equal(quoteView('2026-11-16', '2026-11-20', 2, undefined, 'nonsense').total.amount, '₹94,400', 'unknown rooms read as the whole house');
@@ -107,7 +107,7 @@ test('the mobile number field welcomes spaces and hyphens, as the enquiry does',
   for (const bad of ['98220 abcde', 'call me', '12345']) assert.ok(!re.test(bad), bad);
 });
 
-test('the Held stamp says it is a prototype, as the words beside it do', () => {
+test('the Held stamp indicates demo mode beside the title', () => {
   assert.equal(STRINGS.held, 'Held');
-  assert.equal(STRINGS.heldDetail, 'Prototype');
+  assert.equal(STRINGS.heldDetail, 'Demo');
 });

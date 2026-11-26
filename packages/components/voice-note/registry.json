@@ -3,7 +3,7 @@
   "type": "component",
   "stability": "experimental",
   "title": "Voice note",
-  "description": "A voice message the way a phone shows it: a play button, a waveform you can seek along, the length, and the transcript always on show. It enhances a native audio element and plays only when its own button is pressed. The waveform comes from real loudness measured at build time, or is a seeded stand-in marked as one. Quiet is a hairline row with square bars; warm has pencil bars and an inked ring; playful is a bright pill whose button springs.",
+  "description": "Voice message player with play/pause button, seekable waveform, duration, and an always-visible transcript. Enhances a native audio element and plays only on explicit button press. Uses measured build-time loudness peaks or a deterministic stand-in marked data-waveform=\"stand-in\". Quiet is a hairline row with square bars; warm adds pencil bars and an inked ring; playful is a bright pill with a springy button.",
   "version": "0.1.0",
   "files": [
     "voice-note.js",

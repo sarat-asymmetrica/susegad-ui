@@ -37,7 +37,7 @@ for (const register of ['warm', 'playful']) {
   check(`${tag} Menu opens on click`, menuOpen);
   await p.keyboard.press('ArrowDown');
   const menuFocus = await p.evaluate(() => document.activeElement?.textContent?.trim());
-  check(`${tag} Menu's roving focus lands on an item`, menuFocus === 'Your stays' || menuFocus === 'Sign out', menuFocus);
+  check(`${tag} Menu's roving focus lands on an item`, menuFocus === 'My bookings' || menuFocus === 'Sign out', menuFocus);
   await p.keyboard.press('Escape');
   await p.waitForTimeout(60);
   check(`${tag} Escape closes the menu`, !(await p.evaluate(() => document.getElementById('account-menu').matches(':popover-open'))));

@@ -26,12 +26,11 @@ await serveStdio({
   name: 'susegad-mcp',
   version,
   instructions:
-    'Susegad UI is a small library of hand-crafted Indian web pieces: scenes, components, recipes. ' +
-    'Use search to see what is on the shelf, preview to show poster URLs from the live site, info for ' +
-    'an item\'s files and its agent prompt, and add to copy pieces into the project the server was ' +
-    'started in (they become the project\'s own code). diff reports how copied files have drifted. ' +
-    'The add and diff tools run the susegad CLI\'s own code; the server must run from the Susegad UI ' +
-    'repo, or beside a checkout of packages/cli.',
+    'Susegad UI is a library of Indian web components, scenes, and recipes. ' +
+    'Use search to browse the registry, preview for live-site poster URLs, info for ' +
+    'file paths and agent prompts, and add to copy items into the target project as ' +
+    'editable local source. Use diff to inspect local changes against the registry. ' +
+    'add and diff invoke @susegad/cli directly.',
   tools: TOOLS.map(t => ({
     ...t,
     run: (args) => callTool(t.name, args, env),

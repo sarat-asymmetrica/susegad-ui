@@ -108,12 +108,12 @@ if (writeCards) {
   const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 90000 }), page.click('#save')]);
   const name = dl.suggestedFilename();
   const status = await page.textContent('#status');
-  check('typing a name and pressing Save downloads greeting-card-dev-kamat.png', name === 'greeting-card-dev-kamat.png', name);
-  check('and says plainly what was made', /Made greeting-card-dev-kamat\.png, a PNG of \d+ KB\./.test(status), status);
+  check('typing a name and clicking Download PNG downloads greeting-card-dev-kamat.png', name === 'greeting-card-dev-kamat.png', name);
+  check('status line reports the downloaded file, format, and size', /Downloaded greeting-card-dev-kamat\.png \(PNG, \d+ KB\)\./.test(status), status);
   const label = await page.getAttribute('#card', 'aria-label');
-  check('the card is an image with a name that says whose and what it says', label === 'Greeting card for Dev Kamat: Come hungry.', label);
+  check('canvas aria-label names the recipient and message', label === 'Greeting card for Dev Kamat: Come hungry.', label);
   const [dl2] = await Promise.all([page.waitForEvent('download', { timeout: 90000 }).catch(() => null), page.click('#share')]);
-  check('Make a JPG to share downloads a .jpg (where the browser cannot share files itself)', !dl2 || dl2.suggestedFilename() === 'greeting-card-dev-kamat.jpg', dl2?.suggestedFilename() ?? 'shared');
+  check('Share JPG downloads a .jpg when Web Share is unavailable', !dl2 || dl2.suggestedFilename() === 'greeting-card-dev-kamat.jpg', dl2?.suggestedFilename() ?? 'shared');
   check('nothing started by itself: no download before a press, no console errors', !errors.length, errors.join(' | '));
 }
 await ctx.close();

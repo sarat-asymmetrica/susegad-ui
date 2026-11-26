@@ -4,13 +4,13 @@
   - heading "Four sample sites" [level=2]
   - paragraph:
   - region "Announcement":
-    - button "Dismiss this announcement"
+    - button "Dismiss announcement"
   - region "Announcement":
-    - button "Dismiss this announcement"
+    - button "Dismiss announcement"
   - region "Announcement":
-    - button "Dismiss this announcement"
+    - button "Dismiss announcement"
   - region "Announcement":
-    - button "Dismiss this announcement"
+    - button "Dismiss announcement"
   - heading "In Konkani" [level=2]
   - paragraph
   - region "सूचना":
@@ -20,15 +20,15 @@
   - heading "The three registers, side by side" [level=2]
   - region "Quiet":
     - region "Announcement":
-      - button "Dismiss this announcement"
+      - button "Dismiss announcement"
     - paragraph
   - region "Warm":
     - region "Announcement":
-      - button "Dismiss this announcement"
+      - button "Dismiss announcement"
     - paragraph
   - region "Playful":
     - region "Announcement":
-      - button "Dismiss this announcement"
+      - button "Dismiss announcement"
     - paragraph
   - paragraph:
     - button "Show them all again"

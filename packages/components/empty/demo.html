@@ -30,26 +30,26 @@
 <body>
 <main>
   <h1>Empty state</h1>
-  <p class="lede">What a place shows before there is anything in it: a heading, a sentence about what will appear there, and the one thing to do next. The words are yours. The register brings the picture: quiet draws a small window in pencil, warm lets it rain beside the words, and playful lets you wipe the glass.</p>
+  <p class="lede">Displays an empty state with a heading, context on what will appear here, and a primary action. The register supplies the illustration: quiet shows a hairline drawing, warm sets rain on a Goan window beside the text, and playful lets you wipe the glass.</p>
 
-  <p class="label">A full-width empty state</p>
+  <p class="label">Full-width empty state</p>
   <sg-empty scene="paus" scene-intensity="0.55">
     <h2>No bookings yet</h2>
-    <p>When a guest books a room, their stay shows up here with the dates and what they asked for.</p>
+    <p>New bookings will appear here with dates and guest requests.</p>
     <div class="actions">
       <a class="action" href="#share">Share your listing</a>
       <a href="#rates">Check your rates</a>
     </div>
   </sg-empty>
 
-  <p class="label">In a narrow column, the words move below the picture</p>
+  <p class="label">In a narrow column, the text moves below the illustration</p>
   <div class="side">
     <sg-empty scene="paus" scene-seed="4" scene-fog="0.9">
       <h2>No messages</h2>
-      <p>Guests can write to you from their booking. Their messages arrive here.</p>
+      <p>Messages sent by guests from their booking appear here.</p>
       <button class="action" type="button">Write a welcome note</button>
     </sg-empty>
-    <aside><p>The scene is the same element as anywhere else, so it pauses off screen, has a pause button, and shows a still for reduced motion.</p></aside>
+    <aside><p>The scene pauses off-screen, includes a pause button, and shows a still frame when reduced motion is enabled.</p></aside>
   </div>
 </main>
 <script type="module">

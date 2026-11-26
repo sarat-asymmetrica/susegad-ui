@@ -29,7 +29,7 @@ From a server: append an `<sg-toast>` to the region (for example `hx-swap="befor
 <sg-toast tone="error"><strong class="sg-toast-title">Couldn't save</strong> Check your connection and try again.</sg-toast>
 ```
 
-An `<sg-toast>` outside a region is shown where it stands, as an inline note with a Dismiss button. Without JavaScript it is a plain ruled note in the flow of the page.
+An `<sg-toast>` placed outside a region renders inline as a note with a Dismiss button, or as a ruled static note when JavaScript is off.
 
 ## Attributes
 
@@ -52,7 +52,7 @@ An `<sg-toast>` outside a region is shown where it stands, as an inline note wit
 | `region.show(options \| element)` | `{ message, title, tone, duration, action: { label, onAction, keep } }`, or an `<sg-toast>` you made. Returns the toast. An action dismisses its toast after it runs, unless `keep` is set (or the button has `data-keep`). |
 | `region.hold(on = true)` | Stops (or restarts) every clock, for a "hold messages" setting. |
 | `toast.dismiss(reason)` | Plays the skin's exit and removes the toast. |
-| `toast(message, options)` | Shows a toast in the page's region, making one at the end of `<body>` if there is none. |
+| `toast(message, options)` | Shows a toast in the page's region, appending a new region to `<body>` when none exists. |
 | `sg-toast-dismiss` | Bubbles from the toast: `{ reason: 'user' \| 'timeout' \| 'action' \| 'api', id }`. |
 
 A toast plays `confirm` on arrival, or `error` for an error-toned one, through the sound switch (`packages/sound`). Silent unless the switch is on and a gesture has already happened; nothing to wire up.
@@ -83,13 +83,13 @@ Arriving is a CSS transition from `@starting-style`, and leaving is the same, pl
 - Focus is never hidden under the pile (WCAG 2.4.11). The region publishes how far the pile reaches up the viewport as `--sg-toast-pile` on `:root`; `toast.css` turns it into `scroll-padding-block-end` on `html`, so browsers scroll focus clear of it, and a spacer at the end of `body` (`body::after`, so your own body padding is left alone) lets the last controls scroll clear. If focus still lands under the pile, it folds to its front letter and the control is brought into view. A top pile sets `scroll-padding-top` instead.
 - The pile is a named region ("Notifications"), so screen reader users can jump to it. Letters behind the front one hide their words and cannot take focus until the pile fans out.
 - Contrast: message text is 11:1 or more on the letter in every palette and theme. On the letter, actions are set in ink with an accent underline, because the accent is under 4.5:1 on the blue in Susegad dark and Casa light.
-- Keep messages short and specific. Errors say what happened and how to fix it.
+- Keep messages short and specific. Errors should state what failed and how to resolve it.
 
 ### Conformance (WCAG 2.2 AA)
 
 | Criterion | Status | How it was checked |
 |---|---|---|
-| 1.1.1 Non-text content | Meets | The tone glyph and the Dismiss cross are SVG set `aria-hidden="true"`, and the tone is spoken in words ("Error: ..."): `packages/components/toast/toast.js`; manual test, 2026-10-07 (throwaway Playwright script, three toasts open, each register): every icon svg in the region has `aria-hidden="true"`. `packages/components/toast/toast.check.mjs`: "the error is spoken as an alert, with its tone in words and without its button label". |
+| 1.1.1 Non-text content | Meets | The tone glyph and Dismiss cross are SVG with `aria-hidden="true"`, and the tone prefix is announced ("Error: ..."): `packages/components/toast/toast.js`; manual test, 2026-10-07 (throwaway Playwright script, three toasts open, each register): every icon svg in the region has `aria-hidden="true"`. `packages/components/toast/toast.check.mjs`: "the error is spoken as an alert, with its tone in words and without its button label". |
 | 1.3.1 Info and relationships | Meets | The pile is a named region ("Notifications") holding the toasts, with a polite live region and an `role="alert"` one that exist before any message: `toast.check.mjs`, "the stack is a named region; each dismiss button names its toast". |
 | 1.4.1 Use of color | Meets | The tone is spoken ("Error: ...", `packages/components/toast/toast.test.js`, "the tone is spoken, not only shown") and drawn as a distinct glyph for each of success, warning and error (`toast.js`), never colour alone. |
 | 1.4.3 Contrast (minimum) | Meets | Manual test, 2026-10-07 (throwaway Playwright script, demo with three toasts open, painted colours read in the browser): message text on the letter is 13.57:1 and 12.71:1 in quiet (light, dark) and 11.28:1 and 11.59:1 in warm and playful; the Undo action 4.60:1 at the lowest (quiet dark) and 11.28:1 in warm and playful; the Dismiss cross 5.92:1 or more. The text roles are also tested in `packages/tokens/tokens.test.js` ("AA: <palette> <theme>: every text role on every surface is 4.5:1 or more"). axe, with the toasts open: 0 violations in every register, light and dark (same script; color-contrast was left to the ratios above). |
@@ -99,8 +99,8 @@ Arriving is a CSS transition from `@starting-style`, and leaving is the same, pl
 | 1.4.12 Text spacing | Meets | Manual test, 2026-10-07: the WCAG text-spacing values (line height 1.5, letter 0.12em, word 0.16em, paragraph 2em) injected on the demo at 320 px with three toasts shown and the pile spread, three registers: each toast grows to hold its message, nothing is clipped, page width 320 (throwaway Playwright script). No check in the repository asserts it yet. |
 | 1.4.13 Content on hover or focus | Not applicable | A toast does not appear on hover or focus: it arrives when the page says so. Pointing at the pile, or moving focus into it, lays out toasts that are already on screen and stops their clocks (`packages/components/toast/toast.check.mjs`, "pointing at the pile lays it out"); Escape dismisses the focused toast ("Escape dismisses it and focus moves to the next letter in the pile"). Whether the spread pile is hover content is a judgement for the audit. |
 | 2.1.1 Keyboard | Meets | Added because Dismiss and the action are buttons, though the kind has no `interactive` trait. `toast.check.mjs`: Alt+Shift+T moves focus to the newest toast, Escape dismisses it, and focus goes to the next letter, then back to where it was. Dismiss and the action are native buttons. |
-| 2.1.2 No keyboard trap | Meets | Focus is never moved to a toast by itself (`toast.check.mjs`, "focus stays in the search field while toasts arrive"); when the person moves there, Tab leaves, and Escape on the last toast returns focus to the field ("Escape on the last one: focus goes back to the field"). |
-| 2.2.1 Timing adjustable | Meets with author's part | Added because a toast leaves by itself. A toast stays for its reading time, 2 s plus 333 ms a word, at least 5 s and at most 20 s; errors and any toast with a button wait for the person; the page can turn timeouts off with `duration="0"` on the region: `packages/components/toast/toast.test.js`, "reading time grows with the words and stays between 5 s and 20 s", "errors and toasts with an action wait for the person" and "the page can turn timeouts off". The clock stops while the pile is pointed at, focused or the tab is hidden (`toast.check.mjs`, "while pointed at, a toast does not time out"). A message that would take longer than 20 seconds to read should be an error or have an action, or set `duration="0"`. |
+| 2.1.2 No keyboard trap | Meets | Focus never moves to a toast automatically (`toast.check.mjs`, "focus stays in the search field while toasts arrive"); once focused, Tab leaves, and Escape on the last toast returns focus to the triggering field ("Escape on the last one: focus goes back to the field"). |
+| 2.2.1 Timing adjustable | Meets with author's part | Added because a toast auto-dismisses. Duration scales with length (2 s + 333 ms/word, clamped between 5 s and 20 s); errors and toasts with actions persist until dismissed; `duration="0"` on the region disables timeouts (`packages/components/toast/toast.test.js`). Clocks pause on pointer hover, focus, and hidden tabs (`toast.check.mjs`). Messages taking longer than 20 seconds to read should be errors, include an action, or set `duration="0"`. |
 | 2.2.2 Pause, stop, hide | Meets | The clock of every toast stops while the pile is pointed at, focused, or the tab is hidden, and resumes after: `toast.check.mjs`, "while pointed at, a toast does not time out" and "after the pointer leaves, the clock resumes and it goes". Under reduced motion each letter is open at once with nothing moving ("reduced motion: the letter is open at once, with nothing moving"). |
 | 2.3.1 Three flashes or below threshold | Meets | A toast arrives and leaves with a transition of opacity and a short rise (6 px warm, 10 px playful) and nothing else; it does not flash: `packages/components/toast/toast.css` (`@starting-style`, `data-phase="leave"`). |
 | 2.4.3 Focus order | Meets | The pile is a fixed region that takes no focus by itself and is reached on request; focus is never moved to it, and Escape gives focus back to where it was: `toast.check.mjs`, "Alt+Shift+T moves focus to the newest toast" and "Escape on the last one: focus goes back to the field". Letters behind the front one cannot take focus until the pile fans out. |
@@ -113,8 +113,8 @@ Arriving is a CSS transition from `@starting-style`, and leaving is the same, pl
 
 **The page author owns:**
 
-- The words of every message, in the language of the page, short and specific, with what happened and how to fix it for an error; `lang` on a message in another language (3.1.2). The built-in words ("Notifications", "Dismiss", the tone words such as "Error") are fixed English in `toast.core.js`.
-- Making anything a person must act on an error or a toast with an action, or setting `duration="0"`, so it does not leave after its reading time (2.2.1).
+- The message text, in the language of the page, short and specific, stating what happened and how to fix errors; add `lang` on messages in another language (3.1.2). Built-in strings ("Notifications", "Dismiss", tone prefixes such as "Error") in `toast.core.js` are fixed English.
+- Making actionable notices either errors, action toasts, or `duration="0"` so they do not auto-dismiss before the user acts (2.2.1).
 - Sticky headers and banners that sit at the top of the page when a top pile is used (2.4.11).
 - The hotkey: `Alt+Shift+T` by default, and a different `hotkey` where it clashes with the page or a screen reader.
 

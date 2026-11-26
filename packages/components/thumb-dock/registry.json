@@ -1,0 +1,47 @@
+{
+  "name": "thumb-dock",
+  "type": "component",
+  "stability": "experimental",
+  "title": "Thumb dock",
+  "description": "Persistent mobile bottom action bar holding up to two native `<button>` or `<a href>` actions. Below 640 px with JavaScript, fixes to the viewport bottom with `calc(var(--sg-dock-offset, 0px) + env(safe-area-inset-bottom, 0px))` padding above any existing bottom bar and home indicator, inserting a resize-tracked flow spacer so page content is never obscured. On wider screens or without JavaScript, renders inline in document flow. Hides automatically while the on-screen keyboard is open (via `visualViewport` or `virtualKeyboard`) without layout shift, hides any third or extra actions, maintains >= 48 px touch targets, and animates only on button press.",
+  "version": "0.1.0",
+  "useFor": [
+    "thumb-dock",
+    "bottom-bar",
+    "sticky-actions",
+    "docked-actions",
+    "primary-actions-on-phone",
+    "mobile-action-bar"
+  ],
+  "files": [
+    "thumb-dock.js",
+    "thumb-dock.core.js",
+    "thumb-dock.css",
+    "skins/quiet.js",
+    "skins/warm.js",
+    "skins/playful.js",
+    "thumb-dock.prompt.md",
+    "thumb-dock.docs.md"
+  ],
+  "dependencies": [
+    "core-component",
+    "core",
+    "tokens"
+  ],
+  "registers": [
+    "quiet",
+    "warm",
+    "playful"
+  ],
+  "prompt": "thumb-dock.prompt.md",
+  "docs": "thumb-dock.docs.md",
+  "budget": {
+    "jsBytes": 12288,
+    "reason": "Decision 0005 allows 12 KB of behaviour plus 8 KB a skin. This piece is a still bar: a small element (6 KB: it reads the window and the visual viewport, keeps one spacer and sets two attributes) and a pure core (3.7 KB, comments included: docked or in the flow, the keyboard, the reserved height, the count), with three skins of about 0.2 KB each that mount nothing (the registers are CSS in thumb-dock.css). Nothing runs per frame."
+  },
+  "motif": {
+    "origin": "none",
+    "tier": "everyday",
+    "gloss": "No cultural motif; a bar of two buttons, nothing drawn from a tradition."
+  }
+}

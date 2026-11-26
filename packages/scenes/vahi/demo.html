@@ -29,7 +29,7 @@
     <h2>Run your back office</h2>
     <p>Bills, invoices and the books, kept in one place.</p>
   </sg-scene>
-  <p id="sorted">Time is sorting the pile.</p>
+  <p id="sorted">Sorting records automatically.</p>
   <form id="controls">
     <fieldset>
       <legend>Register</legend>
@@ -41,8 +41,8 @@
     <label><input type="checkbox" id="useProgress"> Show progress</label>
     <label for="progress">Records sorted</label>
     <input type="range" id="progress" min="0" max="8" step="1" value="3" disabled>
-    <button type="button" id="replay">Sort again</button>
-    <button type="button" id="reseed">A new pile</button>
+    <button type="button" id="replay">Replay</button>
+    <button type="button" id="reseed">New seed</button>
   </form>
 </main>
 <script type="module">
@@ -62,7 +62,7 @@
   dark.checked = root.dataset.theme === 'dark' || (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
   // a stand-in for real work: 8 records, sorted one by one as the slider moves
   const show = () => {
-    if (!use.checked) { el.removeAttribute('progress'); said.textContent = 'Time is sorting the pile.'; return; }
+    if (!use.checked) { el.removeAttribute('progress'); said.textContent = 'Sorting records automatically.'; return; }
     const n = +range.value;
     el.setAttribute('progress', (n / 8).toFixed(3));
     said.textContent = `${n} of 8 records sorted`;

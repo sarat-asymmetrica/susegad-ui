@@ -86,7 +86,7 @@ const read = page => page.evaluate(() => [...document.querySelectorAll('sg-event
     ['2026-10-04T00:00:00', { phase: 'today', status: 'Today at 11 am', book: true }],
     ['2026-10-04T11:00:00', { phase: 'now', status: 'On now, until 1 pm', book: true }],
     ['2026-10-04T12:59:59', { phase: 'now', book: true }],
-    ['2026-10-04T13:00:00', { phase: 'past', status: 'This one has happened. Booking is closed.', book: false }],
+    ['2026-10-04T13:00:00', { phase: 'past', status: 'Event ended. Booking closed.', book: false }],
     ['2026-10-09T09:00', { phase: 'past', book: false }],
   ];
   const got = [];

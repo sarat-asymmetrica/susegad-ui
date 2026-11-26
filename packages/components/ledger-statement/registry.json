@@ -1,0 +1,49 @@
+{
+  "name": "ledger-statement",
+  "type": "component",
+  "stability": "experimental",
+  "title": "Ledger statement",
+  "description": "A statement formatted as a ledger line item: one sentence per ruled line, with the key figure set in the display face and double-underlined like a totalled column, replacing a large KPI number above a small label. The double underline is painted as the figure's background in em units rather than a border, so it wraps with the figure and keeps consistent thickness, spacing, and baseline alignment at 200% zoom. The figure slot accepts preformatted text or numbers (formatted with Indian grouping and rupee signs). Screen readers read plain sentences with no table semantics or duplicate announcements. Renders as static HTML without JavaScript and has no border radius, shadow, or motion.",
+  "version": "0.1.0",
+  "useFor": [
+    "ledger-statement",
+    "statement",
+    "total",
+    "double-underline",
+    "ruled-lines",
+    "key-figure"
+  ],
+  "files": [
+    "ledger-statement.js",
+    "ledger-statement.core.js",
+    "ledger-statement.css",
+    "skins/quiet.js",
+    "skins/warm.js",
+    "skins/playful.js",
+    "fixtures/statements.json",
+    "ledger-statement.prompt.md",
+    "ledger-statement.docs.md"
+  ],
+  "dependencies": [
+    "core-component",
+    "core",
+    "core-intl",
+    "tokens"
+  ],
+  "registers": [
+    "quiet",
+    "warm",
+    "playful"
+  ],
+  "prompt": "ledger-statement.prompt.md",
+  "docs": "ledger-statement.docs.md",
+  "budget": {
+    "jsBytes": 12288,
+    "reason": "Decision 0005 allows 12 KB of behaviour plus 8 KB a skin. This piece is a still document: a small element (3.5 KB: it tidies its markup and writes a number through intl), a pure core (6.7 KB, comments included: the figure's words, the checks, the finished markup a server shares and the rule geometry) and three skins of about 0.2 KB each that mount nothing (the registers are paper and a margin rule in ledger-statement.css). Today 10.6 KB."
+  },
+  "motif": {
+    "origin": "none",
+    "tier": "everyday",
+    "gloss": "No cultural motif; ruled ledger paper with a totalled figure, nothing drawn from a tradition."
+  }
+}

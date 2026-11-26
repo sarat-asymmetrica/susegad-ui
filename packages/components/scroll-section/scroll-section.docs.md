@@ -11,7 +11,7 @@
 </sg-scroll-section>
 ```
 
-- Without JavaScript this is a plain `<section>`-like wrapper (the custom element never upgrades): its content shows at rest, nothing scroll-linked.
+- With JavaScript disabled, the element behaves as a plain section wrapper with content visible at rest and no scroll-linked effects.
 - A direct child `<sg-scene>` gets its `progress` attribute set every frame the section is near the viewport, in warm and playful. Quiet and reduced motion never touch it: they remove the `progress` attribute and call the scene's own `.still()`, so the scene shows its own finished frame (the charter's register table already gives a scene a still in quiet; this component adds nothing on top of that, and importantly does not pin `progress="1"` on the way there, which produced a blank canvas in an earlier draft, see "known limits" below).
 - A `.sg-scroll-reveal` child needs no `<sg-scene>` and no JavaScript at all: `scroll-section.css` gives it a native `animation-timeline: view()` fade-and-lift, entirely in CSS, wherever the browser supports the at-rule (`@supports (animation-timeline: view()) { … }`); elsewhere it simply shows at rest.
 
@@ -39,17 +39,17 @@ Reduced motion takes the same still path as quiet, in every register.
 
 ## Accessibility
 
-The section adds no role, label or control of its own, so this section is the conformance table.
+The section adds no role, label, or control, so conformance is captured in the table below.
 
 ### Conformance (WCAG 2.2 AA)
 
 | Criterion | Status | How it was checked |
 |---|---|---|
-| 1.1.1 Non-text content | Not applicable | The section adds no image, icon or media of its own. The `<sg-scene>` a page puts inside it carries its own text alternative (see the scene's docs). |
-| 1.3.1 Info and relationships | Meets | `packages/components/scroll-section/scroll-section.js` adds no role, no wrapper and no reordering: it sets one CSS custom property on the host and the `progress` attribute on a child scene, so the author's markup reads in the order it was written. Without JavaScript it is a plain block. |
-| 1.4.1 Use of color | Not applicable | The section carries no meaning in colour; it moves content and shows no state of its own. |
-| 1.4.3 Contrast (minimum) | Meets | Without the opt-in `.sg-scroll-reveal` class the component sets no opacity, and the page's own text uses `packages/tokens/tokens.test.js` ("AA: <palette> <theme>: every text role on every surface is 4.5:1 or more"). With the class, the fade ends when the element has fully entered the screen (`animation-range: entry 0% entry 90%` in `packages/components/scroll-section/scroll-section.css`), so text that is the last thing on a page still ends fully shown. `packages/components/scroll-section/scroll-section.check.mjs`: "a .sg-scroll-reveal paragraph, the last thing on the page, ends fully shown" read opacity 0.12 before the fix (the range was `entry 0% cover 40%`, which a last paragraph can never reach) and 1.00 after, with a control ("with 1400 px of page after it") at 1.00 both times. Chromium; browsers without scroll timelines show the text at once. |
-| 1.4.4 Resize text | Meets | Manual test, 2026-10-07: demo with the root font size at 200 percent at 1280 px, three registers, nothing wider than the screen (throwaway Playwright script). The section has no text or fixed size of its own. |
+| 1.1.1 Non-text content | Not applicable | The section adds no image, icon, or media. Any nested `<sg-scene>` supplies its own text alternative (see the scene docs). |
+| 1.3.1 Info and relationships | Meets | `packages/components/scroll-section/scroll-section.js` adds no role, wrapper, or DOM reordering: it sets one CSS custom property on the host and the `progress` attribute on a child scene, preserving source order. Without JS it renders as a standard block. |
+| 1.4.1 Use of color | Not applicable | Carries no meaning through colour and renders no status indicator. |
+| 1.4.3 Contrast (minimum) | Meets | Without `.sg-scroll-reveal` the component does not alter opacity, and page text uses `packages/tokens/tokens.test.js` ("AA: <palette> <theme>: every text role on every surface is 4.5:1 or more"). With `.sg-scroll-reveal`, the fade finishes once the element enters (`animation-range: entry 0% entry 90%` in `packages/components/scroll-section/scroll-section.css`), so final elements on a page still reach full opacity. `packages/components/scroll-section/scroll-section.check.mjs`: "a .sg-scroll-reveal paragraph, the last thing on the page, ends fully shown" (1.00 vs 0.12 before the range fix). Browsers without scroll timelines display text immediately. |
+| 1.4.4 Resize text | Meets | Manual test, 2026-10-07: demo with the root font size at 200 percent at 1280 px, three registers, nothing wider than the screen (throwaway Playwright script). The section defines no text or fixed dimensions. |
 | 1.4.10 Reflow | Meets | Manual test, 2026-10-07: demo at 320 CSS px, three registers, page width 320 (no sideways scroll; throwaway Playwright script). The section is `display: block` and sets no width. |
 | 1.4.11 Non-text contrast | Not applicable | The section draws nothing and has no control. A scene inside it is a drawing with its own rules. |
 | 1.4.12 Text spacing | Meets | Manual test, 2026-10-07: the WCAG text-spacing values (line height 1.5, letter 0.12em, word 0.16em, paragraph 2em) injected on the demo, three registers, no sideways scroll (throwaway Playwright script). The section sets no text sizes or fixed heights. No check in the repository asserts it yet. |
@@ -69,7 +69,7 @@ The IntersectionObserver-gated loop only runs while the section is near the view
 ## Known limits
 
 - An earlier draft pinned the child scene's `progress` attribute to `"1"` on the way to calling `.still()`. That left the scene painting a blank box instead of its finished frame, a real, screenshot-caught bug, not a hypothesis. The fix removes the `progress` attribute entirely before calling `.still()`, handing the scene back to its own default the way `SKILL.md` documents ("remove the attribute to hand the scene back to time"). A regression check now asserts the still scene actually paints a `<canvas>` or `<svg>`, not just that progress reads `1`.
-- Register changes made to an *ancestor* element (a page-level register switcher) after this component has already connected are picked up on the next scroll or intersection event, not instantly, there is no dedicated "motion changed" hook to react to sooner.
+- Register changes made to an *ancestor* element (such as a page-level register switcher) after connection apply on the next scroll or intersection event because no dedicated `"motion changed"` hook triggers an immediate update.
 
 ## Lineage
 

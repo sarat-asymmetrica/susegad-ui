@@ -18,8 +18,8 @@ export const BY_LANG = {
     next: 'Next',
     loading: 'Loading',
     lastChosen: 'Last chosen',
-    openLarger: alt => `${alt}, open larger`,
-    aPhotograph: caption => `${caption}, a photograph`,
+    openLarger: alt => `Enlarge ${alt}`,
+    aPhotograph: caption => `Photo: ${caption}`,
   },
   // Written by Kathakar, not a native reader. Every entry here waits for one
   // (docs/reviews/2026-10-06-konkani-for-reader.md lists them with the doubts).

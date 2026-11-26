@@ -1,0 +1,64 @@
+/* <sg-strike>: a struck-through line and the correction beneath it. A document line, not UI:
+ * no radius, no shadow, no motion, in any register. The registers differ in paper and ink only.
+ * The struck text stays legible: --sg-text-soft is 4.9:1 or more on every surface in every palette and theme
+ * (strike.test.js reads this file and checks it), and the line through it is the same ink, 1px thick,
+ * so it crosses the words without hiding them. The new text is full ink.
+ * Authored as <sg-strike><del>old</del><ins datetime="2026-11-08">new</ins></sg-strike>; with JavaScript off the
+ * browser's own <del> and <ins> still show the line through the old text and the new text below it. */
+
+sg-strike {
+  display: block;
+  box-sizing: border-box;
+  max-inline-size: var(--sg-measure, 65ch);
+  color: var(--sg-text);
+  font: 400 var(--sg-step-0, 1rem) / 1.5 var(--sg-font-body);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  animation: none;
+  transition: none;
+}
+sg-strike *, sg-strike *::before, sg-strike *::after { animation: none; transition: none; border-radius: 0; box-shadow: none; }
+sg-strike[hidden] { display: none; }
+
+/* the old text: soft ink, a line through it */
+sg-strike del, sg-strike .sg-strike-old {
+  color: var(--sg-text-soft);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+  text-decoration-skip-ink: none;
+}
+/* the new text, beneath it, in full ink */
+sg-strike ins, sg-strike .sg-strike-new {
+  display: block;
+  margin-block-start: 0.25em;
+  color: var(--sg-text);
+  text-decoration: none;
+}
+sg-strike del { display: block; }
+sg-strike .sg-strike-date {
+  display: block;
+  margin-block-start: 0.15em;
+  color: var(--sg-text-soft);
+  font-size: 0.875em;
+  font-style: normal;
+  text-decoration: none;
+}
+/* the words only a screen reader needs */
+sg-strike .sg-strike-sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* a strike with no date says so, in plain sight, above the text it could not vouch for */
+sg-strike .sg-strike-refusal {
+  margin: 0 0 0.5em;
+  padding-inline-start: 0.6em;
+  border-inline-start: 3px solid var(--sg-text);
+  color: var(--sg-text);
+  font-weight: 500;
+}
+sg-strike[data-invalid] del, sg-strike[data-invalid] .sg-strike-old { text-decoration: none; color: var(--sg-text); }
+
+/* registers: paper and ink */
+sg-strike[data-skin="warm"] { padding-inline-start: 0.75em; border-inline-start: 2px solid var(--sg-rule-strong); }
+sg-strike[data-skin="playful"] { padding-inline-start: 0.75em; border-inline-start: 3px solid var(--sg-accent); }
+
+@media print { sg-strike { color: #000; } sg-strike del, sg-strike .sg-strike-old, sg-strike .sg-strike-date { color: #000; } }
+sg-strike .sg-strike-plain { display: block; margin-block-start: 0.25em; }

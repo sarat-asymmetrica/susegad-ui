@@ -242,7 +242,7 @@ test('prepareOrder: an empty cart has no link, and says why', () => {
   assert.equal(r.ok, false);
   assert.equal(r.href, null);
   assert.equal(r.text, '');
-  assert.equal(r.reason, 'Choose something from the menu first.');
+  assert.equal(r.reason, 'Select at least one item first.');
   assert.equal(r.problems[0].field, 'lines');
 });
 
@@ -298,8 +298,8 @@ test('a real long order (25 dishes, notes, emoji) stays under the ceiling at ful
 });
 
 test('words: the honest line, and no em dash anywhere', () => {
-  assert.equal(STRINGS.written, "Your order is written; send it in WhatsApp and we'll confirm.");
-  assert.equal(STRINGS.previewTitle, "This is what we'll send");
+  assert.equal(STRINGS.written, 'Opened in WhatsApp. Send the message to confirm.');
+  assert.equal(STRINGS.previewTitle, 'Message preview');
   const all = Object.values(STRINGS).map(v => (typeof v === 'function' ? v(24, 24) : v));
   for (const s of all) assert.ok(!/[—–]/.test(s), s);
   assert.ok(!/placed|confirmed order|order is in/i.test(STRINGS.written), 'it never says the order is placed');

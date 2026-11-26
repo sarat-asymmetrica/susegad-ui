@@ -225,14 +225,14 @@ import { BY_LANG } from './recipe.strings.js';
 
 const page = (lang, o = {}) => offlinePage({ lang, styles: ['susegad/tokens/tokens.css', 'susegad/recipes/offline/recipe.css', 'site.css'], look: 'look.js', ...o });
 
-test('the offline page says it is not the visitor’s fault, what still works and what must wait', () => {
+test('the offline page avoids blame and clearly lists offline vs online availability', () => {
   const html = page('en-IN');
   assert.match(html, /<h1>No connection right now<\/h1>/);
-  assert.match(html, /Nothing you did caused this, and it often passes on its own\./);
-  assert.match(html, /<h2 id="off-works">Still here for you<\/h2>/);
+  assert.match(html, /Unable to reach the internet\. This is a network issue, and it usually resolves on its own\./);
+  assert.match(html, /<h2 id="off-works">Available offline<\/h2>/);
   assert.match(html, /<li>The event page, if you have opened it before\.<\/li>\s*<li>Your ticket, if you have opened it before\.<\/li>/);
-  assert.match(html, /<h2 id="off-not">Waiting for a connection<\/h2>/);
-  for (const w of ['Pages you have not opened yet.', 'Registering, and anything that needs us to answer.', 'Maps, and live updates.']) assert.ok(html.includes(w), w);
+  assert.match(html, /<h2 id="off-not">Requires a connection<\/h2>/);
+  for (const w of ['Pages you have not visited yet.', 'Registration and anything that needs a server response.', 'Maps and live updates.']) assert.ok(html.includes(w), w);
   assert.ok(!/(sorry|oops|error|failed|!)/i.test(html.replace(/<[^>]+>/g, ' ')), 'no blame, no alarm');
 });
 

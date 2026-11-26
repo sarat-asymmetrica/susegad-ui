@@ -35,7 +35,7 @@ A bare `<sg-scene name="dar">` mounts at once. Where the scene is not the first 
 
 ## Accessibility
 
-The drawing says nothing a person needs; the page text carries the message. Warm plays once and rests, so nothing moves for long. In playful, the drawing takes focus: Enter or Space swings the key, and with the keyboard hand moved to the bolt (arrow keys), Enter or Space slides it. Quiet and reduced motion show the finished still: the key at rest on its hook and the bolt home.
+The drawing is decorative; the page text carries the message. Warm plays once and rests, so nothing moves for long. In playful, the drawing takes focus: Enter or Space swings the key, and with the keyboard hand moved to the bolt (arrow keys), Enter or Space slides it. Quiet and reduced motion show the finished still: the key at rest on its hook and the bolt home.
 
 ## Credit
 

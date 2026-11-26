@@ -1,0 +1,38 @@
+{
+  "name": "series-row",
+  "type": "component",
+  "stability": "experimental",
+  "title": "Series row",
+  "description": "A dated metric row for lists: displays a label, unit-formatted value, change with arrow, sign, and spoken text since a date, source attribution with retrieval date, and either a follows link or 'No public source yet'. Rises and falls share identical styling, numerals are tabular, and values support hand attributes. Server-rendered markup remains readable without JavaScript. Quiet uses a hairline, warm adds a dotted leader, and playful adds a laterite dot and tinted value, with zero motion.",
+  "version": "0.1.0",
+  "files": [
+    "series-row.js",
+    "series-row.core.js",
+    "series-row.css",
+    "series-row.prompt.md",
+    "series-row.docs.md"
+  ],
+  "dependencies": [
+    "core-component",
+    "core",
+    "core-intl",
+    "tokens",
+    "hand"
+  ],
+  "registers": [
+    "quiet",
+    "warm",
+    "playful"
+  ],
+  "prompt": "series-row.prompt.md",
+  "docs": "series-row.docs.md",
+  "budget": {
+    "jsBytes": 16384,
+    "reason": "Decision 0005 allows 36 KB; one small element and a pure core with no skin code (the registers are CSS only). Today 11.4 KB: element 3.4 KB, pure core 8.0 KB. intl.gb.js is shared and counted with core; hand.core.js is imported for its hand check."
+  },
+  "motif": {
+    "origin": "none",
+    "tier": "everyday",
+    "gloss": "No cultural motif; shared infrastructure, nothing drawn from a tradition."
+  }
+}

@@ -1,19 +1,19 @@
 # Narration
 
-Recorded or synthesised speech, plus a WebVTT timing track that drives captions and word-by-word highlighting. Captions are always available; the play control is the consent (decision 0015), nothing plays on its own.
+Recorded or synthesised speech paired with a WebVTT timing track for captions and word-by-word highlighting. Captions are always available, and playback starts only on explicit user action (decision 0015).
 
-## The pieces
+## Modules
 
-- **`phrase.js`**, `splitPhrases(text, { maxChars = 220 })`. Breaks a script at sentence ends (including the Devanagari danda `।` and double danda `॥`), then clause punctuation, then word boundaries, so a call never exceeds Sarvam's 2,500-character limit and never splits a word.
-- **`wav.js`**, `parseWav(bytes)` reads a WAV's real sample rate, channel count, bit depth and duration by walking its chunks (never trusting a provider's own word count); `writeSilentWav(opts)` makes a deterministic silent WAV for the stub provider; `concatWav(parts)` lays several clips end to end with silence held between them, for one playable track.
-- **`weights.js`**, `wordWeight(word)`: a Latin word's weight is its vowel-group count; a Devanagari or Kannada word's weight is its akshara count, with a real segmenter (a consonant starts a new akshara unless the one before it ends in a virama, which makes a conjunct; matras, anusvara and visarga attach to the current akshara; an independent vowel starts its own).
-- **`timing.js`**, `timePhrase({ text, durationSec })` spreads a phrase's real, WAV-measured duration over its words by weight, holding a pause after punctuation (longer at a sentence end or the danda than at a comma).
-- **`vtt.js`**, `writeVtt(phrases)` / `parseVtt(text)`: one WebVTT cue per phrase, with a `<HH:MM:SS.mmm>` tag before every word after the first, in the standard karaoke-tag form, so a caption renderer that ignores the tags still shows plain words.
-- **`cache.js`**, the fixture cache: `fixtureKey({ text, lang, voice, model, pace })` hashes exactly the fields that change the audio; `readFixture`/`writeFixture` store `audio.wav` and `request.json` (never a key) under `fixtures/<key>/`.
-- **`providers/`**, `synthesize({ text, lang, voice, model, pace }) => { audio, mime, meta }`. `stub.js` makes a silent WAV of a plausible length, no network, deterministic. `sarvam.js` calls Sarvam's bulbul text-to-speech (`POST https://api.sarvam.ai/text-to-speech`), reading the key from `SARVAM_API_KEY` at call time only.
-- **`index.js`**, `synthesizeScript(text, opts)` and `synthesizePhrases(phraseList, opts)` tie it together: split (or take a pre-split script), read the cache, call the provider on a miss, measure the real duration, spread the words, and lay phrases end to end into one track with a matching VTT.
-- **`synth.mjs`**, a CLI that fills the fixture cache from a script file, calling the network only on a miss.
-- **`reader.js`**, `<sg-narration>`, the highlight driver, and `speakFallback(text, opts)`, the offline fallback over `speechSynthesis`.
+- **`phrase.js` (`splitPhrases(text, { maxChars = 220 })`):** Splits scripts at sentence boundaries (including Devanagari danda `।` and double danda `॥`), then clause punctuation, then word boundaries so requests stay under Sarvam's 2,500-character limit without splitting words.
+- **`wav.js` (`parseWav`, `writeSilentWav`, `concatWav`):** `parseWav(bytes)` reads sample rate, channel count, bit depth, and duration directly from WAV chunks rather than trusting provider estimates; `writeSilentWav(opts)` generates deterministic silent WAVs for the stub provider; `concatWav(parts)` joins clips with interstitial silence into one track.
+- **`weights.js` (`wordWeight(word)`):** Computes Latin word weight by vowel-group count and Devanagari or Kannada word weight by akshara segmentation (consonants start a new akshara unless preceded by a virama conjunct; matras, anusvara, and visarga attach to the current akshara; independent vowels start a new akshara).
+- **`timing.js` (`timePhrase({ text, durationSec })`):** Distributes WAV-measured phrase duration across words by weight, inserting longer pauses after sentence-ending punctuation or dandas than after commas.
+- **`vtt.js` (`writeVtt`, `parseVtt`):** Emits one WebVTT cue per phrase with `<HH:MM:SS.mmm>` karaoke tags before each word after the first, so standard caption renderers that ignore inline tags still display clean text.
+- **`cache.js` (`fixtureKey`, `readFixture`, `writeFixture`):** Hashes the audio-affecting parameters (`{ text, lang, voice, model, pace }`) and caches `audio.wav` and `request.json` (never API keys) under `fixtures/<key>/`.
+- **`providers/` (`stub.js`, `sarvam.js`):** Exports `synthesize({ text, lang, voice, model, pace }) => { audio, mime, meta }`. `stub.js` produces deterministic silent WAVs offline; `sarvam.js` calls Sarvam's bulbul TTS endpoint (`POST https://api.sarvam.ai/text-to-speech`), reading `SARVAM_API_KEY` at call time.
+- **`index.js` (`synthesizeScript`, `synthesizePhrases`):** Orchestrates splitting, cache lookup, provider synthesis on cache misses, WAV duration measurement, word timing, and track/VTT concatenation.
+- **`synth.mjs`:** CLI script that populates the fixture cache from a script file, calling the network only on cache misses.
+- **`reader.js` (`<sg-narration>`, `speakFallback`):** Drives `<sg-narration>` word highlighting and provides the `speechSynthesis` offline fallback.
 
 ## `<sg-narration>`
 
@@ -27,15 +27,15 @@ Recorded or synthesised speech, plus a WebVTT timing track that drives captions 
 </sg-narration>
 ```
 
-- The native `<audio>` and its `<track kind="captions">` are the whole thing without JavaScript: captions work, nothing autoplays.
-- With JavaScript, the element marks the current `[data-word]` span with `aria-current="true"` as the audio plays, matching words in playback order so a repeated word still lines up. No live-region chatter, the words are already visible as captions or as the page's own text.
-- `[data-word]` spans are optional: build them however fits your page (the storybook-spread recipe's `wrapWords(el)` wraps a paragraph's text automatically). Without them, `<sg-narration>` still drives native captions and fires `sg-word` (`{ word, start, end }`) so a page can render its own highlight, and `sg-phrase` (`{ index, start, end }`) once per phrase, useful for driving a scene's params off the same beats as the narration.
-- A scrub (forward or back) resets the match so it searches from the start again, so seeking never leaves a stale word marked.
-- The track is read independently of the browser's own caption loading (its `load` event can race the custom element's upgrade), so highlighting works even when `preload="none"` delays the native track fetch.
+- Without JavaScript, the native `<audio>` and `<track kind="captions">` elements provide playback and captions with no autoplay.
+- With JavaScript, `<sg-narration>` sets `aria-current="true"` on the active `[data-word]` span in playback order so repeated words align properly. No live-region announcements are emitted because the text and captions are already visible.
+- `[data-word]` spans are optional (for example, the storybook-spread recipe generates them via `wrapWords(el)`). Without them, `<sg-narration>` still drives native captions and dispatches `sg-word` (`{ word, start, end }`) and `sg-phrase` (`{ index, start, end }`) events for custom highlights or synced scene updates.
+- Seeking resets the word cursor to match from the start of the track, preventing stale highlights.
+- The VTT track is parsed independently of the browser's `<track>` load event (which can race custom-element upgrade), so highlighting works even when `preload="none"` defers the native track fetch.
 
 ## The offline fallback
 
-`speakFallback(text, { lang, onWord, onDone })` speaks with the browser's own voice when no audio is available at all (no key at build time, a network-free demo, or a failed `<audio>` load). It reports `'speech-synthesis'` when it started speaking, or `'captions-only'` when `speechSynthesis` doesn't exist, either way, the page's own text and captions are the narration a person can always fall back to, which the charter requires regardless of which mode ran.
+`speakFallback(text, { lang, onWord, onDone })` uses the browser's `speechSynthesis` API when no audio file is available (missing build key, offline demo, or failed `<audio>` load). It returns `'speech-synthesis'` when speech starts or `'captions-only'` when `speechSynthesis` is unavailable. In either mode, the page text and captions remain available as the baseline fallback required by the charter.
 
 ## Building a script
 
@@ -52,17 +52,17 @@ const result = await synthesizePhrases(
 // result.phrases[i].beat: kept from the input, for driving a scene's cues off the same beats
 ```
 
-Every call goes through the fixture cache first; a repeat build costs nothing. `synthesizeScript(text, opts)` does the same from a plain string, splitting it with `splitPhrases` first.
+All synthesis calls check the fixture cache first so repeated builds incur zero network cost. `synthesizeScript(text, opts)` wraps `splitPhrases` and `synthesizePhrases` for plain text input.
 
-## Accessibility and honesty
+## Accessibility
 
-- Captions are always present; nothing about the story is said only by the highlight.
-- The play control is the only consent narration needs (decision 0015); it is never wired to the global sound switch and never autoplays.
-- `aria-current` is the only state a word span carries, no colour-only signal, and the transition (see `narration.css`) is skipped under reduced motion by relying on the CSS `prefers-reduced-motion: no-preference` guard, so word changes still happen, just without the colour transition's motion.
-- Pronunciation and register are a native speaker's job, not this package's: `story/spread.json`'s `pronunciation_notes` and `owner_to_confirm` are the pattern to follow for a new script.
+- Captions are always available; highlighting never conveys information absent from the text.
+- Explicit playback is the sole consent gate (decision 0015); narration never autoplays and is independent of the global sound switch.
+- `aria-current` is the only active-word state attribute (never colour-only). In `narration.css`, transitions are gated behind `prefers-reduced-motion: no-preference`, so word state updates immediately without colour animation under reduced motion.
+- Pronunciation and register review require a native speaker; follow the `pronunciation_notes` and `owner_to_confirm` structure in `story/spread.json` for new scripts.
 
 ## Known limits
 
-- No word-level timestamps come from Sarvam; `timing.js`'s weights are an estimate, not a measurement. They read naturally in testing but are not perfectly synced to the real audio's stresses.
-- Seeking while paused does not recompute the highlighted word (only a scrub during playback does); this is a minor, documented gap, not a broken state, nothing incorrect is shown, only nothing until play resumes.
-- `concatWav` requires every clip to share sample rate, channels and bit depth, which holds for a script synthesised in one pass with one provider, but would need resampling to mix providers within a track.
+- Sarvam does not return word-level timestamps, so `timing.js` estimates word boundaries by weight rather than measuring acoustic stress.
+- Seeking while paused does not update the highlighted word until playback resumes (scrubbing during playback recomputes immediately).
+- `concatWav` requires identical sample rates, channel counts, and bit depths across clips; mixing providers within one track would require resampling.

@@ -78,7 +78,7 @@ const HEAD = '<meta charset="utf-8"><meta name="viewport" content="width=device-
     return { status: document.getElementById('status').textContent, note: note.textContent.trim(), invalid: box.getAttribute('aria-invalid'), focus: document.activeElement === box, describedby: box.getAttribute('aria-describedby') === note.id };
   });
   check('sent without the tick: nothing is sent', s.status === '', JSON.stringify(s));
-  check('the note says what is missing, in words', s.note === 'Error: Please tick the box if you are happy to go on. We cannot use your details without it.', s.note);
+  check('the note says what is missing, in words', s.note === 'Error: Tick this box to continue. Your details cannot be submitted without consent.', s.note);
   check('the box is marked invalid, points at the note, and has focus', s.invalid === 'true' && s.describedby && s.focus, JSON.stringify(s));
   await page.keyboard.press('Space');
   await page.waitForTimeout(100);
@@ -86,7 +86,7 @@ const HEAD = '<meta charset="utf-8"><meta name="viewport" content="width=device-
   check('Space ticks it and the note goes at once, and ticking sends nothing by itself', cleared.checked && cleared.note === '' && cleared.invalid === null && cleared.status === '', JSON.stringify(cleared));
   await page.click('#enquiry .send');
   await page.waitForFunction(() => document.getElementById('status').textContent !== '');
-  check('ticked: the form is sent with consent=yes', (await page.textContent('#status')) === 'Sent to nobody: a demo. Consent: yes.', await page.textContent('#status'));
+  check('ticked: the form is sent with consent=yes', (await page.textContent('#status')) === 'Demo submission (not sent). Consent: yes.', await page.textContent('#status'));
   const events = await page.evaluate(() => new Promise(r => { const b = document.querySelector('#n-feast input'); addEventListener('sg-consent', e => r(e.detail), { once: true }); b.click(); }));
   check('ticking sends sg-consent with the state', events.checked === true && events.id === 'n-feast', JSON.stringify(events));
   const tab = await page.evaluate(async () => {

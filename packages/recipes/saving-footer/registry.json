@@ -3,7 +3,7 @@
   "type": "recipe",
   "stability": "experimental",
   "title": "Saving footer",
-  "description": "A form that saves itself when the person pauses typing, with a footer that says Saving, Saved at 14:32, or why it could not save. Offline, it shows the connection with fireflies and saves by itself once the connection is back. Driven by a pure, seeded fake transport you swap for your own.",
+  "description": "Auto-saving form footer that saves after a typing pause and displays real transport state (Saving, Saved at HH:MM, or failure recovery). During network outages it surfaces connection status (fireflies in warm/playful) and retries automatically on reconnect. Backed by a pure, seeded mock transport ready to swap for fetch or WebSockets.",
   "version": "0.1.0",
   "files": ["recipe.js", "footer.core.js", "transport.js", "recipe.css", "index.html", "README.md", "recipe.prompt.md"],
   "dependencies": ["loader", "badge", "toast", "connecting", "core-component", "core", "engine", "tokens"],

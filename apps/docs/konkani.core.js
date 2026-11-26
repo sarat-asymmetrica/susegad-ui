@@ -121,8 +121,8 @@ export function kokDate(iso, lang) {
 
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-/** The draft note: Konkani first, then the English straight after it, so the warning never depends on the line it warns about. */
-export const draftNote = (lang, englishNote) => `<p class="draft-note" id="draft-note" role="note"><span lang="${lang}">${esc(tr(lang, 'draft.long'))}</span> <span lang="en-IN">${esc(englishNote)}</span></p>`;
+/** The draft note: Konkani first, then English, so the notice never depends on the translated copy. */
+export const draftNote = (lang, englishNote = 'Unreviewed Konkani draft (pending native-speaker review).') => `<p class="draft-note" id="draft-note" role="note"><span lang="${lang}">${esc(tr(lang, 'draft.long'))}</span> <span lang="en-IN">${esc(englishNote)}</span></p>`;
 
 /**
  * A card of Newest in Konkani: the kind and the date in Konkani, the registry's own line in English with lang="en-IN".

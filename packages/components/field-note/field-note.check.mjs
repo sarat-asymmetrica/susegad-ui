@@ -13,7 +13,9 @@ import { harness } from '../../../tools/lib/component-check.mjs';
 
 const h = await harness({ axe: "tools/smoke.mjs axes /packages/components/field-note/demo.html once, at 1280 px in the default register and light theme; the other registers, the dark theme and the states this check opens are not axe-checked (docs/DEBT.md row 48)" });
 const { server, check } = h;
+const BREAK = (process.argv.find(a => a.startsWith('--break=')) ?? '').slice(8);
 
+if (!BREAK) {
 const ctx = await h.context();
 const p = await ctx.newPage();
 const errors = [];
@@ -197,4 +199,165 @@ for (const register of ['quiet', 'warm', 'playful']) {
   await q.close();
 }
 
-await h.done();
+}
+
+// ════════════════════════════════════════════════════════════════════════════════════════════
+// tone="blank" (GOAL-WRIGHT-PIECES, rung 2, S2): a visible blank that says what is not yet known.
+//
+//   node packages/components/field-note/field-note.check.mjs --break=blank-red|blank-rule|blank-invalid
+//   (a planted fault, served in place of the real file; the named clauses must go red)
+// ════════════════════════════════════════════════════════════════════════════════════════════
+
+/** Every planted fault is a literal needle that occurs once in the served file; the mutant guard reads this table. */
+const BREAKS = {
+  'blank-red': ['field-note.css', '  --note-ink: var(--sg-text-soft);\n  display: inline-flex;', '  --note-ink: var(--sg-danger);\n  display: inline-flex;'],
+  'blank-rule': ['field-note.css', 'border-block-end: 2px dashed currentColor;', 'border-block-end: 0 dashed currentColor;'],
+  'blank-invalid': ['field-note.js', "const invalid = shown && this.tone === 'error';", 'const invalid = shown;'],
+};
+if (BREAK && !BREAKS[BREAK]) { console.error(`unknown --break=${BREAK}`); process.exit(2); }
+const tagged = s => (BREAK ? `[--break=${BREAK}] ${s}` : s);
+const planted = [];
+const blankDemo = `${server.url}/packages/components/field-note/demo.html`;
+
+async function blankContext(opts = {}) {
+  const c = await h.context(opts);
+  if (BREAK) {
+    const [file, needle, repl] = BREAKS[BREAK];
+    await c.route(`**/${file}`, async r => {
+      const res = await r.fetch(), text = await res.text();
+      if (!text.includes(needle)) { planted.push(`--break=${BREAK}: needle not found in ${file}`); return r.fulfill({ response: res, body: text }); }
+      r.fulfill({ response: res, body: text.split(needle).join(repl) });
+    });
+  }
+  return c;
+}
+
+/** In the page: how the blank looks right now, in numbers. */
+const blankLook = () => {
+  const px = c => { const k = document.createElement('canvas').getContext('2d', { willReadFrequently: true }); k.clearRect(0, 0, 1, 1); k.fillStyle = c; k.fillRect(0, 0, 1, 1); const [r, g, b, a] = k.getImageData(0, 0, 1, 1).data; return [r, g, b, a / 255]; };
+  const lum = ([r, g, b]) => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return +((x + 0.05) / (y + 0.05)).toFixed(2); };
+  const n = document.getElementById('handover-blank'), cs = getComputedStyle(n), b = getComputedStyle(n, '::before'), r = n.getBoundingClientRect();
+  const probe = v => { const s = document.createElement('span'); s.style.color = v; document.body.append(s); const c = getComputedStyle(s).color; s.remove(); return c; };
+  const page = px(getComputedStyle(document.body).backgroundColor);
+  return {
+    text: n.textContent.trim(), sr: n.querySelector('.sg-note-sr')?.textContent ?? '', shown: n.hasAttribute('data-shown'),
+    box: [Math.round(r.width), Math.round(r.height)],
+    rule: { style: b.borderBlockEndStyle, width: parseFloat(b.borderBlockEndWidth), long: parseFloat(b.width) },
+    soft: cs.color === probe('var(--sg-text-soft)'), danger: cs.color === probe('var(--sg-danger)'),
+    words: ratio(px(cs.color), page), line: ratio(px(b.borderBlockEndColor), page),
+    drawn: ['.sg-note-arrow', '.sg-note-underline', '.sg-note-mark'].filter(s => { const e = n.querySelector(s); return e && getComputedStyle(e).display !== 'none'; }),
+    live: n.getAttribute('aria-live'), invalidAnywhere: !!document.querySelector('#blank-demo [aria-invalid]'),
+  };
+};
+
+for (const theme of ['light', 'dark']) for (const register of ['quiet', 'warm', 'playful']) {
+  if (BREAK && !(theme === 'light' && register === 'quiet') && !(theme === 'dark' && register === 'playful')) continue;
+  const c = await blankContext();
+  const q = await c.newPage();
+  const errs = [];
+  q.on('pageerror', e => errs.push(String(e)));
+  q.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
+  await q.goto(`${blankDemo}?register=${register}&theme=${theme}`);
+  await q.waitForFunction(() => window.__ready && document.querySelector('sg-field-note[data-skin]'));
+  await q.waitForTimeout(450);
+  const b = await q.evaluate(blankLook);
+  const tag = `blank, ${register}, ${theme}:`;
+  check(tagged(`${tag} the blank is on screen from the start, in the page's own words, with no error prefix`), b.shown && b.text === 'Not yet known. The host confirms it two days before you arrive.' && b.sr === '' && b.box[0] > 100 && b.box[1] > 10, JSON.stringify(b));
+  check(tagged(`${tag} it is visibly a blank: a dashed ruled line at least 3 em long beside the words`), b.rule.style === 'dashed' && b.rule.width >= 1.5 && b.rule.long >= 40, JSON.stringify(b.rule));
+  check(tagged(`${tag} it is soft ink, never the danger colour, and draws no arrow, underline or error mark`), b.soft && !b.danger && b.drawn.length === 0, JSON.stringify({ soft: b.soft, danger: b.danger, drawn: b.drawn }));
+  check(tagged(`${tag} the words are 4.5:1 or more and the ruled line 3:1 or more on the page`), b.words >= 4.5 && b.line >= 3, `words ${b.words}, line ${b.line}`);
+  check(tagged(`${tag} it marks nothing invalid`), !b.invalidAnywhere);
+  if (!BREAK) check(`${tag} no console or page errors`, errs.length === 0, errs.join(' | '));
+  await c.close();
+}
+
+{
+  // the default words, a blank tied to a required empty field (never invalid, still described), and a blank that follows no validation
+  const c = await blankContext();
+  const q = await c.newPage();
+  await q.goto(`${server.url}/tools/harness/blank.html`);
+  const r = await q.evaluate(async () => {
+    document.head.insertAdjacentHTML('beforeend', '<link rel="stylesheet" href="/packages/tokens/tokens.css"><link rel="stylesheet" href="/packages/components/field-note/field-note.css">');
+    document.body.innerHTML = `<form id="f"><label for="k">Key handover</label><input id="k" required>
+      <sg-field-note id="b1" for="k" tone="blank" validate></sg-field-note>
+      </form><p><sg-field-note id="b2" tone="blank">  Arrival  date  not yet confirmed </sg-field-note></p>`;
+    document.getElementById('f').addEventListener('submit', e => e.preventDefault());
+    await import('/packages/components/field-note/field-note.js');
+    await customElements.whenDefined('sg-field-note');
+    await new Promise(r => setTimeout(r, 100));
+    const k = document.getElementById('k'), b1 = document.getElementById('b1'), b2 = document.getElementById('b2');
+    const before = { text: b1.textContent.trim(), described: k.getAttribute('aria-describedby'), invalid: k.getAttribute('aria-invalid') };
+    k.focus(); k.blur(); k.form.requestSubmit();
+    await new Promise(r => setTimeout(r, 100));
+    const after = { text: b1.textContent.trim(), described: k.getAttribute('aria-describedby'), invalid: k.getAttribute('aria-invalid'), shown: b1.hasAttribute('data-shown') };
+    k.value = 'noon'; k.dispatchEvent(new Event('input', { bubbles: true }));
+    await new Promise(r => setTimeout(r, 50));
+    return { before, after, typed: { text: b1.textContent.trim(), shown: b1.hasAttribute('data-shown') }, id: b1.id, own: b2.textContent.trim(), state: b1.state().message };
+  });
+  check(tagged('blank: with no words of its own it says "Not yet known"; the field it belongs to is described by it'), r.before.text === 'Not yet known' && r.before.described === r.id && r.state === 'Not yet known', JSON.stringify(r));
+  check(tagged('blank: a required empty field submitted still shows the blank and is never marked invalid by it'), r.after.text === 'Not yet known' && r.after.shown && r.after.invalid === null && r.after.described === r.id, JSON.stringify(r.after));
+  check(tagged('blank: it follows no validation, so typing does not take it away (the page decides when the value is known)'), r.typed.shown && r.typed.text === 'Not yet known', JSON.stringify(r.typed));
+  check('blank: the page\'s words are kept as written, with spaces tidied', r.own === 'Arrival date not yet confirmed', r.own);
+  await c.close();
+}
+
+if (!BREAK) {
+
+  // setMessage on a blank, and a blank that becomes known: the page removes the note
+  // no JavaScript: the authored words and the dashed rule are all there
+  const nj = await h.context({ javaScriptEnabled: false });
+  const n = await nj.newPage();
+  await n.goto(blankDemo);
+  const look = await n.evaluate(blankLook);
+  check('blank, no JS: the authored words and the dashed rule are on screen, in soft ink', look.text.startsWith('Not yet known.') && look.rule.style === 'dashed' && look.rule.long >= 40 && look.soft && look.words >= 4.5, JSON.stringify(look));
+  await nj.close();
+  const njd = await h.context({ javaScriptEnabled: false, colorScheme: 'dark' });
+  const nd = await njd.newPage();
+  await nd.goto(blankDemo);
+  const dark = await nd.evaluate(blankLook);
+  check('blank, no JS, dark: the words are 4.5:1 and the rule 3:1', dark.words >= 4.5 && dark.line >= 3, JSON.stringify([dark.words, dark.line]));
+  await njd.close();
+
+  // narrow, large text, reduced motion, forced colours
+  for (const [what, width, css] of [['390 px wide', 390, ''], ['320 px wide at 200% text', 320, 'html { font-size: 200% !important; }']]) {
+    const w = await h.context({ viewport: { width, height: 800 } });
+    const p2 = await w.newPage();
+    await p2.goto(`${blankDemo}?register=warm`);
+    await p2.waitForFunction(() => window.__ready && document.querySelector('sg-field-note[data-skin]'));
+    if (css) await p2.addStyleTag({ content: css });
+    await p2.waitForTimeout(150);
+    const m = await p2.evaluate(async () => { const box = document.createElement('div'); box.style.cssText = 'inline-size: min(16rem, calc(100vw - 2rem)); margin-block-start: 1rem'; const n = document.getElementById('handover-blank').cloneNode(true); n.removeAttribute('id'); box.append(n); document.querySelector('main').append(box); await new Promise(r => setTimeout(r, 150)); const r = n.getBoundingClientRect(), c = box.getBoundingClientRect(); return { own: n.scrollWidth <= n.clientWidth + 1, inside: r.left >= c.left - 0.5 && r.right <= c.right + 0.5, wraps: r.height > parseFloat(getComputedStyle(n).lineHeight) * 1.5 }; });
+    check(`blank, ${what}: in a narrow column the blank wraps its words, stays inside the column and does not scroll sideways`, m.own && m.inside && m.wraps, JSON.stringify(m));
+    await w.close();
+  }
+  const rm = await h.context({ reducedMotion: 'reduce' });
+  const pr = await rm.newPage();
+  await pr.goto(`${blankDemo}?register=playful`);
+  await pr.waitForFunction(() => window.__ready && document.querySelector('sg-field-note[data-skin]'));
+  await pr.waitForTimeout(300);
+  const anim = await pr.evaluate(() => document.getElementById('handover-blank').getAnimations({ subtree: true }).filter(a => a.effect.getTiming().duration > 1).length);
+  check('blank, playful, reduced motion: it is simply there, with no animation', anim === 0, `${anim} animations`);
+  await rm.close();
+  const fc = await h.context({ forcedColors: 'active' });
+  const pf = await fc.newPage();
+  await pf.goto(`${blankDemo}?register=quiet`);
+  await pf.waitForFunction(() => window.__ready);
+  const f = await pf.evaluate(() => { const n = document.getElementById('handover-blank'), b = getComputedStyle(n, '::before'); return { rule: b.borderBlockEndStyle, color: b.borderBlockEndColor, width: parseFloat(b.width) }; });
+  check('blank, forced colours: the dashed rule is still there, in the system\'s grey', f.rule === 'dashed' && f.width >= 40 && f.color !== 'rgba(0, 0, 0, 0)', JSON.stringify(f));
+  await fc.close();
+  // axe on the demo with the blank in it, at night in the playful register
+  const ax = await h.context();
+  const pa = await ax.newPage();
+  await pa.goto(`${blankDemo}?register=playful&theme=dark`);
+  await pa.waitForFunction(() => window.__ready && document.querySelector('sg-field-note[data-skin]'));
+  await pa.waitForTimeout(400);
+  const v = await h.axe(pa);
+  check('axe, blank shown, playful at night: 0 violations', !v.length, v.join('; '));
+  await ax.close();
+  const nja = await h.axeNoJs('/packages/components/field-note/demo.html');
+  check('axe without JavaScript, blank included: 0 violations', !nja.length, nja.join('; '));
+}
+if (BREAK && planted.length) check(`--break=${BREAK}: the planted fault was applied`, false, planted.join(' | '));
+
+await h.done({ expectRed: !!BREAK });

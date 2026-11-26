@@ -6,17 +6,17 @@
 
 import { readFile } from 'node:fs/promises';
 
-const HELP = `folio: one sealed .html file from a page, and a way to check it.
+const HELP = `folio: bundle a page into a single sealed HTML document and verify its integrity.
 
   folio build <page.html> [options]
-      --out <file>        where to write it (default: <page>.folio.html)
-      --budget <size>     fail when larger, e.g. 1.5MB (default 3MB)
-      --page A4|Letter|auto  the printed page (default A4; auto: the reader's paper)
-      --pdf [file]        also print it to PDF through Chromium
-      --no-check          skip opening it with the network blocked
+      --out <file>           Output path (default: <page>.folio.html)
+      --budget <size>        Fail when output exceeds size, e.g. 1.5MB (default: 3MB)
+      --page A4|Letter|auto  Print paper size (default: A4; auto uses reader paper)
+      --pdf [file]           Export PDF via headless Chromium
+      --no-check             Skip offline load verification
 
   folio verify <file.html>
-      Checks the file against the seal in its footer. Exits 0 when it matches, 1 when it does not.
+      Verify file integrity against its embedded SHA-256 seal. Exits 0 on match, 1 on mismatch.
 `;
 
 const [cmd, file, ...rest] = process.argv.slice(2);
@@ -48,22 +48,22 @@ if (cmd === 'build') {
     });
   } catch (e) {
     if (e.name !== 'MarkdownError') throw e;
-    console.log(`${file} has ${e.problems.length === 1 ? 'a problem' : `${e.problems.length} problems`} to fix:`);
+    console.log(`${file} has ${e.problems.length === 1 ? '1 issue' : `${e.problems.length} issues`} to fix:`);
     for (const p of e.problems) console.log(`  line ${p.line}: ${p.message}`);
     process.exit(1);
   }
   console.log(`\n${r.table}\n`);
   for (const w of r.warnings) console.log(`note: ${w}`);
   console.log(`Wrote ${r.out}${r.pdf ? ` and ${r.pdf}` : ''}.`);
-  console.log(`Sealed: sha256 ${r.digest}. Runtime style hashes added to the policy: ${r.runtimeHashes}.`);
+  console.log(`Sealed: sha256 ${r.digest}. Runtime style hashes added to CSP: ${r.runtimeHashes}.`);
   if (r.load) {
     const fine = !r.load.requests.length && !r.load.errors.length && !r.load.csp.length;
     console.log(fine
-      ? `Opened with the network blocked: no requests, no errors, no policy violations; ${r.load.drawn} of ${r.load.scenes} scenes drew.`
-      : `Opened with the network blocked and found problems:\n${[...r.load.requests.map(u => `  asked for ${u}`), ...r.load.csp.map(e => `  policy: ${e}`), ...r.load.errors.map(e => `  error: ${e}`)].join('\n')}`);
+      ? `Offline check passed: 0 network requests, 0 errors, 0 CSP violations; ${r.load.drawn} of ${r.load.scenes} scenes rendered.`
+      : `Offline check failed:\n${[...r.load.requests.map(u => `  requested ${u}`), ...r.load.csp.map(e => `  policy: ${e}`), ...r.load.errors.map(e => `  error: ${e}`)].join('\n')}`);
     if (!fine) process.exitCode = 1;
   }
-  if (!r.ok) { console.log(`Over budget: the parts above are what to trim.`); process.exitCode = 1; }
+  if (!r.ok) { console.log(`Over budget: trim the largest assets listed above.`); process.exitCode = 1; }
 } else {
   process.stdout.write(HELP);
   process.exit(2);

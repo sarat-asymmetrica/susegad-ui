@@ -67,10 +67,10 @@ test('create starts a site: its own files at the root, the pieces under susegad/
   assert.equal(r.code, 0, r.err);
   for (const p of ['index.html', 'gom-deva/index.html', 'strings.js', 'susegad/tokens/tokens.css', 'susegad.json']) assert.ok(existsSync(join(w.project, p)), `${p} exists`);
   assert.ok(!existsSync(join(w.project, 'susegad/templates')), 'the template is not copied as a library piece');
-  assert.match(r.out, /Made 6 files of your own, and copied 2 files from 1 library piece/);
-  assert.match(r.out, /What to do next[\s\S]*1\. Open it[\s\S]*2\. Change the words[\s\S]*3\. Read the docs/);
-  assert.match(r.out, /1 Konkani entry in strings\.js still read \[TODO/);
-  assert.match(r.out, /The Konkani is a first draft by a non-native writer\. Ask a Goan reader to check KONKANI-FOR-READER\.md before you publish\./);
+  assert.match(r.out, /Created 6 site files and copied 2 files from 1 library item/);
+  assert.match(r.out, /Next steps[\s\S]*1\. Preview locally[\s\S]*2\. Edit copy[\s\S]*3\. Read README\.md/);
+  assert.match(r.out, /1 Konkani entry in strings\.js still contain \[TODO/);
+  assert.match(r.out, /The Konkani copy is an unreviewed draft\. Have a Goan Konkani reader review KONKANI-FOR-READER\.md before publishing\./);
   const lock = JSON.parse(readFileSync(join(w.project, 'susegad.json'), 'utf8'));
   assert.deepEqual(Object.keys(lock.items['template-mini'].files), ['gom-deva/index.html', 'index.html', 'KONKANI-FOR-READER.md', 'pages.mjs', 'README.md', 'strings.js']);
   assert.equal(lock.items['template-mini'].requested, true);
@@ -93,12 +93,11 @@ test('add refuses a template in plain words and list says how templates are star
   w.rebuild();
   const r = await w.cli('add', 'template-mini');
   assert.equal(r.code, 1);
-  assert.match(r.err, /template-mini is a whole site, not a piece to copy into a project/);
-  assert.match(r.err, /susegad create my-site --template mini/);
+  assert.match(r.err, /template-mini is a site template\. Run `susegad create my-site --template mini` in an empty directory\./);
   assert.ok(!existsSync(w.project) || !readdirSync(w.project).length, 'nothing was written');
   const l = await w.cli('list');
   assert.match(l.out, /Templates\n\s+template-mini/);
-  assert.match(l.out, /A template is a whole site: start it in an empty folder with susegad create/);
+  assert.match(l.out, /Templates scaffold a full site\. Start one in an empty directory: susegad create/);
 });
 
 test('create refuses a folder with something in it, but not one that only holds .git', async t => {
@@ -108,7 +107,7 @@ test('create refuses a folder with something in it, but not one that only holds 
   writeFileSync(join(w.project, 'mine.txt'), 'keep');
   const r = await w.cli('create', '--template', 'mini', '--yes');
   assert.equal(r.code, 1);
-  assert.match(r.err, /already has 1 thing in it \(mine\.txt\)\. I only start a site in an empty folder, so nothing of yours can be replaced/);
+  assert.match(r.err, /is not empty \(1 entry: mine\.txt\)\. Run susegad create in an empty directory/);
   assert.deepEqual(readdirSync(w.project), ['mine.txt'], 'nothing was written');
   rmSync(join(w.project, 'mine.txt'));
   mkdirSync(join(w.project, '.git'));
@@ -120,7 +119,7 @@ test('create names the templates it has when asked for one it does not', async t
   w.rebuild();
   const r = await w.cli('create', '--template', 'wedding', '--yes');
   assert.equal(r.code, 1);
-  assert.match(r.err, /do not have a template called "wedding"\. The templates I have: mini\./);
+  assert.match(r.err, /Unknown template "wedding"\. Available templates: mini\./);
   assert.ok(!existsSync(w.project));
 });
 
@@ -131,12 +130,12 @@ test('create --register, --lang and --site write the pages again, and the lockfi
   assert.equal(r.code, 0, r.err);
   assert.equal(readFileSync(join(w.project, 'index.html'), 'utf8'), '<html lang="en" data-register="warm" data-site="https://goa.example">');
   assert.ok(!existsSync(join(w.project, 'gom-deva')), 'the page that was not asked for is not made');
-  assert.doesNotMatch(r.out, /first draft/, 'no Konkani page, so no draft to warn about');
+  assert.doesNotMatch(r.out, /unreviewed draft/, 'no Konkani page, so no draft to warn about');
   assert.ok(!existsSync(join(w.project, 'KONKANI-FOR-READER.md')), 'the reader note for pages that were not made is not written either');
   const readme = readFileSync(join(w.project, 'README.md'), 'utf8');
-  assert.match(readme, /Made with `--lang en`: gom-Deva was not made/);
+  assert.match(readme, /Generated with `--lang en`: gom-Deva was omitted/);
   assert.doesNotMatch(readme, /gom-deva|gom-latn|KONKANI/, 'the page table names only pages that exist, apart from the note');
-  assert.match(r.out, /You asked for fewer pages, so gom-Deva was not made\. README\.md still describes all three/);
+  assert.match(r.out, /Omitted gom-Deva per --lang\. Copy for omitted languages remains in strings\.js\./);
   // create's own choices are the baseline: diff shows nothing, and does not call the dropped pages new
   const d = await w.cli('diff', '--dir', '.');
   assert.equal(d.code, 0, d.out);
@@ -145,12 +144,12 @@ test('create --register, --lang and --site write the pages again, and the lockfi
   appendFileSync(join(w.project, 'strings.js'), '// mine\n');
   const d2 = await w.cli('diff', '--dir', '.');
   assert.equal(d2.code, 1);
-  assert.match(d2.out, /edited\s+strings\.js\s+you changed this/);
+  assert.match(d2.out, /edited\s+strings\.js\s+modified locally/);
   assert.doesNotMatch(d2.out, /index\.html/);
   const bad = await w.cli('create', 'other', '--template', 'mini', '--register', 'loud', '--yes');
-  assert.match(bad.err, /loud is not a look I know\. The looks are quiet, warm and playful/);
+  assert.match(bad.err, /Unknown register "loud"\. Supported registers: quiet, warm and playful/);
   const order = await w.cli('create', 'other', '--template', 'mini', '--lang', 'gom-Deva,en', '--yes');
-  assert.match(order.err, /The first page, at the front door, is en\. List it first/);
+  assert.match(order.err, /The root index page must be en\. List it first/);
 });
 
 test('the registry build checks a template the way the project will see it, and goes red on a reference that would not be copied', t => {

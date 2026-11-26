@@ -3,7 +3,7 @@
   "type": "component",
   "stability": "experimental",
   "title": "Checkbox",
-  "description": "A native checkbox that submits, validates and takes Space with or without JavaScript. Quiet is a hairline box with a crisp tick drawn by CSS; warm sketches the box in four pencil strokes whose corners cross and draws a heavy tick in by hand; playful is a little rubber-stamp block, and stamps a bold tick over its edge, printed through the stamp's ink texture. Indeterminate, and a \"select all\" box that goes checked, mixed or clear with its children. Forced colours bring back the system checkbox.",
+  "description": "Native checkbox wrapper with form submission, validation, and Space support with or without JavaScript. Quiet renders a hairline CSS box and tick; warm sketches four crossing pencil strokes with a hand-drawn tick; playful stamps a bold tick with ink texture. Supports indeterminate and select-all states, plus forced-colors fallback.",
   "version": "0.1.0",
   "files": [
     "check.js",

@@ -1,0 +1,33 @@
+- main:
+  - heading "Series row" [level=1]
+  - paragraph
+  - heading "A list of three" [level=2]
+  - list:
+    - listitem:
+      - link "DESNZ weekly road fuel prices":
+        - /url: https://www.gov.uk/government/statistics/weekly-road-fuel-prices
+      - link "DESNZ diesel":
+        - /url: https://www.gov.uk/government/statistics/weekly-road-fuel-prices
+    - listitem:
+    - listitem:
+  - heading "A rise and a fall are alike" [level=2]
+  - list:
+    - listitem:
+      - link "Bank of England":
+        - /url: https://www.bankofengland.co.uk/
+    - listitem:
+      - link "Bank of England":
+        - /url: https://www.bankofengland.co.uk/
+  - heading "Figures line up" [level=2]
+  - list:
+    - listitem:
+    - listitem:
+  - heading "Written by a server: no script needed" [level=2]
+  - list:
+    - listitem:
+      - link "DESNZ weekly road fuel prices":
+        - /url: https://www.gov.uk/government/statistics/weekly-road-fuel-prices
+      - link "DESNZ diesel":
+        - /url: https://www.gov.uk/government/statistics/weekly-road-fuel-prices
+    - listitem:
+  - paragraph

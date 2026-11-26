@@ -1,0 +1,100 @@
+/* stat: a figure with its unit, its label and the date it is as at. And the pair: two stats of one size, side by side.
+ *
+ *   <sg-stat label="Cost of a working day" value="384" unit="gbp" as-at="2026-11-08"></sg-stat>
+ *   <sg-stat-pair> <sg-stat …></sg-stat> <sg-stat …></sg-stat> </sg-stat-pair>
+ *
+ * The pair has one rule of its own: nothing between the two. So this file has no selector that picks one stat of a pair
+ * over the other, no rule, divider or generated content between them, and no colour that depends on the figure.
+ * The registers differ in the ground a stat stands on and the mark above it, never in what the numbers look like.
+ * Nothing here moves, so reduced motion changes nothing.
+ * At 390 px every piece of text is 18 px or more (the floor), and the numerals are tabular. */
+
+:root,
+:is([data-register="quiet"], [register="quiet"]) {
+  --sg-stat-pad: var(--sg-space-3) 0 var(--sg-space-2);
+  --sg-stat-bg: transparent;
+  --sg-stat-radius: 0;
+  --sg-stat-mark: none;
+  --sg-stat-edge: var(--sg-hairline) solid var(--sg-rule-strong);
+}
+:is([data-register="warm"], [register="warm"]) {
+  --sg-stat-pad: var(--sg-space-3) 0 var(--sg-space-2);
+  --sg-stat-bg: transparent;
+  --sg-stat-radius: 0;
+  /* a short laterite bar, drawn as a background so it is not a node and not text */
+  --sg-stat-mark: linear-gradient(var(--sg-accent), var(--sg-accent));
+  --sg-stat-edge: var(--sg-hairline) solid var(--sg-rule);
+}
+:is([data-register="playful"], [register="playful"]) {
+  --sg-stat-pad: var(--sg-space-3);
+  --sg-stat-bg: color-mix(in srgb, var(--sg-accent) 8%, var(--sg-surface));
+  --sg-stat-radius: var(--sg-radius-3);
+  --sg-stat-mark: linear-gradient(var(--sg-accent), var(--sg-accent));
+  --sg-stat-edge: 0 solid transparent;
+}
+
+sg-stat {
+  --sg-stat-small: var(--sg-step--1);
+  --sg-stat-body: var(--sg-step-0);
+  --sg-stat-big: var(--sg-step-4);
+  display: block;
+  box-sizing: border-box;
+  padding: var(--sg-stat-pad);
+  background-color: var(--sg-stat-bg);
+  background-image: var(--sg-stat-mark);
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: 2.5rem 3px;
+  border-block-start: var(--sg-stat-edge);
+  border-radius: var(--sg-stat-radius);
+  color: var(--sg-text);
+  font-size: var(--sg-stat-body);
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+/* the floor: nothing under 18 px on a phone */
+@media (max-width: 30rem) {
+  sg-stat { --sg-stat-small: max(18px, var(--sg-step--1)); --sg-stat-body: max(18px, var(--sg-step-0)); }
+}
+
+sg-stat [data-part] { display: block; }
+sg-stat [data-part="label"] { color: var(--sg-text-soft); font-size: var(--sg-stat-body); }
+sg-stat [data-part="value"] {
+  color: var(--sg-text);
+  font-size: var(--sg-stat-big);
+  font-weight: var(--sg-weight-medium, 500);
+  font-style: normal;
+  line-height: 1.15;
+  margin-block: 0.1em 0.15em;
+  font-variant-numeric: tabular-nums;
+}
+sg-stat [data-part="as-at"] { color: var(--sg-text-soft); font-size: var(--sg-stat-small); }
+sg-stat time { white-space: nowrap; }
+sg-stat [data-part="refusal"] { color: var(--sg-text); font-size: var(--sg-stat-body); }
+
+/* a screen reader gets the words; the eye gets the symbol */
+sg-stat [data-vh], sg-stat-pair [data-vh] {
+  position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; padding: 0; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+/* ── the pair: two columns of one width, then one column of one width. A gap, and nothing else. ── */
+sg-stat-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sg-space-4);
+  align-items: start;
+}
+@media (max-width: 36rem) {
+  sg-stat-pair { grid-template-columns: minmax(0, 1fr); }
+}
+/* in a pair a value is told apart from its twin by nothing: the same size, the same colour, the same weight */
+sg-stat-pair sg-stat [data-part="value"] { color: var(--sg-text); font-style: normal; font-weight: var(--sg-weight-medium, 500); }
+
+/* a pair that is refused shows one plain line in place of its figures */
+sg-stat-pair[data-invalid] > sg-stat { display: none; }
+sg-stat-pair [data-refusal] { grid-column: 1 / -1; color: var(--sg-text); font-size: var(--sg-step-0); }
+@media (max-width: 30rem) { sg-stat-pair [data-refusal] { font-size: max(18px, var(--sg-step-0)); } }
+
+@media print { sg-stat { background-image: none; } }
+@media (forced-colors: active) { sg-stat { border-block-start: 1px solid CanvasText; } }

@@ -133,7 +133,7 @@ try {
     const page = await context.newPage();
     await page.goto(`${server.url}/scenes/paus`, { waitUntil: 'load' });
     await page.waitForFunction(() => window.__ready === true, null, { timeout: 15000 }).catch(() => {});
-    const trigger = page.getByRole('button', { name: 'Look closer' });
+    const trigger = page.getByRole('button', { name: 'Expand' });
     const found = await trigger.count();
     let inside = {}, after = {};
     if (found) {
@@ -156,9 +156,9 @@ try {
         same: !!window.__canvas && window.__canvas === document.querySelector('main sg-scene')?.shadowRoot?.querySelector('.stage canvas, .stage svg'),
       }));
     }
-    check(`Look closer${reduced ? ' (reduced motion)' : ''}: opens on Close, Escape brings focus back, the scene is moved not rebuilt`,
-      found && inside.open && inside.focus === 'closer-close' && inside.moved && !after.open && after.focus === 'Look closer' && after.home && after.same,
-      found ? `${JSON.stringify(inside)} then ${JSON.stringify(after)}` : 'no Look closer button');
+    check(`Expand${reduced ? ' (reduced motion)' : ''}: opens on Close, Escape brings focus back, the scene is moved not rebuilt`,
+      found && inside.open && inside.focus === 'closer-close' && inside.moved && !after.open && after.focus === 'Expand' && after.home && after.same,
+      found ? `${JSON.stringify(inside)} then ${JSON.stringify(after)}` : 'no Expand button');
     await context.close();
   }
 
@@ -201,7 +201,7 @@ try {
     await page.waitForTimeout(800);
     const after = await box();
     const label = await page.evaluate(() => document.querySelector('[data-act="pause"]').textContent);
-    check('Play on a held scene: the button stays where it was pressed, the words below do not move, and it says it is loading', before.x === after.x && before.y === after.y && before.textTop === after.textTop && label === 'Pause' && busy.said === 'loading the scene',
+    check('Play on a held scene: the button stays where it was pressed, the words below do not move, and it says it is loading', before.x === after.x && before.y === after.y && before.textTop === after.textTop && label === 'Pause' && busy.said === 'Loading scene...',
       `before ${JSON.stringify(before)}, after ${JSON.stringify(after)}, while loading ${JSON.stringify(busy)}, then "${label}"`);
     await context.close();
   }
@@ -255,8 +255,8 @@ try {
   // susegad/... paths that exist only in a made site, so they are not what is measured here.
   {
     const { context, page, status } = await open('/templates/event', { width: 1440 });
-    const href = await page.locator('a.btn-solid', { hasText: 'See it working' }).first().getAttribute('href').catch(() => null);
-    check('/templates/event offers "See it working", and it points at the made site', status === 200 && href === '/templates/event/site/', `status ${status}, href ${href}`);
+    const href = await page.locator('a.btn-solid', { hasText: 'Live preview' }).first().getAttribute('href').catch(() => null);
+    check('/templates/event offers "Live preview", and it points at the made site', status === 200 && href === '/templates/event/site/', `status ${status}, href ${href}`);
     await context.close();
     const bad = [];
     for (const path of ['/templates/event/site/', '/templates/event/site/gom-deva/', '/templates/event/site/gom-latn/']) {

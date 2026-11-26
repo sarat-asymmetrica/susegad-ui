@@ -66,7 +66,7 @@
     - paragraph
     - paragraph
     - checkbox "Mhajea topxilancho [site name] hanga sangillea taren vapar korpak mhaji sommoti asa. Hem hanv vachlem."
-  - heading "The three registers, side by side" [level=2]
+  - heading "Three registers" [level=2]
   - region "Quiet":
     - group "What we do with your details":
       - heading "What we do with your details" [level=3]

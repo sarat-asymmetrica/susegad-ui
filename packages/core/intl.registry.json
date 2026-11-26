@@ -2,13 +2,21 @@
   "name": "core-intl",
   "type": "package",
   "stability": "experimental",
-  "title": "Core: rupees and the Indian clock",
-  "description": "Money and time the way Goa writes them, as pure functions that give the same answer on any machine. rupees(125000) is ₹1,25,000 (lakh and crore grouping done by hand, so no engine or ICU build can change it), with paise when asked and a clean minus sign; formatMoney() does other currencies too. Times and dates read in Asia/Kolkata whatever zone the visitor's phone or the build server is in: istDay() is the IST calendar day of an instant, clock() says 11 pm, clock24() 23:00, formatWhen() 'Sun 4 Oct, 11 am to 1 pm', relativeDay() 'today' or 'tomorrow' counted in IST calendar days. Nothing reads the clock; the caller passes now, so tests can fake it. No Temporal yet.",
+  "title": "Core: rupees, pounds and the Indian clock",
+  "description": "Money and time the way Goa writes them, as pure functions that give the same answer on any machine. rupees(125000) is ₹1,25,000 (lakh and crore grouping done by hand, so no engine or ICU build can change it), with paise when asked and a clean minus sign; formatMoney() does other currencies too. Times and dates read in Asia/Kolkata whatever zone the visitor's phone or the build server is in: istDay() is the IST calendar day of an instant, clock() says 11 pm, clock24() 23:00, formatWhen() 'Sun 4 Oct, 11 am to 1 pm', relativeDay() 'today' or 'tomorrow' counted in IST calendar days. Nothing reads the clock; the caller passes now, so tests can fake it. For the Almanac, British figures too: pounds(1250) is £1,250, figure(198.58, 'ppl') is 198.58p/l with its spoken form, change(-0.4, 'pt') is ▼ −0.4 pt \"down 0.4 points\" (arrow and sign always agree, no colour in the result), and numberToWords(315) is \"three hundred and fifteen\" with wordsToNumber() as its strict inverse (null, never a guess). No Temporal yet.",
   "version": "0.1.0",
-  "files": ["intl.core.js", "intl.docs.md"],
+  "files": [
+    "intl.core.js",
+    "intl.gb.js",
+    "intl.words.js",
+    "intl.docs.md"
+  ],
   "dependencies": [],
   "docs": "intl.docs.md",
-  "budget": { "jsBytes": 12288, "reason": "Decision 0010: a pure core, counted apart at its own 12 KB. It replaces four hand-rolled copies (data-table, menu, event-card, room-details) and is shared by wa-order. Today 10.6 KB with comments." },
+  "budget": {
+    "jsBytes": 23552,
+    "reason": "Decision 0010: a pure core, counted apart. It replaces four hand-rolled copies (data-table, menu, event-card, room-details) and is shared by wa-order. An Indian consumer loads intl.core.js only, 10.6 KB, unchanged (a test pins that it imports neither British file). A British consumer (the Almanac, GOAL-ALMANAC-PIECES 1c) loads intl.gb.js 4,634 B + intl.words.js 7,769 B + intl.core.js 10,570 B = 22,973 B raw with comments (22.4 KiB; the limit is 23,552 B, so 579 B of room); the two British files together are 12,403 B raw and 4,798 B gzipped, and all three gzip to 8,349 B. Raised from 21 KB to 23 KB on 8 November 2026 (Sutradhar) for the rung-1 review fixes in intl.words.js: one rounding to the pence for text and words, minus forms, trailing punctuation and spoken hundreds (fifteen hundred), which GOAL-RICHER-CAPTURE approx builds on. Nothing else grows."
+  },
   "motif": {
     "origin": "none",
     "tier": "everyday",

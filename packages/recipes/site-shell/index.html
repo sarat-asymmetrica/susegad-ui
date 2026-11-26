@@ -39,7 +39,7 @@
   <sg-action-menu class="shell-account">
     <sg-button><button type="button" popovertarget="account-menu">Account</button></sg-button>
     <ul id="account-menu" popover role="menu">
-      <li role="none"><a href="./no-js.html" role="menuitem">Your stays</a></li>
+      <li role="none"><a href="./no-js.html" role="menuitem">My bookings</a></li>
       <li role="none"><button type="button" role="menuitem">Sign out</button></li>
     </ul>
   </sg-action-menu>
@@ -48,9 +48,9 @@
 <main>
   <section id="overview">
     <h1 id="top">A house above the paddy, in Aldona</h1>
-    <p class="lede">Four rooms, a pool at noon and a window that watches the monsoon arrive. Six kilometres from Mapusa, on the north bank of the Mandovi.</p>
+    <p class="lede">Four rooms, a courtyard pool, and a veranda overlooking the monsoon paddy. Six kilometres from Mapusa, on the north bank of the Mandovi.</p>
 
-    <a class="opener" href="./no-js.html" data-sg-dialog="ask">Ask the house</a>
+    <a class="opener" href="./no-js.html" data-sg-dialog="ask">Contact &amp; enquiry form</a>
 
     <h2>Come for the rain</h2>
     <div class="overview-scene">
@@ -59,21 +59,21 @@
       </sg-scroll-section>
     </div>
     <div style="height: 70vh"></div>
-    <p class="lede">The fog on this window clears in step with how far its section has travelled through your screen, driven by real scroll (Wave 5's scroll section), never a timer.</p>
+    <p class="lede">Scroll down to clear the monsoon condensation on the window pane, driven directly by native scroll position via <code>&lt;sg-scroll-section&gt;</code>.</p>
     <div style="height: 40vh"></div>
   </section>
   <section id="rooms">
-    <h1>The rooms</h1>
-    <p class="lede">Four rooms, each with its own balcão.</p>
+    <h1>Rooms</h1>
+    <p class="lede">Four rooms, each with a private balcão.</p>
     <ul class="room-list">
-      <li><h3>Garden room</h3><p>Ground floor, two singles, looks over the courtyard.</p></li>
-      <li><h3>River room</h3><p>First floor, one double, a private balcão over the paddy.</p></li>
+      <li><h3>Garden room</h3><p>Ground floor, two single beds, overlooking the courtyard.</p></li>
+      <li><h3>River room</h3><p>First floor, one double bed, private balcão above the paddy.</p></li>
     </ul>
-    <a class="opener" href="./no-js.html" data-sg-drawer="rooms-drawer">See all four rooms</a>
+    <a class="opener" href="./no-js.html" data-sg-drawer="rooms-drawer">View all four rooms</a>
   </section>
   <section id="book">
     <h1>Book your stay</h1>
-    <p class="lede">A two-step version of the Wave 2 booking flow, to show the Kantar interlude sitting between two real steps.</p>
+    <p class="lede">A two-step booking confirmation flow demonstrating the Kantar transition between steps.</p>
     <div class="booking-stage" id="booking-stage">
       <div id="booking-step-slot">
         <div class="booking-step" id="booking-step-1">
@@ -88,8 +88,8 @@
 
 <sg-dialog id="ask">
   <dialog>
-    <h2>Ask the house</h2>
-    <p>Tell us your dates and how many are coming, and we will write back within a day.</p>
+    <h2>Contact &amp; enquiry form</h2>
+    <p>Share your preferred dates and group size, and we will reply within 24 hours.</p>
     <form method="dialog">
       <menu>
         <button type="submit" value="dismiss">Cancel</button>

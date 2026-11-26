@@ -27,10 +27,10 @@
   <h1>Posta</h1>
   <p class="lede">The sorting desk in Fontainhas. A dev page for the scene: registers, theme, and progress driven from a slider standing in for real work.</p>
   <sg-scene id="posta" name="posta" label="Mail sorted">
-    <h2>The Sorting Desk</h2>
+    <h2>The sorting desk</h2>
     <p>Every dispatch finds its pigeonhole.</p>
   </sg-scene>
-  <p id="statusText">Time is sorting the letters into cubbies.</p>
+  <p id="statusText">Sorting letters automatically.</p>
   <p id="how">In playful, click or press Space to lift the letterbox flap, rock the scale, or press the rubber stamp.</p>
   <form id="controls">
     <fieldset>
@@ -43,8 +43,8 @@
     <label><input type="checkbox" id="useProgress"> Drive progress</label>
     <label for="progressRange">Cubbies sorted</label>
     <input type="range" id="progressRange" min="0" max="12" step="1" value="6" disabled>
-    <button type="button" id="replay">From the start</button>
-    <button type="button" id="reseed">A new desk</button>
+    <button type="button" id="replay">Restart</button>
+    <button type="button" id="reseed">New seed</button>
   </form>
 </main>
 <script type="module">
@@ -66,7 +66,7 @@
   const show = () => {
     if (!use.checked) {
       el.removeAttribute('progress');
-      said.textContent = 'Time is sorting the letters into cubbies.';
+      said.textContent = 'Sorting letters automatically.';
       return;
     }
     const n = +range.value;

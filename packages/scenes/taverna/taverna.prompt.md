@@ -8,7 +8,7 @@ Looking out from inside a village taverna on a rainy monsoon night. Dark green g
 <script type="module" src="susegad/scenes/taverna/index.js"></script>
 
 <sg-scene name="taverna" register="warm">
-  <h2>Rain on Bottle Glass</h2>
+  <h2>Rain on bottle glass</h2>
   <p>Monsoon evening in a village tavern.</p>
 </sg-scene>
 ```
@@ -44,7 +44,7 @@ A bare `<sg-scene name="taverna">` mounts at once. Where the scene is not the fi
 
 ## Accessibility
 
-The drawing says nothing a person needs; the page text carries the message. Warm plays and settles gracefully, so motion does not continue indefinitely. In playful, the drawing takes focus: Enter or Space chimes the nearest bottle, and arrow keys move across the sill or wipe condensation. Quiet and reduced motion show the crisp ink elevation at rest.
+The drawing is decorative; the page text carries the message. Warm plays and settles gracefully, so motion does not continue indefinitely. In playful, the drawing takes focus: Enter or Space chimes the nearest bottle, and arrow keys move across the sill or wipe condensation. Quiet and reduced motion show the crisp ink elevation at rest.
 
 ## Credit
 

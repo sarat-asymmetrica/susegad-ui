@@ -21,17 +21,17 @@
 <body>
 <main>
   <h1>Sound switch</h1>
-  <p class="lede">The one control that turns Susegad's sound switch on or off, site-wide. Turning it on plays its own confirmation, because clicking it is the user's gesture.</p>
+  <p class="lede">Site-wide sound toggle wrapping a native <code>role="switch"</code> checkbox. Toggling sound on provides the user gesture to resume AudioContext and play a confirmation tone.</p>
 
   <fieldset>
     <legend>Site sound</legend>
     <sg-sound-switch>
       <label><input type="checkbox" role="switch" switch> Sound</label>
-      <small class="sg-sound-switch-note">Turning sound on needs JavaScript.</small>
+      <small class="sg-sound-switch-note">JavaScript is required to enable sound.</small>
     </sg-sound-switch>
     <sg-sound-switch id="second">
-      <label><input type="checkbox" role="switch" switch> Also here (a second control, same switch)</label>
-      <small class="sg-sound-switch-note">Turning sound on needs JavaScript.</small>
+      <label><input type="checkbox" role="switch" switch> Mirror switch (synced)</label>
+      <small class="sg-sound-switch-note">JavaScript is required to enable sound.</small>
     </sg-sound-switch>
   </fieldset>
 

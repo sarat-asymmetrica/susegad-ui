@@ -3,7 +3,7 @@
   "type": "recipe",
   "stability": "experimental",
   "title": "Booking",
-  "description": "Book the whole house, or a room, in four steps built from every Wave 2 part: dates with the season ribbon, guests and room, your details with the phone confirmed by a code, and a signature to confirm and hold, with breakfast as a switch. A live quote from the booking kernels shows every band's nights, GST on its own line and the deposit, calls provisional figures provisional, and shows no figure for a single room the card does not price. The hold is stamped Held. A prototype that sends, holds and charges nothing, and says so; without JavaScript every step shows and the form validates and submits.",
+  "description": "Four-step homestay booking flow covering date selection with seasonal rate bands, guest and room choices, OTP phone verification, and a typed signature to hold dates. Displays a live kernel-calculated quote with itemised GST, handles single-room enquiries without unpriced totals, and submits natively without JavaScript in demo mode.",
   "version": "0.1.0",
   "files": [
     "recipe.js",

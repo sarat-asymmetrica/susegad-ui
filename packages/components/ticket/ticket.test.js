@@ -77,10 +77,10 @@ test('the saved picture says what the page says, then the code and its id, then 
   const b = cardBlocks(mk(), 'en');
   assert.deepEqual(b.map(x => x.kind), ['title', 'label', 'value', 'label', 'value', 'label', 'value', 'qr', 'id', 'note', 'done']);
   assert.equal(b[0].text, 'Your ticket');
-  assert.equal(b.at(-1).text, 'You are on the list. See you there.');
+  assert.equal(b.at(-1).text, 'Registration confirmed.');
   const qr = b.find(x => x.kind === 'qr');
   assert.equal(qr.text, 'K7QD-M3PX', 'the code holds the id');
-  assert.equal(qr.alt, 'QR code for ticket K7QD-M3PX. It holds the ticket id and nothing else.');
+  assert.equal(qr.alt, 'Ticket K7QD-M3PX QR code');
   assert.equal(b.find(x => x.kind === 'id').text, qr.text, 'the id beside the code is the code’s text');
   assert.ok(cardBlocks(mk(), 'gom-Latn').every(x => !/[ऀ-ॿ]/.test(x.text)), 'Romi never borrows Devanagari');
   assert.equal(fileName(mk()), 'ticket-K7QD-M3PX.png');
@@ -105,7 +105,7 @@ test('the QR’s text and image agree: the code the picture draws decodes to the
 });
 
 test('what is said aloud once: the line, then the id a character at a time', () => {
-  assert.equal(announcement(mk(), 'en'), 'You are on the list. See you there. Ticket id: K 7 Q D, M 3 P X.');
+  assert.equal(announcement(mk(), 'en'), 'Registration confirmed. Ticket id: K 7 Q D, M 3 P X.');
   assert.equal(announcement(mk(), 'gom-Latn'), 'Tumchem nanv yadint asa. Thoim bhetum ya. Tikitacho kromank: K 7 Q D, M 3 P X.');
 });
 

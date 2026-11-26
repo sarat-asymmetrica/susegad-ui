@@ -13,12 +13,12 @@ import { RATES } from '../../kernels/booking/rates.js';
 
 export const STRINGS = {
   tryDates: 'Try other dates',
-  // heard after "Try other dates", so each stay's control has its own name
+  // appended after "Try other dates" in a visually hidden span so each control has a distinct accessible name
   insteadOf: (a, d) => ` instead of ${a} to ${d}`,
   arrival: 'Arrival',
   departure: 'Departure',
-  back: 'Back to the dates in the proposal',
-  priced: (a, d) => `Priced for ${a} to ${d}.`,
+  back: 'Reset to proposal dates',
+  priced: (a, d) => `Quoted for ${a} to ${d}.`,
 };
 
 let uid = 0;

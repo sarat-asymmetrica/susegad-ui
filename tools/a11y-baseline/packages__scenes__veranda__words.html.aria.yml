@@ -25,8 +25,8 @@
       - option "the balcão seat"
       - option "the brass lamp"
       - option "the mango tree"
-    - button "Put the note there"
-    - link "Copy this view":
+    - button "Add note"
+    - link "Copy view link":
       - /url: http://127.0.0.1:PORT/packages/scenes/veranda/words.html
   - paragraph
   - paragraph

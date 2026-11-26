@@ -3,7 +3,7 @@
   "type": "component",
   "stability": "experimental",
   "title": "Data table",
-  "description": "A native table that sorts and scrolls. A caption names it; columns marked data-sort sort by a real button with aria-sort, ascending then descending then the written order; money cells marked data-money are rewritten in the Indian grouping (125000 as ₹1,25,000, crore aware) on tabular figures; at phone width the table scrolls inside its own region and the page never scrolls sideways. Quiet is hairline rules and generous space; warm adds a hand-drawn header rule; playful adds colour and a tinted zebra.",
+  "description": "Sortable, horizontally scrollable native <table> named by its <caption>. Columns marked data-sort toggle aria-sort buttons through ascending, descending, and source order; data-money cells format Indian currency grouping (125000 as ₹1,25,000, crore-aware) in tabular figures; narrow viewports scroll inside a focusable region without page overflow. Quiet uses hairline rules; warm adds a hand-drawn header rule; playful adds tinted zebra striping.",
   "version": "0.1.0",
   "files": [
     "data-table.js",

@@ -1,0 +1,52 @@
+{
+  "credits": {
+    "label": "Credits, newest first",
+    "balance": 186,
+    "unit": { "one": "credit", "other": "credits" },
+    "timeZone": "Europe/London",
+    "entries": [
+      { "at": "2026-11-09T09:12:00", "kind": "used", "amount": 1, "note": "Reading a message" },
+      { "at": "2026-11-08T18:40:00", "kind": "used", "amount": 2, "note": "Reading of costs" },
+      { "at": "2026-11-07T11:05:00", "kind": "used", "amount": 3, "note": "Photo, renewal letter" },
+      { "at": "2026-11-03T16:20:00", "kind": "bought", "amount": 50, "note": "Small pack" },
+      { "at": "2026-09-14T10:00:00", "kind": "granted", "amount": 200, "note": "Given when the account was opened" }
+    ]
+  },
+  "bakery": {
+    "label": "Loyalty points at the bakery",
+    "balance": 1250,
+    "unit": "points",
+    "timeZone": "Asia/Kolkata",
+    "entries": [
+      { "at": "2026-11-09T08:15:00", "kind": "used", "amount": 400, "note": "A loaf of sourdough" },
+      { "at": "2026-11-05T17:30:00", "kind": "granted", "amount": 1500, "note": "Birthday week" },
+      { "at": "2026-10-28T09:00:00", "kind": "bought", "amount": 150 }
+    ]
+  },
+  "quiet": {
+    "balance": 0,
+    "unit": "credits",
+    "entries": []
+  },
+  "deletion": {
+    "layout": "single",
+    "title": "Receipt for a deletion",
+    "at": "2026-11-09T08:31:07Z",
+    "timeZone": "UTC",
+    "items": [
+      { "label": "Deleted", "value": "Entries dated March 2026: 6 entries, 2 photos and 9 messages" },
+      { "label": "Copy taken", "value": "At 08:29:40 UTC, 3.1 MB" },
+      { "label": "Left in backups", "value": "Until 9 December 2026" }
+    ]
+  },
+  "purchase": {
+    "layout": "single",
+    "title": "Receipt for a purchase",
+    "at": "2026-11-03T16:20:44",
+    "timeZone": "Asia/Kolkata",
+    "items": [
+      { "label": "Bought", "value": "A small pack of 50 credits" },
+      { "label": "Paid", "value": "₹1,250 by card ending 4242" }
+    ]
+  }
+}

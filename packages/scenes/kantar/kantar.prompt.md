@@ -69,4 +69,4 @@ The stage's accessible name is its `alt`. No text is drawn into the canvas. All 
 
 ## After
 
-After **the tiatr, and the stage painters and singers who kept it going for more than a century**. Taken: the interlude, where the audience is never left staring at a stagehand. Left: the songs themselves, where the lines here are our own English gloss, waiting for a Konkani ear.
+Inspired by the tiatr stage and the stage painters and singers who sustained it for over a century. Keeps the kantar interlude so the audience is never left staring at a stagehand; the English lines here are placeholders awaiting Konkani review.

@@ -3,7 +3,7 @@
   - paragraph
   - group "Extras for your stay":
     - checkbox "All extras" [checked=mixed]
-    - checkbox "Breakfast on the balcão, ₹450 a person" [checked]
+    - checkbox "Breakfast on the balcão, ₹450 per guest" [checked]
     - checkbox "Pickup from Thivim station"
     - checkbox "Late checkout, until 2 pm"
     - paragraph

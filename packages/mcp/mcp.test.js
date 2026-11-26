@@ -19,7 +19,7 @@ test('searchItems finds by words in name, title and description', () => {
   assert.equal(all.length, index.items.length);
   const dot = searchItems(index, { query: 'kumkum' });
   assert.deepEqual(dot.map(i => i.name), ['scene-dot']);
-  // a missing word is an honest empty result, not a fallback to everything
+  // a missing word returns an empty list rather than falling back to everything
   assert.deepEqual(searchItems(index, { query: 'zzzunfindable' }), []);
   const anyCase = searchItems(index, { query: 'KUMKUM' });
   assert.equal(anyCase.length, 1);
@@ -76,7 +76,7 @@ test('cliCommand add runs the CLI and copies the files', async t => {
 test('cliCommand add names a missing item in the CLI\'s own words', async t => {
   const r = await cliCommand('add', { items: ['scene-nope'], cwd: scratch(t), registry: fixture });
   assert.equal(r.code, 1);
-  assert.match(r.text, /I do not have anything called "scene-nope"/);
+  assert.match(r.text, /Unknown item "scene-nope"/);
 });
 
 test('cliCommand diff reports an edit and then all is well', async t => {
@@ -102,9 +102,9 @@ test('callTool wires search, info and preview to the registry', async t => {
   const prev = await callTool('preview', { name: 'scene-dot' }, env);
   assert.equal(prev.posters.length, 6);
   const miss = await callTool('info', { name: 'nope' }, env);
-  assert.match(miss.error, /I do not have anything called "nope"/);
+  assert.match(miss.error, /Unknown item "nope"/);
   const unknown = await callTool('nope', {}, env);
-  assert.match(unknown.error, /I do not have a tool called "nope"/);
+  assert.match(unknown.error, /Unknown tool "nope"/);
 });
 
 // over stdio, through a real child process ---------------------------------------
@@ -188,7 +188,7 @@ test('the stdio server answers initialize, tools/list and every tool call', asyn
   assert.equal(search.result.structuredContent.results[0].name, 'scene-dot');
   assert.equal(search.result.isError, undefined);
 
-  // an honest empty result for a missing word
+  // an empty result for a missing search term
   const empty = await client.request('tools/call', { name: 'search', arguments: { query: 'zzzunfindable' } });
   assert.deepEqual(empty.result.structuredContent.results, []);
 
@@ -210,11 +210,11 @@ test('the stdio server answers initialize, tools/list and every tool call', asyn
   // a nonexistent item returns the CLI's own error text, marked as an error
   const nope = await client.request('tools/call', { name: 'add', arguments: { items: ['scene-nope'] } });
   assert.equal(nope.result.isError, true);
-  assert.match(nope.result.content[0].text, /I do not have anything called "scene-nope"/);
+  assert.match(nope.result.content[0].text, /Unknown item "scene-nope"/);
 
   const badTool = await client.request('tools/call', { name: 'nope' });
   assert.equal(badTool.result.isError, true);
-  assert.match(badTool.result.content[0].text, /I do not have a tool called "nope"/);
+  assert.match(badTool.result.content[0].text, /Unknown tool "nope"/);
 });
 
 test('the server answers a malformed line with a parse error and keeps going', async t => {

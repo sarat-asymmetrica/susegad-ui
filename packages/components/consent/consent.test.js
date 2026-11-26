@@ -18,7 +18,7 @@ test('the notice says what is collected, why, for how long, whom to ask and how 
   assert.match(t.withdraw, /^You can take back your consent at any time by writing to the same address\./);
   assert.equal(t.complain, 'If you are not satisfied, write to the organisers at the same address.');
   assert.equal(t.checkbox, 'I have read this, and I agree that Mandovi Conclave may use my details in this way.');
-  assert.equal(t.needed, 'Please tick the box if you are happy to go on. We cannot use your details without it.');
+  assert.equal(t.needed, 'Tick this box to continue. Your details cannot be submitted without consent.');
 });
 
 test('the six lines come in the order a person needs them', () => {
@@ -31,12 +31,12 @@ test('the six lines come in the order a person needs them', () => {
 
 test('a value the site has not given is a visible placeholder, never a blank', () => {
   const t = noticeText('en', {});
-  assert.match(t.collect, /\[fields: what the form asks for\]/);
-  assert.match(t.why, /\[purpose: why you need them\]/);
-  assert.match(t.howLong, /\[period: how long you keep them\]/);
-  assert.match(t.ask, /\[contact: the site fills in a real address\]/);
+  assert.match(t.collect, /\[fields\]/);
+  assert.match(t.why, /\[purpose\]/);
+  assert.match(t.howLong, /\[retention period\]/);
+  assert.match(t.ask, /\[contact address\]/);
   assert.match(t.checkbox, /\[site name\]/);
-  assert.equal(t.complain, '[complaint line: the site fills this in, naming where a visitor can complain if they are not satisfied]');
+  assert.equal(t.complain, '[complaint details]');
   assert.equal(unfilledIn('en', {}).length, 6);
   assert.equal(unfilledIn('en', EVENT).length, 3, 'contact, site and complain are still the site’s to give');
   assert.equal(unfilledIn('en', FULL).length, 0);
@@ -57,7 +57,7 @@ test('Konkani: the deck’s sentences, in both scripts, with the site’s values
   assert.equal(deva.why, 'तीं आमी B खातीर वापरतात, आनी हेर कशाखातीरूय ना.');
   assert.equal(deva.howLong, 'तीं C मेरेन दवरतात, मागीर काडून उडयतात.');
   assert.match(deva.ask, /D वयर बरयात\.$/);
-  assert.equal(deva.complain, '[complaint line: the site fills this in, naming where a visitor can complain if they are not satisfied]', 'a placeholder is English in every language');
+  assert.equal(deva.complain, '[complaint details]', 'a placeholder is English in every language');
   assert.match(deva.checkbox, /^म्हज्या तपशीलांचो E /);
   const latn = noticeText('gom-Latn', { fields: 'A', purpose: 'B', period: 'C', contact: 'D', site: 'E' });
   assert.equal(latn.collect, 'Ami A vichartat.');
@@ -95,7 +95,7 @@ test('the markup: a native required checkbox, never ticked, inside its label, wi
   assert.match(html, /<label><input [^>]*> <span class="sg-consent-words">I have read this, and I agree that Mandovi Conclave may use my details in this way\.<\/span><\/label>/);
   // the words are one flex item beside the box, so a placeholder inside them cannot become a column of its own
   assert.equal((consentInner({ id: 'z' }).match(/<label>.*<\/label>/)[0].match(/<span class="sg-consent-words">/g) ?? []).length, 1);
-  assert.match(html, /<sg-field-note for="reg-box" validate data-value-missing="Please tick the box if you are happy to go on\. We cannot use your details without it\."><\/sg-field-note>/);
+  assert.match(html, /<sg-field-note for="reg-box" validate data-value-missing="Tick this box to continue\. Your details cannot be submitted without consent\."><\/sg-field-note>/);
   assert.match(input, /id="reg-box"/);
 });
 
@@ -107,8 +107,8 @@ test('words from the site are escaped, so a name with an ampersand or a tag cann
 
 test('a placeholder is marked as English, so a screen reader does not read it in Konkani’s voice', () => {
   const html = consentInner({ lang: 'gom-Latn', values: {}, id: 'x' });
-  assert.match(html, /<span class="sg-consent-blank" lang="en">\[contact: the site fills in a real address\]<\/span>/);
-  assert.match(html, /<span class="sg-consent-blank" lang="en">\[complaint line: the site fills this in[^\]]*\]<\/span>/, 'the complaint placeholder too: every placeholder is English');
+  assert.match(html, /<span class="sg-consent-blank" lang="en">\[contact address\]<\/span>/);
+  assert.match(html, /<span class="sg-consent-blank" lang="en">\[complaint details\]<\/span>/, 'the complaint placeholder too: every placeholder is English');
   assert.equal((html.match(/class="sg-consent-blank"/g) ?? []).length, (html.match(/class="sg-consent-blank" lang="en"/g) ?? []).length, 'every placeholder is marked lang=en');
 });
 

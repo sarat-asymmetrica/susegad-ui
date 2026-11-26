@@ -1,6 +1,6 @@
 - main:
   - heading "Link" [level=1]
-  - paragraph
+  - paragraph:
   - heading "On its own" [level=2]
   - link "See the rooms":
     - /url: "#rooms"

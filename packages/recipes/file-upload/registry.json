@@ -3,7 +3,7 @@
   "type": "recipe",
   "stability": "experimental",
   "title": "File upload",
-  "description": "Choose photos and PDFs and watch each one arrive. Files too large are refused in plain words beside the field, a dropped file keeps its bar where it stopped and offers Try again, and a Received stamp lands once every file is safe. Each bar reads 99% until the server confirms, so the warm kolam closes only when the file has really arrived. Driven by a pure, seeded fake transport you swap for your own.",
+  "description": "Multi-file upload flow for photos and PDFs with inline validation, per-file progress bars held at 99% until server confirmation (closing the kolam in the warm register), retryable failed-upload recovery, and a Received stamp once all files arrive. Backed by a pure, seeded mock transport ready to swap for a real backend.",
   "version": "0.1.0",
   "files": ["recipe.js", "upload.core.js", "transport.js", "recipe.css", "index.html", "README.md", "recipe.prompt.md"],
   "dependencies": ["file-drop", "progress", "field-note", "toast", "stamp", "empty", "core-component", "core", "engine", "tokens"],

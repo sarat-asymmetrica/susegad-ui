@@ -21,15 +21,15 @@ const listing = names => names.length < 2 ? names.join('') : `${names.slice(0, -
 function knownItem(reg, name) {
   if (reg.items.has(name)) return reg.items.get(name);
   const guess = suggest(name, [...reg.items.keys()]);
-  throw new CliError(`I do not have anything called "${name}".` +
-    (guess ? ` Did you mean ${guess}?` : '') + `\nRun susegad list to see everything on the shelf.`);
+  throw new CliError(`Unknown item "${name}".` +
+    (guess ? ` Did you mean ${guess}?` : '') + `\nRun susegad list to see all registry items.`);
 }
 
 function order(reg, names) {
   try {
     return resolveOrder(reg.items, names);
   } catch (err) {
-    if (err instanceof GraphError) throw new CliError(`${err.message}. The registry needs fixing: run node registry/build.mjs in ${reg.root} to see the details.`);
+    if (err instanceof GraphError) throw new CliError(`${err.message}. Rebuild the registry index: run node registry/build.mjs in ${reg.root} for details.`);
     throw err;
   }
 }
@@ -39,10 +39,10 @@ function order(reg, names) {
 export async function list(args, ctx) {
   const reg = await loadRegistry(ctx.registry, ctx.cwd);
   if (args.json) { ctx.out(JSON.stringify(reg.index.items.map(({ name, type, title, description, version, useFor }) => ({ name, type, title, description, version, ...(useFor ? { useFor } : {}) })), null, 2)); return 0; }
-  if (!reg.index.items.length) { ctx.out('The shelf is empty for now: the registry has no items yet.'); return 0; }
+  if (!reg.index.items.length) { ctx.out('The registry contains no items.'); return 0; }
 
   const width = Math.max(...reg.index.items.map(i => i.name.length)) + 2;
-  ctx.out(`Here is what is on the shelf (${plural(reg.index.items.length, 'item')}).`);
+  ctx.out(`Registry items (${plural(reg.index.items.length, 'item')}):`);
   for (const type of TYPE_ORDER) {
     const items = reg.index.items.filter(i => i.type === type);
     if (!items.length) continue;
@@ -52,19 +52,19 @@ export async function list(args, ctx) {
       const regs = item.registers.length ? `  [${item.registers.join(', ')}]` : '';
       const stab = item.stability && item.stability !== 'experimental' ? `  (${item.stability})` : '';
       const use = item.useFor?.length ? `  {${item.useFor.join(', ')}}` : '';
-      ctx.out(`  ${item.name.padEnd(width)}${item.description || item.title || '(no description yet)'}${regs}${stab}${use}`);
+      ctx.out(`  ${item.name.padEnd(width)}${item.description || item.title || '(no description)'}${regs}${stab}${use}`);
     }
   }
   ctx.out('');
-  ctx.out('Add one with: susegad add <name>    More about one: susegad info <name>');
-  if (reg.index.items.some(i => i.type === 'template')) ctx.out('A template is a whole site: start it in an empty folder with susegad create [folder] --template <name>.');
+  ctx.out('Add an item: susegad add <name>    Inspect an item: susegad info <name>');
+  if (reg.index.items.some(i => i.type === 'template')) ctx.out('Templates scaffold a full site. Start one in an empty directory: susegad create [dir] --template <name>.');
   return 0;
 }
 
 // info ------------------------------------------------------------------------
 
 export async function info(args, ctx) {
-  if (!args.items.length) throw new CliError('Tell me which item you would like to know about, for example: susegad info scene-kolam');
+  if (!args.items.length) throw new CliError('Specify an item to inspect, for example: susegad info scene-kolam');
   const reg = await loadRegistry(ctx.registry, ctx.cwd);
   const blocks = [];
   for (const name of args.items) {
@@ -77,23 +77,23 @@ export async function info(args, ctx) {
     ctx.out(`${item.title || item.name}  (${item.name} ${item.version}, ${item.type})`);
     if (item.description) ctx.out(item.description);
     ctx.out('');
-    ctx.out(`Stability:   ${item.stability}${item.stabilityReason ? ` (${item.stabilityReason})` : ''}`);
-    ctx.out(`Depends on:  ${item.dependencies.length ? item.dependencies.join(', ') : 'nothing'}`);
-    if (needs.length > item.dependencies.length) ctx.out(`All it pulls in:  ${needs.join(', ')}`);
-    if (item.registers.length) ctx.out(`Registers:   ${item.registers.join(', ')}`);
-    if (item.useFor?.length) ctx.out(`Use for:     ${item.useFor.join(', ')}`);
+    ctx.out(`Stability:        ${item.stability}${item.stabilityReason ? ` (${item.stabilityReason})` : ''}`);
+    ctx.out(`Dependencies:     ${item.dependencies.length ? item.dependencies.join(', ') : 'none'}`);
+    if (needs.length > item.dependencies.length) ctx.out(`All dependencies: ${needs.join(', ')}`);
+    if (item.registers.length) ctx.out(`Registers:        ${item.registers.join(', ')}`);
+    if (item.useFor?.length) ctx.out(`Use for:          ${item.useFor.join(', ')}`);
     if (item.budget) {
       const parts = [];
       if (item.budget.jsBytes !== undefined) parts.push(`${item.jsBytes} of ${item.budget.jsBytes} JS bytes${item.jsBytes > item.budget.jsBytes ? ' (over budget)' : ''}${item.codeBytes !== undefined ? ` (${item.codeBytes} without comments)` : ''}`);
       if (item.budget.frameMs !== undefined) parts.push(`${item.budget.frameMs} ms per frame`);
-      ctx.out(`Budget:      ${parts.join(', ')}`);
+      ctx.out(`Budget:           ${parts.join(', ')}`);
     } else {
-      ctx.out(`Size:        ${item.jsBytes} JS bytes`);
+      ctx.out(`Size:             ${item.jsBytes} JS bytes`);
     }
-    if (item.prompt) ctx.out(`Prompt:      ${item.prompt}`);
-    if (item.docs) ctx.out(`Docs:        ${item.docs}`);
+    if (item.prompt) ctx.out(`Prompt:           ${item.prompt}`);
+    if (item.docs) ctx.out(`Docs:             ${item.docs}`);
     ctx.out('');
-    ctx.out(`Files (${item.files.length}, ${item.bytes} bytes), and where susegad add puts them:`);
+    ctx.out(`Files (${item.files.length}, ${item.bytes} bytes) and target paths:`);
     const w = Math.max(...item.files.map(f => f.path.length)) + 2;
     for (const f of item.files) ctx.out(`  ${f.path.padEnd(w)}-> ${targetPathFor(f.path)}`);
   }
@@ -119,8 +119,8 @@ const readerFor = reg => (reg.remote ? remoteRead(reg) : localRead(reg));
  * reaches files is the `readFile` seam (a repo-relative path in, bytes or null
  * out), so planning stays testable with no network and no disk: local reads
  * and HTTP fetches feed the exact same plan.
- * Each file is new, same (already identical), update (untouched since we copied it,
- * and the registry has moved on) or changed (the builder edited it).
+ * Each file is new, same (already identical), update (unmodified locally,
+ * updated upstream) or changed (modified locally).
  */
 export async function planAdd(reg, names, target, readFile) {
   const read = readFile ?? readerFor(reg);
@@ -134,12 +134,12 @@ export async function planAdd(reg, names, target, readFile) {
     const files = [];
     for (const f of item.files) {
       const content = await read(f.path);
-      if (content === null) { stale.push(`${f.path} is listed but missing`); files.push(null); continue; }
+      if (content === null) { stale.push(`${f.path} is listed in the index but missing`); files.push(null); continue; }
       const hash = hashContent(content);
       if (hash !== f.hash) {
         stale.push(reg.remote
-          ? `${f.path} arrived with bytes the registry did not record (hash ${hash}, expected ${f.hash}). It may be damaged or tampered with, so I will not copy it.`
-          : `${f.path} has changed since the index was built`);
+          ? `${f.path}: hash mismatch (got ${hash}, expected ${f.hash}); file may be corrupted or tampered with`
+          : `${f.path} changed after the index was built`);
         files.push(null);
         continue;
       }
@@ -158,23 +158,22 @@ export async function planAdd(reg, names, target, readFile) {
   }
   if (stale.length) {
     throw new CliError(reg.remote
-      ? `The files on ${reg.file} do not match the hashes in its index, so I refuse to copy any of them:\n` +
+      ? `Hash mismatch; aborted. Remote files from ${reg.file} do not match the index:\n` +
         stale.map(s => `  ${s}`).join('\n') +
-        `\nFetch the index again and try once more. If it keeps happening, something between you and the server is changing the files.`
-      : `The registry index at ${reg.file} is out of date:\n` +
+        `\nRefetch the index and retry. If this persists, inspect the network path or server response.`
+      : `Registry index at ${reg.file} is out of date:\n` +
         stale.map(s => `  ${s}`).join('\n') +
-        `\nRebuild it with node registry/build.mjs in ${reg.root}, then run this again.`);
+        `\nRebuild it with node registry/build.mjs in ${reg.root} and retry.`);
   }
   return { items, lock };
 }
 
 export async function add(args, ctx) {
-  if (!args.items.length) throw new CliError('Tell me what to add, for example: susegad add scene-kolam\nRun susegad list to see everything on the shelf.');
+  if (!args.items.length) throw new CliError('Specify an item to add, for example: susegad add scene-kolam\nRun susegad list to see all registry items.');
   const reg = await loadRegistry(ctx.registry, ctx.cwd);
   for (const name of args.items) {
     if (knownItem(reg, name).type === 'template') {
-      throw new CliError(`${name} is a whole site, not a piece to copy into a project, and adding it would scatter its pages and package.json among your files.
-Start a site from it in an empty folder instead: susegad create my-site${name === 'template-event' ? '' : ` --template ${name.replace(/^template-/, '')}`}`);
+      throw new CliError(`${name} is a site template. Run \`susegad create my-site${name === 'template-event' ? '' : ` --template ${name.replace(/^template-/, '')}`}\` in an empty directory.`);
     }
   }
   const target = resolve(ctx.cwd, targetDir(args, ctx.cwd));
@@ -183,18 +182,18 @@ Start a site from it in an empty folder instead: susegad create my-site${name ==
 
   const extras = items.filter(p => !p.requested).map(p => p.item.name);
   ctx.out(`Adding ${listing(args.items)}` +
-    (extras.length ? `, with the ${plural(extras.length, 'piece')} ${args.items.length === 1 ? 'it needs' : 'they need'}: ${listing(extras)}.` : '.'));
+    (extras.length ? `, plus ${plural(extras.length, 'dependency', 'dependencies')}: ${listing(extras)}.` : '.'));
   ctx.out('');
 
   const conflicts = items.flatMap(p => p.files.filter(f => f.status === 'changed'));
   if (conflicts.length && !args.overwrite) {
-    ctx.out(`You have changed ${plural(conflicts.length, 'file')} that this would replace, so I have left everything as it was:`);
+    ctx.out(`Aborted: ${plural(conflicts.length, 'locally modified file')} would be overwritten. No files were changed:`);
     ctx.out('');
     for (const f of conflicts) ctx.out(`  ${shown(f.dest)}`);
     ctx.out('');
     const names = args.items.join(' ');
-    ctx.out(`To see what differs:       susegad diff ${[...new Set(items.filter(p => p.files.some(f => f.status === 'changed')).map(p => p.item.name))].join(' ')}${args.dir ? ` --dir ${args.dir}` : ''}`);
-    ctx.out(`To replace them anyway:    susegad add ${names}${args.dir ? ` --dir ${args.dir}` : ''} --overwrite`);
+    ctx.out(`Inspect differences:  susegad diff ${[...new Set(items.filter(p => p.files.some(f => f.status === 'changed')).map(p => p.item.name))].join(' ')}${args.dir ? ` --dir ${args.dir}` : ''}`);
+    ctx.out(`Overwrite anyway:     susegad add ${names}${args.dir ? ` --dir ${args.dir}` : ''} --overwrite`);
     return 1;
   }
 
@@ -205,8 +204,8 @@ Start a site from it in an empty folder instead: susegad create my-site${name ==
     const bits = [];
     if (count('new')) bits.push(`${count('new')} new`);
     if (count('update')) bits.push(`${count('update')} updated`);
-    if (count('changed')) bits.push(`${count('changed')} of yours replaced`);
-    if (count('same')) bits.push(`${count('same')} already here`);
+    if (count('changed')) bits.push(`${count('changed')} overwritten`);
+    if (count('same')) bits.push(`${count('same')} unchanged`);
     ctx.out(`  ${p.item.name.padEnd(w)}${p.item.version.padEnd(8)}${bits.join(', ')}`);
     if (args.dryRun) for (const f of p.files) ctx.out(`      ${f.status.padEnd(8)}${shown(f.dest)}`);
     written += p.files.filter(f => f.status !== 'same').length;
@@ -214,20 +213,20 @@ Start a site from it in an empty folder instead: susegad create my-site${name ==
   ctx.out('');
 
   if (args.dryRun) {
-    ctx.out(`Dry run, so nothing was written. Without --dry-run I would write ${plural(written, 'file')} into ${shown(join(target, 'susegad'))}.`);
+    ctx.out(`Dry run: no files were written. Without --dry-run, ${plural(written, 'file')} would be written to ${shown(join(target, 'susegad'))}.`);
     return 0;
   }
 
   commit(items, lock, target);
 
-  if (written) ctx.out(`Copied ${plural(written, 'file')} into ${shown(join(target, 'susegad'))}. ${written === 1 ? 'It is' : 'They are'} yours now, so change anything you like.`);
-  else ctx.out(`Everything was already here and up to date in ${shown(join(target, 'susegad'))}.`);
-  ctx.out(`I noted what I copied in ${shown(join(target, LOCKFILE))}, so next time I can tell your edits from mine.`);
+  if (written) ctx.out(`Copied ${plural(written, 'file')} into ${shown(join(target, 'susegad'))}. Edit them locally as needed.`);
+  else ctx.out(`All files in ${shown(join(target, 'susegad'))} are already up to date.`);
+  ctx.out(`Recorded file hashes in ${shown(join(target, LOCKFILE))} to detect local edits.`);
 
   const usage = usageHint(reg, items, target, ctx.cwd, args.base);
   if (usage.length) {
     ctx.out('');
-    ctx.out(args.base ? `To use it on a page served from ${args.base}/:` : 'To use it on a page:');
+    ctx.out(args.base ? `To use on a page served from ${args.base}/:` : 'To use on a page:');
     for (const l of usage) ctx.out('  ' + l);
   }
   return 0;
@@ -288,8 +287,8 @@ function usageHint(reg, planned, target, cwd, pageRoot) {
     if (p.item.type === 'recipe') {
       const readme = p.item.docs ?? own(p.item, 'README.md')?.path;
       const demo = own(p.item, 'index.html');
-      if (readme) lines.push(`<!-- How to mount ${p.item.name}: ${rel(readme)} -->`);
-      if (demo) lines.push(`<!-- A working page to start from: ${rel(demo.path)} -->`);
+      if (readme) lines.push(`<!-- Mount guide for ${p.item.name}: ${rel(readme)} -->`);
+      if (demo) lines.push(`<!-- Example page: ${rel(demo.path)} -->`);
     }
   }
   return lines;
@@ -303,7 +302,7 @@ export async function diff(args, ctx) {
   const lock = readLock(target);
   const names = args.items.length ? args.items : Object.keys(lock.items).sort();
   if (!names.length) {
-    ctx.out(`Nothing from Susegad UI has been added to ${toPosix(relative(ctx.cwd, target)) || '.'} yet. Start with: susegad add <name>`);
+    ctx.out(`No Susegad UI items have been added to ${toPosix(relative(ctx.cwd, target)) || '.'} yet. Start with: susegad add <name>`);
     return 0;
   }
 
@@ -314,11 +313,11 @@ export async function diff(args, ctx) {
     const locked = lock.items[name];
     if (n) ctx.out('');
     if (!locked) {
-      ctx.out(`${name} has not been added to ${toPosix(relative(ctx.cwd, target)) || '.'} yet. Add it with: susegad add ${name}${args.dir ? ` --dir ${args.dir}` : ''}`);
+      ctx.out(`${name} has not been added to ${toPosix(relative(ctx.cwd, target)) || '.'}. Install it with: susegad add ${name}${args.dir ? ` --dir ${args.dir}` : ''}`);
       differs++;
       continue;
     }
-    ctx.out(locked.version === item.version ? `${name} ${item.version}` : `${name}: yours is ${locked.version}, the registry has ${item.version}`);
+    ctx.out(locked.version === item.version ? `${name} ${item.version}` : `${name}: local ${locked.version}, registry ${item.version}`);
     const rows = [];
     const seen = new Set();
     for (const f of item.files) {
@@ -328,8 +327,8 @@ export async function diff(args, ctx) {
       const dest = join(target, to);
       if (!existsSync(dest)) {
         rows.push(to in locked.files
-          ? ['missing', to, 'not in your project; susegad add puts it back']
-          : ['added', to, 'new in the registry; susegad add brings it in']);
+          ? ['missing', to, 'missing locally; run susegad add to restore']
+          : ['added', to, 'new in registry; run susegad add to install']);
         continue;
       }
       const mine = readFileSync(dest);
@@ -339,12 +338,12 @@ export async function diff(args, ctx) {
       const theirs = await read(f.path);
       const d = diffLines(theirs ? theirs.toString('utf8') : '', mine.toString('utf8'));
       const counts = `+${d.added} -${d.removed} lines`;
-      if (!(to in locked.files)) rows.push(['differs', to, `new in the registry, and your file there is different; ${counts}`, d]);
-      else if (hash === locked.files[to]) rows.push(['older', to, `the registry has moved on; ${counts}`, d]);
-      else rows.push(['edited', to, `you changed this; ${counts}`, d]);
+      if (!(to in locked.files)) rows.push(['differs', to, `new in registry, local file differs; ${counts}`, d]);
+      else if (hash === locked.files[to]) rows.push(['older', to, `updated upstream; ${counts}`, d]);
+      else rows.push(['edited', to, `modified locally; ${counts}`, d]);
     }
     for (const to of Object.keys(locked.files)) {
-      if (!seen.has(to)) rows.push(['gone', to, 'no longer in the registry; safe to delete if nothing imports it']);
+      if (!seen.has(to)) rows.push(['gone', to, 'removed from registry; safe to delete if unused']);
     }
     const off = rows.filter(r => r[0] !== 'same');
     const same = rows.length - off.length;

@@ -55,7 +55,7 @@ Prices may be numbers or text ("₹ 1,23,450", "Rs. 450"). A flat list of dishes
 
 | | |
 |---|---|
-| `orderable` | add steppers, the total and Start again |
+| `orderable` | add steppers, the live total, and Clear order |
 | `glyphs` | a small shape before each known tag; the words stay |
 | `currency` | the symbol, default `₹`; ₹, Rs and INR group the Indian way, anything else in thousands |
 | `max-qty` | the most of one dish in an order, default 99 |
@@ -84,9 +84,9 @@ The warm frame and the ruled lines under the heads use `pencilRule()` and `inkPa
 - A list of lists: each dish a list item, each tag a list item, with the price in a `<data>` element.
 - The stepper is two real buttons and a count in a group named for the dish; the buttons are named "Add one Fresh fettuccine" and "Remove one Fresh fettuccine", 44 px square.
 - A minus at zero is `aria-disabled`, not disabled, so focus is never lost.
-- One polite, atomic live region says the dish and its count, then the total. A screen reader hears "Fresh fettuccine: 2 in your order. 2 items, ₹900".
-- A tag is always words. The glyph comes with them, never in their place, and a colour is never the only difference.
-- Sold out and ask first are said as words next to the dish.
+- One polite, atomic live region announces the dish and its count, then the total. A screen reader hears "Fresh fettuccine: 2 in order. 2 items, ₹900".
+- Dietary tags always appear as text. Glyphs accompany the text rather than replacing it, and colour is never the sole indicator.
+- Sold out and ask-first statuses appear as text beside the dish.
 - Prices use tabular figures so a column of them lines up.
 - Forced colours: the frame and the ruled lines are dropped, and the stepper gets a system border.
 
@@ -96,28 +96,28 @@ The warm frame and the ruled lines under the heads use `pencilRule()` and `inkPa
 |---|---|---|
 | 1.1.1 Non-text content | Meets | The warm frame and ruled lines are `aria-hidden="true"` and carry no meaning; the stepper glyphs are `aria-hidden` inside buttons that have a name; tags are words with a glyph beside them. `packages/components/menu/menu.check.mjs`: warm frame "hidden", "every tag is words you can see". |
 | 1.3.1 Info and relationships | Meets | A list of lists: dishes are list items, tags are list items, the price is a `<data>` element, and each stepper is a group named for its dish (`packages/components/menu/menu.js`). `menu.check.mjs` with JavaScript off: every dish is a list item with its name, the section heads and tags are there; with it on: the buttons come in reading order, each named for its dish. |
-| 1.4.1 Use of color | Meets | A tag is always words, a sold-out or ask-first dish says so in words, and the count says how many are ordered (a picked dish also changes colour, never only that). `menu.check.mjs`: "every tag is words you can see (12 px or more)", "no JS: ... the sold-out word". |
+| 1.4.1 Use of color | Meets | Dietary tags always render as text, sold-out or ask-first statuses display text labels, and the count shows the quantity ordered (selected dishes also shift background colour, never colour alone). `menu.check.mjs`: "every tag is words you can see (12 px or more)", "no JS: ... the sold-out word". |
 | 1.4.3 Contrast (minimum) | Meets | `menu.check.mjs`: "contrast <register>/<theme>" measures every piece of text from its painted colours and requires 4.5:1 (3:1 when large) in all three registers, light and dark, with an order in progress. `packages/tokens/tokens.test.js` for the tokens, and axe `color-contrast` on the open state. |
 | 1.4.4 Resize text | Meets | Manual test: the demo with the root font size at 200 percent in three registers, nothing clipped and nothing in the menu wider than the screen (throwaway Playwright script, 2026-10-06). |
 | 1.4.10 Reflow | Meets | `menu.check.mjs`: nothing scrolls sideways at 390 px, with JavaScript off and on in each register. Manual test at 320 CSS px, three registers: no sideways scroll, no clipped text (2026-10-06). |
 | 1.4.11 Non-text contrast | Meets | The stepper glyph against its button or the card: 12.7 to 14.2:1 in quiet, 4.7 to 6.3:1 on the warm and playful buttons, and the warm and playful button fill against the card 4.4 to 6.3:1, light and dark (manual test, 2026-10-06, default palette). The focus ring and control borders are tested 3:1 or more on every surface for every palette and theme in `packages/tokens/tokens.test.js`. |
-| 1.4.12 Text spacing | Meets | Manual test: the WCAG text-spacing values (line height 1.5, letter 0.12em, word 0.16em) injected on the demo in three registers, no clipping or overlap (throwaway Playwright script, 2026-10-06). No check in the repository asserts it yet. |
-| 2.1.1 Keyboard | Meets | `menu.check.mjs`: Tab walks minus, plus, then the next dish's minus; Enter and Space on plus each add one; Enter on minus counts down; Start again and the way on are real buttons and links. All three registers. |
-| 2.1.2 No keyboard trap | Meets | `menu.check.mjs` Tabs through the steppers and onward in each register. The menu binds no key handler of its own; every control is a native button or link in `packages/components/menu/menu.js`. |
-| 2.4.3 Focus order | Meets | `menu.check.mjs`: "the buttons are in reading order" and the Tab sequence follows it; a minus at zero is `aria-disabled`, not disabled, so focus is never lost, and Start again keeps focus. |
+| 1.4.12 Text spacing | Meets | Manual test: the WCAG text-spacing values (line height 1.5, letter 0.12em, word 0.16em) injected on the demo in three registers, no clipping or overlap (throwaway Playwright script, 2026-10-06). Not yet covered by an automated check. |
+| 2.1.1 Keyboard | Meets | `menu.check.mjs`: Tab walks minus, plus, then the next dish's minus; Enter and Space on plus each add one; Enter on minus counts down; Clear order and the continue link are native buttons and links across all three registers. |
+| 2.1.2 No keyboard trap | Meets | `menu.check.mjs` Tabs through the steppers and onward in each register. The menu binds no custom key handler; every control is a native button or link in `packages/components/menu/menu.js`. |
+| 2.4.3 Focus order | Meets | `menu.check.mjs`: "the buttons are in reading order" and the Tab sequence follows it; a minus at zero is `aria-disabled`, not disabled, so focus is never lost, and Clear order retains focus. |
 | 2.4.7 Focus visible | Meets | `tools/touch.check.mjs` Tabs onto each control in every register and requires a focus style; the `:focus-visible` rules are in `packages/components/menu/menu.css`. |
-| 2.4.11 Focus not obscured (minimum) | Meets with author's part | `packages/components/menu/menu.check.mjs`: "phone <register>: Tab-focusing each of N controls, down to the last dish, leaves it at least 90 percent unobscured by the sticky total bar", at 390 by 844 with an order in progress, in all three registers, in Chromium, WebKit and Firefox. It was red before `scroll-margin-block-end` on the stepper buttons and `scroll-padding-block-end` on the document were added in `packages/components/menu/menu.css` (the worst focused button was 14 percent visible in quiet and 0 in warm and playful). A menu inside its own scrolling box, or under a taller sticky bar of the page's own, needs the same padding on that box or `--sg-menu-bar-clear` set. |
-| 2.5.3 Label in name | Meets | The visible label of a stepper button is the symbol + or −, hidden from assistive tech, and the name is "Add one Fresh fettuccine" or "Remove one Fresh fettuccine" (`menu.check.mjs`, "each named for its dish"). A symbol is not words, so there is no visible word for the name to contain; this is our reading of the criterion, not a checked fact. The Start again button and the way on are text and named by it. |
-| 2.5.8 Target size (minimum) | Meets | `menu.check.mjs`, "phone <register>: every stepper button is at least 44 by 44", in all three registers. Start again measures 78.8 by 44 px and the way on 148 by 46 px at 390 px (manual test, 2026-10-06). |
+| 2.4.11 Focus not obscured (minimum) | Meets with author's part | `packages/components/menu/menu.check.mjs`: "phone <register>: Tab-focusing each of N controls, down to the last dish, leaves it at least 90 percent unobscured by the sticky total bar", at 390 by 844 with an order in progress, in all three registers, in Chromium, WebKit and Firefox. It was red before `scroll-margin-block-end` on the stepper buttons and `scroll-padding-block-end` on the document were added in `packages/components/menu/menu.css` (the worst focused button was 14 percent visible in quiet and 0 in warm and playful). A menu inside its own scrolling container, or under a taller sticky bar, needs matching scroll padding on that container or `--sg-menu-bar-clear` set. |
+| 2.5.3 Label in name | Meets | The visible label of a stepper button is the symbol + or −, hidden from assistive tech, and the name is "Add one Fresh fettuccine" or "Remove one Fresh fettuccine" (`menu.check.mjs`, "each named for its dish"). A symbol contains no visible text for the name to include; this is our reading of the criterion, not an automated assertion. Clear order and the continue link use visible text as their accessible name. |
+| 2.5.8 Target size (minimum) | Meets | `menu.check.mjs`, "phone <register>: every stepper button is at least 44 by 44", in all three registers. Clear order measures 78.8 by 44 px and the continue link 148 by 46 px at 390 px (manual test, 2026-10-06). |
 | 4.1.2 Name, role, value | Meets | Native buttons with a name for the dish, `aria-disabled` for a stepper at its limit, a count in a named group. `menu.check.mjs`: axe with an order in progress in each register, "axe <register> with an order in progress: no violations (WCAG 2.2 AA)". |
-| 4.1.3 Status messages | Meets | One polite, atomic `role="status"` region says the dish, the count and the total, and says it again on Start again and at the ceiling. `menu.check.mjs`: "the total is one polite live region that says the dish, the count and the total", "Start again empties the order, says so", "the limit is kept and said". |
+| 4.1.3 Status messages | Meets | One polite, atomic `role="status"` region announces the dish, the count, and the total, and announces updates on Clear order and at the ceiling. `menu.check.mjs`: "the total is one polite live region that says the dish, the count and the total", "Clear order empties the order, says so", "the limit is kept and said". |
 
 **The page author owns:**
 
-- The dish names, descriptions, units and prices, and the words for tags and for sold out or ask first, in the language of the page.
+- The dish names, descriptions, units and prices, and the text for tags and availability statuses, in the language of the page.
 - `lang` on any dish name or description in another language (3.1.2).
 - The heading level of each section title, so the menu fits the page's outline.
-- The wording and the target of the way on (`continue`).
+- The wording and target of the continue link (`continue`).
 - Sticky headers or banners on the page that could cover a dish's buttons (2.4.11), and, for a menu inside its own scrolling box, the same `scroll-padding-block-end` on that box that the menu sets on the document; `--sg-menu-bar-clear` sets the distance.
 - The colours the page sets behind the menu, if it overrides the tokens.
 

@@ -3,7 +3,7 @@
   "type": "component",
   "stability": "experimental",
   "title": "Consent notice",
-  "description": "A draft, not yet reviewed by a lawyer: the plain notice a form shows before it keeps someone's details, written for India's DPDP Act in words a visitor can follow: what is collected, why, for how long, whom to ask, how to withdraw, and a line where the site says where to complain, ending in a native required checkbox that is never pre-ticked. The site gives its own values; one it leaves out shows as a visible, highlighted [placeholder] and the console says so once, so a sample is never published by mistake. The same markup is a pure function (renderConsent) for a build script, so the notice can be plain HTML and read with no script. English, and Konkani in both scripts. Sending without the tick marks the box, moves focus to it and says why. Quiet is a hairline block, warm boxes it in seeded pencil strokes, playful makes it a ticket with a perforated tear line. A starting point, not legal advice: a legal read is the site's to get before it goes live.",
+  "description": "DPDP-oriented consent notice for forms: states what is collected, why, retention period, contact address, withdrawal instructions, and a complaint line, ending with an unticked required checkbox. Unfilled attributes render as highlighted [placeholders] with a console warning. Includes renderConsent() for static HTML, English and Konkani (Devanagari and Romi) strings, and three registers (hairline block, pencil frame, and perforated ticket). Draft starting point; obtain legal review before production use.",
   "version": "0.1.0",
   "files": [
     "consent.js",

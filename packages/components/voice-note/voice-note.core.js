@@ -15,7 +15,7 @@ export { formatTime, scrubberFraction, timeFromFraction, activeCue };
 export const STRINGS = {
   play: 'Play voice message',
   pause: 'Pause voice message',
-  seek: 'Position in the voice message',
+  seek: 'Playback position',
   of: 'of',
   noTranscript: 'sg-voice-note: add the transcript as a .sg-voice-transcript element beside the audio. It is what most people will read.',
 };

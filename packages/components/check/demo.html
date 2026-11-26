@@ -24,7 +24,7 @@
 <body>
 <main>
   <h1>Checkbox</h1>
-  <p class="lede">A native checkbox that submits with the form on its own. The register only changes how the box and the tick are drawn.</p>
+  <p class="lede">Native checkbox that submits with the form. The register changes only how the box and tick are drawn.</p>
 
   <form id="form" action="" method="get">
     <input type="hidden" name="sent" value="1">
@@ -34,11 +34,11 @@
         <label><input type="checkbox" id="x-all"> All extras</label>
       </sg-check>
       <div class="indent">
-        <sg-check><label><input type="checkbox" id="x-breakfast" name="extras" value="breakfast" checked> Breakfast on the balcão, ₹450 a person</label></sg-check>
+        <sg-check><label><input type="checkbox" id="x-breakfast" name="extras" value="breakfast" checked> Breakfast on the balcão, ₹450 per guest</label></sg-check>
         <sg-check><label><input type="checkbox" id="x-pickup" name="extras" value="pickup"> Pickup from Thivim station</label></sg-check>
         <sg-check><label><input type="checkbox" id="x-late" name="extras" value="late"> Late checkout, until 2 pm</label></sg-check>
       </div>
-      <p class="hint">All extras shows a dash when some are chosen.</p>
+      <p class="hint">All extras shows an indeterminate dash when only some options are selected.</p>
     </fieldset>
 
     <fieldset>

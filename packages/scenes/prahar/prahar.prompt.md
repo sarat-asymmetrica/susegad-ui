@@ -48,7 +48,7 @@ The drawing's name is its `alt`. With `hour` set, the scene says the watch, its 
 
 ## After
 
-After **the time theory of Hindustani music, and the Goan singers who carried it: Kesarbai Kerkar, Mogubai Kurdikar, Kishori Amonkar.** Took: the idea that a colour, like a raga, belongs to an hour. Left: the music itself; the ragas are named, never imitated (HOMAGE.md).
+Inspired by **the time theory of Hindustani music and the Goan singers who carried it (Kesarbai Kerkar, Mogubai Kurdikar, Kishori Amonkar)**: adapting the idea that colour, like a raga, belongs to an hour while naming the ragas as references without imitating the music (HOMAGE.md).
 
 ## Credit
 

@@ -69,7 +69,7 @@ for (const [lang, expectEn] of [['gom-Deva', false], ['gom-Latn', false], ['en',
 {
   const { ctx, page } = await open(`${PAGE}?register=warm&lang=hi`);
   const r = await page.evaluate(() => { const count = document.querySelector('.sg-speakers-count[role=status]'), p = document.querySelector('.sg-speakers-empty p'); return { count: count.getAttribute('lang'), text: count.textContent, empty: p.getAttribute('lang'), emptyText: p.textContent, page: document.documentElement.lang }; });
-  check(`lang=hi (no table): the count ("${r.text}") and the empty line are English, each marked lang="en"`, r.page === 'hi' && r.count === 'en' && r.empty === 'en' && /^Showing \d+ speakers?$/.test(r.text) && /^No speaker/.test(r.emptyText), JSON.stringify(r));
+  check(`lang=hi (no table): the count ("${r.text}") and the empty line are English, each marked lang="en"`, r.page === 'hi' && r.count === 'en' && r.empty === 'en' && /^Showing \d+ speakers?$/.test(r.text) && /^No speakers/.test(r.emptyText), JSON.stringify(r));
   await ctx.close();
 }
 

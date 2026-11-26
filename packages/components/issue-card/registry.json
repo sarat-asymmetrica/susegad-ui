@@ -1,0 +1,45 @@
+{
+  "name": "issue-card",
+  "type": "component",
+  "stability": "experimental",
+  "title": "Issue card",
+  "description": "A sealed public document rendered from JSON using the consumer's data shape: displays the current level and any listed windows ('no figure' in faint ink when absent), a source line under each row, pending items, a title band between two rules, a footer with the code, verification address, and seal, plus slots for custom artwork. Rejects second-person wording and caller-specified forbidden words, uses no border radius, shadow, or motion, holds 7:1 contrast, and formats for A6 or A4 print or a 1080 x 1350 image.",
+  "version": "0.2.0",
+  "files": [
+    "issue-card.js",
+    "issue-card.core.js",
+    "issue-card.css",
+    "skins/quiet.js",
+    "skins/warm.js",
+    "skins/playful.js",
+    "fixtures/issue.json",
+    "fixtures/issue.joinery.json",
+    "fixtures/second-person.json",
+    "issue-card.prompt.md",
+    "issue-card.docs.md"
+  ],
+  "dependencies": [
+    "core-component",
+    "core",
+    "core-intl",
+    "tokens",
+    "hand",
+    "qr"
+  ],
+  "registers": [
+    "quiet",
+    "warm",
+    "playful"
+  ],
+  "prompt": "issue-card.prompt.md",
+  "docs": "issue-card.docs.md",
+  "budget": {
+    "jsBytes": 40960,
+    "reason": "Decision 0005 allows 12 KB of behaviour plus 8 KB a skin. This is a document with its own validation of the consumer's shape, a lint with a forbidden-word list, date handling and markup, which are the piece: today 37.4 KB (up from 24.7 KB when the card took the consumer's shape, windows as data, the forbid list and the slots), element 10.7 KB, pure core 26.1 KB, skins 0.4 to 0.6 KB each. Nothing runs per frame. hand and qr are separate items with their own budgets."
+  },
+  "motif": {
+    "origin": "none",
+    "tier": "everyday",
+    "gloss": "No cultural motif: the plain printed rate card, columns and a rule."
+  }
+}

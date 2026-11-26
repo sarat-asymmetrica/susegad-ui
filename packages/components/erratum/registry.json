@@ -1,0 +1,47 @@
+{
+  "name": "erratum",
+  "type": "component",
+  "stability": "experimental",
+  "title": "Erratum",
+  "description": "A pinned correction slip overlaid on a page showing the previous statement, corrected text, reason, impact, issuer, and date. Clicking Mark as read collapses the slip to one summary line while preserving the original content and full correction in the DOM. Uses role=status with one-time announcement on initial render, plus a static variant=\"public\" for printed pages without a toggle button. Readable in place without JavaScript via native <dl> markup, using flat paper styling with no border radius, shadow, or animation (warm and playful apply a static transform tilt that stays unchanged under reduced motion).",
+  "version": "0.1.0",
+  "useFor": [
+    "erratum",
+    "correction",
+    "correction-slip",
+    "pinned-notice",
+    "revision-note"
+  ],
+  "files": [
+    "erratum.js",
+    "erratum.core.js",
+    "erratum.css",
+    "skins/quiet.js",
+    "skins/warm.js",
+    "skins/playful.js",
+    "erratum.prompt.md",
+    "erratum.docs.md"
+  ],
+  "dependencies": [
+    "core-component",
+    "core",
+    "core-announce",
+    "tokens"
+  ],
+  "registers": [
+    "quiet",
+    "warm",
+    "playful"
+  ],
+  "prompt": "erratum.prompt.md",
+  "docs": "erratum.docs.md",
+  "budget": {
+    "jsBytes": 12288,
+    "reason": "Decision 0005 allows 12 KB of behaviour plus 8 KB a skin. This piece is a still document (about 11.4 KB today: element 7.3 KB, pure core 4.0 KB) with three skins that mount nothing (the registers are paper, ink and a still tilt in erratum.css), so it declares 12 KB. The announcer it imports from core carries its own budget."
+  },
+  "motif": {
+    "origin": "none",
+    "tier": "everyday",
+    "gloss": "No cultural motif; a pinned correction slip, nothing drawn from a tradition."
+  }
+}

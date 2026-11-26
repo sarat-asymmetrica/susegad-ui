@@ -20,10 +20,10 @@
 // Every diagram has a text alternative made from the same source, so what a
 // screen reader hears and what the picture shows cannot drift apart.
 
-/** Every word the diagram adds. Kathakar owns these. */
+/** UI and error strings for diagrams. */
 export const STRINGS = {
   untitled: 'Diagram',
-  readAsText: 'Read the diagram as text',
+  readAsText: 'View diagram as text',
   parts: n => `${n} ${n === 1 ? 'part' : 'parts'}`,
   links: n => `${n} ${n === 1 ? 'connection' : 'connections'}`,
   arrow: (a, b) => `${a} to ${b}`,
@@ -33,14 +33,14 @@ export const STRINGS = {
   in: g => `in ${g}`,
   prev: 'Previous step',
   next: 'Next step',
-  overview: 'All steps shown. Use Next step to go through them one at a time.',
+  overview: 'All steps shown. Use Next step to step through one at a time.',
   stepOf: (k, n) => `Step ${k} of ${n}.`,
   steps: 'Steps',
   errDesc: 'A description line (starting with >) must follow an arrow.',
-  errSelf: 'An arrow needs two different ends.',
-  errGroup: (id, g) => `${id} is already in the group ${g}.`,
-  errDir: 'Direction is right or down.',
-  errEnds: 'An arrow needs a name at each end, like Guest -> Portal.',
+  errSelf: 'An arrow needs two distinct endpoints.',
+  errGroup: (id, g) => `${id} is already in group ${g}.`,
+  errDir: 'Direction must be right or down.',
+  errEnds: 'An arrow needs a node at each end, such as Guest -> Portal.',
   errChain: 'Write one connection per line: A -> B, then B -> C on the next line.',
 };
 

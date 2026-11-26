@@ -1,0 +1,35 @@
+- main:
+  - heading "Hold up" [level=1]
+  - paragraph
+  - 'region "Any child: a booking, in plain markup"':
+    - heading "Any child: a booking, in plain markup" [level=2]
+    - article "Booking":
+      - heading "Booking 4471" [level=3]
+      - paragraph
+      - paragraph
+      - paragraph
+      - paragraph:
+        - link "Receipt":
+          - /url: "#receipt"
+    - button "Show full screen"
+  - region "A slip":
+    - heading "A slip" [level=2]
+    - article "Diesel at the pump":
+      - paragraph
+      - paragraph
+      - paragraph
+      - term
+      - definition
+      - term
+      - definition
+      - img "Verification link QR code"
+      - paragraph
+      - paragraph:
+        - link "verify.example/s/ISS-0011-L01":
+          - /url: https://verify.example/s/ISS-0011-L01
+      - paragraph
+    - button "Show this slip"
+  - region "Text is data":
+    - heading "Text is data" [level=2]
+    - paragraph
+    - button "<img src=x onerror=alert(1)>"

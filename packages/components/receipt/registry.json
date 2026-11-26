@@ -1,0 +1,50 @@
+{
+  "name": "receipt",
+  "type": "component",
+  "stability": "experimental",
+  "title": "Receipt",
+  "description": "A chronological ledger of grants, purchases, and usage with a balance summary line, plus a single time-stamped receipt layout for individual transactions such as deletions or purchases. Structured as an ordered list with hairline-separated date columns and right-aligned tabular numerals rather than a multi-column pricing table. Entry kind labels (Granted, Bought, Used) alone distinguish additions from deductions without colour, signs, or icons. Timestamps include full seconds and explicit time zones so values stay identical across client time zones; counts use Indian digit grouping and currency uses rupee formatting. Nothing is computed from entries. Renders as static HTML without JavaScript and has no border radius, shadow, or motion.",
+  "version": "0.1.0",
+  "useFor": [
+    "receipt",
+    "credits",
+    "balance",
+    "statement-of-account",
+    "purchase-receipt",
+    "deletion-receipt",
+    "back-pages"
+  ],
+  "files": [
+    "receipt.js",
+    "receipt.core.js",
+    "receipt.css",
+    "skins/quiet.js",
+    "skins/warm.js",
+    "skins/playful.js",
+    "fixtures/receipts.json",
+    "receipt.prompt.md",
+    "receipt.docs.md"
+  ],
+  "dependencies": [
+    "core-component",
+    "core",
+    "core-intl",
+    "tokens"
+  ],
+  "registers": [
+    "quiet",
+    "warm",
+    "playful"
+  ],
+  "prompt": "receipt.prompt.md",
+  "docs": "receipt.docs.md",
+  "budget": {
+    "jsBytes": 12288,
+    "reason": "Decision 0005 allows 12 KB of behaviour plus 8 KB a skin. This piece is a still document: a small element (1.5 KB: it writes the markup from data), a pure core (10 KB, comments included: the refusals, the amounts, the dates and zones through core's intl, and the finished markup a server shares) and three skins of about 0.2 KB each that mount nothing (the registers are the ground and a head rule in receipt.css). Today 12.2 KB."
+  },
+  "motif": {
+    "origin": "none",
+    "tier": "everyday",
+    "gloss": "No cultural motif; a ruled account book's back pages, nothing drawn from a tradition."
+  }
+}

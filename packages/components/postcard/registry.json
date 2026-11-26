@@ -3,7 +3,7 @@
   "type": "component",
   "stability": "experimental",
   "title": "Postcard",
-  "description": "A card for a piece of work: title, where and when with a status badge beside them, the problem in a line, what was built and the outcome. The heading's link is stretched over the card, so each card is one tab stop with nothing nested. A rubber stamp for the status is opt-in (status-style=\"stamp\"). Quiet is an index card; warm is the back of a picture postcard on deckled card stock with a printed postage square (a postmark on the stamp when there is one); playful is set down crooked and turns over on hover or focus, and lies flat on touch screens and under reduced motion.",
+  "description": "Project showcase card displaying title, location and year with status badge, one-line problem summary, build notes, and outcome. Stretching the heading link across the card gives a single tab stop without nesting. Status stamps are opt-in via status-style=\"stamp\". Quiet is an index card; warm is the back of a deckled picture postcard with a postage square and optional postmark; playful tilts and flips on hover or focus (lying flat on touch and reduced motion).",
   "version": "0.1.0",
   "files": [
     "postcard.js",

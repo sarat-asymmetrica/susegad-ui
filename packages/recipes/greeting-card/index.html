@@ -17,19 +17,19 @@
 <body>
 <main class="card-maker">
   <header class="card-maker__head">
-    <h1>A greeting card with a flower of its own</h1>
-    <p class="card-maker__sub">Type a name and the flower grows from it: the same name always gives the same flower, and no two names give the same one. Save the card as a PNG to keep, or make a JPG to send.</p>
+    <h1>Custom marigold greeting card</h1>
+    <p class="card-maker__sub">Enter a name to generate its deterministic marigold bloom. Download as a lossless PNG to keep, or share as a JPG.</p>
   </header>
 
   <div class="card-maker__cols">
     <form id="maker" class="card-maker__form">
       <label for="name">Name</label>
       <input id="name" name="name" type="text" value="Maria Fernandes" maxlength="40" autocomplete="off" spellcheck="false">
-      <label for="line">A line for the card</label>
+      <label for="line">Message line</label>
       <input id="line" name="line" type="text" value="We look forward to seeing you." maxlength="90" autocomplete="off">
       <div class="card-maker__buttons">
-        <button type="button" id="save" class="card-maker__button card-maker__button--primary">Save as PNG</button>
-        <button type="button" id="share" class="card-maker__button">Make a JPG to share</button>
+        <button type="button" id="save" class="card-maker__button card-maker__button--primary">Download PNG</button>
+        <button type="button" id="share" class="card-maker__button">Share JPG</button>
       </div>
       <p id="status" class="card-maker__status" role="status"></p>
     </form>
@@ -38,7 +38,7 @@
       <canvas id="card" width="1080" height="1350" role="img" aria-label="Greeting card for Maria Fernandes"></canvas>
     </figure>
   </div>
-  <noscript><p class="card-maker__sub">Cards are drawn in your browser, so this page needs JavaScript.</p></noscript>
+  <noscript><p class="card-maker__sub">JavaScript is required to render the greeting card canvas. Enable JavaScript and reload this page.</p></noscript>
 </main>
 <script type="module">
   import { mountCard } from './recipe.js';

@@ -1,26 +1,26 @@
 # Room details
 
-A room card for a homestay's booking page. It keeps the card's shape until the room's details arrive, then shows them (in warm and playful, inking them in): a view from the room, the name, who it sleeps and in what beds, the rate in rupees, what is included, and whether there is a room left. If the details cannot be loaded, it says so and offers to try again.
+A guest-facing room card for a homestay booking page. Displays a layout-preserving skeleton until data loads (animating outlines in `warm` and `playful`), then renders an illustrated room view, room name, capacity and bed count, rupee rate with Indian digit grouping, included amenities, and an availability badge. On network failure, it surfaces a clear alert with a **Try again** button.
 
-It composes two library pieces:
+It composes two library components:
 
-| Piece | Used for |
+| Component | Role |
 |---|---|
-| `<sg-skeleton>` | the card's placeholder, from the first moment until the details arrive, and never longer or shorter |
-| `<sg-badge>` | availability: "2 rooms left" (warning), "Available" (success), "Fully booked" (neutral) |
+| `<sg-skeleton>` | Layout placeholder visible from mount until the request resolves |
+| `<sg-badge>` | Availability indicator (`"2 rooms left"` warning, `"Available"` success, `"Fully booked"` neutral) |
 
 ## Files
 
-| File | What it is |
+| File | Role |
 |---|---|
-| `source.js` | A fake source, pure and seeded: three rooms, a seeded delay where the network would be, and failures only when the world says so (`failNext()`). Swap it for anything with `load(id) → Promise<room>`. |
-| `room.core.js` | The words (`STRINGS`), rupee formatting, availability, the load state machine and the view, all pure. |
-| `recipe.js` | The wiring: `mountRoomDetails(card, { source, room })`, plus `stillRoom` for the gallery of states. |
-| `recipe.css` | The card's look: layout, the painted view's frame and the type, all from tokens. |
-| `index.html` | The demo: a live card, two buttons standing in for the network, and every state of the card. Works in a builder's project too. |
-| `recipe.test.js` | Tests for the source, the formatting, the machine and the view. |
+| `source.js` | Pure, seeded mock data source with three rooms, simulated latency, and controllable failures (`failNext()`). Replace with any `load(id) → Promise<room>` adapter. |
+| `room.core.js` | Pure copy (`STRINGS`), rupee formatter, availability helper, load state machine, and view selector. |
+| `recipe.js` | DOM mounting (`mountRoomDetails(card, { source, room })`) and static state preview helper (`stillRoom`). |
+| `recipe.css` | Card layout, illustrated SVG frame, and typography using design tokens. |
+| `index.html` | Interactive demo with a live card, network simulation controls, and static state gallery. |
+| `recipe.test.js` | Unit tests for the data source, formatting, state machine, and view output. |
 
-## Put it on a page
+## Adding to a page
 
 ```html
 <link rel="stylesheet" href="susegad/tokens/fonts.css">
@@ -38,17 +38,17 @@ It composes two library pieces:
 </script>
 ```
 
-Your source returns `{ name, summary, sleeps, beds: { double, single }, rate, per: 'night' | 'week', included: [...], left }`. The card's look is in `recipe.css`, which the snippet links. Change it, or replace it with your own.
+Your adapter should resolve `{ name, summary, sleeps, beds: { double, single }, rate, per: 'night' | 'week', included: [...], left }`. Card styles live in `recipe.css` and can be customised or replaced.
 
-## What moves, and why
+## Behaviour & guarantees
 
-- The skeleton is shown the moment a load starts and stays until the source answers. There is no minimum time and no timer; the only waiting is the source's own.
-- Only the latest load may change the card. A slow answer to an older request is ignored, so pressing "Load it again" twice never shows the first answer after the second.
-- On failure, the skeleton is hidden but stays busy, so nothing announces "The room details loaded" when they did not. The error says what happened and what to do, in a `role="alert"` line with a Try again button.
-- Try again moves focus to the card, so keyboard and screen reader users are not left on a button that has gone.
-- Rates use `Intl.NumberFormat('en-IN')`: ₹3,200 a night, ₹1,25,000 a week.
-- Availability is words first ("Fully booked"), with the badge's tone and shape as backup. A fully booked room offers "Ask about other dates" instead of "Choose your dates".
+- `<sg-skeleton>` renders as soon as loading begins and remains visible until the promise settles, with no artificial minimum delay.
+- Stale responses are ignored via request IDs so rapid **Reload** clicks never overwrite newer requests with older data.
+- On failure, the skeleton is hidden while keeping `busy` set so screen readers never receive a false `"loaded"` announcement; the error message renders in a `role="alert"` container alongside **Try again**.
+- Clicking **Try again** returns focus to the card container (`tabindex="-1"`) before removing the retry button.
+- Rates format with `Intl.NumberFormat('en-IN')`: `₹3,200` per night, `₹1,25,000` per week.
+- Availability always leads with clear text (`"Fully booked"`), reinforced by badge tone and shape. Fully booked rooms replace **Select dates** with **Enquire about other dates**.
 
 ## Registers
 
-Everything comes from the two components: quiet shows flat blocks and fades to the details; warm sketches the card in pencil and inks the outlines when the details arrive; playful adds colour and a wobble on twos while waiting. Reduced motion shows the details at once.
+Visual presentation comes from `<sg-skeleton>` and `<sg-badge>`: `quiet` shows flat blocks and cross-fades to details; `warm` sketches the card in pencil and inks outlines on load; `playful` adds colour and a subtle rhythmic wobble while loading. Under `prefers-reduced-motion`, details appear immediately.

@@ -3,7 +3,7 @@
   "type": "component",
   "title": "Drawer",
   "version": "0.1.0",
-  "description": "A panel sliding in from an edge (start, end, top or bottom), on the same native <dialog> contract as Dialog: showModal() traps focus, Escape closes, focus returns to the opener. Quiet is a hairline panel; warm is a paper panel with a deckled edge over the Carepa surface; playful is the same, brighter, with the slide timed to the Teental cycle's first beat.",
+  "description": "Edge-sliding panel (start, end, top, or bottom) built on the native <dialog> showModal() contract so focus is trapped, Escape dismisses, and focus returns to the trigger. Quiet is a hairline panel; warm renders a deckled-edge paper panel over the Carepa surface; playful adds brighter contrast and times the slide to the Teental cycle's first beat.",
   "files": [
     "drawer.js",
     "drawer.core.js",

@@ -1,0 +1,19 @@
+- main:
+  - heading "Orchard Lane Homestay" [level=1]
+  - paragraph
+  - heading "The rooms" [level=2]
+  - paragraph
+  - paragraph
+  - heading "Breakfast and the rest of the day" [level=2]
+  - paragraph
+  - paragraph
+  - heading "Getting here" [level=2]
+  - paragraph
+  - paragraph
+  - heading "Before you ask for a date" [level=2]
+  - paragraph
+  - textbox "Your name"
+  - paragraph
+  - group "Booking":
+    - button "Request these dates"
+    - button "Ask a question"

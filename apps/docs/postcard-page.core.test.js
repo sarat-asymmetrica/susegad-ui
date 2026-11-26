@@ -20,57 +20,57 @@ test('sceneCounts: reads the scenes and the Goan ones from the registry items, w
   assert.deepEqual(sceneCounts([]), { total: 0, goan: 0 });
 });
 
-test('the page says the counts it is given and types none of its own', () => {
+test('the page renders the scene counts it is given and hardcodes none', () => {
   const html = main({ total: 7, goan: 3 });
-  assert.match(html, /with 7 scenes drawn in code, 3 of them from Goa\./);
-  assert.ok(!/\b(33|32|28)\b/.test(html), 'no scene count is typed into the page');
-  assert.match(main({ total: 40, goan: 31 }), /with 40 scenes drawn in code, 31 of them from Goa\./);
+  assert.match(html, /featuring 7 generative scenes \(3 drawn from Goa\)\./);
+  assert.ok(!/\b(33|32|28)\b/.test(html), 'no scene count is hardcoded in the page');
+  assert.match(main({ total: 40, goan: 31 }), /featuring 40 generative scenes \(31 drawn from Goa\)\./);
 });
 
-test('the name field is empty with a placeholder, labelled, hinted and told its limit from the recipe', () => {
+test('the name field is empty with a placeholder, labelled, hinted and given its limit from the recipe', () => {
   const html = main();
   assert.match(html, /<label for="name">Your name<\/label>/);
   assert.match(html, /<input id="name"[^>]*placeholder="Asha Naik"[^>]*maxlength="60"[^>]*autocomplete="name"[^>]*aria-describedby="name-hint"/);
   assert.ok(!/<input id="name"[^>]*\bvalue=/.test(html), 'no value is filled in for the visitor');
-  assert.match(html, /id="name-hint"[^>]*>Any name, in any script, up to 60 letters\. The card changes as you type\./);
+  assert.match(html, /id="name-hint"[^>]*>Any name, in any script, up to 60 characters\. Preview updates as you type\./);
   assert.equal(NAME_MAX, 60);
 });
 
-test('the scene row is one radio for each of the recipe\'s scenes, the default checked, and an Another scene button', () => {
+test('the scene row has one radio for each recipe scene, the default checked, and a Next scene button', () => {
   const html = main();
   const radios = [...html.matchAll(/<input type="radio" name="scene-pick" value="(\w+)"( checked)?>/g)];
   assert.deepEqual(radios.map(r => r[1]), SCENES.map(s => s.name));
   assert.deepEqual(radios.filter(r => r[2]).map(r => r[1]), [DEFAULT_SCENE]);
   for (const s of SCENES) assert.ok(html.includes(`<span class="pc-thumb-name">${s.label}</span>`), s.label);
-  assert.match(html, /<button type="button" id="another-scene"[^>]*aria-label="Show another scene">Another scene<\/button>/);
+  assert.match(html, /<button type="button" id="another-scene"[^>]*aria-label="Show next scene">Next scene<\/button>/);
   assert.match(html, /<legend>Choose a scene<\/legend>/);
   assert.match(html, /<input type="hidden" id="scene" name="scene" value="ferry">/);
 });
 
-test('the four buttons are named for the file they make, the progress bar and Cancel have their names, the GIF buttons point at the still-scene note', () => {
+test('the four action buttons, progress bar, and Cancel button have clear labels, and GIF buttons reference gif-note', () => {
   const html = main();
-  for (const b of ['Save picture', 'Save GIF', 'Share picture', 'Share GIF']) assert.ok(html.includes(`>${b}</button>`), b);
-  assert.match(html, /<progress id="progress"[^>]*aria-label="Making the GIF">/);
-  assert.match(html, /id="cancel"[^>]*aria-label="Cancel making the GIF">Cancel<\/button>/);
+  for (const b of ['Download PNG', 'Download GIF', 'Share PNG', 'Share GIF']) assert.ok(html.includes(`>${b}</button>`), b);
+  assert.match(html, /<progress id="progress"[^>]*aria-label="Creating GIF">/);
+  assert.match(html, /id="cancel"[^>]*aria-label="Cancel GIF export">Cancel<\/button>/);
   assert.equal((html.match(/aria-describedby="gif-note"/g) ?? []).length, 2);
   assert.match(html, /<p id="status" class="pc-status" role="status"><\/p>/);
 });
 
-test('the privacy line, the share note and the make-your-own line are Kathakar\'s words, and the address is a link', () => {
+test('the privacy line, share link, and noscript notice render cleanly, without the patronising share warning', () => {
   const html = main();
-  assert.ok(html.includes('Your name stays on your device. The card is made right here in your browser, and nothing is sent or stored anywhere else.'));
-  assert.ok(html.includes('Once you share a card, the people you send it to can see the name on it.'));
-  assert.match(html, /Know someone who would like one\? They can make theirs at <a href="postcard">susegad\.asymmetrica\.ai\/postcard<\/a>/);
-  assert.ok(html.includes('Postcards are drawn in your browser, so this page needs JavaScript. Please switch it on and come back.'));
+  assert.ok(html.includes('Generated locally in your browser; your name is never uploaded or stored.'));
+  assert.ok(!html.includes('Once you share a card'));
+  assert.match(html, /Want to share the maker\? Anyone can create theirs at <a href="postcard">susegad\.asymmetrica\.ai\/postcard<\/a>/);
+  assert.ok(html.includes('JavaScript is required to render the postcard canvas. Enable JavaScript and reload this page.'));
 });
 
-test('the page never writes an em dash, and its description names the stamp from the event', () => {
+test('the page never contains an em dash, and its description names the stamp from the event', () => {
   assert.ok(!/[—]/.test(JSON.stringify(POSTCARD)));
   const d = postcardDescription(GOA_OCT_2026);
-  assert.equal(d, 'Make a free postcard of Goa with your name on it, stamped Goa. It is drawn in your browser, so your name stays on your device.');
+  assert.equal(d, 'Generate a custom Goan postcard with your name and a Goa postmark, rendered locally in your browser.');
   assert.ok(d.length <= 160);
-  assert.match(postcardDescription(CONCLAVE_2026), /stamped Conclave 2026./, 'the Conclave config stays as an example');
-  assert.match(postcardDescription({ stamp: 'Goa Fest' }), /stamped Goa Fest\./);
+  assert.match(postcardDescription(CONCLAVE_2026), /a Conclave 2026 postmark/, 'the Conclave config stays as an example');
+  assert.match(postcardDescription({ stamp: 'Goa Fest' }), /a Goa Fest postmark/);
 });
 
 test('a scene with no poster still gets its place in the row', () => {

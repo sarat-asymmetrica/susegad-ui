@@ -47,7 +47,7 @@ test('sift keeps what may stay and says why the rest was turned away', () => {
   const files = [f('a.pdf', 'application/pdf', 10), f('b.exe', '', 10), f('c.pdf', 'application/pdf', 20e6), f('d.jpg', 'image/jpeg', 10)];
   const r = sift(files, { accept: '.pdf,image/jpeg', maxSize: parseSize('10 MB'), multiple: true });
   assert.deepEqual(r.kept, [0, 3]);
-  assert.deepEqual(r.messages, ['b.exe isn’t a PDF or JPG, so it wasn’t added.', 'c.pdf is over 10 MB, so it wasn’t added. Choose a smaller file.']);
+  assert.deepEqual(r.messages, ['b.exe was skipped (accepted: a PDF or JPG).', 'c.pdf is over 10 MB, so it wasn’t added. Choose a smaller file.']);
 });
 
 test('a single-file box keeps the first file that may stay', () => {
@@ -65,7 +65,7 @@ test('words', () => {
   assert.equal(STRINGS.chosen(0), 'No file chosen yet');
   assert.equal(STRINGS.chosen(1), '1 file chosen');
   assert.equal(STRINGS.chosen(3), '3 files chosen');
-  assert.equal(STRINGS.cue(true), 'Drop files here, or choose them');
-  assert.equal(STRINGS.cue(false), 'Drop a file here, or choose one');
+  assert.equal(STRINGS.cue(true), 'Drop files here or browse');
+  assert.equal(STRINGS.cue(false), 'Drop a file here or browse');
   assert.equal(STRINGS.remove('plan.pdf'), 'Remove plan.pdf');
 });

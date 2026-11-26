@@ -133,6 +133,26 @@ sg-field[data-skin="playful"] textarea { padding-inline-start: 2.25rem; }
   white-space: pre-wrap; overflow-wrap: break-word; word-break: normal; block-size: auto;
 }
 
+/* ── look="paper": written on the page's own paper, in its own ink ──
+   The field takes --sg-paper and --sg-ink (and their soft and faint steps) by name, so a page that re-inks the
+   paper re-inks its forms with it. No sunk well: the control is paper with an ink rule, as a printed form is.
+   An error still turns the rule to the danger colour, and the focus ring is unchanged. */
+sg-field[look="paper"] { --field-rule: var(--sg-ink-soft, var(--sg-text-soft, GrayText)); }
+sg-field[look="paper"] > label { color: var(--sg-ink, var(--sg-text, CanvasText)); }
+sg-field[look="paper"] :is(input, textarea, select) {
+  color: var(--sg-ink, var(--sg-text, CanvasText));
+  background-color: var(--sg-paper, var(--sg-surface, Canvas));
+  caret-color: var(--sg-ink, var(--sg-text, CanvasText));
+}
+sg-field[look="paper"] :is(input, textarea, select)::placeholder { color: var(--sg-ink-faint, var(--sg-text-faint, GrayText)); opacity: 1; }
+sg-field[look="paper"] :is(input, textarea, select):hover { --field-rule: var(--sg-ink, var(--sg-text, CanvasText)); }
+sg-field[look="paper"] :is(input, textarea, select):focus-visible { border-block-end-color: var(--sg-ink, var(--sg-text, CanvasText)); }
+sg-field[look="paper"] :is(input, textarea, select)[aria-invalid="true"] { --field-rule: var(--sg-danger, CanvasText); }
+sg-field[look="paper"] textarea { background-image: linear-gradient(transparent calc(var(--field-line) - 1px), color-mix(in oklab, var(--sg-ink, CanvasText) 18%, transparent) calc(var(--field-line) - 1px)); }
+sg-field[look="paper"][data-skin] { --field-pencil: var(--sg-ink, var(--sg-text, CanvasText)); --field-nib: var(--sg-ink, var(--sg-text, CanvasText)); }
+sg-field[look="paper"][data-skin]:has([aria-invalid="true"]) { --field-pencil: var(--sg-danger, CanvasText); --field-nib: var(--sg-danger, CanvasText); }
+sg-field[look="paper"][data-skin="warm"] :is(input, textarea, select) { background-color: transparent; }
+
 /* ── forced colours: the system's own rule, and no drawing ─────────── */
 @media (forced-colors: active) {
   .sg-field-ink { display: none; }

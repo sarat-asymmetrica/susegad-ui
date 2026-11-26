@@ -1,0 +1,32 @@
+- main:
+  - heading "Hand" [level=1]
+  - paragraph:
+  - heading "The attribute alone, on any element, with no script" [level=2]
+  - list:
+    - listitem
+    - listitem
+    - listitem
+  - heading "sg-hand-line: the signature and the source" [level=2]
+  - link "Bank of England":
+    - /url: https://www.bankofengland.co.uk/
+  - button "Rub out the first pencil line"
+  - status
+  - heading "Figures line up" [level=2]
+  - table:
+    - rowgroup:
+      - row "Series Value":
+        - columnheader "Series"
+        - columnheader "Value"
+    - rowgroup:
+      - row "Diesel, p/l 198.58":
+        - cell "Diesel, p/l"
+        - cell "198.58"
+      - row "Petrol, p/l 111.11":
+        - cell "Petrol, p/l"
+        - cell "111.11"
+      - row "Diesel next week, p/l 197.00 (AI)":
+        - cell "Diesel next week, p/l"
+        - cell "197.00 (AI)"
+      - row "Paid, £ 1,204.50":
+        - cell "Paid, £"
+        - cell "1,204.50"

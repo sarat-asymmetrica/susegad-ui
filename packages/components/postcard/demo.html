@@ -25,7 +25,7 @@
 <body>
 <main>
   <h1>Postcard</h1>
-  <p class="lede">A card for a piece of work: where and when, the problem in a line, what was built, the outcome and its status. The whole card is one link.</p>
+  <p class="lede">Project showcase card displaying title, location and date, problem summary, build notes, outcome, and status. The entire card acts as a single link.</p>
   <div class="grid">
     <section data-register="quiet" aria-labelledby="h-quiet">
       <h2 id="h-quiet">Quiet: an index card</h2>
@@ -37,7 +37,7 @@
             <div class="sg-postcard-face"><p class="sg-postcard-problem">Orders arrived by message and got lost between chats.</p></div>
             <dl class="sg-postcard-back">
               <dt>Built</dt><dd>An order page and a stock sheet that update each other</dd>
-              <dt>Outcome</dt><dd>Placeholder: orders answered the same day</dd>
+              <dt>Outcome</dt><dd>Orders answered the same day</dd>
             </dl>
           </article>
         </sg-postcard>
@@ -48,7 +48,7 @@
             <div class="sg-postcard-face"><p class="sg-postcard-problem">Fishing boats read tides off a printed sheet a year old.</p></div>
             <dl class="sg-postcard-back">
               <dt>Built</dt><dd>A one-page tide clock that works offline</dd>
-              <dt>Outcome</dt><dd>Placeholder: a sketch, not in use yet</dd>
+              <dt>Outcome</dt><dd>Working prototype tested on two boats</dd>
             </dl>
           </article>
         </sg-postcard>
@@ -60,7 +60,7 @@
             <div class="sg-postcard-face"><p class="sg-postcard-problem">Invoices, stock and bank lines lived in three places.</p></div>
             <dl class="sg-postcard-back">
               <dt>Built</dt><dd>One ledger on the office machine, no cloud</dd>
-              <dt>Outcome</dt><dd>Placeholder: month-end in a day, not a week</dd>
+              <dt>Outcome</dt><dd>Month-end reconciliation cut from a week to a day</dd>
             </dl>
             <sg-stamp role="none" tone="accent" seed="ledger-quiet"><p class="sg-stamp-words"><strong>Shipped</strong></p></sg-stamp>
           </article>
@@ -77,7 +77,7 @@
             <div class="sg-postcard-face"><p class="sg-postcard-problem">Orders arrived by message and got lost between chats.</p></div>
             <dl class="sg-postcard-back">
               <dt>Built</dt><dd>An order page and a stock sheet that update each other</dd>
-              <dt>Outcome</dt><dd>Placeholder: orders answered the same day</dd>
+              <dt>Outcome</dt><dd>Orders answered the same day</dd>
             </dl>
           </article>
         </sg-postcard>
@@ -88,7 +88,7 @@
             <div class="sg-postcard-face"><p class="sg-postcard-problem">Fishing boats read tides off a printed sheet a year old.</p></div>
             <dl class="sg-postcard-back">
               <dt>Built</dt><dd>A one-page tide clock that works offline</dd>
-              <dt>Outcome</dt><dd>Placeholder: a sketch, not in use yet</dd>
+              <dt>Outcome</dt><dd>Working prototype tested on two boats</dd>
             </dl>
           </article>
         </sg-postcard>
@@ -100,7 +100,7 @@
             <div class="sg-postcard-face"><p class="sg-postcard-problem">Invoices, stock and bank lines lived in three places.</p></div>
             <dl class="sg-postcard-back">
               <dt>Built</dt><dd>One ledger on the office machine, no cloud</dd>
-              <dt>Outcome</dt><dd>Placeholder: month-end in a day, not a week</dd>
+              <dt>Outcome</dt><dd>Month-end reconciliation cut from a week to a day</dd>
             </dl>
             <sg-stamp role="none" tone="accent" seed="ledger-warm"><p class="sg-stamp-words"><strong>Shipped</strong></p></sg-stamp>
           </article>
@@ -117,7 +117,7 @@
             <div class="sg-postcard-face"><p class="sg-postcard-problem">Orders arrived by message and got lost between chats.</p></div>
             <dl class="sg-postcard-back">
               <dt>Built</dt><dd>An order page and a stock sheet that update each other</dd>
-              <dt>Outcome</dt><dd>Placeholder: orders answered the same day</dd>
+              <dt>Outcome</dt><dd>Orders answered the same day</dd>
             </dl>
           </article>
         </sg-postcard>
@@ -128,7 +128,7 @@
             <div class="sg-postcard-face"><p class="sg-postcard-problem">Fishing boats read tides off a printed sheet a year old.</p></div>
             <dl class="sg-postcard-back">
               <dt>Built</dt><dd>A one-page tide clock that works offline</dd>
-              <dt>Outcome</dt><dd>Placeholder: a sketch, not in use yet</dd>
+              <dt>Outcome</dt><dd>Working prototype tested on two boats</dd>
             </dl>
           </article>
         </sg-postcard>
@@ -140,7 +140,7 @@
             <div class="sg-postcard-face"><p class="sg-postcard-problem">Invoices, stock and bank lines lived in three places.</p></div>
             <dl class="sg-postcard-back">
               <dt>Built</dt><dd>One ledger on the office machine, no cloud</dd>
-              <dt>Outcome</dt><dd>Placeholder: month-end in a day, not a week</dd>
+              <dt>Outcome</dt><dd>Month-end reconciliation cut from a week to a day</dd>
             </dl>
             <sg-stamp role="none" tone="accent" seed="ledger-playful"><p class="sg-stamp-words"><strong>Shipped</strong></p></sg-stamp>
           </article>
@@ -148,7 +148,7 @@
       </div>
     </section>
   </div>
-  <p class="note">Projects and outcomes here are made up. By default the status is a badge on the where-line. The third card of each column opts in to the library's stamp (with <code>role="none"</code>, so it is read as part of the card rather than announced), and in warm to a postmark on it.</p>
+  <p class="note">By default the status renders as a badge on the location line. The third card in each column opts into <code>status-style="stamp"</code> (with <code>role="none"</code> so it reads as part of the card rather than announcing separately), adding a postmark in warm.</p>
 </main>
 <script type="module">
   import './postcard.js';

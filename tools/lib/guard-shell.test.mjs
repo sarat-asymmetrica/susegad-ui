@@ -5,9 +5,10 @@ import { existsSync, mkdtempSync, mkdirSync, writeFileSync, symlinkSync, readFil
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { shellVerdict, worktreeRemovals } from './guard-shell.core.js';
+import { shellVerdict, worktreeRemovals, worktreeAdds, isBench2, agentVerdict } from './guard-shell.core.js';
 
 const HOOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../.claude/hooks/guard-shell.mjs');
+const AGENT_HOOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../.claude/hooks/guard-agent.mjs');
 
 test('a forced worktree removal is refused, alone or inside a compound command', () => {
   for (const c of [
@@ -96,4 +97,38 @@ test('the hook looks inside the tree: a real junction blocks the removal, a tree
     rmSync(path.join(dir, 'tree', 'node_modules'), { force: true }); // the link alone, never its target
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test('git worktree add is refused anywhere but bench2, however the path is spelled (Two Benches, 5 November)', () => {
+  // By 5 November slice and scratch trees had reached 25, joined by a node_modules junction that had gone dangling.
+  for (const c of [
+    'git worktree add .worktrees/g-new slice/new',
+    'git worktree add -b slice/x .worktrees/x run/graduation',
+    'cd /c/Projects/susegad-ui && git worktree add --detach ../scratch main',
+    'git -C /c/Projects/susegad-ui worktree add C:/Users/dev/AppData/Local/Temp/rv main; ls',
+    'git worktree add -B slice/y ../susegad-bench3',
+  ]) assert.match(shellVerdict(c) ?? '', /Refused: `git worktree add/, c);
+  for (const c of [
+    'git worktree add C:/Projects/susegad-bench2 run/graduation',
+    'git worktree add /c/Projects/susegad-bench2/ main',
+    'git worktree add -b run/next ..\\susegad-bench2 main',
+    'git worktree list', 'git worktree prune',
+  ]) assert.equal(shellVerdict(c), null, c);
+  assert.deepEqual(worktreeAdds('git worktree add -f -b x p1 main && git -C r worktree add --detach "p2"'), ['p1', 'p2']);
+  assert.equal(isBench2('C:\\Projects\\Susegad-Bench2'), true);
+  assert.equal(isBench2('C:/Projects/susegad-bench2-old'), false);
+});
+
+test('an Agent call with isolation: "worktree" is refused; without it, or with remote, it passes', () => {
+  assert.match(agentVerdict({ prompt: 'build', isolation: 'worktree' }) ?? '', /two benches/);
+  for (const i of [{ prompt: 'build' }, { prompt: 'x', isolation: 'remote' }, undefined, null]) assert.equal(agentVerdict(i), null);
+});
+
+test('the agent hook blocks a worktree-isolated call end to end, and lets others and bad input through', { skip: !existsSync(AGENT_HOOK) && 'the hook is private (.claude/hooks)' }, () => {
+  const run = input => spawnSync(process.execPath, [AGENT_HOOK], { input, encoding: 'utf8' });
+  const bad = run(JSON.stringify({ tool_name: 'Agent', tool_input: { prompt: 'x', isolation: 'worktree' } }));
+  assert.equal(bad.status, 2, bad.stderr);
+  assert.match(bad.stderr, /RUNBOOK §3/);
+  assert.equal(run(JSON.stringify({ tool_name: 'Agent', tool_input: { prompt: 'x' } })).status, 0);
+  assert.equal(run('not json').status, 0);
 });

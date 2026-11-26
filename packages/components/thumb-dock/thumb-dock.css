@@ -1,0 +1,113 @@
+/* <sg-thumb-dock>: up to two primary actions kept at the thumb on a phone. Nothing moves in any register except a press
+ * (the touch contract), and the bar has no animation or transition on the way in or out.
+ * Without script, and on a wide screen, it is part of the page: a row of buttons where it was put. With script on a
+ * phone-width screen the element sets data-mode="dock" and is fixed to the bottom, with a spacer of its own height
+ * in the flow so it never covers the last content. */
+
+sg-thumb-dock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: var(--sg-space-3);
+  box-sizing: border-box;
+  margin-block: var(--sg-space-4);
+  color: var(--sg-text);
+  font: var(--sg-weight-medium) var(--sg-step-0) / 1.2 var(--sg-font-body);
+}
+/* up to two: a third is never shown, with script or without */
+sg-thumb-dock > :nth-child(n + 3) { display: none; }
+
+/* the buttons: native <button> or <a> as direct children. 48 px at least, both ways, at any text size */
+sg-thumb-dock > :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-block-size: max(48px, 3rem);
+  min-inline-size: max(48px, 3rem);
+  padding: 0.6em 1.25em;
+  border: var(--sg-stroke, 1.5px) solid var(--sg-rule-strong, CanvasText);
+  border-radius: var(--sg-radius-2, 4px);
+  background: var(--sg-surface);
+  color: var(--sg-text);
+  font: inherit;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: translate 120ms var(--sg-ease-out, ease-out), scale 150ms var(--sg-ease-spring, ease-out);
+}
+/* a consumer who slots an sg-button keeps its look; the dock only gives it room */
+sg-thumb-dock > sg-button { display: flex; }
+sg-thumb-dock > sg-button > :is(button, a) { inline-size: 100%; min-block-size: max(48px, 3rem); }
+
+/* the filled look is opted into, as on sg-button, and is never the default: two actions stand level unless the page says otherwise */
+sg-thumb-dock > [data-tone="accent"] { border-color: var(--sg-accent, Highlight); background: var(--sg-accent, Highlight); color: var(--sg-on-accent, HighlightText); }
+sg-thumb-dock > :is(button, a):hover { background: var(--sg-surface-raised, ButtonFace); }
+sg-thumb-dock > [data-tone="accent"]:hover { background: var(--sg-accent, Highlight); filter: brightness(1.08); }
+sg-thumb-dock > :is(button:disabled, a[aria-disabled="true"]) { cursor: not-allowed; opacity: 0.55; border-style: dashed; }
+sg-thumb-dock > :is(button, a):focus-visible { outline: var(--sg-focus-width, 2px) solid var(--sg-focus, Highlight); outline-offset: var(--sg-focus-offset, 2px); }
+
+/* ── docked: a phone-width screen, with script ── */
+sg-thumb-dock[data-mode="dock"] {
+  position: fixed;
+  inset-block: auto 0;
+  inset-inline: 0;
+  z-index: var(--sg-dock-z, 30);
+  flex-wrap: nowrap;
+  margin: 0;
+  /* the consumer's bottom bar (its height in --sg-dock-offset) and the home indicator are below the buttons */
+  padding-block: var(--sg-space-3) calc(var(--sg-dock-offset, 0px) + env(safe-area-inset-bottom, 0px));
+  padding-inline: max(var(--sg-space-4), env(safe-area-inset-left, 0px)) max(var(--sg-space-4), env(safe-area-inset-right, 0px));
+  background: var(--sg-surface);
+  border-block-start: var(--sg-hairline, 1px) solid var(--sg-rule-strong);
+  /* the strip over the consumer's bar is not the dock's: it paints nothing and takes no press there */
+  clip-path: inset(0 0 var(--sg-dock-offset, 0px) 0);
+}
+sg-thumb-dock[data-mode="dock"] > :nth-child(-n + 2) { flex: 1 1 0; min-inline-size: 0; margin-block-end: var(--sg-space-3); overflow-wrap: anywhere; }
+/* the on-screen keyboard is up: out of the way, and out of the tab order and the accessibility tree; the spacer stays */
+sg-thumb-dock[data-mode="dock"][data-keyboard] { visibility: hidden; }
+.sg-td-spacer { display: block; inline-size: 0; }
+
+/* ── registers (the skin sets data-skin) ── */
+sg-thumb-dock[data-skin="warm"] { border-block-start-width: 3px; border-block-start-style: double; }
+sg-thumb-dock[data-skin="warm"] > :is(button, a) { border-color: var(--sg-rule-strong); border-radius: var(--sg-radius-1, 2px); font-family: var(--sg-font-display); font-size: calc(var(--sg-step-0) * 1.05); }
+sg-thumb-dock[data-skin="warm"] > [data-tone="accent"] { border-color: var(--sg-accent, Highlight); }
+sg-thumb-dock[data-skin="playful"] { border-block-start: 2px dashed var(--sg-accent, currentColor); }
+sg-thumb-dock[data-skin="playful"] > :is(button, a) { border-radius: var(--sg-radius-pill, 999px); border-width: 2px; border-color: var(--sg-accent, Highlight); font-weight: var(--sg-weight-bold, 700); }
+
+/* ── touch contract: a press answers within a frame, in every register (docs/contributing/touch-contract.md) ── */
+sg-thumb-dock > :is(button, a):active:not(:disabled, [aria-disabled="true"]) {
+  translate: 0 1px;
+  background: color-mix(in oklab, var(--sg-surface), var(--sg-text) 10%);
+  transition: none;
+}
+sg-thumb-dock > [data-tone="accent"]:active:not(:disabled, [aria-disabled="true"]) { background: var(--sg-accent, Highlight); filter: brightness(0.88); }
+sg-thumb-dock[data-skin="warm"] > :is(button, a):active:not(:disabled, [aria-disabled="true"]) {
+  translate: none;
+  border-color: var(--sg-text);
+  background: color-mix(in oklab, var(--sg-surface), var(--sg-text) 14%);
+}
+sg-thumb-dock[data-skin="warm"] > [data-tone="accent"]:active:not(:disabled, [aria-disabled="true"]) { background: var(--sg-accent, Highlight); filter: brightness(0.82); }
+sg-thumb-dock[data-skin="playful"] > :is(button, a):active:not(:disabled, [aria-disabled="true"]) {
+  translate: none;
+  scale: 0.97;
+  background: color-mix(in oklab, var(--sg-surface), var(--sg-accent, var(--sg-text)) 18%);
+}
+sg-thumb-dock[data-skin="playful"] > [data-tone="accent"]:active:not(:disabled, [aria-disabled="true"]) { background: var(--sg-accent, Highlight); filter: brightness(0.88); }
+@media (prefers-reduced-motion: reduce) {
+  sg-thumb-dock > :is(button, a) { transition: none; }
+  sg-thumb-dock > :is(button, a):active { translate: none !important; scale: none !important; }
+}
+
+/* ── forced colours: the browser's own button look ── */
+@media (forced-colors: active) {
+  sg-thumb-dock { border-color: CanvasText; }
+  sg-thumb-dock > :is(button, a) { border-color: ButtonText; background: ButtonFace; color: ButtonText; }
+}
+
+/* print: a bar fixed to the screen has no screen on paper; it is part of the page, and the spacer goes */
+@media print {
+  sg-thumb-dock[data-mode="dock"] { position: static; clip-path: none; padding: 0; border: 0; flex-wrap: wrap; margin-block: var(--sg-space-4); }
+  sg-thumb-dock[data-mode="dock"][data-keyboard] { visibility: visible; }
+  .sg-td-spacer { display: none; }
+}

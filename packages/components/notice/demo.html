@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<script src="/tools/harness/demo.js"></script>
+<link rel="stylesheet" href="/packages/tokens/fonts.css">
+<link rel="stylesheet" href="/packages/tokens/tokens.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notice</title>
+<link rel="stylesheet" href="../stamp/stamp.css">
+<link rel="stylesheet" href="./notice.css">
+<style>
+  body { margin: 0; background: var(--sg-surface); color: var(--sg-text); font: var(--sg-step-0) / var(--sg-leading-body) var(--sg-font-body); }
+  main { max-width: 46rem; margin: 0 auto; padding: var(--sg-space-5) 16px var(--sg-space-6); }
+  h1 { font: 400 var(--sg-step-4) / var(--sg-leading-tight) var(--sg-font-display); margin: 0 0 var(--sg-space-2); }
+  h2 { font: var(--sg-weight-medium) var(--sg-step-0) / 1.3 var(--sg-font-body); color: var(--sg-text); margin: var(--sg-space-5) 0 var(--sg-space-3); }
+  .lede, .note { margin: 0; max-width: var(--sg-measure); color: var(--sg-text); }
+  .note { margin-block-start: var(--sg-space-3); }
+  .row { display: flex; flex-wrap: wrap; gap: var(--sg-space-3); margin-block-end: var(--sg-space-3); }
+  button { min-block-size: 44px; padding: 0 1rem; font: var(--sg-weight-medium) var(--sg-step-0) / 1 var(--sg-font-body); background: transparent; color: var(--sg-text); border: var(--sg-hairline) solid var(--sg-text); border-radius: 0; cursor: pointer; }
+  button:active { background: var(--sg-text); color: var(--sg-surface); }
+  button:disabled { color: var(--sg-text-soft); border-color: var(--sg-text-soft); cursor: default; }
+  button:focus-visible { outline: var(--sg-focus-width) solid var(--sg-focus); outline-offset: var(--sg-focus-offset); }
+  #log { margin: 0 0 var(--sg-space-3); min-block-size: 1.5em; color: var(--sg-text); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Notice</h1>
+  <p class="lede">A dated notice slip showing what changed, its source, and why it was sent below a perforation. Withdrawn slips stay visible with strikethrough directly beneath their correction.</p>
+
+  <h2 id="h-tray">A tray of notices</h2>
+  <sg-notice id="tray" label="Notices"><!--tray:tray--><ul class="sg-notice-tray" aria-label="Notices"><li class="sg-notice-row" data-pair><article class="sg-notice-slip" data-notice-key="id:ntc_checkout_2" data-notice-id="ntc_checkout_2" data-status="live" data-correction data-withdraws="2 Nov 2026" data-inforce="1 Dec 2026" aria-labelledby="demo-tray-1-t"><div class="sg-notice-head"><p class="sg-notice-dates"><span class="sg-notice-issued"><span class="sg-notice-tag">Correction</span> Issued <time datetime="2026-11-09">9 Nov 2026</time></span><span class="sg-notice-force">In force from <time datetime="2026-12-01">1 Dec 2026</time></span></p></div><div class="sg-notice-body"><h3 class="sg-notice-title" id="demo-tray-1-t">Checkout is at 11 am from 1 December</h3><p class="sg-notice-text">From 1 December guests check out by 11 am. Late checkout until 1 pm is available at the front desk on the day.</p><div class="sg-notice-note" role="note"><p class="sg-notice-note-head">What was wrong</p><p>The notice of 2 Nov gave checkout as 10 am. The house rules say 11 am, so that notice is withdrawn.</p></div><p class="sg-notice-source">Source: <a href="https://example.com/house-rules">House rules</a>, <time datetime="2026-11-01">1 Nov 2026</time>.</p></div><div class="sg-notice-why"><p class="sg-notice-why-head" id="demo-tray-1-w">Why you are seeing this</p><ul class="sg-notice-why-list" aria-labelledby="demo-tray-1-w"><li>Your stay runs from 28 Nov to 3 Dec.</li><li>Your checkout falls after 1 December.</li></ul></div></article><article class="sg-notice-slip" data-notice-key="id:ntc_checkout_1" data-notice-id="ntc_checkout_1" data-status="withdrawn" data-replaced-by="id:ntc_checkout_2" data-withdrawn-on="9 Nov 2026" data-inforce="" aria-labelledby="demo-tray-2-t"><div class="sg-notice-head"><p class="sg-notice-dates"><span class="sg-notice-issued">Issued <time datetime="2026-11-02">2 Nov 2026</time></span></p><sg-stamp role="none" tone="neutral"><p class="sg-stamp-words"><strong>Withdrawn</strong> <span><time datetime="2026-11-09">9 Nov 2026</time></span></p></sg-stamp></div><div class="sg-notice-body"><h3 class="sg-notice-title" id="demo-tray-2-t"><del>Checkout is at 10 am from 1 December</del></h3><p class="sg-notice-text"><del>From 1 December guests check out by 10 am. Late checkout until 1 pm is available at the front desk on the day.</del></p><p class="sg-notice-source">Source: <a href="https://example.com/house-rules">House rules</a>, <time datetime="2026-11-01">1 Nov 2026</time>.</p><p class="sg-notice-replaced">Replaced by the correction above.</p></div><div class="sg-notice-why"><p class="sg-notice-why-head" id="demo-tray-2-w">Why you are seeing this</p><ul class="sg-notice-why-list" aria-labelledby="demo-tray-2-w"><li>Your stay runs from 28 Nov to 3 Dec.</li><li>Your checkout falls after 1 December.</li></ul></div></article></li><li class="sg-notice-row"><article class="sg-notice-slip" data-notice-key="id:ntc_water" data-notice-id="ntc_water" data-status="live" data-inforce="14 Nov 2026" aria-labelledby="demo-tray-3-t"><div class="sg-notice-head"><p class="sg-notice-dates"><span class="sg-notice-issued">Issued <time datetime="2026-11-07">7 Nov 2026</time></span><span class="sg-notice-force">In force from <time datetime="2026-11-14">14 Nov 2026</time></span></p></div><div class="sg-notice-body"><h3 class="sg-notice-title" id="demo-tray-3-t">The water tank is cleaned on 14 November</h3><p class="sg-notice-text">Water is off from 9 am to 1 pm on 14 November while the roof tank is cleaned. A bucket of drinking water is left at each door.</p><p class="sg-notice-source">Source: Property manager, <time datetime="2026-11-08">8 Nov 2026</time>.</p></div><div class="sg-notice-why"><p class="sg-notice-why-head" id="demo-tray-3-w">Why you are seeing this</p><ul class="sg-notice-why-list" aria-labelledby="demo-tray-3-w"><li>Your room is on the ground floor.</li><li>Your stay includes 14 November.</li></ul></div></article></li><li class="sg-notice-row"><article class="sg-notice-slip" data-notice-key="id:ntc_ferry" data-notice-id="ntc_ferry" data-status="live" data-inforce="20 Nov 2026" aria-labelledby="demo-tray-4-t"><div class="sg-notice-head"><p class="sg-notice-dates"><span class="sg-notice-issued">Issued <time datetime="2026-11-05">5 Nov 2026</time></span><span class="sg-notice-force">In force from <time datetime="2026-11-20">20 Nov 2026</time></span></p></div><div class="sg-notice-body"><h3 class="sg-notice-title" id="demo-tray-4-t">The ferry timetable changes on 20 November</h3><p class="sg-notice-text">The first ferry to the island leaves at 8 am instead of 7 am from 20 November. The last one back still leaves at 6 pm.</p><p class="sg-notice-source">Source: <a href="https://example.com/ferry-timetable">Ferry operator</a>, <time datetime="2026-11-05">5 Nov 2026</time>.</p></div><div class="sg-notice-why"><p class="sg-notice-why-head" id="demo-tray-4-w">Why you are seeing this</p><ul class="sg-notice-why-list" aria-labelledby="demo-tray-4-w"><li>You asked about the ferry to the island.</li></ul></div></article></li></ul><!--/tray:tray--></sg-notice>
+  <p class="note">The correction sits above the slip it replaces. Both are the same width, and the withdrawn slip keeps its words and its reasons. This tray is plain markup, so it reads the same with scripts off.</p>
+
+  <h2 id="h-live">A notice that arrives</h2>
+  <p class="note">Each button adds a slip to the tray below, which is already showing. The tray tells a screen reader once, and the line under the buttons shows what it said.</p>
+  <div class="row">
+    <button type="button" id="add">Add a notice</button>
+    <button type="button" id="correct">Add a correction</button>
+  </div>
+  <p id="log"></p>
+  <sg-notice id="live" label="New notices"><!--tray:live--><ul class="sg-notice-tray" aria-label="New notices"><li class="sg-notice-row"><article class="sg-notice-slip" data-notice-key="id:ntc_towels" data-notice-id="ntc_towels" data-status="live" data-inforce="6 Nov 2026" aria-labelledby="demo-live-1-t"><div class="sg-notice-head"><p class="sg-notice-dates"><span class="sg-notice-issued">Issued <time datetime="2026-11-06">6 Nov 2026</time></span><span class="sg-notice-force">In force from <time datetime="2026-11-06">6 Nov 2026</time></span></p></div><div class="sg-notice-body"><h3 class="sg-notice-title" id="demo-live-1-t">Fresh towels are left every second day</h3><p class="sg-notice-text">Towels are changed on alternate days to save water. Leave a towel on the floor if you would like it changed sooner.</p><p class="sg-notice-source">Source: Housekeeping, <time datetime="2026-11-06">6 Nov 2026</time>.</p></div><div class="sg-notice-why"><p class="sg-notice-why-head" id="demo-live-1-w">Why you are seeing this</p><ul class="sg-notice-why-list" aria-labelledby="demo-live-1-w"><li>Your stay is longer than three nights.</li></ul></div></article></li></ul><!--/tray:live--></sg-notice>
+</main>
+<script type="module">
+  import '/packages/components/notice/notice.js';
+  const arriving = await (await fetch('/packages/components/notice/fixtures/arriving.json')).json();
+  const $ = id => document.getElementById(id);
+  const live = $('live'), log = $('log');
+  let list = [...arriving.start];
+  live.addEventListener('sg-notice-arrival', e => { log.textContent = `Told once: ${e.detail.text}`; });
+  $('add').addEventListener('click', e => { list = [arriving.next, ...list]; live.data = list; e.currentTarget.disabled = true; });
+  $('correct').addEventListener('click', e => {
+    list = [arriving.wrong, ...list.map(n => (n.id === arriving.start[0].id ? { ...n, status: 'withdrawn', correctedBy: arriving.wrong.id } : n))];
+    live.data = list; e.currentTarget.disabled = true;
+  });
+</script>
+</body>
+</html>

@@ -23,8 +23,9 @@ test('?scene= with a bogus, empty, repeated or borrowed id falls back, and nothi
   assert.equal(sceneFromQuery('?scene=ghost', [], 'x'), 'x');
 });
 
-test('the kit\'s one new line of words is there for Kathakar to fill', () => {
+test('the kit includes fallback press-and-hold copy', () => {
   assert.match(KIT_WORDS.hold.line, /press and hold/i);
+  assert.equal(KIT_WORDS.hold.line, 'If the download did not start, press and hold the image to save it manually.');
 });
 
 const jpg = path.join(HERE, 'postcard', 'email.jpg'), snippet = fs.readFileSync(path.join(HERE, 'postcard', 'email.html'), 'utf8');

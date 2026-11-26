@@ -163,13 +163,13 @@ test('summarize: respects the quantity ceiling', () => {
 test('the total line and what is announced', () => {
   const m = normalizeMenu(SAMPLE);
   const none = summarize(m, {}), one = summarize(m, { 'fresh-fettuccine': 1 }), many = summarize(m, { 'fresh-fettuccine': 3, 'spinach-ravioli': 1 });
-  assert.equal(totalLine(none), 'Nothing added yet.');
+  assert.equal(totalLine(none), 'No items selected.');
   assert.equal(totalLine(one), '1 item, ₹450');
   assert.equal(totalLine(many), '4 items, ₹1,870');
-  assert.equal(announce({ name: 'Fresh fettuccine', now: 1, was: 0 }), 'Fresh fettuccine: 1 in your order.');
-  assert.equal(announce({ name: 'Fresh fettuccine', now: 3, was: 4 }), 'Fresh fettuccine: 3 in your order.');
-  assert.equal(announce({ name: 'Fresh fettuccine', now: 0, was: 1 }), 'Fresh fettuccine taken out of your order.');
-  assert.equal(announce({ name: 'Tea', now: 99, was: 99 }), 'Tea: 99 is the most we can take in one order.');
+  assert.equal(announce({ name: 'Fresh fettuccine', now: 1, was: 0 }), 'Fresh fettuccine: 1 in order.');
+  assert.equal(announce({ name: 'Fresh fettuccine', now: 3, was: 4 }), 'Fresh fettuccine: 3 in order.');
+  assert.equal(announce({ name: 'Fresh fettuccine', now: 0, was: 1 }), 'Fresh fettuccine removed.');
+  assert.equal(announce({ name: 'Tea', now: 99, was: 99 }), 'Tea: maximum 99 per order.');
   assert.equal(announce({ name: 'Tea', now: 0, was: 0 }), '', 'a press that changes nothing says nothing about the dish');
 });
 

@@ -1,0 +1,230 @@
+/* <sg-issue-card>: a sealed public document. Not UI: a thing people print, forward as a picture and hold up in an
+   argument. Plain, exact, legible, fair.
+
+   - No radius, no shadow, no motion, no filter, in any register. The three registers differ only in paper and ink
+     (--sg-ic-paper, --sg-ic-ink), which the skins set; this file never reads the register.
+   - Every text colour is --sg-ic-ink on --sg-ic-paper: 7:1 or more (AAA) in light and dark, asserted in the check.
+     The one exception is the words "no figure", which take the faint ink (--sg-text-faint, 4.5:1 or more on every
+     ground, asserted in the check): a window the source does not publish is quieter than one it does.
+   - Rises and falls are one size, one weight, one colour. Direction is the arrow, the sign and the word.
+   - Figures are tabular (Mukta's default digits are proportional; its tnum is real: docs/research/2026-11-almanac-facts.md).
+   - 18 px is the floor on a phone. Print is A6 (a punch mark top left) or A4; data-render="png" is 1080 x 1350.
+   - The windows are columns: the level, then each window the data lists. --sg-ic-n is how many (set from data-windows).
+   - A page's own artwork goes in slots (title, rule, border, seal); the defaults here are plain hairlines. */
+
+sg-issue-card {
+  --sg-ic-paper: var(--sg-paper);
+  --sg-ic-ink: var(--sg-text);
+  display: block;
+  container: sgic / inline-size;
+  inline-size: 100%;
+  max-inline-size: 44rem;
+  margin-inline: auto;
+  color: var(--sg-ic-ink);
+  background: var(--sg-ic-paper);
+  border-radius: 0;
+  box-shadow: none;
+}
+sg-issue-card[hidden] { display: none; }
+sg-issue-card :where(*) { border-radius: 0; box-shadow: none; text-shadow: none; }
+/* the page's slot elements are read by the card and drawn inside it; the originals are not shown twice */
+sg-issue-card > [slot] { display: none; }
+
+sg-issue-card .sg-ic {
+  --sg-ic-n: 4;
+  position: relative;
+  box-sizing: border-box;
+  padding: 1.25em 16px 1.5em;
+  font: 400 max(18px, 1.125rem) / 1.45 var(--sg-font-body);
+  font-variant-numeric: tabular-nums;
+  font-kerning: normal;
+  color: var(--sg-ic-ink);
+  background: var(--sg-ic-paper);
+  overflow-wrap: break-word;
+}
+/* the ledger columns (wide screens, print, the picture): the label, the level a little wider for its date, then each window */
+sg-issue-card .sg-ic { --sg-ic-cols: minmax(0, 1.35fr) minmax(0, 1.15fr) repeat(3, minmax(0, 1fr)); }
+sg-issue-card .sg-ic[data-windows="2"] { --sg-ic-n: 2; --sg-ic-cols: minmax(0, 1.35fr) minmax(0, 1.15fr) minmax(0, 1fr); }
+sg-issue-card .sg-ic[data-windows="3"] { --sg-ic-n: 3; --sg-ic-cols: minmax(0, 1.35fr) minmax(0, 1.15fr) repeat(2, minmax(0, 1fr)); }
+sg-issue-card .sg-ic[data-windows="4"] { --sg-ic-n: 4; --sg-ic-cols: minmax(0, 1.35fr) minmax(0, 1.15fr) repeat(3, minmax(0, 1fr)); }
+sg-issue-card .sg-ic p, sg-issue-card .sg-ic h2, sg-issue-card .sg-ic h3, sg-issue-card .sg-ic dl, sg-issue-card .sg-ic dd, sg-issue-card .sg-ic ol, sg-issue-card .sg-ic ul { margin: 0; }
+sg-issue-card .sg-ic a { color: var(--sg-ic-ink); text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.18em; }
+sg-issue-card .sg-ic a:focus-visible { outline: 3px solid var(--sg-ic-ink); outline-offset: 3px; }
+
+/* the words a screen reader hears in place of a symbol; never seen */
+sg-issue-card .sg-ic-sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ── the title: tracked capitals between a thick rule above and a thin rule below ── */
+sg-issue-card .sg-ic-titleband { padding-block: 0.6em 0.55em; border-block-start: 4px solid var(--sg-ic-ink); border-block-end: 1px solid var(--sg-ic-ink); text-align: center; }
+sg-issue-card .sg-ic-pub { font: 400 1.35em / 1.25 var(--sg-font-display); letter-spacing: 0.2em; padding-inline-start: 0.2em; text-transform: uppercase; text-wrap: balance; }
+sg-issue-card .sg-ic-pub > :where(svg, img) { max-inline-size: 100%; block-size: auto; }
+
+/* ── the head ── */
+sg-issue-card .sg-ic-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.1em 1em;
+  align-items: baseline;
+  padding-block: 0.7em;
+  border-block-end: 2px solid var(--sg-ic-ink);
+}
+sg-issue-card .sg-ic-titleband + .sg-ic-head { border-block-end-width: 1px; }
+sg-issue-card .sg-ic-trade { grid-column: 1; grid-row: 1; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+sg-issue-card .sg-ic-issue { grid-column: 2; grid-row: 1; text-align: end; }
+sg-issue-card .sg-ic-headline { grid-column: 1 / -1; margin-block-start: 0.45em !important; font: 400 1.3em / 1.3 var(--sg-font-display); text-wrap: balance; }
+
+/* ── the lines ── */
+sg-issue-card .sg-ic-lines { list-style: none; padding: 0; }
+sg-issue-card .sg-ic-line { padding-block: 0.8em; border-block-end: 1px solid color-mix(in srgb, var(--sg-ic-ink) 40%, transparent); break-inside: avoid; }
+sg-issue-card sg-hand-line { color: var(--sg-ic-ink); }
+sg-issue-card [hand] { color: var(--sg-ic-ink); font-weight: 400; }
+sg-issue-card .sg-ic-label { font: 600 1.15em / 1.3 var(--sg-font-body); margin-block-end: 0.3em !important; }
+
+/* a caption above each figure (wide screens, print, the picture): the level, then each window, in the data's order */
+sg-issue-card .sg-ic-win { display: grid; grid-template-columns: repeat(var(--sg-ic-n), minmax(0, 1fr)); gap: 0 0.8em; }
+sg-issue-card .sg-ic-w { min-inline-size: 0; }
+sg-issue-card .sg-ic-w dt { font-size: 0.85em; font-weight: 400; letter-spacing: 0.03em; }
+sg-issue-card .sg-ic-w dd { font-size: 1.25em; font-weight: 600; line-height: 1.3; }
+sg-issue-card .sg-ic-chg .sg-ic-word { display: block; font-size: 0.7em; font-weight: 400; letter-spacing: 0.03em; }
+sg-issue-card .sg-ic-meta { display: block; font-size: 0.7em; font-weight: 400; line-height: 1.3; letter-spacing: 0.02em; }
+/* a window the source does not publish, and a level it has no figure for: the words, in the faint ink, never a gap or a dash */
+sg-issue-card .sg-ic-none { color: var(--sg-text-faint); font-weight: 400 !important; font-size: 1em !important; }
+sg-issue-card .sg-ic-none .sg-ic-meta { font-size: 0.85em; }
+sg-issue-card .sg-ic-ph { display: inline-block; margin-inline-start: 0.4em; padding: 0 0.3em; border: 1px dashed var(--sg-ic-ink); font-size: 0.55em; font-weight: 400; letter-spacing: 0.05em; text-transform: uppercase; vertical-align: 0.2em; }
+sg-issue-card .sg-ic-w dd .sg-ic-ph { display: block; inline-size: max-content; margin: 0.2em 0 0; vertical-align: baseline; }
+sg-issue-card sg-hand-line .sg-ic-src { margin-block-start: 0.45em; font-size: 0.9em; font-style: normal; font-weight: 400; line-height: 1.4; color: var(--sg-ic-ink); }
+
+/* a phone: one window to a line, label on the left, nothing smaller than the 18 px base */
+@media screen {
+  @container sgic (max-width: 34rem) {
+    sg-issue-card .sg-ic-win { display: block; }
+    sg-issue-card .sg-ic-w { display: grid; grid-template-columns: 6.8em 1fr; gap: 0 0.6em; align-items: baseline; padding-block: 0.12em; }
+    sg-issue-card .sg-ic-w dt { font-size: 1em; letter-spacing: 0; }
+    sg-issue-card .sg-ic-w dd { font-size: 1.1em; }
+    sg-issue-card .sg-ic-chg .sg-ic-word { display: inline; font-size: 0.92em; margin-inline-start: 0.2em; }
+    sg-issue-card .sg-ic-meta, sg-issue-card .sg-ic-none .sg-ic-meta { display: block; font-size: max(0.92em, 18px); }
+    sg-issue-card .sg-ic-ph, sg-issue-card .sg-ic-w dd .sg-ic-ph { display: inline-block; margin: 0 0 0 0.5em; font-size: max(0.92em, 18px); }
+    sg-issue-card sg-hand-line .sg-ic-src { font-size: 1em; }
+    sg-issue-card .sg-ic-method { font-size: 1em; }
+    sg-issue-card .sg-ic .sg-ic-method { font-size: 1em; }
+    sg-issue-card .sg-ic-head { grid-template-columns: 1fr; }
+    sg-issue-card .sg-ic-trade, sg-issue-card .sg-ic-issue { grid-column: 1; grid-row: auto; text-align: start; }
+  }
+}
+
+sg-issue-card .sg-ic-cols { display: none; }
+
+/* ── not yet, next ── */
+sg-issue-card .sg-ic-notyet { margin-block-start: 0.9em; }
+sg-issue-card .sg-ic-notyet ul { list-style: none; padding: 0; margin-block-start: 0.2em; }
+sg-issue-card .sg-ic-notyet p { margin-inline-end: 0.4em; }
+sg-issue-card .sg-ic-notyet li { padding-block: 0.25em; border-block-end: 1px solid color-mix(in srgb, var(--sg-ic-ink) 40%, transparent); }
+sg-issue-card .sg-ic-next { margin-block-start: 0.7em !important; font-weight: 600; }
+sg-issue-card .sg-ic-method { margin-block-start: 0.7em !important; font-size: 0.9em; }
+
+/* ── the ornament places: plain hairlines until a page puts its own artwork in the slot ── */
+sg-issue-card .sg-ic-hair { display: block; block-size: 0; margin: 0; border: 0; border-block-start: 1px solid var(--sg-ic-ink); }
+sg-issue-card .sg-ic-rule { margin-block: 0.9em 0; }
+sg-issue-card .sg-ic-border { margin-block-start: 1.1em; }
+sg-issue-card .sg-ic-rule > :where(svg, img), sg-issue-card .sg-ic-border > :where(svg, img) { display: block; inline-size: 100%; max-inline-size: 100%; block-size: auto; }
+
+/* ── the foot: the code and the verify address on the left, the seal on the right. Clear space above the border
+   under it (the border's own margin) and between the rule above and the seal's top (the padding) ── */
+sg-issue-card .sg-ic-seal { display: grid; grid-template-columns: 1fr auto; align-items: start; gap: 0.6em 1em; padding-block: 1.1em 1em; }
+sg-issue-card .sg-ic-seal-text { min-inline-size: 0; overflow-wrap: anywhere; }
+sg-issue-card .sg-ic-seal-text > p + p { margin-block-start: 0.25em; }
+sg-issue-card .sg-ic-code { font-weight: 600; }
+sg-issue-card .sg-ic-seal-mark { display: flex; justify-content: flex-end; align-items: flex-start; min-inline-size: 0; }
+sg-issue-card sg-qr { --sg-qr-size: 6.5em; flex-wrap: nowrap; align-items: flex-start; justify-content: flex-start; gap: 1em; color: var(--sg-ic-ink); }
+sg-issue-card sg-qr .sg-qr-plate { border-radius: 0; box-shadow: none; border-color: var(--sg-ic-ink); }
+sg-issue-card .sg-ic-mono { font-weight: 600; letter-spacing: 0.06em; }
+
+/* ── the refusal: a card that failed its checks shows one plain line and nothing of itself ── */
+sg-issue-card .sg-ic-refused { box-sizing: border-box; padding: 1em 16px; font: 400 max(18px, 1.125rem) / 1.45 var(--sg-font-body); color: var(--sg-ic-ink); background: var(--sg-ic-paper); border: 2px solid var(--sg-ic-ink); }
+sg-issue-card .sg-ic-refused p { margin: 0; }
+
+/* ── the picture: 1080 x 1350, for a headless browser to screenshot and for a phone to hold. Type is large
+   because a picture is shrunk to the phone's width: 1080 px down to about 390 is a factor of 0.36. ── */
+sg-issue-card[data-render="png"] { inline-size: 1080px; max-inline-size: none; block-size: 1350px; margin: 0; overflow: hidden; }
+sg-issue-card[data-render="png"] .sg-ic {
+  block-size: 100%;
+  padding: 34px 56px 30px;
+  font-size: var(--sg-ic-png-size, 33px);
+  line-height: 1.32;
+  display: flex;
+  flex-direction: column;
+}
+sg-issue-card[data-render="png"] .sg-ic-lines { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-evenly; }
+sg-issue-card[data-render="png"] .sg-ic-line { padding-block: 0.4em; }
+sg-issue-card[data-render="png"] sg-hand-line .sg-ic-src { font-size: 1em; }
+/* in the picture and on paper the not-yet list runs on as one paragraph: the room is for the lines */
+sg-issue-card[data-render="png"] .sg-ic-notyet p, sg-issue-card[data-render="png"] .sg-ic-notyet ul, sg-issue-card[data-render="png"] .sg-ic-notyet li { display: inline; }
+sg-issue-card[data-render="png"] .sg-ic-notyet li { padding: 0; border: 0; margin-inline-end: 0.4em; }
+sg-issue-card[data-render="png"] .sg-ic-titleband { padding-block: 0.45em 0.4em; }
+sg-issue-card[data-render="png"] .sg-ic-rule { margin-block-start: 0.6em; }
+sg-issue-card[data-render="png"] .sg-ic-seal { padding-block: 0.7em 0.55em; }
+sg-issue-card[data-render="png"] .sg-ic-border { margin-block-start: 0.7em; }
+sg-issue-card[data-render="png"] .sg-ic-sealed, sg-issue-card[data-render="png"] .sg-ic-hash { display: inline; }
+sg-issue-card[data-render="png"] .sg-ic-sealed { margin-inline-end: 1em; }
+@container sgic (min-width: 60rem) {
+  sg-issue-card .sg-ic-cols { display: grid; grid-template-columns: var(--sg-ic-cols); column-gap: 0.8em; padding-block: 0.35em; font-size: 0.8em; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; border-block-end: 1px solid var(--sg-ic-ink); }
+  sg-issue-card sg-hand-line { display: grid; grid-template-columns: var(--sg-ic-cols); column-gap: 0.8em; align-items: start; }
+  sg-issue-card .sg-ic-label { grid-column: 1; margin: 0 !important; }
+  sg-issue-card .sg-ic-win { grid-column: 2 / -1; grid-template-columns: subgrid; column-gap: 0.8em; }
+  sg-issue-card .sg-ic-w dt { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  sg-issue-card .sg-ic-w dd { font-size: 1.1em; }
+  sg-issue-card .sg-ic-chg .sg-ic-word { display: inline; font-size: 0.68em; margin-inline-start: 0.15em; }
+  sg-issue-card .sg-ic-w dd .sg-ic-ph, sg-issue-card .sg-ic-ph { display: inline-block; margin: 0 0 0 0.4em; font-size: 0.5em; }
+  sg-issue-card sg-hand-line .sg-ic-src { grid-column: 1 / -1; }
+}
+sg-issue-card[data-render="png"] sg-qr { --sg-qr-size: 5.2em; }
+
+/* ── print: A6 (the default) with a punch mark top left, and A4 ── */
+@page sg-ic-sheet { margin: 0; }
+@media print {
+  sg-issue-card { page: sg-ic-sheet; --sg-ic-paper: #fff !important; --sg-ic-ink: #000 !important; max-inline-size: none; inline-size: 100%; margin: 0; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  sg-issue-card .sg-ic { padding: 9mm 7mm 5mm; font-size: 8pt; line-height: 1.28; }
+  /* the punch mark: a thin ring, drawn as a gradient so the card owns no radius */
+  sg-issue-card .sg-ic::before {
+    content: ""; position: absolute; inset-block-start: 3.5mm; inset-inline-start: 3.5mm; inline-size: 4mm; block-size: 4mm;
+    background: radial-gradient(circle closest-side, transparent 0 70%, #000 74% 94%, transparent 98%);
+  }
+  sg-issue-card .sg-ic-titleband { padding-block: 0.35em 0.3em; }
+  sg-issue-card .sg-ic-pub { font-size: 1.2em; }
+  sg-issue-card .sg-ic-head { padding-block: 0.4em; }
+  sg-issue-card .sg-ic-headline { font-size: 1.2em; margin-block-start: 0.3em !important; }
+  sg-issue-card .sg-ic-line { padding-block: 0.4em; }
+  sg-issue-card .sg-ic-label { font-size: 1em; margin-block-end: 0.15em !important; }
+  sg-issue-card sg-hand-line .sg-ic-src { margin-block-start: 0.2em; font-size: 0.88em; line-height: 1.3; }
+  sg-issue-card .sg-ic-notyet { margin-block-start: 0.5em; }
+  sg-issue-card .sg-ic-notyet p, sg-issue-card .sg-ic-notyet ul, sg-issue-card .sg-ic-notyet li { display: inline; }
+  sg-issue-card .sg-ic-notyet li { padding: 0; border: 0; margin-inline-end: 0.4em; }
+  sg-issue-card .sg-ic-next { margin-block-start: 0.3em !important; }
+  sg-issue-card .sg-ic-rule { margin-block: 0.5em 0; }
+  sg-issue-card .sg-ic-border { margin-block-start: 0.6em; }
+  sg-issue-card .sg-ic-seal { padding-block: 0.6em 0.4em; gap: 3mm; }
+  sg-issue-card sg-qr { --sg-qr-size: 15mm; gap: 3mm; }
+  sg-issue-card sg-qr .sg-qr-plate { border-color: #000; min-inline-size: 15mm; }
+  sg-issue-card .sg-ic-method { margin-block-start: 0.5em !important; }
+  sg-issue-card .sg-ic a { text-decoration: none; }
+  sg-issue-card .sg-ic-cols { display: grid; grid-template-columns: var(--sg-ic-cols); column-gap: 0.8em; padding-block: 0.35em; font-size: 0.8em; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; border-block-end: 1px solid var(--sg-ic-ink); }
+  sg-issue-card sg-hand-line { display: grid; grid-template-columns: var(--sg-ic-cols); column-gap: 0.8em; align-items: start; }
+  sg-issue-card .sg-ic-label { grid-column: 1; margin: 0 !important; }
+  sg-issue-card .sg-ic-win { grid-column: 2 / -1; grid-template-columns: subgrid; column-gap: 0.8em; }
+  sg-issue-card .sg-ic-w dt { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* the up and down word, and the date under the level, are 0.8em of 1.1em of 8 pt: 7 pt, asserted in the check */
+  sg-issue-card .sg-ic-w dd { font-size: 1.1em; }
+  sg-issue-card .sg-ic-chg .sg-ic-word { display: inline; font-size: 0.8em; margin-inline-start: 0.15em; }
+  sg-issue-card .sg-ic-meta { font-size: 0.8em; }
+  sg-issue-card .sg-ic-none .sg-ic-meta { font-size: 0.9em; } /* inside a 1em cell: 7.2 pt */
+  sg-issue-card .sg-ic-none { color: #595959; } /* the faint ink, on white paper whatever the screen theme: 7:1 */
+  sg-issue-card .sg-ic-w dd .sg-ic-ph, sg-issue-card .sg-ic-ph { display: inline-block; margin: 0 0 0 0.4em; font-size: 0.5em; }
+  sg-issue-card sg-hand-line .sg-ic-src { grid-column: 1 / -1; }
+}
+@media print and (min-width: 150mm) {
+  sg-issue-card .sg-ic { padding: 18mm 20mm 14mm; font-size: 11pt; line-height: 1.4; max-inline-size: 190mm; margin-inline: auto; }
+  sg-issue-card .sg-ic::before { display: none; }
+  sg-issue-card .sg-ic-line { padding-block: 0.7em; }
+  sg-issue-card sg-qr { --sg-qr-size: 28mm; }
+  sg-issue-card sg-qr .sg-qr-plate { min-inline-size: 28mm; }
+}

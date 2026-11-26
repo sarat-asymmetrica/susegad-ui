@@ -79,3 +79,33 @@ test('the focused rule inks in slowly in warm, quicker in playful, and not at al
   assert.equal(inkIn('state'), null);
   assert.equal(inkIn('still'), null);
 });
+
+// ── look="paper": the paper and ink tokens, by name ──
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import { palettes, resolveRoles, contrast, toRgb } from '../../tokens/tokens.js';
+
+const css = readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'field.css'), 'utf8');
+const paperRules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(m => m[1].includes('look="paper"')).map(m => ({ sel: m[1].trim(), body: m[2] }));
+
+test('paper: the look names --sg-paper and --sg-ink (and their soft and faint steps) itself, with a fallback for each var', () => {
+  const all = paperRules.map(r => r.body).join('\n');
+  for (const name of ['--sg-paper', '--sg-ink', '--sg-ink-soft', '--sg-ink-faint']) assert.ok(all.includes(`var(${name},`), `${name} is read by name`);
+  for (const m of all.matchAll(/var\(--sg-[a-z-]+\)/g)) assert.fail(`no fallback: ${m[0]}`);
+  assert.ok(!/surface-sunk/.test(all), 'no sunk well in the paper look');
+});
+
+test('paper: nothing in the look is chosen by position or name, so every field in a form is dressed alike', () => {
+  for (const r of paperRules) assert.ok(!/:(first|last|nth|only)-|\[name|\[id|\[value/.test(r.sel), r.sel);
+});
+
+for (const name of Object.keys(palettes)) for (const theme of ['light', 'dark']) {
+  test(`paper 1.4.3 and 1.4.11: ${name} ${theme}: ink is 4.5:1 on paper, the faint step 4.5:1, the rule step 3:1`, () => {
+    const r = resolveRoles(name, theme), c = (a, b) => contrast(toRgb(r[a].hex), toRgb(r[b].hex));
+    // the roles are the paper and ink tokens under their component names (tokens.css: --sg-surface is --sg-paper, --sg-text is --sg-ink)
+    assert.ok(c('text', 'surface') >= 4.5, `ink on paper ${c('text', 'surface').toFixed(2)}`);
+    assert.ok(c('text-faint', 'surface') >= 4.5, `faint on paper ${c('text-faint', 'surface').toFixed(2)}`);
+    assert.ok(c('text-soft', 'surface') >= 3, `rule on paper ${c('text-soft', 'surface').toFixed(2)}`);
+  });
+}

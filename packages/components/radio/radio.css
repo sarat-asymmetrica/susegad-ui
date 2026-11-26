@@ -132,3 +132,100 @@ sg-radio-group[data-skin="playful"] label:active .sg-radio-ring { stroke: color-
 :root[data-sg-input="key"] sg-radio-group *,
 :root[data-sg-input="key"] sg-radio-group *::before,
 :root[data-sg-input="key"] sg-radio-group *::after { transition: none !important; }
+
+/* ── look="pill": each answer is a pill, 48 px at least, in every register ──
+   The native radio is stretched, invisible, over its whole pill, so the arrow keys, the grouping and the
+   click all stay the browser's. Every pill is dressed by the same rules: no selector here names a position
+   or a value, so no answer can look better than another (radio.test.js reads these rules to prove it). The
+   chosen answer is told by a tick in space every pill keeps, and by a filled ground, never by colour alone.
+   Quiet leads: the warm and playful drawings are hidden, and the register changes only how a press answers. */
+sg-radio-group[look="pill"] > fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sg-space-2, 0.5rem);
+}
+sg-radio-group[look="pill"] > fieldset > legend { flex-basis: 100%; }
+sg-radio-group[look="pill"] label:has(> input[type="radio"]) {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  box-sizing: border-box;
+  min-block-size: max(3rem, 48px);
+  min-inline-size: max(3rem, 48px);
+  max-inline-size: 100%;
+  padding: 0.5rem 1.1rem 0.5rem 0.9rem;
+  color: var(--sg-text, CanvasText);
+  background: var(--sg-surface-raised, Canvas);
+  border: var(--sg-stroke, 1.5px) solid var(--sg-rule-strong, CanvasText);
+  border-radius: 1.5rem;
+  overflow-wrap: anywhere;
+  transition: background-color 120ms var(--sg-ease-out, ease-out), border-color 120ms var(--sg-ease-out, ease-out);
+}
+/* the tick's room is always there, so a chosen pill is never wider than a plain one */
+sg-radio-group[look="pill"] label:has(> input[type="radio"])::before {
+  content: "";
+  flex: none;
+  inline-size: 1em;
+  block-size: 1em;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.6 6.4 12.4 13.5 4' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: 0;
+}
+sg-radio-group[look="pill"] input[type="radio"],
+sg-radio-group[look="pill"]:is([data-skin="warm"], [data-skin="playful"]) input[type="radio"] {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  opacity: 0;
+  cursor: pointer;
+}
+sg-radio-group[look="pill"] input[type="radio"]::before { display: none; }
+sg-radio-group[look="pill"] .sg-radio-art { display: none; }
+sg-radio-group[look="pill"] label:has(> input[type="radio"]:hover) { border-color: var(--sg-text-soft, CanvasText); }
+sg-radio-group[look="pill"] label:has(> input[type="radio"]:checked) {
+  color: var(--sg-on-accent, Canvas);
+  background: var(--sg-accent, Highlight);
+  border-color: var(--sg-accent, Highlight);
+}
+sg-radio-group[look="pill"] label:has(> input[type="radio"]:checked)::before { opacity: 1; }
+/* WebKit reports no :focus-visible on a radio moved by an arrow key (a bare native radio too), so the group marks
+   data-kbd while the keyboard is the last thing used, and the ring follows :focus then. A click clears it. */
+sg-radio-group[look="pill"] label:has(> input[type="radio"]:focus-visible),
+sg-radio-group[look="pill"][data-kbd] label:has(> input[type="radio"]:focus) {
+  outline: var(--sg-focus-width, 2px) solid var(--sg-focus, Highlight);
+  outline-offset: var(--sg-focus-offset, 2px);
+}
+sg-radio-group[look="pill"] label:has(> input[type="radio"]:user-invalid) { border-color: var(--sg-danger, CanvasText); }
+sg-radio-group[look="pill"] label:has(> input[type="radio"]:disabled) {
+  color: var(--sg-text-soft, GrayText);
+  background: var(--sg-surface-sunk, Canvas);
+  border-style: dashed;
+  cursor: not-allowed;
+}
+sg-radio-group[look="pill"] input[type="radio"]:disabled { cursor: not-allowed; }
+/* a press answers within a frame, by colour: the pill does not move */
+sg-radio-group[look="pill"] label:has(> input[type="radio"]:active) {
+  transition: none;
+  background: color-mix(in oklab, var(--sg-surface-raised, Canvas), var(--sg-text, CanvasText) 12%);
+}
+sg-radio-group[look="pill"] label:has(> input[type="radio"]:checked:active) {
+  background: color-mix(in oklab, var(--sg-accent, Highlight), var(--sg-text, CanvasText) 25%);
+}
+sg-radio-group[look="pill"] label:active input[type="radio"] { translate: none; }
+@media (forced-colors: active) {
+  /* the system's colours: a chosen pill is Highlight, and its tick stays */
+  sg-radio-group[look="pill"] input[type="radio"] { appearance: none !important; inline-size: 100% !important; block-size: 100% !important; border: 0 !important; background: transparent !important; }
+  sg-radio-group[look="pill"] label:has(> input[type="radio"]) { border: 1px solid CanvasText; forced-color-adjust: none; color: CanvasText; background: Canvas; }
+  sg-radio-group[look="pill"] label:has(> input[type="radio"]:checked) { color: HighlightText; background: Highlight; border-color: Highlight; }
+  sg-radio-group[look="pill"] label:has(> input[type="radio"]:disabled) { color: GrayText; background: Canvas; border-style: dashed; }
+  sg-radio-group[look="pill"] label:has(> input[type="radio"]:focus-visible),
+  sg-radio-group[look="pill"][data-kbd] label:has(> input[type="radio"]:focus) { outline-color: Highlight; }
+}
+@media (prefers-reduced-motion: reduce) { sg-radio-group[look="pill"] label:has(> input[type="radio"]) { transition: none; } }
+:root[data-sg-input="key"] sg-radio-group[look="pill"] label:has(> input[type="radio"]) { transition: none !important; }

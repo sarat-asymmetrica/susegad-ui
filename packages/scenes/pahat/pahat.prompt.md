@@ -34,7 +34,7 @@ A bare `<sg-scene name="pahat">` mounts at once. Where the scene is not the firs
 
 ## Accessibility
 
-The drawing says nothing a person needs; the page text carries the message. Warm plays the dawn once, in about half a minute, and rests. In playful, the drawing takes focus: the arrow keys move a hand left and right across the window to move the dawn, and Enter or Space starts it again from the dark. Quiet is a hairline still at first light; reduced motion shows the finished morning.
+The drawing is decorative; the page text carries the message. Warm plays the dawn once, in about half a minute, and rests. In playful, the drawing takes focus: the arrow keys move a hand left and right across the window to move the dawn, and Enter or Space starts it again from the dark. Quiet is a hairline still at first light; reduced motion shows the finished morning.
 
 ## Credit
 

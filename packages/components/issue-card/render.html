@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/tools/harness/demo.js"></script>
+<link rel="stylesheet" href="/packages/tokens/fonts.css">
+<link rel="stylesheet" href="/packages/tokens/tokens.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="demo-ready" content="manual">
+<title>Issue card, rendered</title>
+<link rel="stylesheet" href="../hand/hand.css">
+<link rel="stylesheet" href="../qr/qr.css">
+<link rel="stylesheet" href="./issue-card.css">
+<script type="module" src="./issue-card.js"></script>
+<style>
+  /* the card alone: this page exists to be screenshotted (mode=png) or printed to PDF (mode=a6, mode=a4) */
+  html, body { margin: 0; background: var(--sg-surface); }
+</style>
+</head>
+<body>
+<sg-issue-card id="card"><span slot="title">Cost card</span></sg-issue-card>
+<script type="module">
+  const q = new URLSearchParams(location.search);
+  const card = document.getElementById('card');
+  const mode = q.get('mode') ?? 'card';
+  if (mode === 'png') card.setAttribute('data-render', 'png');
+  // a production renderer never marks placeholders: a naive screenshot of this page has none. The fixture's own page opts in with ?demo=1
+  if (q.get('demo') === '1') card.setAttribute('demo', '');
+  if (q.get('forbid')) card.setAttribute('forbid', q.get('forbid'));
+  card.setAttribute('src', q.get('src') ?? './fixtures/issue.json');
+  await new Promise(r => card.cardState !== 'empty' ? r() : card.addEventListener('sg-issue-card', r, { once: true }));
+  if (card.cardState === 'drawn') await Promise.race([new Promise(r => card.addEventListener('sg-skin', r, { once: true })), new Promise(r => setTimeout(r, 1500))]);
+  try { await document.fonts.ready; } catch {}
+  await new Promise(r => setTimeout(r, 120));
+  window.__demoReady();
+</script>
+</body>
+</html>

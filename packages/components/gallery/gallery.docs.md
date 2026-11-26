@@ -54,9 +54,9 @@ Reduced motion keeps every register still: the lean and the hover lift live behi
 | Criterion | Status | How it was checked |
 |---|---|---|
 | 1.1.1 Non-text content | Meets with author's part | A pending slot's frame is an `aria-hidden` drawing and its caption and count are real text: `packages/components/gallery/gallery.check.mjs`, "<register>: every pending slot shows its frame and its count, and never an image or a control", "the frames are drawn in code ... aria-hidden", "pending slots keep their captions as real text". A shown photograph is a button holding the author's image, so its `alt` is the author's. |
-| 1.3.1 Info and relationships | Meets | Each slot is a `<figure>` with a `<figcaption>`; a shown photograph is a native `<button>` around its image, and the viewer is a native `<dialog>` named by the caption. `gallery.check.mjs`: "<register>: Enter opens the native <dialog> with the photograph and its caption", and the page without JavaScript shows each photograph from its own `src` and each pending slot with its written caption. |
+| 1.3.1 Info and relationships | Meets | Each slot is a `<figure>` with `<figcaption>`; a displayed photo sits inside a native `<button>`, and the lightbox is a native `<dialog>` named by the caption. `gallery.check.mjs`: "<register>: Enter opens the native <dialog> with the photograph and its caption", and without JS each photo renders from its `src` while pending slots show their authored caption. |
 | 1.4.1 Use of color | Meets | A slot whose permission has not come is told by its words ("2 photos, coming soon") and has no button, never by colour alone: `gallery.check.mjs`, "the count line reads \"n photos, coming soon\"", "a consent-pending slot never opens: it holds no button and nothing focusable". |
-| 1.4.3 Contrast (minimum) | Meets | `gallery.check.mjs`: "axe, <theme>, all three registers: 0 violations" in light and dark, "axe, dark, <register> on its own ... 0 violations", and "axe without JavaScript: 0 violations". With the viewer open, axe finds 0 violations in all three registers, light and dark (axe-core 4.13.0 run on that state, 2026-10-07); it leaves the caption's and the Close button's colour contrast for hand review (the dialog overlaps the page), and they read 7.1:1 and 13.6:1 in light, 8.0:1 and 12.7:1 in dark (painted colours). The words are `--sg-text` roles, 4.5:1 or more in every palette and theme (`packages/tokens/tokens.test.js`). |
+| 1.4.3 Contrast (minimum) | Meets | `gallery.check.mjs`: "axe, <theme>, all three registers: 0 violations" in light and dark, "axe, dark, <register> on its own ... 0 violations", and "axe without JavaScript: 0 violations". With the viewer open, axe reports 0 violations across all registers in light and dark (axe-core 4.13.0, 2026-10-07); manual contrast checks on caption and Close button inside the modal overlay measure 7.1:1 and 13.6:1 in light, 8.0:1 and 12.7:1 in dark (`--sg-text` roles maintain 4.5:1+ in `packages/tokens/tokens.test.js`). |
 | 1.4.4 Resize text | Meets | Manual test, 2026-10-07: demo with the root font size at 200 percent, three registers, no sideways scroll and nothing clipped (throwaway Playwright script). |
 | 1.4.10 Reflow | Meets | `gallery.check.mjs`: "at 390 px the demo does not scroll sideways" and "at 390 px the grid is a single column". Manual test, 2026-10-07: demo at 320 CSS px, three registers, no sideways scroll (document width 320), and with the viewer open the dialog is 320 px wide and the page still 320. |
 | 1.4.11 Non-text contrast | Meets | The corner marks of a pending frame are decoration beside its words. The focus ring is tested 3:1 or more on every surface for every palette and theme in `packages/tokens/tokens.test.js`, and `gallery.check.mjs` requires a ring on a focused photograph. |
@@ -79,13 +79,13 @@ Reduced motion keeps every register still: the lean and the hover lift live behi
 - Sticky headers and banners that could cover a thumbnail when it takes focus (2.4.11).
 - The colours the page sets behind the gallery, if it overrides the tokens.
 
-## Without JavaScript
+## With JavaScript disabled
 
-The author's markup renders as written: granted photographs show, pending slots show their caption (and your own count line if you write one). The grid falls back to three columns; write `--sg-gallery-cols` yourself if you want another.
+The author's markup renders as written: granted photographs show, and pending slots display their caption (along with any static count line). The grid defaults to three columns; override `--sg-gallery-cols` to change it.
 
 ## The consent line
 
-The count line is the piece's heart, and it is worded kindly: "2 photos, coming soon". The idea behind every pending frame is: their permission hasn't come yet, so these stay as frames.
+The count line uses clear, helpful copy ("2 photos, coming soon") to explain why a pending frame holds space until permission is recorded.
 
 ## Arriving and pressing
 

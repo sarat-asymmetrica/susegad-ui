@@ -1,0 +1,37 @@
+{
+  "name": "stat",
+  "type": "component",
+  "stability": "experimental",
+  "title": "Stat",
+  "description": "Displays a labelled figure with its unit and as-at date in tabular numerals formatted with British units. The paired <sg-stat-pair> layout renders two stats side by side at identical size, weight, and colour without dividers, arrows, comparative text, or computed deltas, rejecting pairs that introduce extra nodes or comparison wording. Quiet uses a hairline, warm a short laterite bar, and playful a faint tint, with no motion.",
+  "version": "0.1.0",
+  "files": [
+    "stat.js",
+    "stat.core.js",
+    "stat.css",
+    "stat.prompt.md",
+    "stat.docs.md"
+  ],
+  "dependencies": [
+    "core-component",
+    "core",
+    "core-intl",
+    "tokens"
+  ],
+  "registers": [
+    "quiet",
+    "warm",
+    "playful"
+  ],
+  "prompt": "stat.prompt.md",
+  "docs": "stat.docs.md",
+  "budget": {
+    "jsBytes": 16384,
+    "reason": "Decision 0005 allows 36 KB; two small elements and a pure core with no skin code (the registers are CSS only). Today 12.3 KB: elements 5.0 KB, pure core 7.3 KB. intl.gb.js is shared and counted with core."
+  },
+  "motif": {
+    "origin": "none",
+    "tier": "everyday",
+    "gloss": "No cultural motif; shared infrastructure, nothing drawn from a tradition."
+  }
+}

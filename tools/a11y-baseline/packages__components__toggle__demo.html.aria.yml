@@ -1,6 +1,6 @@
 - main:
   - heading "Toggle" [level=1]
-  - paragraph
+  - paragraph:
   - group "During your stay":
     - switch "Breakfast on the balcão every morning" [checked]
     - switch "Daily housekeeping, between 11 am and 1 pm"

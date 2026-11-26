@@ -69,10 +69,10 @@ export class GraphError extends Error {
   /** @param {'cycle' | 'missing'} kind @param {string[]} chain */
   constructor(kind, chain) {
     super(kind === 'cycle'
-      ? `These items depend on each other in a loop: ${chain.join(' -> ')}`
+      ? `Circular dependency detected: ${chain.join(' -> ')}`
       : chain.length > 1
         ? `${chain[0]} depends on ${chain[1]}, which is not in the registry`
-        : `There is no item called ${chain[0]} in the registry`);
+        : `Unknown item "${chain[0]}" in registry`);
     this.kind = kind;
     this.chain = chain;
   }

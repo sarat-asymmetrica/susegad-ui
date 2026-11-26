@@ -8,12 +8,12 @@ A river ferry crosses from a small jetty on the far bank, past two channel posts
 <script type="module" src="susegad/scenes/ferry/index.js"></script>
 
 <!-- the steps live in the page; the scene shows where you are -->
-<sg-scene name="ferry" step="2" label="How it goes"></sg-scene>
+<sg-scene name="ferry" step="2" label="Project stage"></sg-scene>
 <ol>
-  <li>We chat</li>
-  <li aria-current="step">I dig in</li>
-  <li>I build the lean version</li>
-  <li>It's yours</li>
+  <li>Discovery</li>
+  <li aria-current="step">Scope &amp; audit</li>
+  <li>Build</li>
+  <li>Handover</li>
 </ol>
 ```
 
@@ -40,7 +40,7 @@ A bare `<sg-scene name="ferry">` mounts at once. Where the scene is not the firs
 
 ## Accessibility
 
-The step labels live in the page, never in the drawing. With `step` set, the element says "stop 2 of 4" in a polite status region, after its `label` ("How it goes: stop 2 of 4"). Without `step`, it says nothing and the ferry waits at the first stop. In playful, the drawing takes focus and Enter or Space sends the ferry on, which changes the status too. Quiet and reduced motion show the ferry still at its stop.
+The step labels live in the page, never in the drawing. With `step` set, the element announces "stop 2 of 4" in a polite status region after its `label` ("Project stage: stop 2 of 4"). Without `step`, it announces nothing and the ferry waits at the first stop. In playful, the drawing takes focus and Enter or Space advances the ferry, updating the status. Quiet and reduced motion show the ferry still at its stop.
 
 ## Credit
 

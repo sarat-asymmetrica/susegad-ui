@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<script src="/tools/harness/demo.js"></script>
+<link rel="stylesheet" href="/packages/tokens/fonts.css">
+<link rel="stylesheet" href="/packages/tokens/tokens.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="demo-ready" content="manual">
+<title>Slip</title>
+<link rel="stylesheet" href="../hand/hand.css">
+<link rel="stylesheet" href="../qr/qr.css">
+<link rel="stylesheet" href="./slip.css">
+<style>
+  body { margin: 0; background: var(--sg-surface); color: var(--sg-text); font: var(--sg-step-0) / var(--sg-leading-body) var(--sg-font-body); }
+  main { max-width: 46rem; margin: 0 auto; padding: var(--sg-space-5) 16px var(--sg-space-6); }
+  h1 { font: 400 var(--sg-step-4) / var(--sg-leading-tight) var(--sg-font-display); margin: 0 0 var(--sg-space-2); }
+  h2 { font: var(--sg-weight-medium) var(--sg-step-0) / 1.3 var(--sg-font-body); color: var(--sg-text); margin: var(--sg-space-5) 0 var(--sg-space-3); }
+  .lede, .note { margin: 0; max-width: var(--sg-measure); color: var(--sg-text); }
+  .note { margin-block-start: var(--sg-space-2); }
+  .tray { display: grid; gap: var(--sg-space-4); justify-items: start; }
+</style>
+<style media="print">
+  @page { size: 74mm 105mm; margin: 0; }
+  body { background: #fff; }
+  main { max-width: none; padding: 0; }
+  main > :not(#a7) { display: none !important; }
+  #a7 { display: block; margin: 0; }
+  #a7 > :not(sg-slip) { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Slip</h1>
+  <p class="lede">One line of a public figures card, sealed on its own. Standard verification slip, sized for A7 print.</p>
+
+  <section id="a7" aria-labelledby="h-fixture">
+    <h2 id="h-fixture">The diesel line</h2>
+    <sg-slip id="fixture"></sg-slip>
+    <p class="note">Print this page for the A7 page: only the slip prints.</p>
+  </section>
+
+  <section aria-labelledby="h-tag">
+    <h2 id="h-tag">A longer label and a different closing line</h2>
+    <sg-slip id="long" tagline="Printed the same for every reader."></sg-slip>
+  </section>
+
+  <section aria-labelledby="h-refused">
+    <h2 id="h-refused">A slip whose wording speaks to the reader is refused</h2>
+    <sg-slip id="refused"></sg-slip>
+    <p class="note">In development (<code>?dev</code> or <code>data-dev</code>) it throws and draws nothing instead.</p>
+  </section>
+</main>
+<script type="module">
+  import '/packages/components/slip/slip.js';
+  const load = async url => (await fetch(url)).json();
+  const [good, bad] = await Promise.all([
+    load('/packages/components/slip/fixtures/slip.json'),
+    load('/packages/components/slip/fixtures/slip.second-person.json'),
+  ]);
+  const $ = id => document.getElementById(id);
+  $('fixture').data = good;
+  const long = structuredClone(good);
+  long.line.label = 'Diesel at the pump, all grades, UK average, including duty and VAT';
+  long.line.source = { text: 'DESNZ weekly road fuel prices, week of 2 Nov 2026. UK average.', url: 'https://www.gov.uk/government/statistics/weekly-road-fuel-prices' };
+  $('long').data = long;
+  // the refused one is shown on purpose; in development this line throws, so the demo catches it and says so on the page
+  try { $('refused').data = bad; } catch (e) { $('refused').after(Object.assign(document.createElement('p'), { className: 'note', textContent: e.message })); }
+  await document.fonts.ready;
+  await Promise.all([...document.querySelectorAll('sg-slip sg-qr')].map(q => new Promise(r => (q.symbol ? r() : (q.addEventListener('sg-qr', r, { once: true }), setTimeout(r, 1500))))));
+  window.__demoReady();
+</script>
+</body>
+</html>

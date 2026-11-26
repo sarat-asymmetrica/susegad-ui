@@ -1,6 +1,6 @@
 # Postcard
 
-`<sg-postcard>` is a card for a piece of work: title, where and when with a status, the problem in a line, what was built, the outcome and a link. It enhances an `<article>`.
+`<sg-postcard>` is a project showcase card: title, location and date with status, problem summary, build notes, outcome, and a link. It enhances an `<article>`.
 
 ## Markup
 
@@ -10,7 +10,7 @@
 | `<h2>`–`<h4>` with one `<a href>` | the title and the card's only link; it covers the whole card |
 | `p.sg-postcard-where` | the place and year, with the status as `<sg-badge>` beside them: `success` (Live), `accent` (Shipped), `info` (Experiment) |
 | `.sg-postcard-face` with `.sg-postcard-problem` | the problem in a line (the picture side in playful) |
-| `dl.sg-postcard-back` | the details: Built, Outcome, anything else as `dt`/`dd` pairs |
+| `dl.sg-postcard-back` | details: Built, Outcome, and any additional `dt`/`dd` pairs |
 
 Keep other links out of the card; put them under it.
 
@@ -35,7 +35,7 @@ By default the status is a level badge on the where-line. A rubber stamp on ever
 | warm | a postcard's back on card stock with a deckled edge: divider, address lines, a printed postage square with no word (the stamp and a postmark instead, in stamp style) | none |
 | playful | tilted, hard shadow, the problem on a bright tile | turns over on hover or focus, where it may (below) |
 
-The playful card turns over only with a hovering pointer and full motion. On touch screens, under reduced motion and without JavaScript, both sides show one above the other. The warm card's message side takes about two thirds from 44rem up. Below 44rem the address lines move up under the postage square (or stamp), beside the title and where-line, and the message runs the full width under a pencil rule, so real-length copy keeps six or more words a line (checked with fictional copy of a real card's length at 560 px). Below 30rem the address lines go.
+The playful card flips only with hover pointers and full motion. On touch devices, reduced motion, and when JavaScript is disabled, both faces render stacked vertically. Above 44rem, the warm card's message panel occupies two-thirds width; below 44rem, address lines shift under the postage square or stamp beside the title and location, while the message spans full width beneath a pencil rule so real copy retains at least six words per line (verified at 560 px). Below 30rem, decorative address lines hide.
 
 ## In a grid
 
@@ -53,8 +53,8 @@ The table adds rows for the card's link (2.4.7, 2.5.8), which the component's tr
 
 | Criterion | Status | How it was checked |
 |---|---|---|
-| 1.1.1 Non-text content | Meets | The postage square, the postmark and the drawn frames are `aria-hidden` (`packages/components/postcard/skins/warm.js`, `packages/components/postcard/postcard.js`) and the details are real text in reading order: `packages/components/postcard/postcard.test.js`, "the postage square and the postmark are both decoration, and the square gives way to a stamp"; `postcard.check.mjs`, "without JavaScript every card shows its details". |
-| 1.3.1 Info and relationships | Meets | An `<article>` with a heading whose `<a>` is the card's one link, and the details as text. `postcard.check.mjs`: "nine cards, each exactly one tab stop, and the whole card is its link", and axe without JavaScript: 0 violations. |
+| 1.1.1 Non-text content | Meets | Postage square, postmark, and drawn frames are `aria-hidden` (`packages/components/postcard/skins/warm.js`, `packages/components/postcard/postcard.js`) while card details remain DOM text in reading order (`packages/components/postcard/postcard.test.js`; `postcard.check.mjs`). |
+| 1.3.1 Info and relationships | Meets | `<article>` with a heading whose `<a>` provides the card's single link alongside structured text details. `postcard.check.mjs`: "nine cards, each exactly one tab stop, and the whole card is its link", and 0 axe violations with JS off. |
 | 1.4.1 Use of color | Meets | The status is a badge with words ("Live") or, when asked for, a stamp with words, never colour alone (`postcard.check.mjs`: "default: every card shows a level badge on its where-line", "status-style=\"stamp\": the stamp shows in every register"). The heading link is a card title, not a link inside a block of text, and gains an underline on hover. |
 | 1.4.3 Contrast (minimum) | Meets | `packages/components/postcard/postcard.test.js`, "AA: <palette> <theme>: the playful face and back read at 4.5:1" (on-accent on accent, text on the highlighter); `packages/tokens/tokens.test.js` for the other registers; `postcard.check.mjs`: "axe, <theme>, all three registers: 0 violations". |
 | 1.4.4 Resize text | Meets | Manual test, 2026-10-07: demo with the root font size at 200 percent, three registers, no sideways scroll and nothing clipped (throwaway Playwright script). |
@@ -69,7 +69,7 @@ The table adds rows for the card's link (2.4.7, 2.5.8), which the component's tr
 | 2.4.11 Focus not obscured (minimum) | Meets with author's part | `packages/components/postcard/postcard.css` has no `position: fixed` or `sticky`, so the component never covers a focused control itself. Manual test, 2026-10-07 (throwaway Playwright script): the postcard demo at 390 px in three registers, every Tab stop was on screen and not covered (the element at its centre is the control itself); the same script with a full-screen fixed layer added reported every stop covered, so it can fail. |
 | 2.5.3 Label in name | Meets | The card's link is its heading, named by the title's own visible text; the component adds no `aria-label` to it (`packages/components/postcard/postcard.js`). The status badge and stamp are words, not controls. |
 | 2.5.8 Target size (minimum) | Meets | The heading link is 23.0 px tall in quiet (36.0 in warm, 24.6 to 51.7 in playful), but its hit area is the whole card: `postcard.check.mjs`, "the whole card is its link" samples three points across each card and finds the one link at each. Manual test, 2026-10-07, 390 px touch: the cards are 351 to 363 px wide and 241 to 515 px tall. |
-| 4.1.2 Name, role, value | Meets | A native `<a>` in a heading, named by the title. `postcard.check.mjs`: axe with and without JavaScript, 0 violations. |
+| 4.1.2 Name, role, value | Meets | Native `<a>` inside a heading, named by the card title. `postcard.check.mjs`: 0 axe violations with JS on or off. |
 
 **The page author owns:**
 

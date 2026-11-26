@@ -1,6 +1,6 @@
 # Link
 
-`<sg-link>` wraps one native `<a href>`. It takes the keyboard and navigates with or without JavaScript. The register draws the underline; the native anchor carries every behaviour.
+`<sg-link>` wraps a native `<a href>`. Keyboard navigation and routing work natively regardless of JavaScript; each register supplies the underline treatment.
 
 ## Use
 
@@ -22,9 +22,9 @@
 
 | | Look | Motion |
 |---|---|---|
-| quiet (and no JS) | a plain hairline underline, the browser's own | none beyond the native hover colour change |
-| warm | an ink underline drawn a little off true, there at rest | it inks heavier on hover or focus (the stroke goes from 1.4 to 2.4 px) and eases back on leave |
-| playful | the underline as a kolam line: one continuous wave with a small knotted loop | always drawn; no extra motion of its own |
+| quiet (and no JS) | a plain native hairline underline | none beyond the native hover colour change |
+| warm | an ink underline drawn slightly off-true at rest | thickens on hover or focus (1.4 px to 2.4 px) and eases back on leave |
+| playful | a continuous kolam wave underline with a small knotted loop | always drawn; static |
 
 Reduced motion: warm's thickening collapses to instant; nothing else moves. Forced colours: the browser's own underline and link colour, drawings hidden.
 

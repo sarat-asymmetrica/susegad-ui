@@ -13,7 +13,7 @@ export const meta = {
   after: {
     who: 'the time theory of Hindustani music, and the Goan singers who carried it: Kesarbai Kerkar, Mogubai Kurdikar, Kishori Amonkar',
     took: 'the idea that a colour, like a raga, belongs to an hour',
-    left: 'the music itself; the ragas here are named, never imitated',
+    left: 'the music itself; ragas are named as references',
   },
   keys: 'Left and right arrow keys move the day along the ruler.',
   W, H, seed: 1, stillTime: STILL_TIME,

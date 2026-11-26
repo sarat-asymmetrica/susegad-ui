@@ -24,7 +24,7 @@ test('mailtoLink encodes spaces as %20, never +', () => {
 
 test('the words say what happened and, if it failed, what to do', () => {
   assert.match(STRINGS.copiedLine('+91 1'), /^Copied \+91 1\./);
-  assert.match(STRINGS.failedLine('+91 1'), /Couldn't copy\. The number is \+91 1; select it/);
+  assert.match(STRINGS.failedLine('+91 1'), /Copy failed\. Number: \+91 1/);
 });
 
 // The inland letter keeps daylight colours at night (color-scheme: light inside):

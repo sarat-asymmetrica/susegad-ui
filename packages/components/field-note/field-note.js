@@ -10,7 +10,7 @@
 // and the note's id in aria-describedby. tone="hint" is never an error.
 
 import { SgElement, defineComponent } from '../../core/component.js';
-import { STRINGS, pickMessage, nextShown, tokenList, valueRuns } from './field-note.core.js';
+import { STRINGS, pickMessage, nextShown, tokenList, valueRuns, toneOf, blankText } from './field-note.core.js';
 
 export { STRINGS };
 
@@ -59,10 +59,11 @@ export class SgFieldNote extends SgElement {
   #s = { dirty: false, shown: false }; #key = '';
   #text = null; #sr = null; #off = []; #weSetInvalid = false; #message = ''; #quietly = false; #seed = 0;
 
-  get tone() { return this.getAttribute('tone') === 'hint' ? 'hint' : 'error'; }
-  get validating() { return this.hasAttribute('validate'); }
-  get shown() { return this.tone === 'hint' ? !!this.#message : this.#s.shown && !!this.#message; }
-  get message() { return this.#message; }
+  get tone() { return toneOf(this.getAttribute('tone')); }
+  // a blank and a hint say the same thing whatever the field holds, so neither follows its validity
+  get validating() { return this.hasAttribute('validate') && this.tone === 'error'; }
+  get message() { return this.tone === 'blank' ? blankText(this.#message) : this.#message; }
+  get shown() { return this.tone === 'error' ? this.#s.shown && !!this.#message : !!this.message; }
 
   connected() {
     if (!this.id) this.id = `sg-field-note-${++uid}`;
@@ -161,7 +162,7 @@ export class SgFieldNote extends SgElement {
   #render() {
     const shown = this.shown;
     // nothing a person would read has changed: write nothing, so nothing is read again
-    const key = `${shown}|${this.tone}|${this.#message}`;
+    const key = `${shown}|${this.tone}|${this.message}`;
     if (key === this.#key) { this.#quietly = false; return; }
     this.#key = key;
     // a submit shows many notes at once; the focused field reads its own, so the others stay silent
@@ -169,11 +170,11 @@ export class SgFieldNote extends SgElement {
     this.#quietly = false;
     this.#sr.textContent = shown ? STRINGS.prefix[this.tone] : '';
     // one write: the words, with any value to copy already in its own span (styled in warm and playful)
-    this.#text.replaceChildren(...(shown ? valueRuns(this.#message) : []).map(([t, v]) => v ? Object.assign(document.createElement('span'), { className: 'sg-field-note__value', textContent: t }) : t));
+    this.#text.replaceChildren(...(shown ? valueRuns(this.message) : []).map(([t, v]) => v ? Object.assign(document.createElement('span'), { className: 'sg-field-note__value', textContent: t }) : t));
     this.toggleAttribute('data-shown', shown);
     this.#describe(shown);
     this.update();
-    this.emit('sg-field-note', { shown, message: shown ? this.#message : '', field: this.field });
+    this.emit('sg-field-note', { shown, message: shown ? this.message : '', field: this.field });
   }
 
   #describe(shown) {
@@ -204,7 +205,7 @@ export class SgFieldNote extends SgElement {
   check() { this.#step('submit'); return !!this.field?.validity.valid; }
 
   state() {
-    return { shown: this.shown, message: this.shown ? this.#message : '', tone: this.tone, seed: this.#seed };
+    return { shown: this.shown, message: this.shown ? this.message : '', tone: this.tone, seed: this.#seed };
   }
 }
 

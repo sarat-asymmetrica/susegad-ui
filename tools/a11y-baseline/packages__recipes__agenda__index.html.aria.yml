@@ -9,44 +9,53 @@
       - heading "Saturday 14 November" [level=3]:
       - list:
         - listitem:
+          - paragraph
           - paragraph:
-          - heading "Welcome, and why we are here" [level=4]
+          - heading "Opening remarks" [level=4]
           - paragraph
           - paragraph
         - listitem:
+          - paragraph
           - paragraph:
-          - heading "A storybook that reads aloud, in Konkani" [level=4]
+          - heading "Konkani voice-interactive storybook reader" [level=4]
           - paragraph
           - paragraph
         - listitem:
+          - paragraph
           - paragraph:
-          - heading "A voice calendar for people who would rather not look at a screen" [level=4]
+          - heading "Voice calendar for screen-free daily reminders" [level=4]
           - paragraph
           - paragraph
         - listitem:
+          - paragraph
           - paragraph:
-          - heading "Tea and a sit down" [level=4]
+          - heading "Tea break" [level=4]
           - paragraph
         - listitem:
+          - paragraph
           - paragraph:
-          - heading "A booking board for the village hall" [level=4]
+          - heading "Paper-to-web booking board for village halls" [level=4]
           - paragraph
           - paragraph
         - listitem:
+          - paragraph
           - paragraph:
           - heading "Lunch" [level=4]
           - paragraph
         - listitem:
+          - paragraph
           - paragraph:
-          - heading "One-page medicine reminders, in Konkani" [level=4]
+          - heading "One-page Konkani medication reminder cards" [level=4]
           - paragraph
           - paragraph
         - listitem:
+          - paragraph
           - paragraph:
-          - heading "Workshop: pricing for a one-oven bakery" [level=4]
+          - heading "Workshop: pricing for a single-oven bakery" [level=4]
           - paragraph
           - paragraph
         - listitem:
+          - paragraph
           - paragraph:
           - heading "Evening demos and music" [level=4]
           - paragraph
@@ -55,16 +64,19 @@
       - heading "Sunday 15 November" [level=3]:
       - list:
         - listitem:
+          - paragraph
           - paragraph:
-          - heading "Moving to Goa as a builder: what actually works" [level=4]
+          - heading "Relocating to Goa as a builder: practical notes" [level=4]
           - paragraph
           - paragraph
         - listitem:
+          - paragraph
           - paragraph:
-          - heading "A tide and catch log the whole family can read" [level=4]
+          - heading "High-contrast tide and catch log" [level=4]
           - paragraph
           - paragraph
         - listitem:
+          - paragraph
           - paragraph:
           - heading "Closing circle" [level=4]
           - paragraph

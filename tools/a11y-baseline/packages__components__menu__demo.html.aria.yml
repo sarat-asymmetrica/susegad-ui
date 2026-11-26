@@ -1,7 +1,7 @@
 - main:
   - heading "Menu" [level=1]
-  - paragraph
-  - heading "Orderable, from the page's own list" [level=2]
+  - paragraph:
+  - heading "Orderable menu" [level=2]
   - heading "Fresh pasta" [level=3]
   - paragraph
   - list:
@@ -55,11 +55,11 @@
   - list:
     - listitem
   - status
-  - button "Start again" [disabled]
-  - complementary "What the page hears (sg-change)":
-    - heading "What the page hears (sg-change)" [level=3]
-  - paragraph
-  - heading "A price list only, written from data (menu.items = [...])" [level=2]:
+  - button "Clear order" [disabled]
+  - complementary "Event payload (sg-change)":
+    - heading "Event payload (sg-change)" [level=3]
+  - paragraph:
+  - heading "Read-only price list populated from data (menu.items = [...])" [level=2]:
   - heading "Workshops" [level=3]
   - paragraph
   - list:

@@ -1,0 +1,47 @@
+{
+  "name": "seal",
+  "type": "component",
+  "stability": "experimental",
+  "title": "Seal",
+  "description": "An SVG date-stamp seal marking verified documents: document name along the top arc, formatted date in the centre, document number below, and truncated verification hash along the bottom arc. Uses measured typography (tightening letter-spacing, stepping down font size, and truncating with an ellipsis while preserving the full name in `<title>`) in laterite ink on cream, static across all registers. Enforces input caps (120 characters for names, 40 for numbers), rejects bare numeric timestamps, and sanitizes `idPrefix` values. Also exports 512 px square plain and maskable icon rendering.",
+  "version": "0.2.0",
+  "useFor": [
+    "seal",
+    "date-stamp",
+    "sealed-document",
+    "stamp",
+    "verify"
+  ],
+  "files": [
+    "seal.js",
+    "seal.core.js",
+    "seal.css",
+    "skins/quiet.js",
+    "skins/warm.js",
+    "skins/playful.js",
+    "seal.prompt.md",
+    "seal.docs.md"
+  ],
+  "dependencies": [
+    "core-component",
+    "core",
+    "core-intl",
+    "tokens"
+  ],
+  "registers": [
+    "quiet",
+    "warm",
+    "playful"
+  ],
+  "prompt": "seal.prompt.md",
+  "docs": "seal.docs.md",
+  "budget": {
+    "jsBytes": 24576,
+    "reason": "Decision 0005 allows 12 KB of behaviour plus 8 KB a skin. This piece is under that in total: 20.2 KB today, behaviour (seal.js + seal.core.js) 19.2 KB because the measuring and the drawing are the piece, the three skins 0.3 KB each. The core carries no token tables."
+  },
+  "motif": {
+    "origin": "india",
+    "tier": "everyday",
+    "gloss": "The round office seal and date-stamp: a ring of name, date and number pressed on receipts, permits and registered letters across India."
+  }
+}

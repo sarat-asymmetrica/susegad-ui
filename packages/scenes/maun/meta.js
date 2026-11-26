@@ -13,12 +13,12 @@ export const meta = {
   after: {
     who: 'V. S. Gaitonde',
     took: 'silence as a working method: layers of translucent colour, scraped back, with the light coming from underneath',
-    left: 'his paintings, his forms and his marks; this is a process, not a picture of his',
+    left: 'his specific paintings, forms, and marks; this implements a procedural method',
   },
   keys: 'Arrow keys move a hand over the painting. Enter or Space scrapes a band of paint back there.',
   W, H, seed: 2, stillTime: STILL_TIME,
   tier: 'pan-Indian',
-  credit: 'A way of working after V. S. Gaitonde, not a copy of his pictures. The palette names come from Goan colours: turmeric, the monsoon, kokum, and indigo on a lime-washed wall.',
+  credit: 'Inspired by V. S. Gaitonde’s layered working method. The palette names come from Goan colours: turmeric, monsoon, kokum, and indigo on lime-washed plaster.',
   techniques: ['texture', 'seed', 'colour', 'noise', 'calm'],
   prompt:
     'Make a generative colour-field painting in plain JavaScript that builds itself on a canvas and then goes still. Keep two offscreen canvases: a luminous ground (a warm glow with soft mottling) and a paint layer above it. From a seed, plan about forty passes, each either a roll (a broad, nearly horizontal band of thin, translucent paint with ragged ends and streaks along the roller’s direction) or a scrape (the same kind of band, erased out of the paint layer with destination-out so the ground glows through). Choose one restrained palette per seed. Apply one pass per frame so you can watch the painting accumulate. When the last pass is down, stop adding anything and let only a very slow, soft breath of light drift across the surface, and keep that breath away from any words laid over the painting. Give it three registers: quiet shows only the finished painting, warm lets it make itself and then breathe, and playful lets a click or the Enter key scrape a band back where the hand is.',

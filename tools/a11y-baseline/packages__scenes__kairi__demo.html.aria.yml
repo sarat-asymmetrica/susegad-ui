@@ -11,8 +11,8 @@
     - radio "Warm" [checked]
     - radio "Playful"
   - checkbox "Dark"
-  - checkbox "Text over the cloth" [checked]
+  - checkbox "Overlay text" [checked]
   - checkbox "Set progress"
   - slider "Progress": "0.4"
-  - button "Another border"
+  - button "New seed"
   - paragraph

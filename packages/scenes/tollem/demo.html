@@ -39,7 +39,7 @@
       <label><input type="radio" name="register" value="playful"> Playful</label>
     </fieldset>
     <label><input type="checkbox" id="dark"> Dark</label>
-    <label><input type="checkbox" id="text" checked> Text on the water</label>
+    <label><input type="checkbox" id="text" checked> Overlay text</label>
     <label for="swell">Swell</label>
     <input type="range" id="swell" min="0" max="1" step="0.05" value="0.5">
     <label><input type="checkbox" id="useProgress"> Show progress</label>
@@ -49,9 +49,9 @@
     <select id="palette"><option>seed</option><option>aqua</option><option>sky</option><option>celadon</option></select>
     <label for="renderer">Renderer</label>
     <select id="renderer"><option>auto</option><option>webgl</option><option>2d</option></select>
-    <button type="button" id="lose">Lose the WebGL context</button>
-    <button type="button" id="replay">Start again</button>
-    <button type="button" id="reseed">New pool</button>
+    <button type="button" id="lose">Simulate WebGL context loss</button>
+    <button type="button" id="replay">Restart</button>
+    <button type="button" id="reseed">New seed</button>
   </form>
 </main>
 <script type="module">
@@ -85,9 +85,9 @@
   let ext = null;
   $('lose').addEventListener('click', () => {
     const c = el.shadowRoot.querySelector('.stage canvas');
-    if (ext) { ext.restoreContext(); ext = null; $('lose').textContent = 'Lose the WebGL context'; return; }
+    if (ext) { ext.restoreContext(); ext = null; $('lose').textContent = 'Simulate WebGL context loss'; return; }
     ext = c.getContext('webgl')?.getExtension('WEBGL_lose_context');
-    if (ext) { ext.loseContext(); $('lose').textContent = 'Restore the WebGL context'; }
+    if (ext) { ext.loseContext(); $('lose').textContent = 'Restore WebGL context'; }
   });
   const stage = el.shadowRoot.querySelector('.stage');
   new MutationObserver(() => { $('water').textContent = `Painting the water with: ${stage.dataset.water}`; }).observe(stage, { attributes: true, attributeFilter: ['data-water'] });

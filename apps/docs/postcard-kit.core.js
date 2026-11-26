@@ -1,12 +1,12 @@
-// The postcard page's kit (rung 2a), pure and light enough for the page to import: the words it adds and the one thing it reads
-// from the address. Kept apart from postcard-page.core.js, which builds the page's markup at build time.
+// Runtime helpers for /postcard: query-string scene selection and fallback download copy.
+// Kept separate from postcard-page.core.js, which generates the page markup at build time.
 
 /**
- * Words the kit adds (rung 2a). Kathakar's words (19 Oct).
- *   hold.line   said under the finished picture shown after Save picture (press and hold)
+ * Runtime UI strings for the postcard page.
+ *   hold.line   shown below the generated image after a download is triggered (press and hold)
  */
 export const KIT_WORDS = {
-  hold: { line: 'If nothing was saved, press and hold the picture and choose to save it.' }, // Kathakar, 19 Oct
+  hold: { line: 'If the download did not start, press and hold the image to save it manually.' },
 };
 
 /**

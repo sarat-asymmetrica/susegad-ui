@@ -3,7 +3,7 @@
   "type": "recipe",
   "stability": "experimental",
   "title": "Offline",
-  "description": "A small service worker for a static site and the page that registers it, so after one visit the site's pages open again with no connection and a page never opened shows a kind 'no connection' page in the visitor's language. It keeps only the site's own pages and the files they need (styles, scripts, fonts, pictures), fetched with GET from its own address, and never a response marked no-store or private; no response to a form, nothing from another address, and no personal data: a ticket is made on the device and drawn from the device's own storage, never cached (decision 0028). The worker is one classic script made from a pure, tested file of rules; the first visit is enough because the page tells the worker what it used. English and Konkani in both scripts.",
+  "description": "Lightweight service worker and registration helper for static sites. After one visit, cached pages load offline, and uncached routes show a localised offline fallback page. Caches only same-origin static pages and assets (styles, scripts, fonts, images) via GET, skipping no-store, private, cross-origin, API, and form responses. Personal data such as event tickets stays in localStorage rather than the cache (decision 0028). English and Konkani in both scripts.",
   "version": "0.1.0",
   "files": [
     "offline.core.js",

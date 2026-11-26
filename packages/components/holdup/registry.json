@@ -1,0 +1,46 @@
+{
+  "name": "holdup",
+  "type": "component",
+  "stability": "experimental",
+  "title": "Hold up",
+  "description": "Full-screen presentation modal for a document. A button opens a native modal dialog filling the viewport and moves the child element in and back without cloning: numerals scale to 24 px or larger on high-contrast paper and ink, with no chrome, no motion in any register, and no sound. Tapping the backdrop, pressing Escape, or pressing Enter or Space on the dialog closes it and returns focus to the button, while links inside the child remain clickable. Respects safe areas, locks page scroll, and restores the page unchanged. With JavaScript disabled, no controls are created and the child remains readable in place.",
+  "version": "0.1.0",
+  "useFor": [
+    "holdup",
+    "show-someone",
+    "full-screen",
+    "fullscreen-dialog",
+    "present-document"
+  ],
+  "files": [
+    "holdup.js",
+    "holdup.core.js",
+    "holdup.css",
+    "skins/quiet.js",
+    "skins/warm.js",
+    "skins/playful.js",
+    "holdup.prompt.md",
+    "holdup.docs.md"
+  ],
+  "dependencies": [
+    "core-component",
+    "core",
+    "tokens"
+  ],
+  "registers": [
+    "quiet",
+    "warm",
+    "playful"
+  ],
+  "prompt": "holdup.prompt.md",
+  "docs": "holdup.docs.md",
+  "budget": {
+    "jsBytes": 12288,
+    "reason": "Decision 0005 allows 12 KB of behaviour plus 8 KB a skin. Today 11243 bytes: behaviour (holdup.js 7896 + holdup.core.js 2540) 10.4 KB, three skins of 269 bytes that mount nothing (the dialog is the same in every register and the button's corner is CSS). The weight is the move-and-restore bookkeeping, the numeral measuring and the dismiss rules; the dialog itself is native."
+  },
+  "motif": {
+    "origin": "none",
+    "tier": "everyday",
+    "gloss": "No cultural motif; a full-screen sheet of paper, nothing drawn from a tradition."
+  }
+}

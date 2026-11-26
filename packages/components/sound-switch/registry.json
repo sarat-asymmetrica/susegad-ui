@@ -3,7 +3,7 @@
   "type": "component",
   "stability": "experimental",
   "title": "Sound switch",
-  "description": "The one control that turns Susegad's sound switch on or off, site-wide, over a native checkbox with role=switch. Checking it is the user's own gesture, so switch.js can resume the audio context right there and play the switch's own confirmation. Without JavaScript the checkbox still works as a switch but has no effect, and a note says so. Quiet is the plain switch; warm draws a small speaker with a slash when off and two arcs when on; playful breathes those arcs gently while on.",
+  "description": "Site-wide sound toggle wrapping a native role=\"switch\" checkbox. Checking the box provides the user gesture needed to resume AudioContext and play a confirmation cue; without JavaScript, an explanatory note remains visible. Quiet renders a hairline switch; warm draws a speaker icon with a slash or arcs; playful gently animates the arcs while active.",
   "version": "0.1.0",
   "files": [
     "sound-switch.js",

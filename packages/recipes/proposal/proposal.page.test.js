@@ -25,7 +25,7 @@ test('the cover is everything before the first ##, with the scene taken out', ()
 test('the meta reads like a letterhead, and the status is a stamp that reads as words', () => {
   const m = metaHTML({ for: 'Maria, Casa Exemplo', from: 'Sarat', date: 'September 2026', 'valid-until': '2026-09-30' });
   assert.match(m, /<div><dt>For<\/dt><dd>Maria, Casa Exemplo<\/dd><\/div>/);
-  assert.match(m, /<dt>Holds until<\/dt><dd><time datetime="2026-09-30">30 September 2026<\/time><\/dd>/);
+  assert.match(m, /<dt>Valid until<\/dt><dd><time datetime="2026-09-30">30 September 2026<\/time><\/dd>/);
   assert.equal(metaHTML({}), '');
   assert.equal(statusHTML('internal review, not for sending'),
     '<sg-stamp class="proposal-status" tone="warning" seed="status"><p role="status"><strong>Internal review</strong> <span>not for sending</span></p></sg-stamp>');

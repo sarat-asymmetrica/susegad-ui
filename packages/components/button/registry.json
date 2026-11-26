@@ -2,7 +2,7 @@
   "name": "button",
   "type": "component",
   "title": "Button",
-  "description": "A native <button> or <a href>, unchanged, with the register's drawing laid over it: quiet is a hairline outline; warm is a hand-inked outline that boils gently on hover or focus; playful is a stamped chip that presses in and blooms an ink ring on release. Forced colours bring back the browser's own control.",
+  "description": "Native <button> or <a href> enhanced with a register-specific outline overlay: quiet draws a hairline outline; warm renders a hand-inked outline that subtly boils on hover or focus; playful presents a stamped chip that depresses and blooms an ink ring on release. Forced colours restore the browser's native control.",
   "version": "0.1.0",
   "files": [
     "button.js",

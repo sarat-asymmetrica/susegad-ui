@@ -1,34 +1,34 @@
 # The touch contract
 
-How a Susegad piece answers a finger, a mouse and a key. It exists because a phone in Goa is the first screen most guests and customers meet, and a control that does not answer when pressed feels broken whatever it looks like. The rules are small, and one check keeps them: `node tools/touch.check.mjs`, which runs inside `npm run check`.
+How every interactive Susegad component responds to touch, pointer, and keyboard input. Mobile devices are the primary entry point for most guests and customers, so unresponsive controls break trust regardless of styling. `node tools/touch.check.mjs` (included in `npm run check`) enforces these rules.
 
-Applies to every interactive component. A component with several controls (tabs, a stepper) applies it to each.
+Applies to every interactive component and to every individual control inside composite widgets (tabs, steppers).
 
 ## 1. A press answers within one frame, in every register
 
-CSS `:active`, nothing else, and **no transition on press-in** (`transition: none` on the `:active` rule). Release may ease back, in 150 ms or less.
+Use CSS `:active` with **no press-in transition** (`transition: none` on `:active`). Release may ease back in 150 ms or less.
 
-| Register | What a press does |
+| Register | Press feedback |
 |---|---|
-| quiet | A 1 px settle (`translate: 0 1px`) and a faint wash or a border a few percent toward `--sg-text`. |
-| warm | The pencil shades darker: the border, rule, stroke or fill mixed toward `--sg-text`, for example `color-mix(in oklab, <the colour>, var(--sg-text) 25%)`. Hairline strokes may go to 40 percent or all the way to `--sg-text`, since 25 percent of a thin line cannot be seen (on a dark page a warm check moved only 25 of 255 until its stroke went to full text colour). No movement. |
-| playful | A small give: `scale: 0.97` (down to 0.93 on a small drawing), released on `--sg-ease-spring`. A colour shift with it. |
+| `quiet` | 1 px settle (`translate: 0 1px`) plus a subtle background wash or border shift toward `--sg-text`. |
+| `warm` | Border, rule, stroke, or fill mixes toward `--sg-text`, e.g., `color-mix(in oklab, <colour>, var(--sg-text) 25%)`. Hairline strokes may use 40% or full `--sg-text` (a 25% shift on a thin dark-mode stroke only moves 25/255 channels). No positional shift. |
+| `playful` | Subtle compression (`scale: 0.97`, down to `0.93` on small drawings), released with `--sg-ease-spring` alongside a colour shift. |
 
-Rules that go with the table:
+Implementation rules:
 
-- Use the individual properties `translate` and `scale`, never `transform`: skins use `transform` for their own art, and a press must not fight it.
-- Every register also carries a colour change, so that under reduced motion (below) a press still answers. A press that is only movement is not a press.
-- Release easing goes on the resting rule, `transition: translate 120ms var(--sg-ease-out), scale 150ms var(--sg-ease-spring)`. Where an element already has a `transition`, add the two properties to its list; the `:active` rule's `transition: none` then applies to the press only.
-- `translate` and `scale` do not apply to a non-replaced inline box. An inline link inside a sentence answers with colour and a thicker underline (`text-decoration-thickness`) in every register; links that are `inline-block`, flex or grid items (nav items, card links, footer links) take the movement too.
-- Pressing a `<label>` or the drawn art of a check, radio or switch is pressing the control. Put the rule on the host (`sg-check:active …`): an ancestor of the pressed element is `:active` as well.
-- A text field (an OTP code, a combobox input, a signature name) has no press: focus is its press, and its `:focus-visible` ring answers. The check knows this: a component whose markup has only text entry is exempt from the press rule, and says so.
-- A disabled control does not answer a press.
+- Use individual `translate` and `scale` properties rather than `transform`, avoiding conflicts with skin-level transforms.
+- Pair any movement with a colour change so presses remain visible under `prefers-reduced-motion`.
+- Put release easing on the resting rule (`transition: translate 120ms var(--sg-ease-out), scale 150ms var(--sg-ease-spring)`). When an element already transitions other properties, append `translate` and `scale` so `:active { transition: none; }` suppresses only the press-in.
+- `translate` and `scale` do not apply to non-replaced inline boxes. Inline prose links respond via colour and `text-decoration-thickness`; `inline-block`, flex, or grid links (nav items, card links, footer links) also take movement.
+- Clicking a `<label>` or the visual wrapper of a checkbox, radio, or switch activates the host control. Attach `:active` on the host (`sg-check:active …`) since ancestors of the pressed element match `:active`.
+- Text-entry fields (OTP inputs, combobox inputs, signature fields) have no press state; focus is their active response, signalled via `:focus-visible`. Components with only text inputs are exempt from the press rule and marked accordingly by the check.
+- Disabled controls must not show press feedback.
 
 ## 2. Motion under 300 ms, and none on keyboard-repeated actions
 
-Every transition a control makes is under 300 ms (`--sg-dur-quick` 140 ms, `--sg-dur-calm` 280 ms). Ambient motion that is not a response (a flame, a scene) is outside this rule.
+All interactive transitions must complete in under 300 ms (`--sg-dur-quick` 140 ms, `--sg-dur-calm` 280 ms). Ambient motion (flames, scenes) is outside this rule.
 
-A held or repeated arrow key must not animate. The mechanism is one attribute, set by `packages/core/input-modality.js` (imported by `core/component.js`, so every `sg-*` has it): `:root[data-sg-input="key"]` while a **moving** key is down (arrows, Home, End, PageUp, PageDown), and `"pointer"` once every moving key is released (the file tracks the set of held keys, so letting go of ArrowDown while ArrowRight is held keeps `"key"`) or on any pointer press. A single Space or Enter does not set it, so a toggle still slides when you press Space once. CSS then drops the motion:
+Held or repeated arrow keys must suppress transitions. `packages/core/input-modality.js` (imported by `core/component.js` for all `sg-*` elements) sets `:root[data-sg-input="key"]` while any navigation key is held (`Arrow*`, `Home`, `End`, `PageUp`, `PageDown`) and resets it to `"pointer"` once all navigation keys are released or on any pointer press. Single `Space` or `Enter` presses do not set `"key"`, allowing toggle transitions to animate. Components must disable transitions under `"key"`:
 
 ```css
 :root[data-sg-input="key"] sg-tabs *,
@@ -36,51 +36,57 @@ A held or repeated arrow key must not animate. The mechanism is one attribute, s
 :root[data-sg-input="key"] sg-tabs *::after { transition: none !important; }
 ```
 
-List the pseudo-elements: `*` does not match `::before` or `::after`, and `:is()` cannot hold them (a radio's dot is a `::before` that transitions `transform`; the first draft of the rule missed it and the check caught it).
+List pseudo-elements explicitly: `*` excludes `::before` and `::after`, and `:is()` cannot accept them (for example, a radio dot is a `::before` transitioning `transform`).
 
-Components that move a selection with arrows (tabs, radios, and any menu or listbox) carry this rule. The check holds ArrowRight on a radio or tab and fails if a CSS transition is running.
+Components supporting arrow-key selection (tabs, radios, menus, listboxes) must include this rule. `touch.check.mjs` holds `ArrowRight` on radios and tabs and fails if any CSS transition runs.
 
 ## 3. Reduced motion keeps the colour and drops the movement
 
-Under `prefers-reduced-motion: reduce`: no `translate`, no `scale`, no release easing; the colour change stays. Either a `@media (prefers-reduced-motion: reduce)` block in the component's CSS, or a skin that reads `ctx.motion` (which the core holds at `still`). A component that never moves needs no block. The check presses each control under reduced motion and fails if anything moved.
+Under `prefers-reduced-motion: reduce`: omit `translate`, `scale`, and release easing while keeping the colour change. Implement via `@media (prefers-reduced-motion: reduce)` in component CSS or by reading `ctx.motion` (held at `still` by core) in JS skins. Components without movement need no extra block. `touch.check.mjs` verifies zero movement on press under reduced motion.
 
 ## 4. Focus
 
-Every interactive component has a `:focus-visible` style (an outline, ring or underline) that shows on the control, or on the zone around it when the control itself is invisible (the file drop). Use `--sg-focus`, `--sg-focus-width` and `--sg-focus-offset`.
+Every interactive component provides a `:focus-visible` style (outline, ring, or underline) on the control or its enclosing dropzone (when the native input is visually hidden, as in `file-drop`). Use `--sg-focus`, `--sg-focus-width`, and `--sg-focus-offset`.
 
 ## 5. Sound and haptics: confirm and complete, never every tick
 
-Use `cue(name, { register })` from `packages/sound` (`play()` and `haptic()` together, with the same gates: the sound switch is on, a gesture has happened, never on load). Call it on **confirm** and **complete** only:
+Call `cue(name, { register })` from `packages/sound` (pairing `play()` and `haptic()`, gated on the sound switch being enabled and a prior user gesture, never on load) strictly on **confirm** and **complete** events:
 
-| Moment | Word |
+| Event | Cue |
 |---|---|
-| a switch turned on, the sound switch turned on | `confirm` |
-| a form, an order or a copy that succeeded | `confirm` |
-| a set finished (every box checked, the last step done) | `complete` |
-| something failed, said kindly | `error` |
+| Toggle or sound switch turned on | `confirm` |
+| Form, order, or copy action succeeded | `confirm` |
+| Workflow or checklist completed (all items checked, final step finished) | `complete` |
+| Validation or action error | `error` |
 
-Never on a tick: moving between tabs, stepping through radios, a keystroke, a hover. Turning something off is quiet.
+Never trigger cues on navigation ticks (tab switches, radio steps, keystrokes, hover) or when turning a toggle off.
 
-`haptics.js` keys its patterns by the Web Haptics proposal's effect names: `tick`, `success`, `error`, plus `complete` (no proposal equivalent yet). The old sound words stay as aliases (`confirm` plays `success`), so `patternFor('confirm')` and `patternFor('success')` are one pattern, and a future `navigator.playHaptics(effect)` is a one-line change inside `haptic()`.
+`haptics.js` keys its patterns to the Web Haptics proposal names (`tick`, `success`, `error`, plus `complete`). Legacy cue aliases remain supported (`confirm` maps to `success`), making future adoption of `navigator.playHaptics(effect)` a one-line change inside `haptic()`.
 
 ## 6. The native switch
 
-`sg-toggle` and `sg-sound-switch` set `switch` on their checkbox (`<input type="checkbox" role="switch" switch>`). On an iPhone a real tap on a native switch gives the system haptic, the only sanctioned web haptic on iOS. Other engines ignore the attribute. Do not click a hidden switch from script to fake it: iOS 26.5 closed that path.
+`sg-toggle` and `sg-sound-switch` set the `switch` attribute (`<input type="checkbox" role="switch" switch>`). On iOS, tapping a native switch triggers the system haptic (the only supported web haptic on iOS); other engines ignore the attribute. Do not attempt to trigger it by programmatically clicking a hidden switch (blocked since iOS 26.5).
 
-Tested (`toggle.check.mjs`, in Chromium, Firefox and WebKit, three registers): the skins look the same with and without the attribute, the element exposes `switch "…"`, and Space still turns it. **Not tested here:** the haptic itself. Playwright's WebKit on Windows (26.6) does not implement the attribute (the native control is the same 12 px box either way, and `input.switch` is undefined), so the system haptic and the native switch look need a real iPhone.
+Verified (`toggle.check.mjs` across Chromium, Firefox, and WebKit in all three registers): skins render identically with or without `switch`, the accessibility tree exposes `switch "…"`, and `Space` toggles state. **Untested:** the physical iOS haptic itself. Playwright WebKit 26.6 on Windows does not implement `switch` (`input.switch` is `undefined`), so physical iPhone verification is required for the system haptic and native switch rendering.
 
 ## 7. The check
 
-`node tools/touch.check.mjs` (`--static` skips the browser, `--only tabs,toggle` picks components, `--json` for data). It runs the fixtures first (broken components in `tools/fixtures/touch/`, which must go red for the reason named in each `expect.json`, and the good one must stay green), then the library.
+Run `node tools/touch.check.mjs` (`--static` skips browser checks, `--only tabs,toggle` filters components, `--json` emits JSON). It validates broken fixtures in `tools/fixtures/touch/` first (each must fail for the reason in `expect.json`, while the good fixture must pass) before scanning the library.
 
-**Which components are interactive** is decided from data, not a list: a component is interactive when its own demo markup, inside its own tag, holds a `button`, `a[href]`, `summary`, `select`, `textarea`, a non-hidden `input`, or an element with a `tabindex` or a control `role`; or when its scripts create one (`createElement('button')`, or the small builders components keep: `mk('button', …)`, `h('a', …)`) or set a `tabindex`. CSS kept in a script's `const CSS = ...` template is read too. A demo's own buttons outside the component (a replay button) do not count. `NOT_INTERACTIVE` in the check is the place for an exclusion, with a reason; it is empty.
+### Interactive component detection
 
-**Static pass**, per interactive component, from its CSS and scripts:
+Interactivity is inferred from source rather than a manual allowlist: a component is interactive if its demo markup contains `button`, `a[href]`, `summary`, `select`, `textarea`, non-hidden `input`, `tabindex`, or a control `role`, or if its scripts create those elements (`createElement('button')`, `mk('button', …)`, `h('a', …)`) or set `tabindex`. Inline `const CSS = ...` templates in scripts are scanned alongside CSS files. Demo buttons outside the component tag (such as replay buttons) are excluded. `NOT_INTERACTIVE` in `touch.check.mjs` provides an explicit exclusion hook with required justification (currently empty).
 
-- a press state: an `:active` rule (not inside `:not(:active)`, not only under reduced motion) that sets something visible: `translate`, `scale`, a colour, a border, a shadow, a fill, a filter. A rule that sets only `transition` does not count;
-- a `:focus-visible` rule that sets an outline, shadow, border, background or underline;
-- if the component has any `transition`, `animation` or `.animate()`, reduced-motion handling (a media block, or a skin reading `ctx.motion`).
+### Static pass
 
-**Browser probe**, because a static scan can be fooled by an `:active` rule that sets a colour to the colour it already was. On the component's own demo, in each register, with and without reduced motion: hover the control and settle, press the mouse, wait one frame, and require a computed-style change on a node that can be seen (a box, shown, not transparent) somewhere in the component and **no CSS transition running** on the way in. Under reduced motion require the change and **no movement**. Then Tab onto the control and require a focus ring or a style change, and hold an arrow key on a radio or tab and require no transition. The fixtures include one for each way to fool the scan (`hollow-press`, `hidden-press`, `ring-none`, `slow-press`, `arrow-motion`), and one for controls built by a helper (`mk-built`).
+For each interactive component, static analysis requires:
 
-What the check cannot see: that the press is *pleasant*, that its colour has contrast, and presses on controls that the demo does not show (a combobox's open list, a menu item). Those are for the screenshots.
+- an `:active` rule (outside `:not(:active)` and not restricted to reduced motion) setting a visible property (`translate`, `scale`, colour, border, shadow, fill, or filter; `transition`-only rules fail);
+- a `:focus-visible` rule setting an outline, shadow, border, background, or underline;
+- reduced-motion handling (`@media (prefers-reduced-motion: reduce)` or `ctx.motion`) if the component uses `transition`, `animation`, or `.animate()`.
+
+### Browser probe
+
+Static analysis cannot catch no-op `:active` rules (e.g., setting a colour to its existing value). In each register, with and without reduced motion, the browser probe hovers the control, settles, presses the mouse, waits one frame, and asserts a computed-style change on a visible node within the component with **no CSS transition running** on press-in. Under reduced motion, it requires a style change with **zero positional movement**. It then Tabs to the control to verify focus styling and holds an arrow key on radios/tabs to confirm zero transitions run. Fixtures cover each bypass vector (`hollow-press`, `hidden-press`, `ring-none`, `slow-press`, `arrow-motion`) plus helper-created controls (`mk-built`).
+
+Limits of automated checks: visual aesthetics of the press, colour contrast of active states, and controls only shown in dynamic sub-views (e.g., open combobox lists or menu items) must still be verified in screenshots.

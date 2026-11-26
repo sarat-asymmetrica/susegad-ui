@@ -3,7 +3,7 @@
   "type": "component",
   "stability": "experimental",
   "title": "Form",
-  "description": "A native form the browser validates, which says what happens when you send it. Adds a field note to every field, summarises problems and focuses the first, and follows an sg-submit promise (or posts itself with fetch): Sending only while work is pending, then Sent or why it could not send, in one polite voice. Quiet is words only; warm and playful draw a Loader and a Stamp, and a failure is also a Toast. Without JavaScript it validates and submits natively.",
+  "description": "Native form wrapper that wires field notes, summarizes validation errors, focuses the first invalid control, and tracks async submission via sg-submit or fetch. Announces sending, sent, and failed states in a polite live region. Quiet renders text only; warm and playful add a loader and stamp on submit, plus an error toast on failure. Falls back to native browser validation and submission without JavaScript.",
   "version": "0.1.0",
   "files": [
     "form.js",

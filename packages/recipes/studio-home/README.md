@@ -1,13 +1,13 @@
-# Studio home (a mock)
+# Studio home
 
-A one-person studio's home page built from the seven studio-site pieces: `site-nav`, `now-note` (with `badge`), `postcard` (with its status as a `badge`), `quote`, `chat-thread` with a `voice-note` inside, and `reach`. Every name, number and word on it is placeholder copy, and the banner at the top says so.
+An independent software studio's home page composed from seven components: `site-nav`, `now-note` (with `badge`), `postcard` (with status `badge`), `quote`, `chat-thread` containing a `voice-note`, and `reach`. A single sample banner at the top notes that names, figures, and copy are placeholders to replace.
 
-Open it with `?register=quiet`, `warm` or `playful` (the banner links do this), and `&theme=dark`.
+Open it with `?register=quiet`, `warm`, or `playful` (via the banner links), and `&theme=dark`.
 
-## How it was made
+## How it works
 
-`index.html` is static, as an Astro page would write it. The thread was built with `renderThread()` (a phone number and a name went in and did not come out), the contact links with `waLink()` and `mailtoLink()`. Nothing on the page needs JavaScript to be read; with it off, it is the quiet page.
+`index.html` is static HTML, matching what an Astro build outputs. The conversation thread is pre-rendered with `renderThread()` (redacting the contact name and phone number at build time), and the contact links use `waLink()` and `mailtoLink()`. All content is readable without JavaScript; with JavaScript disabled, it renders in the quiet register.
 
 ## Checks
 
-`recipe.check.mjs`: axe in all three registers, light and dark, and without JavaScript; every piece gets its skin; no page errors; no `play()` before a press; no redacted text in the page; no sideways scroll at 390 px.
+`recipe.check.mjs`: runs axe across all three registers, light and dark themes, and with JavaScript disabled; verifies every component receives its skin, zero console/page errors, no `play()` calls before user interaction, no redacted text in the DOM, and no horizontal overflow at 390 px.

@@ -50,7 +50,7 @@ export async function build(input, o = {}) {
   const rel = p => relative(root, p).split(sep).join('/');
 
   let html = await readFile(src, 'utf8');
-  if (!src.startsWith(root + sep)) throw new Error(`The document must sit inside ${root}, so its imports can be found.`);
+  if (!src.startsWith(root + sep)) throw new Error(`Document path must reside inside ${root} so local imports can resolve.`);
   // A Markdown source becomes a page first. It is written beside the source (so its
   // relative image paths still resolve) for the browser to read, and removed afterwards.
   let srcPage = src;
@@ -58,7 +58,7 @@ export async function build(input, o = {}) {
     const { toDocument, inline } = await import('../md/index.js');
     const { renderersFor } = await import('./renderers.mjs');
     const { renderers, used } = await renderersFor(root, inline);
-    for (const u of used) log(`Writing ${u} at build time.`);
+    for (const u of used) log(`Pre-rendering ${u} at build time.`);
     const doc = toDocument(html, { file: src, exists: p => existsSync(join(root, p)), renderers });
     for (const w of doc.warnings) warnings.push(`Markdown: ${w}`);
     html = doc.html;
@@ -70,24 +70,24 @@ export async function build(input, o = {}) {
   async function assemble() {
   const base = dirname(src);
   const fileFor = ref => {
-    if (isRemote(ref)) throw new Error(`The document loads ${ref} from the internet. A sealed document cannot; copy it into the project and link it locally.`);
+    if (isRemote(ref)) throw new Error(`External URL ${ref} is not allowed in a sealed document. Copy the asset locally and link a project path.`);
     const p = ref.startsWith('/') ? join(root, decodeURIComponent(ref.split(/[?#]/)[0])) : resolve(base, decodeURIComponent(ref.split(/[?#]/)[0]));
-    if (!existsSync(p)) throw new Error(`The document refers to ${ref}, which isn't there (looked for ${p}).`);
+    if (!existsSync(p)) throw new Error(`Referenced file not found: ${ref} (resolved to ${p}).`);
     return p;
   };
 
   // 1. What the rendered document uses: characters and font faces.
-  log('Reading the document in a browser for the characters and fonts it uses...');
+  log('Scanning rendered characters and font faces in Chromium...');
   const server = await startServer({ root, quiet: true });
   let used;
   try { used = await usage(`${server.url}/${rel(srcPage)}`); } finally { await server.close(); }
-  for (const e of used.errors) warnings.push(`The source page logged an error: ${e}`);
+  for (const e of used.errors) warnings.push(`Source page error: ${e}`);
 
   // 2. Scripts: every module script becomes one bundle; classic scripts are inlined.
   const modules = [];
   html = html.replace(/<script\b([^>]*)>([\s\S]*?)<\/script>\s*/gi, (all, attrs, code) => {
     const srcRef = /\bsrc=["']([^"']+)["']/i.exec(attrs)?.[1];
-    if (srcRef?.startsWith('/tools/')) { warnings.push(`Left out ${srcRef}: it is a dev-only helper.`); return ''; }
+    if (srcRef?.startsWith('/tools/')) { warnings.push(`Omitted dev-only script ${srcRef}.`); return ''; }
     if (/type=["']module["']/i.test(attrs)) { modules.push(srcRef ? { file: fileFor(srcRef) } : { code, dir: base }); return ''; }
     if (srcRef) { const f = fileFor(srcRef); return `<script>${safeScript(`/* ${rel(f)} */\n${readFileSync(f, 'utf8')}\n`)}</script>\n`; }
     return all;
@@ -149,10 +149,10 @@ export async function build(input, o = {}) {
   html = html.replace(linkRe, (all, attrs) => {
     if (cssFor.has(all)) { if (placed) return ''; placed = true; return `<style>${safeStyle(css)}</style>\n`; }
     if (/\bhref=["']data:/i.test(attrs)) return all;
-    warnings.push(`Left out a <link>${/rel=["']([^"']+)/.exec(attrs)?.[1] ? ` (${/rel=["']([^"']+)/.exec(attrs)[1]})` : ''}: a sealed document loads nothing.`);
+    warnings.push(`Omitted <link>${/rel=["']([^"']+)/.exec(attrs)?.[1] ? ` (${/rel=["']([^"']+)/.exec(attrs)[1]})` : ''}: sealed documents cannot load external resources.`);
     return '';
   });
-  add('style', `styles (${cssFiles.length} files, without their fonts and images)`, Buffer.byteLength(css.replace(/url\("?data:[^)]*\)/g, '')));
+  add('style', `styles (${cssFiles.length} files, excluding fonts and images)`, Buffer.byteLength(css.replace(/url\("?data:[^)]*\)/g, '')));
 
   // 5. Images in the markup.
   const imgs = [...html.matchAll(/<img\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi)];
@@ -165,7 +165,7 @@ export async function build(input, o = {}) {
 
   async function inlineImage(file, name) {
     const ext = extname(file).toLowerCase(), buf = await readFile(file);
-    if (FONT.test(file)) { warnings.push(`A font outside @font-face was left as it is: ${rel(file)}`); return dataUri(buf, MIME[ext]); }
+    if (FONT.test(file)) { warnings.push(`Inlined un-subsetted font outside @font-face: ${rel(file)}`); return dataUri(buf, MIME[ext]); }
     if (RASTER.test(file)) {
       const e = await encodeImage(buf, MIME[ext]);
       add('image', `${name}: ${formatBytes(buf.length)} to ${e.how}`, e.buf.length);
@@ -189,9 +189,9 @@ export async function build(input, o = {}) {
 .folio-seal__print { display: none; }`;
   const footer = `
 <footer class="folio-seal" data-folio-seal>
-  <p>Built on ${escapeHtml(date)} and sealed. SHA-256 of this file: <code>${ZERO}</code></p>
-  <p class="folio-seal__check"><label for="folio-check-file">Check that this copy has not been changed: choose this file</label><input type="file" id="folio-check-file" accept=".html,text/html"> <span id="folio-check-result" role="status"></span></p>
-  <p class="folio-seal__print">To check this document, run folio verify on its file.</p>
+  <p>Built on ${escapeHtml(date)}. SHA-256 integrity digest: <code>${ZERO}</code></p>
+  <p class="folio-seal__check"><label for="folio-check-file">Verify integrity by selecting this HTML file:</label><input type="file" id="folio-check-file" accept=".html,text/html"> <span id="folio-check-result" role="status"></span></p>
+  <p class="folio-seal__print">To verify this document, run folio verify on its file.</p>
 </footer>
 <script>${safeScript(checkJs)}</script>
 <script>${safeScript(printJs)}</script>

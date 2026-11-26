@@ -110,11 +110,11 @@ test('an index page lists every item of its kind and runs no live preview', () =
   assert.ok(html.indexOf('>Badge<') < html.indexOf('>Check<') && html.indexOf('>Check<') < html.indexOf('>Toast<'), 'alphabetical');
 });
 
-test('the scenes index: groups, plate numbers, no search script', () => {
+test('the scenes index: groups, scene numbers, no search script', () => {
   const groups = sceneGroups([{ title: 'Volume I', note: 'noise', ids: ['paus'] }], [scene('paus', 'Monsoon')]);
   const html = indexPage('scene', { groups, posters: {} });
   assert.match(html, /Volume I <span class="s-group-note">noise<\/span>/);
-  assert.match(html, /Plate I/);
+  assert.match(html, /Scene I/);
   assert.match(html, /href="scenes\/paus"/);
   assert.doesNotMatch(html, /index-page\.js|<sg-scene/);
 });
@@ -140,7 +140,7 @@ test('a scene page: one drawing, its words as HTML, prompt and map folded, prev/
   assert.match(html, /<sg-lazy src="\.\.\/packages\/scenes\/paus\/index\.js"[^>]*>\s*<picture>[\s\S]*<img class="poster"[^>]*fetchpriority="high"[^>]*>\s*<\/picture>\s*<sg-scene [^>]*name="paus"[^>]* hidden><\/sg-scene>/);
   assert.match(html, /<source type="image\/avif" srcset="\.\.\/posters\/scene-paus\.warm\.light\.avif">/);
   assert.doesNotMatch(html, /scene-still/);
-  assert.match(html, /Plate II/);
+  assert.match(html, /Scene II/);
 });
 
 test('an item page: docs and prompt as given markup, deps linked, demo button, install line', () => {
@@ -149,7 +149,7 @@ test('an item page: docs and prompt as given markup, deps linked, demo button, i
   assert.match(html, /<h2 id="use">Use<\/h2>/);
   assert.match(html, /<p>Make a badge\.<\/p>/);
   assert.match(html, /href="\.\.\/foundations\/core">Core</);
-  assert.match(html, /href="\/packages\/components\/badge\/demo\.html">Open the live demo/);
+  assert.match(html, /href="\/packages\/components\/badge\/demo\.html">Open live demo/);
   assert.match(html, /npx @susegad\/cli add badge/);
   assert.match(html, /href="\.\.\/components\/check" rel="next"/);
   assert.doesNotMatch(html, /\.md"/);
@@ -157,8 +157,8 @@ test('an item page: docs and prompt as given markup, deps linked, demo button, i
 
 test('an item page with no docs says so plainly', () => {
   const html = itemPage(comp('x'), { list: [comp('x')], index: 0, demo: null, docsHtml: '', promptHtml: '', deps: [] });
-  assert.match(html, /no written docs yet/);
-  assert.doesNotMatch(html, /Open the live demo|id="prompt"/);
+  assert.match(html, /Documentation for this component is pending/);
+  assert.doesNotMatch(html, /Open live demo|id="prompt"/);
 });
 
 test('the pencil box: each technique with the scenes that use it', () => {
@@ -173,8 +173,8 @@ test('home doors: a picture each where there is one, a count, a line, and a way 
   assert.match(html, /href="foundations">Foundations</);
   assert.equal((html.match(/<img/g) || []).length, 2, 'the dialog has no picture in these fixtures, so it shows words alone');
   assert.match(html, /door-component">\s*<div class="door-art door-art-plain"/);
-  assert.match(html, /href="templates#bloom">Grow one from a name</);
-  assert.match(html, /href="pencil-box">The pencil box<\/a> <span class="door-count">22</);
+  assert.match(html, /href="templates#bloom">Try the greeting card demo</);
+  assert.match(html, /href="pencil-box">Drawing techniques<\/a> <span class="door-count">22</);
 });
 
 test('old anchors land where the thing lives now', () => {
@@ -248,6 +248,6 @@ test('a template page says how to start it, with create and not add, and has a p
 test('a template page offers the site the build made from it, in plain words', () => {
   const t = { name: 'template-event', type: 'template', title: 'Event page', description: 'A starter site.', registers: ['quiet', 'warm', 'playful'] };
   const html = itemPage(t, { list: [t], index: 0, poster: undefined, demo: '/templates/event/site/', docsHtml: '', promptHtml: '', deps: [] });
-  assert.match(html, /href="\/templates\/event\/site\/">See it working<\/a>/);
-  assert.doesNotMatch(html, /Open the live demo/);
+  assert.match(html, /href="\/templates\/event\/site\/">Live preview<\/a>/);
+  assert.doesNotMatch(html, /Open live demo/);
 });

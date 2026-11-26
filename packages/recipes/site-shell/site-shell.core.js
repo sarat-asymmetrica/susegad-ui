@@ -11,8 +11,8 @@ export const STRINGS = {
   step1Heading: 'Your dates',
   step2Heading: 'Held for you',
   confirmLabel: 'Confirm and hold',
-  waitingLine: 'Checking the calendar for 12 to 16 November…',
-  heldLine: 'Held for 20 minutes. Enter your details to finish.',
+  waitingLine: 'Checking availability for 12 to 16 November…',
+  heldLine: 'Held for 20 minutes. Complete your guest details to confirm.',
 };
 
 export const STEPS = ['dates', 'held'];

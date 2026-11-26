@@ -3,7 +3,7 @@
   "type": "component",
   "stability": "experimental",
   "title": "Stamp",
-  "description": "A mark that something real has happened: held, received, paid. The words are text in a role=\"status\" region, announced once when it lands. Quiet is a ruled rectangle; warm is a tilted block print with seeded ink starvation and an off-register ghost; playful presses down and the ink spreads.",
+  "description": "Status stamp confirming completed actions (held, received, paid) inside a role=\"status\" live region announced once on placement. Quiet draws a ruled rectangle; warm renders a tilted block print with seeded ink texture and an off-register ghost; playful presses down with an ink-spread animation.",
   "version": "0.1.0",
   "files": [
     "stamp.js",

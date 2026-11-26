@@ -1,6 +1,6 @@
 # Select
 
-`<sg-select>` wraps the browser's own `<select>` and leaves it native. People get the keyboard and screen-reader behaviour they already know, the form gets its value with or without JavaScript, and the page gets a select drawn in its register.
+`<sg-select>` wraps the browser's native `<select>`. Users keep standard keyboard and screen-reader behaviour, forms submit values cleanly even when JavaScript is unavailable, and the control adopts the page's register.
 
 ## Usage
 
@@ -23,13 +23,13 @@ Everything a select can do still works: `required`, `disabled`, `<optgroup>`, `l
 | Name | Kind | What it does |
 |---|---|---|
 | `register` | attribute | `quiet`, `warm` or `playful`. Overrides the page's register for this element. |
-| `change`, `input` | events on the `<select>` | The browser's own. The element adds none of its own for a choice. |
+| `change`, `input` | events on the `<select>` | Native browser events; the element emits no custom events for selection. |
 | `sg-skin` | event | Fires when a register's look has loaded. |
 
 ## Registers
 
-- **Quiet:** a hairline box with a plain chevron. The list is a raised panel with a checkmark on the chosen option. Only the chevron moves, turning as the list opens. Without JavaScript, this is what shows.
-- **Warm:** written on the paper like the field: no box, a pencil rule drawn by hand under the select (the field's own, from `field/rule.js`), a caret of two uneven pencil strokes, a list edged in ink, and the chosen option underlined in the accent colour. When the person makes a choice, ink runs over the rule as far as the chosen words go, drawn in over about half a second. A value the page arrived with is not inked. The rule measures about 6:1 against the page in light and 8:1 in dark.
+- **Quiet:** a hairline box with a plain chevron and a raised panel with a checkmark on the chosen option. Only the chevron rotates as the list opens. This is the default static rendering without JS.
+- **Warm:** written on paper like the field: no box, a hand-drawn pencil rule underneath (shared with `field/rule.js`), a two-stroke caret, an ink-edged list, and an underlined active option. When a user selects an option, ink sweeps along the rule up to the chosen text over about half a second (preselected values on load stay un-inked). The rule measures about 6:1 against the page in light mode and 8:1 in dark mode.
 - **Playful:** a stamped box, its edge in accent ink with an off-register ghost, and a thick, round accent caret. The options are stamped chips, slightly tilted, wrapping in the picker, and the chosen one is filled. A choice lands on the control with a small press.
 
 Browsers without customizable select (`appearance: base-select`) show their own select with the hairline border in every register.

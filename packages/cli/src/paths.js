@@ -37,7 +37,7 @@ export const TEMPLATE_FILE = /^packages\/templates\/[^/]+\/(.+)$/;
  * packages/templates/event/gom-deva/index.html -> gom-deva/index.html
  */
 export function targetPathFor(repoPath) {
-  if (!insidePackages(repoPath)) throw new Error(`${repoPath} is outside packages/, so the CLI has nowhere to put it`);
+  if (!insidePackages(repoPath)) throw new Error(`${repoPath} is outside packages/; cannot determine target path`);
   const own = repoPath.match(TEMPLATE_FILE);
   if (own) return own[1];
   return 'susegad/' + repoPath.slice('packages/'.length);

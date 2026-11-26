@@ -1,8 +1,6 @@
 # Accordion
 
-`<sg-accordion>` is a list of questions and answers for an FAQ. It enhances the
-browser's own `<details>` and `<summary>`: the browser does the opening and
-closing, with or without JavaScript.
+`<sg-accordion>` is a list of questions and answers for an FAQ. It enhances native `<details>` and `<summary>` elements, relying on the browser for expand and collapse behaviour even with JavaScript disabled.
 
 ## Markup
 
@@ -12,7 +10,7 @@ closing, with or without JavaScript.
 | `summary` | the question, one per details. It is the reader's toggle: Tab to it, Enter or Space to turn it. |
 | everything after the summary | the answer, plain markup (paragraphs, lists, links). Write it as you would any prose. |
 
-The element adds no words and no structure of its own. Two things it does add:
+The element adds no text or extra wrapper markup. It provides:
 
 - A `name` attribute on the element becomes the group for every child that has none. A child that already carries its own `name` keeps it, so one accordion can hold an exclusive group and free-standing sections side by side.
 - Attributes for the skins: `data-skin` (set by the element), `data-motion`, `data-open-count`, `data-any-open`.
@@ -33,7 +31,7 @@ Event: `sg-accordion-change` `{ open, total, exclusive }`, when an item moves (`
 - A summary is a real toggle: it takes Tab, opens on Enter and Space, and shows a 2 px focus ring.
 - Screen readers get the open and closed state from the `<details>` itself; the element adds no ARIA, because none is needed.
 - The exclusive group is `<details name="…">`, native in Chromium and Safari, Firefox from 130.
-- Without JavaScript everything still opens and closes. The quiet look applies.
+- Without JS, everything still opens and closes using the quiet register.
 
 ## Registers
 
@@ -89,7 +87,7 @@ Nothing moves under reduced motion: every register keeps its finished still, and
 | 2.4.11 Focus not obscured (minimum) | Meets with author's part | Manual test: `packages/components/accordion/accordion.css` has no `position: fixed` or `sticky`, so the component covers nothing. A sticky header or banner the page adds can cover a summary that scrolls into view. |
 | 2.5.3 Label in name | Meets | The summary's accessible name is its visible text, because the component adds no `aria-label`; the marker is generated content and does not change it (`packages/components/accordion/accordion.js` sets no ARIA). |
 | 2.5.8 Target size (minimum) | Meets | Each summary is the full width of the accordion and at least 3.25rem (52 px at 16 px type) tall (`min-height` in `packages/components/accordion/accordion.css`). Manual test, 2026-10-06: no focusable control under 24 by 24 CSS px at 1280 px or at 390 px with touch, in all three registers (throwaway Playwright script). |
-| 4.1.2 Name, role, value | Meets | Native `<details>` and `<summary>` give the name, the button role and the expanded state with no ARIA. `accordion.check.mjs`: axe with 0 violations in light and dark, in each register, and on the page without JavaScript. |
+| 4.1.2 Name, role, value | Meets | Native `<details>` and `<summary>` provide the name, button role, and expanded state with no ARIA. `accordion.check.mjs`: axe reports 0 violations in light and dark across all registers and with JS disabled. |
 
 **The page author owns:**
 

@@ -27,7 +27,7 @@
 <body>
 <main>
   <h1>Ghat</h1>
-  <p class="lede">A survey of the ghats. A dev page for the scene: registers, a new sheet, words on it, and a second sheet whose inking follows this page's scroll.</p>
+  <p class="lede">A survey of the ghats. Demo controls for registers, seeds, overlaid text, and scroll-linked inking.</p>
   <sg-scene id="ghat" name="ghat" label="A survey sheet of the ghats">
     <h2>Up the ghat by bus</h2>
     <p>Two hours from the coast to the crest.</p>
@@ -41,9 +41,9 @@
       <label><input type="radio" name="register" value="playful"> Playful</label>
     </fieldset>
     <label><input type="checkbox" id="dark"> Dark</label>
-    <label><input type="checkbox" id="text" checked> Words on it</label>
-    <button type="button" id="replay">Ink it again</button>
-    <button type="button" id="reseed">A new sheet</button>
+    <label><input type="checkbox" id="text" checked> Overlay text</label>
+    <button type="button" id="replay">Replay</button>
+    <button type="button" id="reseed">New seed</button>
   </form>
   <h2>Inked by this page's scroll</h2>
   <p class="note">The page sets <code>progress</code> from how far this sheet has come into view; the scene never reads the scroll itself.</p>

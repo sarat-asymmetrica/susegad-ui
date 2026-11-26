@@ -32,8 +32,8 @@
 <body>
 <main>
   <h1>Consent notice</h1>
-  <p class="note"><strong>Not yet reviewed by a lawyer.</strong> Use this notice as a draft to take to someone who knows India's DPDP Act, not on a live form as it stands.</p>
-  <p class="lede">The plain notice a form shows before it keeps someone's details: what is collected, why, for how long, whom to ask, how to withdraw, and a box that is never ticked for the visitor. A starting point, not legal advice: have it read before a site goes live. The words are made up for made-up places, and a value the site has not filled in shows as a [placeholder] on purpose.</p>
+  <p class="note"><strong>Not yet reviewed by a lawyer.</strong> Review this notice with legal counsel familiar with India's DPDP Act before using it on a live form.</p>
+  <p class="lede">Consent notice for forms collecting personal details: what is collected, why, retention period, contact address, how to withdraw, and an unticked required checkbox. Unfilled attributes render as visible [placeholders].</p>
 
   <h2>In a form</h2>
   <p class="note">The notice in this form is plain HTML, written ahead of time, so it reads with no script. Press Send without ticking the box and the note says what is missing. Nothing leaves this page.</p>
@@ -57,7 +57,7 @@
     <p class="sg-consent-line" data-part="complain">If you are not satisfied with our answer, tell the Sample Tiatr Night committee at the same address.</p>
     <div class="sg-consent-tick">
       <sg-check><label><input type="checkbox" id="form-notice-box" name="consent" value="yes" required> <span class="sg-consent-words">I have read this, and I agree that Sample Tiatr Night may use my details in this way.</span></label></sg-check>
-      <sg-field-note for="form-notice-box" validate data-value-missing="Please tick the box if you are happy to go on. We cannot use your details without it."></sg-field-note>
+      <sg-field-note for="form-notice-box" validate data-value-missing="Tick this box to continue. Your details cannot be submitted without consent."></sg-field-note>
     </div>
     </sg-consent>
     <button class="send" type="submit">Send</button>
@@ -75,13 +75,13 @@
   </div>
 
   <h2>In Konkani</h2>
-  <p class="note">Draft Konkani, for a native reader. The values are the site's own words, so a page in Konkani gives them in Konkani; here they are left as placeholders.</p>
+  <p class="note">Draft Konkani awaiting native review. Site values come from attributes in the page's language; unfilled fields remain in English [placeholders].</p>
   <div class="stack">
     <div lang="gom-Deva"><sg-consent id="n-deva"></sg-consent></div>
     <div lang="gom-Latn"><sg-consent id="n-latn"></sg-consent></div>
   </div>
 
-  <h2>The three registers, side by side</h2>
+  <h2>Three registers</h2>
   <div class="stack">
     <section data-register="quiet" aria-label="Quiet"><sg-consent id="r-quiet" site="Sample Tiatr Night" fields="your name and your email address" purpose="reserve your seat" period="30 days after the show" contact="seats@tiatr.example" complain="Tell the committee at the same address."></sg-consent></section>
     <section data-register="warm" aria-label="Warm"><sg-consent id="r-warm" site="Sample Tiatr Night" fields="your name and your email address" purpose="reserve your seat" period="30 days after the show" contact="seats@tiatr.example" complain="Tell the committee at the same address."></sg-consent></section>
@@ -95,7 +95,7 @@
   const form = document.getElementById('enquiry'), status = document.getElementById('status');
   form.addEventListener('submit', e => {
     e.preventDefault();
-    status.textContent = `Sent to nobody: a demo. Consent: ${new FormData(form).get('consent')}.`;
+    status.textContent = `Demo submission (not sent). Consent: ${new FormData(form).get('consent')}.`;
   });
   window.__demoReady?.();
 </script>

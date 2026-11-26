@@ -39,13 +39,13 @@
       <label><input type="radio" name="register" value="playful"> Playful</label>
     </fieldset>
     <label><input type="checkbox" id="dark"> Dark</label>
-    <label><input type="checkbox" id="text" checked> Words on it</label>
+    <label><input type="checkbox" id="text" checked> Overlay text</label>
     <label for="palette">Palette</label>
-    <select id="palette"><option value="seed">Let the seed choose</option><option value="turmeric">Turmeric</option><option value="monsoon">Monsoon</option><option value="kokum">Kokum</option><option value="indigo">Indigo on lime</option></select>
-    <button type="button" id="replay">Paint it again</button>
-    <button type="button" id="reseed">New painting</button>
+    <select id="palette"><option value="seed">Seed default</option><option value="turmeric">Turmeric</option><option value="monsoon">Monsoon</option><option value="kokum">Kokum</option><option value="indigo">Indigo on lime</option></select>
+    <button type="button" id="replay">Replay</button>
+    <button type="button" id="reseed">New seed</button>
   </form>
-  <p class="after"><b>After V. S. Gaitonde.</b> Taken: silence as a working method, layers of translucent colour scraped back, with the light coming from underneath. Left: his paintings, his forms and his marks; this is a process, not a picture of his.</p>
+  <p class="after">After V. S. Gaitonde: layered translucent colour scraped back so light glows from underneath, adapting his working method without imitating his paintings.</p>
 </main>
 <script type="module">
   const q = new URLSearchParams(location.search), root = document.documentElement;

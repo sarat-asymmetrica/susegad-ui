@@ -12,7 +12,7 @@
 export const BY_LANG = {
   en: {
     shown: n => (n === 1 ? 'Showing 1 speaker' : `Showing ${n} speakers`),
-    empty: 'No speaker is on that track yet. Try another track, or clear them all.',
+    empty: 'No speakers match the selected track. Choose another track or clear filters.',
   },
   // Written by Kathakar, not a native reader; every entry waits for one.
   'gom-Deva': {

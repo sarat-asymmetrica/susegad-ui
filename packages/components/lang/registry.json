@@ -3,7 +3,7 @@
   "type": "component",
   "stability": "experimental",
   "title": "Language switcher",
-  "description": "A language switcher that is a row of links. Each link is a real page in its own language (decision 0025), named in its own script (English, कोंकणी, Konknni), with hreflang and lang on it and aria-current on the page you are on, so it works with no JavaScript, for search and for a screen reader. With JavaScript it fills in what the markup leaves out and can remember the last choice, never redirecting. The core also builds the hreflang links for a page's head and the address of a page in each language. Quiet is plain names with a hairline between; warm writes them in the hand with a pencil line under the current one; playful makes them stamped tabs. Devanagari and Romi are both finished: leading follows the script, tracking and capitals are switched off for Indic scripts.",
+  "description": "Language switcher rendered as a row of links to localized pages (English, कोंकणी, Konknni), with hreflang, lang, and aria-current. Works with JavaScript disabled for SEO and screen readers; when active, fills missing markup and optionally remembers the last selected language without redirecting. Includes helpers for head hreflang links and localized URLs. Quiet uses hairline dividers; warm adds a handwritten pencil underline; playful styles links as stamped tabs.",
   "version": "0.1.0",
   "useFor": ["language-switcher", "language", "translate", "konkani", "multilingual", "hreflang", "i18n"],
   "files": [

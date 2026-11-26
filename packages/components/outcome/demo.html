@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<script src="/tools/harness/demo.js"></script>
+<link rel="stylesheet" href="/packages/tokens/fonts.css">
+<link rel="stylesheet" href="/packages/tokens/tokens.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outcome chips</title>
+<link rel="stylesheet" href="./outcome.css">
+<style>
+  body { margin: 0; background: var(--sg-surface); color: var(--sg-text); font: var(--sg-step-0) / var(--sg-leading-body) var(--sg-font-body); }
+  main { max-width: 44rem; margin: 0 auto; padding: var(--sg-space-5) 16px var(--sg-space-6); }
+  h1 { font: 400 var(--sg-step-4) / var(--sg-leading-tight) var(--sg-font-display); margin: 0 0 var(--sg-space-2); }
+  .lede { margin: 0 0 var(--sg-space-5); color: var(--sg-text-soft); max-width: var(--sg-measure); }
+  .card { background: var(--sg-surface-raised); border: var(--sg-hairline) solid var(--sg-rule); border-radius: var(--sg-radius-3); padding: var(--sg-space-4); margin: 0 0 var(--sg-space-4); }
+  .hint { font-size: var(--sg-step--1); color: var(--sg-text-soft); margin: var(--sg-space-3) 0 0; }
+  output { display: block; margin-top: var(--sg-space-3); font: var(--sg-step--1) / 1.5 var(--sg-font-mono); color: var(--sg-text-soft); overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Outcome chips</h1>
+  <p class="lede">One tap records an outcome. The chips are native radios, so arrow keys move between them and the form submits the selected value with or without JavaScript. Neutral options render identically to all others.</p>
+
+  <form id="form" action="" method="get">
+    <input type="hidden" name="sent" value="1">
+
+    <div class="card">
+      <sg-outcome id="written" quiet="Nothing happened">
+        <fieldset>
+          <legend>How did the call go</legend>
+          <label><input type="radio" name="call" value="booked"> Booked a visit</label>
+          <label><input type="radio" name="call" value="callback"> Asked for a call back</label>
+          <label><input type="radio" name="call" value="declined"> Said no</label>
+          <label><input type="radio" name="call" value="nothing"> Nothing happened</label>
+        </fieldset>
+      </sg-outcome>
+      <p class="hint">Written as plain markup: this is also what a browser without JavaScript gets.</p>
+    </div>
+
+    <div class="card">
+      <sg-outcome id="built" name="visit" legend="How did the visit go" options="Signed|Wants a second visit|Not interested|Nothing happened" quiet="Nothing happened" value="nothing-happened"></sg-outcome>
+      <p class="hint">Built from attributes. The last option is marked quiet and shares every colour with the rest.</p>
+    </div>
+
+    <div class="card">
+      <sg-outcome id="hostile" name="note" legend="Text is data" quiet="javascript:alert(1)" options="&lt;img src=x onerror=alert(1)&gt;|javascript:alert(1)"></sg-outcome>
+      <p class="hint">Labels with markup in them show as the characters they are.</p>
+    </div>
+
+    <button type="submit" class="demo-button">Save</button>
+    <output id="sent" aria-live="polite"></output>
+  </form>
+</main>
+<script type="module">
+  import '/packages/components/outcome/outcome.js';
+  const q = new URLSearchParams(location.search);
+  if (q.has('sent')) document.getElementById('sent').textContent = `Sent ${[...q].filter(([k]) => k !== 'sent').map(([k, v]) => `${k}=${v}`).join(', ') || 'nothing chosen'}`;
+  await document.fonts.ready;
+  window.__demoReady();
+</script>
+</body>
+</html>

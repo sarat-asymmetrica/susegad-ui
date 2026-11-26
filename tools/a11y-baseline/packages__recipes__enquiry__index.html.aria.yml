@@ -1,16 +1,16 @@
 - main:
   - paragraph
-  - heading "A question, or dates we can't show yet?" [level=1]
+  - heading "Questions or custom dates?" [level=1]
   - paragraph
   - textbox "Your name"
   - paragraph
   - textbox "Phone or email"
-  - combobox "Where are you travelling from?"
+  - combobox "Travelling from"
   - status
-  - textbox "Rough dates":
+  - textbox "Preferred dates":
     - /placeholder: e.g. a week in November
-  - combobox "People":
-    - option "Choose" [selected]
+  - combobox "Guests":
+    - option "Select" [selected]
     - option "1"
     - option "2"
     - option "3"
@@ -18,8 +18,8 @@
     - option "5"
     - option "6"
     - option "More than 6"
-  - textbox "What's the occasion?":
-    - /placeholder: Family holiday, a birthday, a writing week…
-  - textbox "Anything else"
+  - textbox "Occasion":
+    - /placeholder: Family holiday, milestone birthday, writing retreat…
+  - textbox "Additional notes"
   - paragraph
-  - button "Send"
+  - button "Send enquiry"

@@ -1,0 +1,21 @@
+- main:
+  - heading "Ornament" [level=1]
+  - paragraph
+  - region "A still mark":
+    - heading "A still mark" [level=2]
+    - status
+    - paragraph:
+      - button "Draw the mark again"
+    - paragraph
+    - paragraph
+  - 'region "With no drawing: a plain hairline"':
+    - heading "With no drawing: a plain hairline" [level=2]
+    - paragraph:
+  - region "A rule":
+    - heading "A rule" [level=2]
+    - paragraph
+    - paragraph:
+  - region "A border":
+    - heading "A border" [level=2]
+    - paragraph
+    - paragraph

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<script src="/tools/harness/demo.js"></script>
+<link rel="stylesheet" href="/packages/tokens/fonts.css">
+<link rel="stylesheet" href="/packages/tokens/tokens.css">
+<meta charset="utf-8">
+<!-- viewport-fit=cover is what makes env(safe-area-inset-*) non-zero on a phone with a notch; holdup.css uses them -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="demo-ready" content="manual">
+<title>Hold up</title>
+<link rel="stylesheet" href="../hand/hand.css">
+<link rel="stylesheet" href="../qr/qr.css">
+<link rel="stylesheet" href="../slip/slip.css">
+<link rel="stylesheet" href="./holdup.css">
+<style>
+  body { margin: 0; background: var(--sg-surface); color: var(--sg-text); font: var(--sg-step-0) / var(--sg-leading-body) var(--sg-font-body); }
+  main { max-width: 44rem; margin: 0 auto; padding: var(--sg-space-5) 16px var(--sg-space-6); }
+  h1 { font: 400 var(--sg-step-4) / var(--sg-leading-tight) var(--sg-font-display); margin: 0 0 var(--sg-space-2); }
+  h2 { font: var(--sg-weight-medium) var(--sg-step-0) / 1.3 var(--sg-font-body); margin: var(--sg-space-5) 0 var(--sg-space-3); }
+  .lede, .note { margin: 0 0 var(--sg-space-3); max-width: var(--sg-measure); color: var(--sg-text-soft); }
+  .booking { margin: 0; padding: var(--sg-space-3); border: var(--sg-hairline) solid var(--sg-rule-strong); max-inline-size: 22rem; font-size: 1rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
+  .booking h3 { margin: 0 0 0.25rem; font-size: 1.125rem; }
+  .booking p { margin: 0.25rem 0; }
+  .spacer { block-size: 120vh; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Hold up</h1>
+  <p class="lede">A button opens the document in a full-screen presentation modal: large numerals, high contrast, no chrome, no motion, and no sound. Tap anywhere or press Escape to close.</p>
+
+  <section aria-labelledby="h-plain">
+    <h2 id="h-plain">Any child: a booking, in plain markup</h2>
+    <sg-holdup id="plain">
+      <article class="booking" aria-label="Booking">
+        <h3>Booking 4471</h3>
+        <p>Arrive Friday 14 November, 15:00</p>
+        <p>3 nights, 2 guests, room 4</p>
+        <p>Advance paid: £350.00</p>
+        <p><a href="#receipt">Receipt</a></p>
+      </article>
+    </sg-holdup>
+  </section>
+
+  <section aria-labelledby="h-slip">
+    <h2 id="h-slip">A slip</h2>
+    <sg-holdup id="slipper" label="Show this slip" dialog-label="Slip, shown full screen">
+      <sg-slip id="slip"></sg-slip>
+    </sg-holdup>
+  </section>
+
+  <section aria-labelledby="h-text">
+    <h2 id="h-text">Text is data</h2>
+    <sg-holdup id="hostile" label="&lt;img src=x onerror=alert(1)&gt;" dialog-label="javascript:alert(1)">
+      <p class="booking">Order 12, 8 items</p>
+    </sg-holdup>
+  </section>
+
+  <div class="spacer" aria-hidden="true"></div>
+</main>
+<script type="module">
+  import '/packages/components/slip/slip.js';
+  import '/packages/components/holdup/holdup.js';
+  document.getElementById('slip').data = await (await fetch('/packages/components/slip/fixtures/slip.json')).json();
+  await document.fonts.ready;
+  await Promise.all([...document.querySelectorAll('sg-slip sg-qr')].map(q => new Promise(r => (q.symbol ? r() : (q.addEventListener('sg-qr', r, { once: true }), setTimeout(r, 1500))))));
+  window.__demoReady();
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Engine
 
-The pencil box every Susegad scene draws with. Grown from the Susegad sketchbook's `lib/sketch.js`, plus the fields, governor and WebGL helper the plates had each written for themselves.
+The drawing primitives and utilities for Susegad scenes. Built from the sketchbook's `lib/sketch.js`, along with the fields, frame governor, and WebGL helpers that individual scenes previously duplicated.
 
 Import everything from `index.js`:
 
@@ -8,7 +8,7 @@ Import everything from `index.js`:
 import { run, ink, paper, makeNoise, createGovernor } from '../../engine/index.js';
 ```
 
-Pieces draw in fixed logical units (say 1200 × 800). The stage scales that to the element and the screen's pixel density, so a piece never thinks about `devicePixelRatio` or resizing.
+Scenes draw in fixed logical units (for example, 1200 × 800). The stage scales that coordinate space to the element and screen pixel density, so scenes never handle `devicePixelRatio` or resizing directly.
 
 ## Modules
 
@@ -40,13 +40,13 @@ Canvas edge modules need a browser.
 | `src/hatch.js` | `toPath`, `hatch`, `wash` |
 | `src/gl.js` | `createGL`, `glSurface`, `compileProgram`, `shaderError`, `FULLSCREEN_VERT` |
 
-## Things worth knowing
+## Implementation notes
 
-- **Declare the controller with `let`.** Under reduced motion, `run()` draws its still before it returns. If `draw` reads the controller, `const ctl = run(…)` is in its temporal dead zone at that moment. Write `let ctl = null; ctl = run(…)`.
-- **Seeds make it testable.** Same seed, same drawing. Numbers hash to three decimals, so `1` and `1.0001` share a seed.
-- **The governor steps down fast and up slowly.** Slow for a whole window, it drops a notch; calm for several windows, it climbs one. If a climb proves too hopeful it waits twice as long next time. Tie resolution, particle counts or refresh rates to `level`, and pass `target: 1000 / 30` on a display locked at 30 Hz.
-- **WebGL always has a 2D fallback.** `glSurface(canvas, { frag, governor })` gives you `ok`; when it is false, draw in 2D. It caps the pixel count, follows the governor's level, handles `webglcontextlost` and `webglcontextrestored`, and `release()` deletes its GL objects and loses the context. Set size-dependent uniforms inside `draw((w, h) => …)` so they see the current backing-store size.
-- **Headless Chromium draws WebGL on the CPU.** Its frame times say little about a real GPU.
+- **Controller declarations:** Declare the controller with `let`. Under `prefers-reduced-motion: reduce`, `run()` draws its still before returning. If `draw` reads the controller, `const ctl = run(…)` hits the temporal dead zone; write `let ctl = null; ctl = run(…)` instead.
+- **Deterministic seeds:** Identical seeds produce identical drawings. Numeric seeds hash to three decimal places, so `1` and `1.0001` resolve to the same seed.
+- **Adaptive frame governor:** The governor steps quality down quickly and steps up slowly. It drops a level after one slow window, climbs after several calm windows, and doubles its backoff if a climb triggers slowdowns. Tie resolution, particle counts, or refresh rates to `level`, and pass `target: 1000 / 30` on displays locked at 30 Hz.
+- **WebGL 2D fallback:** `glSurface(canvas, { frag, governor })` returns an `ok` flag; fall back to 2D rendering when it is `false`. It caps pixel counts, tracks the governor's quality level, handles `webglcontextlost` and `webglcontextrestored`, and cleans up GL objects via `release()`. Set size-dependent uniforms inside `draw((w, h) => …)` so they read the current backing-store dimensions.
+- **Headless Chromium rendering:** Headless Chromium renders WebGL on the CPU, so its frame times do not reflect real GPU performance.
 
 ## Tests
 

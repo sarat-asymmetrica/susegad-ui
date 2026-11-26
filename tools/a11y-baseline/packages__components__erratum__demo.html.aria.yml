@@ -1,0 +1,56 @@
+- main:
+  - heading "Erratum" [level=1]
+  - paragraph
+  - region "A correction on a page":
+    - heading "A correction on a page" [level=2]
+    - status:
+      - paragraph
+      - term
+      - definition
+      - term
+      - definition
+      - term
+      - definition
+      - term
+      - definition
+      - paragraph:
+    - button "Mark as read"
+    - heading "Arrival" [level=3]
+    - paragraph
+  - region "Already read (the read attribute)":
+    - heading "Already read (the read attribute)" [level=2]
+    - paragraph
+    - button "Show the correction"
+  - 'region "Public variant: a printed correction on a document page"':
+    - heading "Public variant: a printed correction on a document page" [level=2]
+    - note:
+      - paragraph
+      - term
+      - definition
+      - term
+      - definition
+      - term
+      - definition
+      - term
+      - definition
+      - paragraph:
+    - paragraph
+  - region "Markup in a field stays text":
+    - heading "Markup in a field stays text" [level=2]
+    - status:
+      - paragraph
+      - term
+      - definition
+      - term
+      - definition
+      - term
+      - definition
+      - term
+      - definition
+      - paragraph:
+    - button "Mark as read"
+  - region "A correction missing a field is marked, not drawn as a correction":
+    - heading "A correction missing a field is marked, not drawn as a correction" [level=2]
+    - note
+    - paragraph
+    - paragraph

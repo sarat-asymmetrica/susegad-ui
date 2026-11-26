@@ -1,0 +1,77 @@
+/* Server brief: layout, the cards and the two buttons. Every Susegad piece on the page brings its own look. */
+
+.brief { display: grid; gap: var(--sg-space-4, 1.5rem); align-content: start; margin-block-start: var(--sg-space-4, 1.5rem); }
+.brief-head h2 { font: 400 var(--sg-step-2, 1.4rem) / var(--sg-leading-tight, 1.2) var(--sg-font-display, inherit); margin: 0; }
+.brief-week { margin: 0; color: var(--sg-text-soft, inherit); font-size: var(--sg-step--1, 0.9rem); }
+
+/* The strip: five figures, a label over each. Two across on a phone (the fifth takes the last row), five from 40rem. */
+.brief-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sg-space-3, 1rem); margin: 0; }
+.brief-stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
+@media (min-width: 40rem) { .brief-stats { grid-template-columns: repeat(5, minmax(0, 1fr)); } .brief-stat:last-child:nth-child(odd) { grid-column: auto; } }
+.brief-stat { display: grid; gap: 0.15rem; align-content: start; border-block-start: var(--sg-hairline, 1px) solid var(--sg-rule-strong, currentColor); padding-block-start: var(--sg-space-2, 0.5rem); min-width: 0; }
+.brief-stat dt { font-size: var(--sg-step--1, 0.9rem); color: var(--sg-text-soft, inherit); }
+.brief-stat dd { margin: 0; font: var(--sg-weight-medium, 500) var(--sg-step-1, 1.2rem) / 1.2 var(--sg-font-body, inherit); overflow-wrap: anywhere; }
+
+/* The check */
+.brief-check { display: grid; gap: var(--sg-space-2, 0.5rem); justify-items: start; }
+.brief-check p { margin: 0; }
+.brief-check__line { color: var(--sg-text-soft, inherit); min-block-size: 1.5em; }
+.brief-check sg-progress, #check-progress { justify-self: stretch; }
+#check-progress:empty { display: none; }
+
+/* The cards */
+.brief-cards { display: grid; gap: var(--sg-space-3, 1rem); }
+.brief-card { display: grid; gap: var(--sg-space-2, 0.5rem); align-content: start; padding: var(--sg-space-3, 1rem) 0; border-block-start: var(--sg-hairline, 1px) solid var(--sg-rule, currentColor); }
+.brief-card__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--sg-space-1, 0.25rem) var(--sg-space-3, 1rem); }
+.brief-card__title { margin: 0; font: var(--sg-weight-medium, 500) var(--sg-step-0, 1rem) / 1.3 var(--sg-font-body, inherit); min-width: 0; overflow-wrap: anywhere; }
+.brief-card__title:focus { outline: none; }
+.brief-card__title:focus-visible { outline: var(--sg-focus-width, 2px) solid var(--sg-focus, Highlight); outline-offset: var(--sg-focus-offset, 2px); }
+.brief-card__body { margin: 0; max-width: var(--sg-measure, 62ch); overflow-wrap: anywhere; }
+.brief-card__actions { margin: 0; }
+.brief-card[data-state="handled"] .brief-card__body { color: var(--sg-text-soft, inherit); }
+
+/* A new card does not push the page about: it arrives at the end of the list. */
+
+/* The two buttons: an outline in quiet, the accent as a fill in warm and playful. */
+.brief-button {
+  min-block-size: 2.75rem; padding: 0 1.25em; box-sizing: border-box;
+  font: var(--sg-weight-medium, 500) var(--sg-step-0, 1rem) / 1 var(--sg-font-body, sans-serif);
+  color: var(--sg-text, CanvasText); background: transparent;
+  border: var(--sg-hairline, 1px) solid var(--sg-rule-strong, currentColor); border-radius: var(--sg-radius-2, 4px);
+  cursor: pointer;
+  transition: translate 120ms var(--sg-ease-out, ease-out), scale 150ms var(--sg-ease-spring, ease-out), background-color 120ms, border-color 120ms;
+}
+.brief-button:focus-visible { outline: var(--sg-focus-width, 2px) solid var(--sg-focus, Highlight); outline-offset: var(--sg-focus-offset, 2px); }
+.brief-button:active { transition: none; translate: 0 1px; background: color-mix(in oklab, transparent, var(--sg-text, CanvasText) 8%); }
+.brief-button[data-sg-pending] { border-style: dashed; }
+
+:is([data-register="warm"], [data-register="playful"]) .brief-button { color: var(--sg-on-accent, Canvas); background: var(--sg-accent, ButtonFace); border-color: transparent; }
+:is([data-register="warm"], [data-register="playful"]) .brief-button:active { translate: 0 0; background: color-mix(in oklab, var(--sg-accent, ButtonFace), var(--sg-text, CanvasText) 25%); }
+[data-register="playful"] .brief-button:active { scale: 0.97; }
+
+/* Warm: a raised sheet of paper for each card. */
+[data-register="warm"] .brief-card {
+  padding: var(--sg-space-3, 1rem); background: var(--sg-surface-raised, Canvas);
+  border: var(--sg-hairline, 1px) solid var(--sg-rule, currentColor); border-radius: var(--sg-radius-3, 8px);
+  box-shadow: 0 1px 0 var(--sg-rule, transparent), 0 6px 14px -10px var(--sg-shadow, transparent);
+}
+[data-register="warm"] .brief-card[data-state="handled"] { background: var(--sg-surface-sunk, var(--sg-surface-raised, Canvas)); box-shadow: none; }
+[data-register="warm"] .brief-stat { border-block-start-style: dashed; }
+
+/* Playful: rounder, with a thicker edge and a small offset, like a sticker sheet. */
+[data-register="playful"] .brief-card {
+  padding: var(--sg-space-3, 1rem); background: var(--sg-surface-raised, Canvas);
+  border: 2px solid var(--sg-rule-strong, currentColor); border-radius: var(--sg-radius-4, 16px);
+  box-shadow: 3px 3px 0 var(--sg-rule-strong, currentColor);
+}
+[data-register="playful"] .brief-card[data-state="handled"] { background: var(--sg-surface-sunk, var(--sg-surface-raised, Canvas)); box-shadow: none; }
+[data-register="playful"] .brief-stat { border: 2px solid var(--sg-rule-strong, currentColor); border-radius: var(--sg-radius-3, 12px); padding: var(--sg-space-2, 0.5rem) var(--sg-space-3, 1rem); }
+
+@media (prefers-reduced-motion: reduce) {
+  .brief-button, .brief-button:active { transition: none; translate: none; scale: none; }
+  .brief-button:active { background: color-mix(in oklab, transparent, var(--sg-text, CanvasText) 8%); }
+}
+@media (forced-colors: active) {
+  .brief-button { border-color: ButtonText; }
+  .brief-card { border-color: CanvasText; }
+}

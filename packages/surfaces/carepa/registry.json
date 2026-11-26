@@ -3,7 +3,7 @@
   "type": "surface",
   "title": "Carepa",
   "version": "0.1.0",
-  "description": "A surface (decision 0016: a drawn backdrop, a pure model, a renderer and a still like a scene, but with no slotted reading zone of its own): a Goan window glazed with oyster shell, filling its host edge to edge (cover-fit): the warm and playful backdrop for Dialog and Drawer. The room is painted opaque, so nothing behind the surface is legible through it; the pointer is the sun, and each shell catches pink, green and blue at its own angle. A finished reduced-motion still and a plain translucent CSS fallback.",
+  "description": "A surface (decision 0016: a drawn backdrop with a pure model, a renderer, and a still frame like a scene, without a slotted reading zone): a Goan window glazed with oyster shell, filling its host edge to edge (cover-fit) as the warm and playful backdrop for Dialog and Drawer. The room is painted opaque so nothing behind the surface is legible through it; the pointer acts as the sun, and each shell catches pink, green, and blue by angle. Includes a reduced-motion still and a translucent CSS fallback.",
   "files": [
     "index.js",
     "model.js",

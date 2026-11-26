@@ -41,7 +41,7 @@ test('llms-full.txt inlines the docs text, or the prompt text when there is no d
 
 test('an empty registry still produces a well-formed llms.txt', () => {
   const { txt, full } = buildLlms({ name: 'susegad-ui', items: [] }, () => ({}));
-  assert.equal(txt, '# Susegad UI\n\n> A front-end library for interfaces and documents that are beautiful and comfortable at the same time. Every component has three registers (quiet, warm, playful); each one ships with the prompt that could make it, and components copy into your project so you own the code, the way shadcn/ui works.\n');
+  assert.equal(txt, '# Susegad UI\n\n> A front-end library for interfaces and documents that are visually distinctive and accessible. Every component supports three visual registers (quiet, warm, playful), ships with its source prompt, and copies directly into your project so you own the code.\n');
   assert.equal(full, txt);
 });
 

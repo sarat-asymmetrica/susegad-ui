@@ -20,11 +20,11 @@ import { tr, LANG_NAME, HOME_PATH } from './konkani.core.js';
 import { accessibilitySection, headings } from './a11y.core.js';
 
 export const KINDS = {
-  scene: { key: 'scenes', title: 'Scenes', one: 'scene', blurb: 'Drawings that do a job: they hold your words, show something real, or answer the person using them. Each runs in <sg-scene>, comes in three registers and ships with the prompt that made it.' },
-  component: { key: 'components', title: 'Components', one: 'component', blurb: 'Headless behaviour that is boringly correct, with one skin per register on top. Each has a live demo, its docs and its prompt.' },
-  recipe: { key: 'recipes', title: 'Recipes', one: 'recipe', blurb: 'Components put together for a real piece of work: a booking, an enquiry, a proposal a client can open offline. Take one whole and change it.' },
-  template: { key: 'templates', title: 'Templates', one: 'template', blurb: 'Whole starter sites, not pieces: one command makes the folder, with the pages written and the pieces they use copied beside them.' },
-  package: { key: 'foundations', title: 'Foundations', one: 'foundation', blurb: 'What every piece stands on: the tokens, the engine, sound and narration, the type tier, the three.js tier and the kernels.' },
+  scene: { key: 'scenes', title: 'Scenes', one: 'scene', blurb: 'Interactive canvas and WebGL scenes built with <sg-scene>. Each scene supports all three visual registers, degrades gracefully on reduced motion, and includes its source prompt.' },
+  component: { key: 'components', title: 'Components', one: 'component', blurb: 'Accessible UI primitives built on native HTML elements, with a distinct theme for each visual register, an interactive demo, documentation, and a source prompt.' },
+  recipe: { key: 'recipes', title: 'Recipes', one: 'recipe', blurb: 'Multi-part page flows composed from library components, such as booking forms, enquiry flows, and offline client proposals.' },
+  template: { key: 'templates', title: 'Templates', one: 'template', blurb: 'Full starter sites generated with one CLI command, copying the pages and all component dependencies directly into your project.' },
+  package: { key: 'foundations', title: 'Foundations', one: 'foundation', blurb: 'Core architecture behind the library: design tokens, animation engine, Web Audio and narration tools, typography helpers, Three.js stage, and agent kernels.' },
 };
 // A surface (decision 0016) is a drawn backdrop that components mount behind
 // their own content; it lives with the foundations it stands on.
@@ -58,7 +58,7 @@ export const pathOf = item => `${KINDS[item.type].key}/${slugOf(item)}`;
 export const SITE = 'https://susegad.asymmetrica.ai';
 
 /** The default link-preview card (apps/docs/og.jpg, made by tools/readme-art.mjs). */
-export const OG_DEFAULT = { src: 'og.jpg?v=2', w: 1200, h: 630, alt: 'Susegad UI: the title above a tiatr stage drawn in code, its curtain risen on a Goan church square, between a banyan and a tiled pool.' };
+export const OG_DEFAULT = { src: 'og.jpg?v=2', w: 1200, h: 630, alt: 'Susegad UI: a procedural tiatr stage showing a Goan church square between a banyan tree and a tiled pool.' };
 
 /**
  * The link preview (Open Graph and Twitter card) for a page at `path`
@@ -257,9 +257,9 @@ export function foot(depth) {
   return `  <footer class="foot wrap">
     <p class="sig">made by Claude with Sarat, Asymmetrica, Goa, 2026</p>
     <p class="for"><a href="${up(depth)}for-rafe">For Rafe</a>, who lent us his Activa and went fishing.</p>
-    <p class="src-line">The code, the prompts and the drawings are open on <a href="https://github.com/sarat-asymmetrica/susegad-ui" rel="noopener">GitHub</a>. Take what you like.</p>
+    <p class="src-line">Source code, prompts, and artwork are available on <a href="https://github.com/sarat-asymmetrica/susegad-ui" rel="noopener">GitHub</a>.</p>
     <p class="foot-links"><a href="${up(depth)}accessibility">${esc(W.trust.foot)}</a> <span aria-hidden="true">·</span> <a href="${up(depth)}handoff">Handoff</a></p>
-    <p>MIT licensed code; documentation under CC BY 4.0. This page makes no requests to anyone else's servers and keeps your settings only in your own browser.</p>
+    <p>Code is MIT licensed; documentation is under CC BY 4.0. Zero external requests, and settings stay local to your browser.</p>
   </footer>`;
 }
 
@@ -334,7 +334,7 @@ export function card(item, { depth, poster, plate = null, line, level = 3 }) {
   const search = `${item.title} ${item.name} ${item.description}`.toLowerCase();
   return `<li class="s-card${poster ? '' : ' s-card-plain'}" data-search="${esc(search)}">
           ${poster ? `<div class="s-poster">${posterImg(item.name, poster, depth)}</div>` : ''}
-          ${plate ? `<p class="s-card-no">Plate ${plate}</p>` : ''}
+          ${plate ? `<p class="s-card-no">Scene ${plate}</p>` : ''}
           <h${level} class="s-card-title"><a href="${up(depth)}${pathOf(item)}">${esc(item.title)}</a></h${level}>
           <p class="s-card-line">${esc(text)}</p>
         </li>`;
@@ -343,9 +343,9 @@ export function card(item, { depth, poster, plate = null, line, level = 3 }) {
 const searchBox = (kind, count) => `
     <div class="s-tools">
       <label class="g-search"><span>Search</span>
-        <input type="search" id="s-q" placeholder="a name, or a word from what it does" autocomplete="off" data-kind="${esc(kind)}">
+        <input type="search" id="s-q" placeholder="Search by name or keyword..." autocomplete="off" data-kind="${esc(kind)}">
       </label>
-      <p class="g-count" id="s-count" role="status">${count} ${count === 1 ? 'piece' : 'pieces'}</p>
+      <p class="g-count" id="s-count" role="status">${count} ${count === 1 ? 'item' : 'items'}</p>
     </div>`;
 
 export const head = (kicker, title, lede, extra = '') => `    <section class="s-head" aria-labelledby="s-title">
@@ -374,7 +374,7 @@ export function indexPage(type, { items, groups, posters, lines = {}, extra = ''
     body = `    <ul class="s-grid" role="list" id="s-list">
         ${sorted.map(item => card(item, { depth, poster: posters[item.name], line: lines[item.name], level: 2 })).join('\n        ')}
       </ul>
-    <p class="g-empty" id="s-none" hidden>Nothing here matches. Try a shorter word.</p>`;
+    <p class="g-empty" id="s-none" hidden>No matching items. Try a different keyword.</p>`;
   }
   const count = groups ? groups.reduce((n, g) => n + g.items.length, 0) : items.length;
   return page({
@@ -404,11 +404,11 @@ const prevNext = (list, i, depth, label) => {
 
 const crumbs = (k, extra, depth) => `<p class="crumbs"><a href="${up(depth)}${k.key}">${esc(k.title)}</a>${extra ? ` <span aria-hidden="true">/</span> ${esc(extra)}` : ''}</p>`;
 
-/** The inland letter: a prompt someone can copy. `html` is already safe markup. */
+/** Collapsible source prompt box with copy button. `html` is already safe markup. */
 export const letter = (id, html, open = false) => `<details class="fold"${open ? ' open' : ''} id="${esc(id)}">
-        <summary>The prompt</summary>
+        <summary>Source prompt</summary>
         <div class="letter">
-          <div class="letter-head"><h2 class="letter-title">the prompt</h2><button class="copy" type="button" data-copy="${esc(id)}-text">Copy</button></div>
+          <div class="letter-head"><h2 class="letter-title">Source prompt</h2><button class="copy" type="button" data-copy="${esc(id)}-text">Copy</button></div>
           <div class="letter-body" id="${esc(id)}-text">${html}</div>
         </div>
       </details>`;
@@ -430,7 +430,7 @@ export function sceneUseBox(item) {
 <sg-scene name="${name}" register="warm"></sg-scene>`;
   return `<div class="scene-use">
         <h2 class="use-title">Use this scene</h2>
-        <p class="use-note">Copy these three lines into your page. The scene draws itself, and rests when it leaves the screen.</p>
+        <p class="use-note">Paste these three lines into your HTML. The scene renders automatically and pauses off screen.</p>
         <pre class="use-code" id="use-${esc(name)}-text" tabindex="0" role="region" aria-label="Snippet to copy"><code>${esc(code)}</code></pre>
         <button class="copy" type="button" data-copy="use-${esc(name)}-text">Copy</button>
       </div>`;
@@ -460,29 +460,29 @@ export function scenePage(item, meta, ctx) {
         </div>
         <div class="controls">
           <button class="btn is-off" type="button" data-act="pause">Play</button>
-          <button class="btn is-off" type="button" data-act="closer" aria-haspopup="dialog" aria-describedby="scene-title">Look closer</button>
+          <button class="btn is-off" type="button" data-act="closer" aria-haspopup="dialog" aria-describedby="scene-title">Expand</button>
           <button class="btn is-off" type="button" data-act="replay">Replay</button>
-          <button class="btn is-off" type="button" data-act="reseed">New seed</button>
+          <button class="btn is-off" type="button" data-act="reseed">Regenerate</button>
           <span class="live" aria-hidden="true"></span>
         </div>
       </div>
       <div class="scene-text">
         ${crumbs(k, ctx.group, depth)}
-        ${ctx.plate ? `<p class="plate-no">Plate ${ctx.plate}</p>` : ''}
+        ${ctx.plate ? `<p class="plate-no">Scene ${ctx.plate}</p>` : ''}
         <h1 id="scene-title" class="plate-title">${esc(meta.title || item.title)}</h1>
         ${meta.word || meta.gloss ? `<p class="word">${meta.word ? `<b>${esc(meta.word)}</b>` : ''}${meta.gloss ? `${meta.word ? ' · ' : ''}${esc(meta.gloss)}` : ''}</p>` : ''}
         ${meta.caption ? `<p class="caption">${esc(meta.caption)}</p>` : ''}
-        ${meta.after ? `<p class="after"><b>After </b>${esc(meta.after.who)}. Taken: ${esc(meta.after.took)}. Left: ${esc(meta.after.left)}.</p>` : ''}
+        ${meta.after ? `<p class="after"><b>Inspired by </b>${esc(meta.after.who)}. Borrows ${esc(meta.after.took)}; omits ${esc(meta.after.left)}.</p>` : ''}
         ${meta.credit ? `<p class="credit">${esc(meta.credit)}</p>` : ''}
         ${(meta.techniques || []).length ? `<ul class="tags" aria-label="Techniques">${meta.techniques.map(t => `<li><a href="${u}pencil-box#t-${esc(t)}">${esc(ctx.techniqueName(t))}</a></li>`).join('')}</ul>` : ''}
         ${meta.prompt ? letter('prompt', `<p>${esc(meta.prompt)}</p>`) : ''}
         ${map.length ? `<details class="fold" id="map">
-        <summary>How the words become code</summary>
+        <summary>Prompt-to-code map</summary>
         <dl class="map">${map.map(([phrase, tech, why]) => `<dt>${esc(phrase)}</dt><dd>${tech ? `<span class="term">${esc(ctx.techniqueName(tech))}</span>` : ''}${esc(why)}</dd>`).join('')}</dl>
       </details>` : ''}
         ${ctx.extras.length || ctx.demo ? `<div class="scene-more">
-          <h2 class="more-title">More of it</h2>
-          <ul>${ctx.demo ? `<li><a href="${esc(ctx.demo)}">Its demo page: every register and param</a></li>` : ''}${ctx.extras.map(x => `<li><a href="${esc(x.href)}">${esc(x.title)}</a></li>`).join('')}</ul>
+          <h2 class="more-title">Related pages</h2>
+          <ul>${ctx.demo ? `<li><a href="${esc(ctx.demo)}">Interactive demo (all registers and parameters)</a></li>` : ''}${ctx.extras.map(x => `<li><a href="${esc(x.href)}">${esc(x.title)}</a></li>`).join('')}</ul>
         </div>` : ''}
         ${sceneUseBox(item)}
         <p class="install"><code>npx @susegad/cli add ${esc(item.name)}</code> <button class="copy" type="button" data-copy-text="npx @susegad/cli add ${esc(item.name)}">Copy</button></p>
@@ -527,7 +527,7 @@ export function itemPage(item, ctx) {
     ...(item.useFor || []).length ? [`<span class="fact">for ${esc(item.useFor.join(', '))}</span>`] : [],
   ].filter(Boolean).join(' ');
   const deps = ctx.deps.length
-    ? `<p class="deps"><b>Stands on:</b> ${ctx.deps.map(d => `<a href="${u}${pathOf(d)}">${esc(d.title)}</a>`).join(', ')}</p>`
+    ? `<p class="deps"><b>Dependencies:</b> ${ctx.deps.map(d => `<a href="${u}${pathOf(d)}">${esc(d.title)}</a>`).join(', ')}</p>`
     : '';
   const a11y = accessibilitySection(ctx.docsHtml || '', { tables: ctx.a11yTables ?? 0, depth });
   const docs = a11y.html;
@@ -544,7 +544,7 @@ export function itemPage(item, ctx) {
             <span class="install"><code>${esc(installCommand(item))}</code> <button class="copy" type="button" data-copy-text="${esc(installCommand(item))}">Copy</button></span></p>
           ${deps}
         </header>
-        <aside class="item-side" aria-label="${esc(item.title)}, at a glance">
+        <aside class="item-side" aria-label="${esc(item.title)} overview">
           <div class="item-side-in">
             ${ctx.poster ? `<a class="item-poster" href="${esc(ctx.demo || '#')}" tabindex="-1" aria-hidden="true">${posterImg(item.name, ctx.poster, depth, { eager: true })}</a>` : ''}
             ${tocNavHtml(toc)}
@@ -552,7 +552,7 @@ export function itemPage(item, ctx) {
         </aside>
         <div class="item-body">
           ${ctx.promptHtml ? letter('prompt', ctx.promptHtml) : ''}
-          ${docs ? `<div class="item-docs prose">${docs}</div>` : `<p class="note">This piece has no written docs yet. Its demo and its source are the reference for now.</p>`}
+          ${docs ? `<div class="item-docs prose">${docs}</div>` : `<p class="note">Documentation for this component is pending. Refer to the live demo and source code in the meantime.</p>`}
         </div>
       </div>
     </article>
@@ -582,12 +582,12 @@ export function pencilBoxPage(techniques, scenes) {
       ? ` <span class="used">in ${users.map(({ item, meta }) => `<a href="${pathOf(item)}">${esc(meta.word || meta.title)}</a>`).join(', ')}</span>` : ''}</dd></div>`;
   }).join('\n      ');
   return page({
-    title: 'The pencil box',
+    title: 'Drawing techniques',
     path: 'pencil-box',
-    description: 'A handful of techniques do nearly all the work in Susegad UI. Each is listed with the scenes that use it.',
+    description: 'Core rendering and interaction techniques used across Susegad UI, each linked to the scenes that implement it.',
     depth,
     active: 'pencil-box',
-    main: `${head(`${Object.keys(techniques).length} techniques`, 'The pencil box', 'A handful of techniques do nearly all the work. Every scene lists the ones it uses, and each one here lists the scenes it is in.')}
+    main: `${head(`${Object.keys(techniques).length} techniques`, 'Drawing techniques', 'Core rendering and interaction techniques behind the scenes. Each scene links to the techniques it uses, and each entry here lists the scenes where it appears.')}
     <dl class="tools" id="tools">
       ${rows}
     </dl>`,
@@ -621,8 +621,8 @@ export function homeDoors(doors, posters, techniqueCount, { art = {}, toy = true
         ${doors.map(door).join('\n        ')}${pencil ? `
         <li class="door door-small">
           <div class="door-art door-art-plain" aria-hidden="true"></div>
-          <h3 class="door-title"><a href="pencil-box">The pencil box</a> <span class="door-count">${techniqueCount}</span></h3>
-          <p class="door-line">The handful of techniques that do nearly all the work, each with the scenes that use it.</p>
+          <h3 class="door-title"><a href="pencil-box">Drawing techniques</a> <span class="door-count">${techniqueCount}</span></h3>
+          <p class="door-line">Core rendering and interaction techniques, each linked to the scenes that implement it.</p>
         </li>` : ''}
       </ul>`;
 }

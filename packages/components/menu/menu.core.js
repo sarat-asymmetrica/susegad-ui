@@ -9,14 +9,14 @@ import { groupIndian, groupWestern, formatMoney } from '../../core/intl.core.js'
 
 /** Every string a person reads or hears. Kathakar edits these. */
 export const STRINGS = {
-  empty: 'Nothing added yet.',
+  empty: 'No items selected.',
   total: (count, money) => `${count === 1 ? '1 item' : `${count} items`}, ${money}`,
-  added: (name, qty) => `${name}: ${qty} in your order.`,
-  removed: name => `${name} taken out of your order.`,
-  atMost: (name, max) => `${name}: ${max} is the most we can take in one order.`,
-  cleared: 'Your order is empty again.',
-  clear: 'Start again',
-  continueLabel: 'Write your order',
+  added: (n, q) => `${n}: ${q} in order.`,
+  removed: n => `${n} removed.`,
+  atMost: (n, m) => `${n}: maximum ${m} per order.`,
+  cleared: 'Order cleared.',
+  clear: 'Clear order',
+  continueLabel: 'Review order',
   group: name => `${name}, quantity`,
   add: name => `Add one ${name}`,
   remove: name => `Remove one ${name}`,

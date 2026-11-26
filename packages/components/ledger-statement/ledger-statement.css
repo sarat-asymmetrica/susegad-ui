@@ -1,0 +1,118 @@
+/* <sg-ledger-statement>: a statement set as an entry in a ruled book. A paper object: no radius, no shadow, no motion, in any register.
+ *
+ * One sentence to a ruled line. The lines sit on rules, drawn as a repeating gradient whose pitch is the line height, so the text
+ * always sits on a rule. One figure, in the slot named "figure", is set in the display face and carries a double rule under it,
+ * the way a column is totalled.
+ *
+ * The double rule is a pair of gradient strips painted as the figure's own background, in em. Why that way:
+ *  - a border or text-decoration "double" cannot be spaced, and browsers draw it differently;
+ *  - an inline SVG would be a node a screen reader could meet, and needs script or a longer markup;
+ *  - painted as the inline figure's background it adds no node and no text, it works with scripts off, it follows the figure when
+ *    it wraps (each fragment gets its rules), and every length is in em, so 200% text gives rules and a gap twice the size.
+ * Each length is rounded up to a whole pixel (round() where the browser has it) so a rule is never a blur and never fainter than 1 px.
+ *
+ * Ink: the figure, the sentences and the double rule are --sg-text, and the ruled lines are --sg-rule-strong, which is 3:1 or more
+ * on every ground in every palette (ledger-statement.test.js reads the tokens; ledger-statement.check.mjs reads the painted pixels).
+ * The numbers declared below are the core's (RULE in ledger-statement.core.js); the test compares them. */
+
+sg-ledger-statement {
+  /* em of the sentences' text */
+  --ledger-figure: 1.9em;
+  --ledger-pitch: 2.7em;
+  /* em of the figure */
+  --ledger-thickness: 0.05em;
+  --ledger-gap: 0.085em;
+  --ledger-tail: 0.32em; /* the foot of the figure's box falls on the ruled line: the total sits on the rule it totals */
+
+  --ledger-line: var(--ledger-pitch);
+  --ledger-ink: var(--sg-text);
+  --ledger-ruled: var(--sg-rule-strong);
+  --ledger-paper: var(--sg-surface);
+  --ledger-margin: linear-gradient(var(--sg-rule-strong), var(--sg-rule-strong)) 0 0 / 1px 100% no-repeat;
+
+  display: block;
+  box-sizing: border-box;
+  max-inline-size: var(--sg-ledger-measure, 40rem);
+  min-inline-size: 0;
+  padding-block: 0;
+  padding-inline: 1rem 0.5rem;
+  color: var(--sg-text);
+  font-family: var(--sg-font-body);
+  font-size: var(--sg-step-0, 1rem);
+  font-weight: 400;
+  line-height: var(--ledger-line);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  animation: none;
+  transition: none;
+  background:
+    var(--ledger-margin),
+    repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--ledger-line) - 1px), var(--ledger-ruled) calc(var(--ledger-line) - 1px), var(--ledger-ruled) var(--ledger-line)),
+    var(--ledger-paper);
+}
+@supports (width: round(nearest, 1px, 1px)) {
+  sg-ledger-statement { --ledger-line: round(nearest, var(--ledger-pitch), 1px); }
+}
+sg-ledger-statement *, sg-ledger-statement *::before, sg-ledger-statement *::after { animation: none; transition: none; border-radius: 0; box-shadow: none; filter: none; }
+sg-ledger-statement[hidden] { display: none; }
+sg-ledger-statement p { margin: 0; padding: 0; }
+
+/* the figure: the display face, and under it two drawn rules. Inline, so the sentence reads on one baseline; its line-height is
+   small so it never makes the line taller than a ruled line, and the double rule lives in the space under the baseline. */
+sg-ledger-statement [slot="figure"] {
+  --ledger-t: var(--ledger-thickness);
+  --ledger-g: var(--ledger-gap);
+  font-family: var(--sg-font-display);
+  font-size: var(--ledger-figure);
+  font-weight: 400;
+  font-variant-numeric: lining-nums;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--sg-text);
+  overflow-wrap: anywhere;
+  hyphens: none;
+  padding-block-end: var(--ledger-tail);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  background:
+    linear-gradient(var(--ledger-ink), var(--ledger-ink)) left bottom / 100% var(--ledger-t) no-repeat,
+    linear-gradient(var(--ledger-ink), var(--ledger-ink)) left bottom calc(var(--ledger-t) + var(--ledger-g)) / 100% var(--ledger-t) no-repeat;
+}
+@supports (width: round(up, 1px, 1px)) {
+  sg-ledger-statement [slot="figure"] {
+    --ledger-t: round(up, var(--ledger-thickness), 1px);
+    --ledger-g: max(round(up, var(--ledger-gap), 1px), round(up, var(--ledger-thickness), 1px));
+  }
+}
+
+/* the registers: quiet is the whole design; warm and playful change the paper and the margin rule */
+sg-ledger-statement[data-skin="warm"] {
+  --ledger-paper: var(--sg-surface-raised);
+  --ledger-margin:
+    linear-gradient(var(--sg-rule-strong), var(--sg-rule-strong)) 0 0 / 1px 100% no-repeat,
+    linear-gradient(var(--sg-rule-strong), var(--sg-rule-strong)) 4px 0 / 1px 100% no-repeat;
+}
+sg-ledger-statement[data-skin="playful"] {
+  --ledger-paper: var(--sg-surface-raised);
+  --ledger-margin: linear-gradient(var(--sg-accent), var(--sg-accent)) 0 0 / 4px 100% no-repeat;
+  padding-inline-start: 1.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) { sg-ledger-statement, sg-ledger-statement * { animation: none; transition: none; } }
+
+@media (forced-colors: active) {
+  sg-ledger-statement, sg-ledger-statement[data-skin] { --ledger-ink: CanvasText; --ledger-ruled: GrayText; --ledger-margin: linear-gradient(CanvasText, CanvasText) 0 0 / 1px 100% no-repeat; }
+  sg-ledger-statement [slot="figure"] { forced-color-adjust: none; color: CanvasText; }
+}
+
+/* print: black on white, the rules kept */
+@media print {
+  sg-ledger-statement, sg-ledger-statement[data-skin] {
+    --ledger-ink: #000; --ledger-ruled: #999; --ledger-paper: #fff;
+    --ledger-margin: linear-gradient(#000, #000) 0 0 / 1px 100% no-repeat;
+    color: #000; -webkit-print-color-adjust: exact; print-color-adjust: exact; break-inside: avoid;
+  }
+  sg-ledger-statement [slot="figure"] { color: #000; }
+}

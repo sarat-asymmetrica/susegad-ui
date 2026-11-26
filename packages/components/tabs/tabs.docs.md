@@ -17,7 +17,7 @@
 </sg-tabs>
 ```
 
-- The `<nav><ul>` list of links and the `<section id>`s it points to are the whole component without JavaScript: every section shows, and each link jumps to its heading. Give the `<nav>` (or the `<ul>` itself) an `aria-label`, or pass `label` on `<sg-tabs>`.
+- The `<nav><ul>` link list and target `<section id>` elements form the complete static fallback: every section shows and each link jumps to its heading. Give the `<nav>` (or `<ul>`) an `aria-label`, or set `label` on `<sg-tabs>`.
 - Each link's `href` must be a `#fragment` matching a section's `id`. Sections are looked up inside `<sg-tabs>` first, then in the whole document.
 - Give exactly one `<ul>` (or `<ol>`) inside `<sg-tabs>`; its direct `<li><a>` children become the tabs.
 
@@ -29,7 +29,7 @@ With JavaScript, `tabs.js` enhances the list into a tablist (`role="tablist"` / 
 
 | | |
 |---|---|
-| `label` | The tablist's accessible name, when the markup gives it none of its own. |
+| `label` | Accessible name for the tablist when none is supplied in markup. |
 | `select(index, { focus = false })` | Select a tab from code. `focus` also moves keyboard focus there. |
 | `activeIndex` | Read only. |
 | `register` | `quiet`, `warm` or `playful`, as usual. |
@@ -50,14 +50,14 @@ Panel swaps use a same-document View Transition where the browser supports one (
 
 - Full ARIA APG tabs semantics: `aria-selected`, roving `tabindex`, `aria-labelledby` on each panel.
 - The underline and its bead are `aria-hidden`; the selected state is always also in `aria-selected` and the hidden panel.
-- Works with no JavaScript as a table of contents; degrades to native anchor navigation.
+- Degrades to a standard table of contents with native anchor navigation when JavaScript is disabled.
 
 ### Conformance (WCAG 2.2 AA)
 
 | Criterion | Status | How it was checked |
 |---|---|---|
 | 1.1.1 Non-text content | Meets | The travelling underline and its bead are drawn with `aria-hidden="true"` (`packages/components/tabs/skins/warm.js`, `skins/playful.js`); the quiet look is a CSS hairline. Everything a tab says is its text. |
-| 1.3.1 Info and relationships | Meets | The tablist, each tab and each panel carry their roles, and each panel is labelled by its tab: `packages/components/tabs/tabs.check.mjs`, "<register> the tablist is announced with its tabs and their selected state" (`tablist "Room details"`, `tab "Overview" [selected]`). Without JavaScript it is a table of contents of plain anchors over headed sections ("no JS: the element is never defined, every section shows, and the links are plain anchors"). |
+| 1.3.1 Info and relationships | Meets | Tablist, tabs, and panels carry full ARIA roles, and each panel is labelled by its tab (`packages/components/tabs/tabs.check.mjs`). With JS disabled, renders as an anchor-linked table of contents ("no JS: the element is never defined, every section shows, and the links are plain anchors"). |
 | 1.4.1 Use of color | Meets | The selected tab is set by `aria-selected`, bold weight and an underline, not colour alone: `packages/components/tabs/tabs.css` (`[aria-selected="true"]`, the quiet hairline, the warm and playful underline); `tabs.check.mjs` asserts the selected state in the accessibility tree. |
 | 1.4.3 Contrast (minimum) | Meets | Tab text is `--sg-text-soft` and the selected tab `--sg-text`, both text roles: `packages/tokens/tokens.test.js` ("AA: <palette> <theme>: every text role on every surface is 4.5:1 or more"). axe: `tools/axe.mjs --url /packages/components/tabs/demo.html`: 0 violations across 6 runs (three registers, light and dark, desktop), 2026-10-07. |
 | 1.4.4 Resize text | Meets | Manual test, 2026-10-07: demo with the root font size at 200 percent at 1280 px, three registers, nothing wider than the screen (throwaway Playwright script). Sizes are in `rem` and tokens: `packages/components/tabs/tabs.css`. |

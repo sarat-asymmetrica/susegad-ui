@@ -1,6 +1,6 @@
 # Banner
 
-`<sg-banner>` is a line of news across the top of a page: closed for the monsoon, doors open at half past nine. A visitor can send it away with a cross, and it stays away on that browser. It is announced to a screen reader once per visit, it can carry an end date after which it shows nothing, and it still reads and dismisses when the browser keeps nothing. Its words are ordinary text on the page, so they can also be read in browse mode.
+`<sg-banner>` is a page-top announcement bar ("Closed for the monsoon, back 1 October"). Visitors can dismiss it with a close button, and dismissals persist in `localStorage`. New banners announce once per session to screen readers, optional `until` attributes expire automatically in IST, and both reading and dismissal fall back cleanly when storage is disabled. Content stays in standard DOM text for browse-mode navigation.
 
 ## Use
 
@@ -15,7 +15,7 @@
 
 The words are yours and sit inside the element, so the page reads without any script. Put the banner first in `<body>` after the skip link, above the header. Use one at a time; a second is a different banner for a different reason, and a burst of announcements is read as the last one.
 
-An empty `<time datetime="…">` is filled with the date in words, read in IST, in the language of the page: "1 October", or "1 ऑक्टोबर" on a Konkani page. A `<time>` that already has text is left alone. The `back` attribute does the same for the common case:
+An empty `<time datetime="…">` is populated with a formatted date in IST in the page language ("1 October", or `"1 ऑक्टोबर"` in Konkani). Pre-populated `<time>` elements remain untouched. The `back` attribute simplifies the common return-date pattern:
 
 ```html
 <sg-banner id="shop" until="2027-09-30" back="2027-10-01">Closed for the monsoon.</sg-banner>
@@ -63,13 +63,13 @@ The label, the cross's name, the announcement and the "Back" line are in `banner
 
 ## Accessibility
 
-- The banner is a named region ("Announcement"). The cross is a native button named "Dismiss this announcement"; it shows a cross only, and the name says what it dismisses, so two banners are not both "Dismiss".
-- The announcement is made through `announce()` **once per visit**, not once per page: the first page that shows the banner says "Announcement: Closed for the monsoon, back 1 October.", and the pages a visitor opens after it in the same tab do not. This is remembered in `sessionStorage` (every read and write wrapped), so closing the tab or opening a new one starts a new visit. With no session storage there is no memory and it is said on each page load. The banner is not a live region, so it is not read twice on one page, and its words are ordinary text in the page, so a screen-reader user can always read them in browse mode.
-- **Without script** the banner is only its words: there is no cross, `until` is not read, and an expired banner stays on the page. Dismissal and the end date both need JavaScript. A site that must not show an expired banner to a browser with no script removes it from its pages when the date has passed.
-- When the banner goes while focus is in it, focus moves to the next thing a person could focus on the page; if there is none, to the page's `<main>` (given `tabindex="-1"` if it has none), never to nowhere.
+- The banner is a named region ("Announcement"). The dismiss button is labelled "Dismiss announcement" so multiple banners are clearly distinguished.
+- Announcements fire through `announce()` **once per session**, not on every navigation: the first page displaying the banner announces `"Announcement: Closed for the monsoon, back 1 October."`, and subsequent pages in the same tab remain silent. State is tracked in `sessionStorage` (all reads and writes guarded with `try/catch`), so closing or opening a new tab starts a fresh session. When storage is unavailable, the banner announces on load. It avoids `aria-live` on the banner itself so browse-mode reading stays uncluttered and announcements never double up.
+- **Without JS,** the banner renders its plain message text without a dismiss button, and `until` expiration is ignored; server-rendered sites without JS should remove expired banners at build or request time.
+- Dismissing a banner while focus is inside moves focus to the next focusable element on the page, or `<main>` (`tabindex="-1"` added if needed) when none follows.
 - The cross is 44 by 44 px and answers a press in every register (`docs/contributing/touch-contract.md`).
-- The decoration (the rule, the bunting) is `aria-hidden` and sits in room the strip reserves for it, so it never covers the words.
-- The dates in words are `<time datetime>` elements, so the machine-readable date stays beside the words.
+- Decorative graphics (the rule and bunting) are `aria-hidden` in reserved space so they never overlap text.
+- Dates render inside `<time datetime>` elements to keep machine-readable timestamps paired with display text.
 
 ### Conformance (WCAG 2.2 AA)
 
@@ -77,7 +77,7 @@ The label, the cross's name, the announcement and the "Back" line are in `banner
 |---|---|---|
 | 1.1.1 Non-text content | Meets | The cross is an SVG set `aria-hidden="true"` inside a button that carries the name, and the rule and the bunting are `aria-hidden`: `packages/components/banner/banner.check.mjs`, "every banner is a named region with a named cross" and "the decoration is hidden from assistive technology". |
 | 1.3.1 Info and relationships | Meets | The banner is a `role="region"` with a name, and each date is a `<time datetime>`: `packages/components/banner/banner.check.mjs`, "every banner is a named region with a named cross" and "each <time> keeps its datetime beside its words". |
-| 1.4.1 Use of color | Meets | The banner says what it says in words; no colour carries meaning, and the cross is a shape. The playful flags are decoration and `aria-hidden`: `packages/components/banner/banner.check.mjs`, "the decoration is hidden from assistive technology". |
+| 1.4.1 Use of color | Meets | Meaning is carried by message text rather than colour, and the close control has a distinct cross shape. Playful bunting is decorative and `aria-hidden`: `packages/components/banner/banner.check.mjs`, "the decoration is hidden from assistive technology". |
 | 1.4.3 Contrast (minimum) | Meets | Manual test, 2026-10-08 (throwaway Playwright script, the demo, painted colours read in the browser): message text on the strip is 13.57:1 and 12.71:1 in quiet (light, dark), 11.36:1 and 15.27:1 in warm, 12.48:1 and 9.41:1 in playful; the cross is 5.92:1 or more in every register and theme. Axe, 0 violations: `packages/components/banner/banner.check.mjs`, "axe, <theme>, <register>: 0 violations". |
 | 1.4.4 Resize text | Meets | Manual test, 2026-10-08: the demo at 320 px with the root font size at 200 percent, three registers: page width 320 and no banner text clipped (throwaway Playwright script). Sizes are `rem`, `em` and tokens: `packages/components/banner/banner.css`. |
 | 1.4.10 Reflow | Meets | Manual test, 2026-10-08: the demo at 320 CSS px, three registers: page width 320, every banner inside the screen. `packages/components/banner/banner.check.mjs`, "<register>: no sideways scroll at 390 px". |
@@ -90,7 +90,7 @@ The label, the cross's name, the announcement and the "Back" line are in `banner
 | 2.4.3 Focus order | Meets | The banner sits where the author puts it (first in the page, after the skip link) and has one control. When it goes with focus inside, focus moves to the next focusable thing after it: `packages/components/banner/banner.check.mjs`, "Enter on the cross dismisses it and focus moves on to the next thing on the page". |
 | 2.4.7 Focus visible | Meets | `packages/components/banner/banner.css` draws the token focus outline on the cross and on links in the words; `tools/touch.check.mjs` requires a focus style. |
 | 2.4.11 Focus not obscured (minimum) | Meets | The banner is in the flow of the page and is never fixed or sticky (`packages/components/banner/banner.css` sets no `position: fixed` or `sticky`), so it cannot cover another control. |
-| 2.5.3 Label in name | Meets | The cross shows no text, so there is no visible label to match; its name, "Dismiss this announcement", says what it does: `packages/components/banner/banner.check.mjs`, "every banner is a named region with a named cross". |
+| 2.5.3 Label in name | Meets | The close button is icon-only and carries `"Dismiss announcement"` (`packages/components/banner/banner.check.mjs`, "every banner is a named region with a named cross"). |
 | 2.5.8 Target size (minimum) | Meets | `packages/components/banner/banner.check.mjs`, "<register>: the cross is a thumb's size": 44 by 44 px in every register at 390 px. |
 | 4.1.2 Name, role, value | Meets | A named region and a native button with a name: `packages/components/banner/banner.check.mjs`, "every banner is a named region with a named cross". Axe, 0 violations, with a cross focused: "axe, <theme>, with a cross focused: 0 violations". |
 | 4.1.3 Status messages | Meets | The announcement is made through `announce()` once per visit: `packages/components/banner/banner.check.mjs`, "ariaNotify: said once, with the label and the words", "a second page of the same visit does not say it again" and "no ariaNotify: one polite live region says it once"; a banner that arrives dismissed or out of date says nothing ("a banner that arrives already dismissed says nothing", "gone at midnight in Panjim, and silent"). |
@@ -104,4 +104,4 @@ The label, the cross's name, the announcement and the "Back" line are in `banner
 
 ## Checks
 
-`node --test packages/components/banner/banner.test.js` covers the pure core: `until` read in IST (also with the machine in New York, London and Auckland), the phases, the storage key, storage that is missing, blocked or full, the dates in words in English and in both Konkani scripts, the announcement and the shapes of the rule and the bunting. `node packages/components/banner/banner.check.mjs` checks the behaviour in a browser: the markup, a dismissal that survives a reload, storage that throws, the announcement said once through both paths, `until` at the minute it turns over in three zones, focus after a dismissal, the three registers, reduced motion and axe.
+`node --test packages/components/banner/banner.test.js` covers the pure core: `until` parsed in IST (verified across New York, London, and Auckland time zones), phase transitions, storage keys, missing/blocked/full storage fallbacks, localized dates in English and both Konkani scripts, announcements, and rule/bunting geometry. `node packages/components/banner/banner.check.mjs` verifies browser behaviour: markup, persistent dismissal across reloads, storage error handling, one-time announcements via both paths, `until` rollovers across three time zones, focus management on dismiss, all three registers, reduced motion, and axe.

@@ -1,0 +1,48 @@
+{
+  "name": "margin-figure",
+  "type": "component",
+  "stability": "experimental",
+  "title": "Margin figure",
+  "description": "A small illustration and caption positioned in the page margin alongside a target block. On wide screens it renders in the margin level with the `for` block's top, out of normal flow so body text does not shift; on narrow viewports or without margin space it renders inline as a strip without overlapping text. `absent` suppresses rendering entirely with zero reserved space. Limited to one active instance per page: subsequent instances render nothing and log one console warning. Decorative (`alt=\"\"`, `aria-hidden`) unless given explicit `alt` text. Static across all registers with no blend modes, requiring artwork with a genuine alpha channel.",
+  "version": "0.1.0",
+  "useFor": [
+    "margin-figure",
+    "margin-illustration",
+    "aside-drawing",
+    "side-picture",
+    "figure-beside-text"
+  ],
+  "files": [
+    "margin-figure.js",
+    "margin-figure.core.js",
+    "margin-figure.css",
+    "skins/quiet.js",
+    "skins/warm.js",
+    "skins/playful.js",
+    "fixtures/teapot.svg",
+    "fixtures/cup.svg",
+    "margin-figure.prompt.md",
+    "margin-figure.docs.md"
+  ],
+  "dependencies": [
+    "core-component",
+    "core",
+    "tokens"
+  ],
+  "registers": [
+    "quiet",
+    "warm",
+    "playful"
+  ],
+  "prompt": "margin-figure.prompt.md",
+  "docs": "margin-figure.docs.md",
+  "budget": {
+    "jsBytes": 12288,
+    "reason": "Decision 0005 allows 12 KB of behaviour plus 8 KB a skin. This is a still figure: the element and its pure core only, with three skins that mount nothing (the registers are CSS in margin-figure.css)."
+  },
+  "motif": {
+    "origin": "none",
+    "tier": "everyday",
+    "gloss": "No cultural motif; a slot for whatever small drawing the page brings."
+  }
+}

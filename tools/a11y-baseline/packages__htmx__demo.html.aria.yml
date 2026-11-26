@@ -1,0 +1,49 @@
+- main:
+  - heading "A page the server draws" [level=1]
+  - paragraph
+  - button "Refresh the ledger"
+  - button "Add an invoice"
+  - button "Sync now"
+  - progressbar "Syncing the ledger"
+  - paragraph
+  - navigation "Ledger views":
+    - tablist "Ledger views":
+      - tab "Overview" [selected]
+      - tab "Invoices"
+      - tab "Notes"
+  - tabpanel "Overview":
+    - heading "Overview" [level=2]
+    - paragraph
+  - complementary:
+    - paragraph
+  - paragraph:
+    - button "Ask the house"
+  - textbox "Your name": Sarat
+  - region "Open invoices":
+    - table "Open invoices":
+      - caption
+      - rowgroup:
+        - row "Buyer Due":
+          - columnheader "Buyer":
+            - button "Buyer"
+          - columnheader "Due":
+            - button "Due"
+      - rowgroup:
+        - row "St. Anne's convent kitchen ₹38,500":
+          - cell "St. Anne's convent kitchen"
+          - cell "₹38,500"
+        - row "Furtado & Sons, Aldona ₹12,000":
+          - cell "Furtado & Sons, Aldona"
+          - cell "₹12,000"
+        - row "Café <Ponda> \"Chai Stop\" ₹4,500":
+          - cell "Café <Ponda> \"Chai Stop\""
+          - cell "₹4,500"
+  - img "A kolam: one unbroken line looping around a grid of dots"
+  - heading "Season ledger" [level=2]
+  - paragraph
+  - status
+  - region "What the adapter did":
+    - heading "What the adapter did" [level=2]
+    - list
+    - paragraph
+    - paragraph

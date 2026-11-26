@@ -57,7 +57,7 @@ export function accessibilityPage(summary, pageNames, { withoutTable = [] } = {}
     const short = { 'Meets': 'Meets', "Meets with author's part": "Author's part", 'Not applicable': 'N/A', 'Does not meet': 'Gap' };
     const cell = (cls, v) => `<td class="num" data-label="${cls}" data-short="${short[cls]}">${v.length ? `<b>${v.length}</b>` : '<span class="none">none</span>'}</td>`;
     const link = pageNames.has(c.name) ? `<a href="components/${esc(c.name)}#a11y">${esc(c.name)}</a>` : esc(c.name);
-    return `<tr><th scope="row">${link}</th><td data-label="Kind of component">${esc(c.traits)}</td>${cell('Meets', c.meets)}${cell("Meets with author's part", c.author)}${cell('Not applicable', c.na)}${cell('Does not meet', c.gap)}</tr>`;
+    return `<tr><th scope="row">${link}</th><td data-label="Kind">${esc(c.traits)}</td>${cell('Meets', c.meets)}${cell("Meets with author's part", c.author)}${cell('Not applicable', c.na)}${cell('Does not meet', c.gap)}</tr>`;
   }).join('\n        ');
   const sections = [
     { id: 'tables', title: t.tablesTitle, body: `<p>${esc(t.tablesBody(n, total))}</p>
@@ -80,8 +80,8 @@ export function accessibilityPage(summary, pageNames, { withoutTable = [] } = {}
         <section id="components" aria-labelledby="components-h">
           <h2 id="components-h">${esc(t.listTitle)} <span class="count">${n}</span></h2>
           <details class="fold" id="components-list" open>
-          <summary>${n} components, with their counts</summary>
-          <div class="table-wrap a11y-table" tabindex="0" role="region" aria-label="Conformance counts, by component">
+          <summary>${n} components tested</summary>
+          <div class="table-wrap a11y-table" tabindex="0" role="region" aria-label="Conformance counts by component">
           <table class="summary">
             <thead><tr><th scope="col">Component</th><th scope="col">Kind</th><th scope="col">Meets</th><th scope="col">Meets with author's part</th><th scope="col">Not applicable</th><th scope="col">Does not meet</th></tr></thead>
             <tbody>
@@ -92,7 +92,7 @@ export function accessibilityPage(summary, pageNames, { withoutTable = [] } = {}
         </section>
       </div>
       <aside class="side-aside" aria-label="On this page">
-        ${tocNav([{ id: 'tables', text: 'The tables' }, { id: 'claim', text: 'What they can say' }, { id: 'gigw', text: 'GIGW 3.0' }, { id: 'browsers', text: 'Browsers' }, { id: 'how', text: 'How we test' }, { id: 'components', text: t.listTitle }])}
+        ${tocNav([{ id: 'tables', text: 'Conformance tables' }, { id: 'claim', text: 'Scope' }, { id: 'gigw', text: 'GIGW 3.0' }, { id: 'browsers', text: 'Browsers' }, { id: 'how', text: 'Test methodology' }, { id: 'components', text: t.listTitle }])}
       </aside>
     </div>`;
   return page({ title: t.title, description: t.description, depth: 0, path: 'accessibility', active: 'accessibility', main, scripts: ['trust-page.js'] });

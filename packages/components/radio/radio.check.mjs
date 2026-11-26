@@ -10,10 +10,11 @@
 // the drawing is hidden from assistive tech; `value` reads and writes; reduced
 // motion adds no visible animation; forced colours bring back native radios.
 
-import { harness } from '../../../tools/lib/component-check.mjs';
+import { harness, settle } from '../../../tools/lib/component-check.mjs';
 
 const h = await harness({ axe: "tools/smoke.mjs axes /packages/components/radio/demo.html once, at 1280 px in the default register and light theme; the other registers, the dark theme and the states this check opens are not axe-checked (docs/DEBT.md row 48)" });
 const { server, check, engine } = h;
+const BREAK = (process.argv.find(a => a.startsWith('--break=')) ?? '').slice(8);
 const demo = `${server.url}/packages/components/radio/demo.html`;
 const chosen = (p, name) => p.evaluate(n => document.querySelector(`input[name="${n}"]:checked`)?.value ?? null, name);
 const focused = p => p.evaluate(() => `${document.activeElement.name}=${document.activeElement.value}`);
@@ -62,6 +63,8 @@ async function keys(p, tag) {
     check(`${tag} the arrows skip a disabled radio`, await chosen(p, 'arrive') === 'air', await chosen(p, 'arrive'));
   }
 }
+
+if (!BREAK) {
 
 // ── no JavaScript ───────────────────────────────────────────────────────────
 {
@@ -166,4 +169,192 @@ for (const register of ['warm', 'playful']) {
   await ctx.close();
 }
 
-await h.done();
+}
+
+// ════════════════════════════════════════════════════════════════════════════════════════════
+// look="pill" (GOAL-WRIGHT-PIECES, rung 2, S2): 48 px pills, and no answer styled as better than another.
+//
+//   node packages/components/radio/radio.check.mjs --break=pill-bias|pill-target|pill-contrast|pill-focus|forced-disabled|forced-ring
+//   (a planted fault, served in place of the real stylesheet; the named clauses must go red)
+// ════════════════════════════════════════════════════════════════════════════════════════════
+
+/** Every planted fault is a literal needle that occurs once in the served file; the mutant guard reads this table. */
+const BREAKS = {
+  'pill-bias': ['radio.css', 'sg-radio-group[look="pill"] label:has(> input[type="radio"]:checked) {\n  color: var(--sg-on-accent, Canvas);', 'sg-radio-group[look="pill"] label:has(> input[type="radio"]:checked):not(:first-of-type) {\n  color: var(--sg-on-accent, Canvas);'],
+  'pill-target': ['radio.css', 'min-block-size: max(3rem, 48px);', 'min-block-size: 1.5rem;'],
+  'pill-contrast': ['radio.css', 'color: var(--sg-on-accent, Canvas);', 'color: var(--sg-text-soft, Canvas);'],
+  'pill-focus': ['radio.css', ':focus) {\n  outline: var(--sg-focus-width, 2px) solid var(--sg-focus, Highlight);', ':focus) {\n  outline: none;'],
+  'forced-disabled': ['radio.css', 'color: GrayText; background: Canvas; border-style: dashed; }', 'color: GrayText; border-style: dashed; }'],
+  'forced-ring': ['radio.css', ':focus) { outline-color: Highlight; }', ':focus) { }'],
+};
+if (BREAK && !BREAKS[BREAK]) { console.error(`unknown --break=${BREAK}`); process.exit(2); }
+const tagged = s => (BREAK ? `[--break=${BREAK}] ${s}` : s);
+const planted = [];
+
+async function pillContext(opts = {}) {
+  const ctx = await h.context(opts);
+  if (BREAK) {
+    const [file, needle, repl] = BREAKS[BREAK];
+    await ctx.route(`**/${file}`, async r => {
+      const res = await r.fetch(), text = await res.text();
+      if (!text.includes(needle)) { planted.push(`--break=${BREAK}: needle not found in ${file}`); return r.fulfill({ response: res, body: text }); }
+      r.fulfill({ response: res, body: text.split(needle).join(repl) });
+    });
+  }
+  return ctx;
+}
+
+/** In the page: every pill's colours, tick, size and ratios, as the person sees them now. */
+const sample = () => {
+  const px = c => { const k = document.createElement('canvas').getContext('2d', { willReadFrequently: true }); k.clearRect(0, 0, 1, 1); k.fillStyle = c; k.fillRect(0, 0, 1, 1); const [r, g, b, a] = k.getImageData(0, 0, 1, 1).data; return [r, g, b, a / 255]; };
+  const lum = ([r, g, b]) => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return +((x + 0.05) / (y + 0.05)).toFixed(2); };
+  const page = px(getComputedStyle(document.body).backgroundColor);
+  return [...document.querySelectorAll('#pill-card label')].map(l => {
+    const i = l.querySelector('input'), cs = getComputedStyle(l), t = getComputedStyle(l, '::before'), r = l.getBoundingClientRect();
+    return {
+      value: i.value, checked: i.checked, disabled: i.disabled,
+      look: [cs.backgroundColor, cs.color, cs.borderTopColor, cs.borderTopWidth, cs.borderTopStyle, cs.borderTopLeftRadius].join(' | '),
+      tick: t.opacity, tickW: t.width, w: Math.round(r.width * 10) / 10, h: Math.round(r.height * 10) / 10,
+      art: [...l.querySelectorAll('.sg-radio-art')].every(a => getComputedStyle(a).display === 'none'),
+      words: ratio(px(cs.color), px(cs.backgroundColor)), edge: ratio(px(cs.borderTopColor), page),
+    };
+  });
+};
+const sampleAfterChoosing = async (p, value) => {
+  await p.locator(`#pill-card label:has(input[value="${value}"])`).click();
+  await p.mouse.move(0, 0);
+  await settle(p);
+  return p.evaluate(sample);
+};
+
+async function pillClauses(p, tag) {
+  const values = await p.evaluate(() => [...document.querySelectorAll('#pill-card input')].filter(i => !i.disabled).map(i => i.value));
+  const runs = [];
+  for (const v of values) runs.push({ v, pills: await sampleAfterChoosing(p, v) });
+  const unchosen = runs.flatMap(r => r.pills.filter(x => !x.checked && !x.disabled)), chosen = runs.flatMap(r => r.pills.filter(x => x.checked));
+  const lookOf = x => x.look, set = a => [...new Set(a)];
+  check(tagged(`${tag} every unchosen option has one set of colours, whichever answer is chosen`), unchosen.length >= 6 && set(unchosen.map(lookOf)).length === 1, set(unchosen.map(lookOf)).join(' // '));
+  check(tagged(`${tag} every option has one set of colours when it is the chosen one (${values.join(', ')})`), chosen.length === values.length && set(chosen.map(lookOf)).length === 1, set(chosen.map(lookOf)).join(' // '));
+  check(tagged(`${tag} the chosen colours differ from the unchosen ones (control: the probe can tell them apart)`), set([...chosen, ...unchosen].map(lookOf)).length === 2);
+  const last = runs.at(-1).pills;
+  check(tagged(`${tag} the tick shows on the chosen pill alone, and every pill keeps the same room for it`), runs.every(r => r.pills.filter(x => x.tick === '1').length === 1 && r.pills.find(x => x.tick === '1').checked) && set(last.map(x => x.tickW)).length === 1 && parseFloat(last[0].tickW) > 8, JSON.stringify(last.map(x => [x.value, x.tick, x.tickW])));
+  check(tagged(`${tag} every pill is at least 48 px tall and 48 px wide`), last.every(x => x.h >= 48 && x.w >= 48), last.map(x => `${x.value} ${x.w}x${x.h}`).join(', '));
+  check(tagged(`${tag} the drawings are not shown on a pill`), last.every(x => x.art));
+  check(tagged(`${tag} the chosen pill's words are 4.5:1 or more on its fill, and an unchosen pill's too`), chosen.every(x => x.words >= 4.5) && unchosen.every(x => x.words >= 4.5), `chosen ${Math.min(...chosen.map(x => x.words))}, unchosen ${Math.min(...unchosen.map(x => x.words))}`);
+  check(tagged(`${tag} an unchosen pill's edge is 3:1 or more on the page`), unchosen.every(x => x.edge >= 3), `lowest ${Math.min(...unchosen.map(x => x.edge))}`);
+}
+
+for (const theme of ['light', 'dark']) for (const register of ['quiet', 'warm', 'playful']) {
+  if (BREAK && !(theme === 'light' && register === 'quiet') && !(theme === 'dark' && register === 'playful')) continue;
+  const ctx = await pillContext();
+  const p = await ctx.newPage();
+  const errors = [];
+  p.on('pageerror', e => errors.push(String(e)));
+  p.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+  await p.goto(`${demo}?register=${register}&theme=${theme}`);
+  await p.waitForFunction(() => window.__ready && [...document.querySelectorAll('sg-radio-group')].every(e => e.dataset.skin));
+  await pillClauses(p, `pill, ${register}, ${theme}:`);
+  if (!BREAK) check(`pill, ${register}, ${theme}: no console or page errors`, errors.length === 0, errors.join(' | '));
+  await ctx.close();
+}
+
+// keyboard, focus ring, narrow screens, large text, reduced motion, forced colours, no JavaScript
+{
+  const ctx = await pillContext({ viewport: { width: 1100, height: 900 } });
+  const p = await ctx.newPage();
+  await p.goto(`${demo}?register=playful&theme=light`);
+  await p.waitForFunction(() => window.__ready && [...document.querySelectorAll('sg-radio-group')].every(e => e.dataset.skin));
+  await p.locator('#pill-card input[value="8"]').focus();
+  await p.keyboard.press('ArrowRight');
+  await settle(p);
+  const k = await p.evaluate(() => { const i = document.activeElement, l = i.closest('label'), cs = getComputedStyle(l); return { at: `${i.name}=${i.value}`, checked: i.checked, outline: cs.outlineStyle, width: parseFloat(cs.outlineWidth), offset: parseFloat(cs.outlineOffset), on: i.matches(':focus-visible') }; });
+  // WebKit reports no :focus-visible for a radio moved by an arrow key, so the ring is read, not the pseudo-class
+  check(tagged('pill: the arrow keys move and choose, and the focused pill wears a 2 px ring outside its edge'), k.at === 'slot=10' && k.checked && k.outline === 'solid' && k.width >= 2 && k.offset >= 2, JSON.stringify(k));
+  await p.locator('#pill-card label:has(input[value="12"])').click();
+  await p.mouse.move(0, 0);
+  const mouse = await p.evaluate(() => { const i = document.querySelector('#pill-card input:checked'), cs = getComputedStyle(i.closest('label')); return { at: i.value, outline: cs.outlineStyle }; }); // WebKit does not focus a radio on a click, so read the chosen pill, not the focused one
+  if (engine === 'webkit') h.skip('pill: a click on a pill draws no ring', 'WebKit does not focus a radio on a click, so there is no focused pill to carry a ring and the clause cannot go red there');
+  else check(tagged('pill: a click on a pill chooses it and draws no ring (the ring is for the keyboard)'), mouse.at === '12' && mouse.outline === 'none', JSON.stringify(mouse));
+  await ctx.close();
+}
+for (const [what, width, css] of [['390 px wide', 390, ''], ['320 px wide at 200% text', 320, 'html { font-size: 200% !important; }']]) {
+  const ctx = await pillContext({ viewport: { width, height: 800 } });
+  const p = await ctx.newPage();
+  await p.goto(`${demo}?register=warm&theme=light`);
+  await p.waitForFunction(() => window.__ready && [...document.querySelectorAll('sg-radio-group')].every(e => e.dataset.skin));
+  if (css) await p.addStyleTag({ content: css });
+  await p.waitForTimeout(150);
+  const m = await p.evaluate(() => { const card = document.querySelector('#pill-card'), c = card.getBoundingClientRect(); const ls = [...card.querySelectorAll('label')].map(l => l.getBoundingClientRect()); return { page: document.documentElement.scrollWidth, inside: ls.every(r => r.left >= c.left - 0.5 && r.right <= c.right + 0.5), minH: Math.min(...ls.map(r => r.height)), longest: Math.max(...ls.map(r => r.height)) }; });
+  check(tagged(`pill, ${what}: no sideways scroll, every pill inside its card, the long answer wraps inside its pill, and none is under 48 px`), m.page <= width && m.inside && m.minH >= 48 && m.longest > m.minH, JSON.stringify(m));
+  await ctx.close();
+}
+for (const register of ['quiet', 'playful']) {
+  const ctx = await pillContext({ reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  await p.goto(`${demo}?register=${register}`);
+  await p.waitForFunction(() => window.__ready);
+  const t = await p.evaluate(() => [...document.querySelectorAll('#pill-card label')].map(l => getComputedStyle(l).transitionDuration));
+  check(tagged(`pill, ${register}, reduced motion: no colour fades on a pill`), t.every(d => d === '0s'), t.join(','));
+  await ctx.close();
+}
+{
+  const ctx = await pillContext({ forcedColors: 'active' });
+  const p = await ctx.newPage();
+  await p.goto(`${demo}?register=quiet`);
+  await p.waitForFunction(() => window.__ready);
+  const f = await p.evaluate(() => { const ls = [...document.querySelectorAll('#pill-card label')]; const on = ls.find(l => l.querySelector('input').checked), off = ls.find(l => !l.querySelector('input').checked && !l.querySelector('input').disabled); const i = on.querySelector('input'); return { appearance: getComputedStyle(i).appearance, on: getComputedStyle(on).backgroundColor, off: getComputedStyle(off).backgroundColor, tick: getComputedStyle(on, '::before').opacity }; });
+  check(tagged('pill, forced colours: the chosen pill is the system highlight, with its tick, and the native radio stays unseen'), f.appearance === 'none' && f.on !== f.off && f.tick === '1', JSON.stringify(f));
+  // the disabled pill sits on Canvas, not on the page's sunk ground, and the keyboard ring is the system Highlight
+  await p.locator('#pill-card input[value="8"]').focus();
+  await p.keyboard.press('ArrowRight');
+  const sys = await p.evaluate(() => {
+    const probe = (prop, v) => { const s = document.createElement('span'); s.style[prop] = v; document.body.append(s); const out = getComputedStyle(s)[prop]; s.remove(); return out; };
+    const dis = document.querySelector('#pill-card input:disabled').closest('label'), on = document.activeElement.closest('label'), cs = getComputedStyle(on);
+    return { disabled: getComputedStyle(dis).backgroundColor, canvas: probe('backgroundColor', 'Canvas'), ring: cs.outlineColor, highlight: probe('color', 'Highlight'), ringStyle: cs.outlineStyle };
+  });
+  check(tagged('pill, forced colours: the disabled pill is on Canvas'), sys.disabled === sys.canvas, JSON.stringify(sys));
+  check(tagged('pill, forced colours: the keyboard ring is the system Highlight'), sys.ringStyle === 'solid' && sys.ring === sys.highlight, JSON.stringify(sys));
+  await ctx.close();
+}
+if (!BREAK) {
+  const ctx = await h.context({ javaScriptEnabled: false, reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  await p.goto(demo);
+  const n = await p.evaluate(sample);
+  const on = n.find(x => x.checked), off = n.find(x => !x.checked && !x.disabled);
+  check('pill, no JS: CSS alone makes 48 px pills, the chosen one filled with a tick', n.every(x => x.h >= 48 && x.w >= 48) && on.look !== off.look && on.tick === '1' && off.tick === '0' && on.words >= 4.5, JSON.stringify({ on: on.look, off: off.look }));
+  await ctx.close();
+  const dark = await h.context({ javaScriptEnabled: false, colorScheme: 'dark' });
+  const q = await dark.newPage();
+  await q.goto(demo);
+  const d = await q.evaluate(sample);
+  check('pill, no JS, dark: the chosen pill is 4.5:1 and an unchosen edge 3:1', d.filter(x => x.checked).every(x => x.words >= 4.5) && d.filter(x => !x.checked && !x.disabled).every(x => x.words >= 4.5 && x.edge >= 3), JSON.stringify(d.map(x => [x.value, x.words, x.edge])));
+  await dark.close();
+  // a click on a pill chooses the radio under it, and the form sends it
+  const form = await h.context({ javaScriptEnabled: false });
+  const f = await form.newPage();
+  await f.goto(demo);
+  await f.locator('#pill-card label:has(input[value="12"])').click();
+  await f.locator('input[name="guests"][value="6"]').check();
+  await f.locator('input[name="arrive"][value="air"]').check();
+  await Promise.all([f.waitForURL(/sent=1/), f.click('button[type="submit"]')]);
+  const s = new URL(f.url()).searchParams;
+  check('pill, no JS: a click on the pill chooses the radio under it, and the form sends it', s.get('slot') === '12', s.toString());
+  await form.close();
+  // axe with an answer chosen, in the playful register at night
+  const open = await h.context();
+  const a = await open.newPage();
+  await a.goto(`${demo}?register=playful&theme=dark`);
+  await a.waitForFunction(() => window.__ready && [...document.querySelectorAll('sg-radio-group')].every(e => e.dataset.skin));
+  await a.locator('#pill-card label:has(input[value="10"])').click();
+  await settle(a);
+  const v = await h.axe(a);
+  check('axe, pill chosen, playful at night: 0 violations', !v.length, v.join('; '));
+  await open.close();
+  const nj = await h.axeNoJs('/packages/components/radio/demo.html');
+  check('axe without JavaScript, pills included: 0 violations', !nj.length, nj.join('; '));
+}
+if (BREAK && planted.length) check(`--break=${BREAK}: the planted fault was applied`, false, planted.join(' | '));
+
+await h.done({ expectRed: !!BREAK });

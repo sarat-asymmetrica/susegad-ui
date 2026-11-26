@@ -1,0 +1,110 @@
+/* <sg-month-grid>: counts by month across years. A real table: years down the side, months across, one number a cell.
+ *
+ * What it never draws: a shade for a high or low month, a line through the year, a total, an average, a caption. Every cell
+ * has the same ground and the same ink; the only marks are the hairlines between rows, and a blank is simply blank.
+ *
+ * The width. The month headers hold the full name as hidden text and two short forms marked aria-hidden: three letters when the
+ * grid has room and one letter (J F M A M J J A S O N D) when it does not. The grid asks its own width, not the screen's, so it
+ * is right in a narrow column on a desktop too. The table never turns on its side and never turns into a list. If a number or
+ * a large text size needs more room than the column has, the element itself scrolls sideways inside its own box (the page never
+ * does) and, with script, becomes keyboard focusable so the rest can be reached.
+ *
+ * Ink: the numbers and the year are --sg-text; the month headers --sg-text-soft; the rules --sg-rule-strong and --sg-rule.
+ * month-grid.check.mjs reads the painted colours in every palette, theme and register. */
+
+sg-month-grid {
+  --mg-ink: var(--sg-text);
+  --mg-head: var(--sg-text-soft);
+  --mg-year: var(--sg-text);
+  --mg-head-rule: var(--sg-ink, var(--sg-text));
+  --mg-head-rule-width: 1px;
+  --mg-row-rule: var(--sg-rule);
+  --mg-ground: transparent;
+  --mg-pad-y: 0.65em;
+  --mg-year-font: var(--sg-font-display);
+
+  display: block;
+  position: relative; /* the hidden month names are absolutely placed: with this they sit inside the scrolling box, not past it on the page */
+  box-sizing: border-box;
+  container-type: inline-size;
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: var(--sg-month-grid-measure, 46rem);
+  overflow-x: auto;
+  overflow-y: hidden;
+  color: var(--mg-ink);
+  background: var(--mg-ground);
+  font-family: var(--sg-font-body);
+  font-size: var(--sg-step-0, 1rem);
+  font-weight: 400;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  animation: none;
+  transition: none;
+}
+sg-month-grid[hidden] { display: none; }
+sg-month-grid:focus-visible { outline: 2px solid var(--sg-focus, currentColor); outline-offset: 2px; }
+sg-month-grid *, sg-month-grid *::before, sg-month-grid *::after { animation: none; transition: none; }
+
+sg-month-grid table { inline-size: 100%; border-collapse: collapse; margin: 0; }
+sg-month-grid th, sg-month-grid td {
+  padding: var(--mg-pad-y) 0.2em;
+  text-align: center;
+  font-weight: 400;
+  background: none;
+  border: 0;
+  border-block-end: 1px solid var(--mg-row-rule);
+}
+sg-month-grid thead th {
+  color: var(--mg-head);
+  font-size: var(--sg-step--1, 0.875rem);
+  border-block-end: var(--mg-head-rule-width) solid var(--mg-head-rule);
+}
+sg-month-grid td { font-size: 1.05em; color: var(--mg-ink); font-variant-numeric: tabular-nums lining-nums; }
+sg-month-grid tbody th[scope="row"] {
+  text-align: start;
+  padding-inline-end: 0.5em;
+  font-family: var(--mg-year-font);
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--mg-year);
+  white-space: nowrap;
+}
+/* twelve equal month columns (percentages are the one length an auto-layout table takes as a width; a column still grows if its words need it) */
+sg-month-grid thead th:first-child { width: 13.6%; }
+sg-month-grid thead th + th { width: 7.2%; }
+
+/* three letters when there is room, one when there is not */
+sg-month-grid .sg-mg-1 { display: none; }
+@container (max-width: 34rem) {
+  sg-month-grid .sg-mg-3 { display: none; }
+  sg-month-grid .sg-mg-1 { display: inline; }
+  sg-month-grid thead th:first-child { width: 12.8%; }
+  sg-month-grid thead th + th { width: 7.26%; }
+  sg-month-grid td { font-size: 1em; }
+  sg-month-grid thead th { font-size: var(--sg-step--1, 0.875rem); }
+}
+
+/* the registers: quiet is the whole design; warm and playful change the paper and the head rule */
+sg-month-grid[data-skin="warm"] {
+  --mg-ground: var(--sg-surface-raised);
+  --mg-head-rule-width: 2px;
+  padding-inline: 0.5rem;
+}
+sg-month-grid[data-skin="playful"] {
+  --mg-head-rule: var(--sg-accent);
+  --mg-head-rule-width: 3px;
+  --mg-year: var(--sg-accent-text, var(--sg-text));
+}
+
+@media (prefers-reduced-motion: reduce) { sg-month-grid, sg-month-grid * { animation: none; transition: none; } }
+
+@media (forced-colors: active) {
+  sg-month-grid, sg-month-grid[data-skin] { --mg-head-rule: CanvasText; --mg-row-rule: GrayText; --mg-head: CanvasText; --mg-year: CanvasText; }
+}
+
+@media print {
+  sg-month-grid, sg-month-grid[data-skin] {
+    --mg-ink: #000; --mg-head: #333; --mg-year: #000; --mg-head-rule: #000; --mg-row-rule: #999; --mg-ground: #fff;
+    overflow: visible; break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+}

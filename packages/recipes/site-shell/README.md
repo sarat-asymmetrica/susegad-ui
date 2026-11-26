@@ -1,36 +1,36 @@
 # Site shell
 
-Proves that Wave 5's pieces work together, for a fictional homestay, Casa Aldona.
+Demonstrates navigation, overlay, scroll, and transition components composed together on one page for Casa Aldona, a sample homestay.
 
 ```sh
 node tools/serve.mjs
 # open /packages/recipes/site-shell/index.html
 ```
 
-## What it composes
+## Components composed
 
-| Piece | Where |
+| Component | Role |
 |---|---|
-| `<sg-tabs>` | the header's primary navigation (Overview, Rooms, Book), driving which `<section>` of `<main>` shows |
-| `<sg-action-menu>` | the header's Account menu, wrapping an `<sg-button>` trigger |
-| `<sg-dialog>` | "Ask the house", opened from a link in Overview |
-| `<sg-drawer>` | the full room list, opened from a link in Rooms |
-| `<sg-scroll-section>` | wraps `<sg-scene name="paus">` in Overview; the window's fog clears in step with real scroll |
-| the Kantar interlude | plays between the two steps of the Book section's small booking flow |
+| `<sg-tabs>` | Primary navigation in the header (Overview, Rooms, Book), controlling which `<section>` of `<main>` is active |
+| `<sg-action-menu>` | Account menu in the header, wrapping an `<sg-button>` trigger |
+| `<sg-dialog>` | "Contact & enquiry form", opened from a link in Overview |
+| `<sg-drawer>` | Full room list, opened from a link in Rooms |
+| `<sg-scroll-section>` | Wraps `<sg-scene name="paus">` in Overview; clears window condensation in step with scroll progress |
+| Kantar transition | Plays between the two steps of the booking flow |
 
-Every one of these is a plain library part, imported and used exactly as its own docs describe; `recipe.js` adds no new theatre. The one thing a page can't do without a script is run the Kantar interlude between the booking flow's two steps, so `recipe.js` exports `mountSiteShell(root)` for that, and `site-shell.core.js` holds the two-step flow's own tiny state (`nextStep`, `isFirstStep`) as a pure, tested unit rather than a magic number in the page's own script.
+Every component is imported and used according to its standard API; `recipe.js` adds no custom animation logic. The only imperative glue is `mountSiteShell(root)`, which triggers the Kantar transition between the two booking steps, while `site-shell.core.js` keeps the two-step state (`nextStep`, `isFirstStep`) pure and unit-tested.
 
-Tabs' panels are **not** nested inside `<sg-tabs>` here: the `<nav>` lives in the header and the three `<section>`s live in `<main>`, connected only by `id`/`href`, which Tabs' own contract already supports (`tabs.js` looks inside itself first, then falls back to `document.getElementById`). This is the realistic shape of a real site's header, and it proves that fallback path.
+Tab panels are **not** nested inside `<sg-tabs>`: the `<nav>` sits inside the header while the three `<section>` elements live in `<main>`, linked by `id` and `href`. `tabs.js` supports this directly by searching inside itself first and falling back to `document.getElementById`, matching real-world site headers.
 
 ## Registers
 
-- **Quiet**: no curtain theatre for the Kantar interlude (a plain status line instead); Tabs' hairline underline; Dialog and Drawer's plain dimmed backdrop; the scroll section never scrubs (the scene shows its own still).
-- **Warm**: the travelling ink underline; the Carepa surface behind Dialog and Drawer; the curtain, its pool, no singer; the scroll section's slow parallax.
-- **Playful**: the same, brighter, with Menu's stamped list, the underline's bead, the Kantar curtain's singer silhouette, and Drawer's slide delayed by one Teental beat (`talaDelay(1)`, from Drawer's own build).
+- **Quiet**: Plain status line instead of the Kantar curtain transition; hairline tab underline; standard dimmed backdrop for Dialog and Drawer; static scene inside the scroll section.
+- **Warm**: Travelling ink underline; Carepa surface behind Dialog and Drawer; Kantar curtain with pool and no singer silhouette; subtle scroll parallax.
+- **Playful**: Brighter accents with Menu's stamped list, the underline bead, Kantar's singer silhouette, and Drawer's slide timed to one Teental beat (`talaDelay(1)`).
 
-## No JavaScript
+## Without JavaScript
 
-Every `<section>` shows (Tabs is a plain table of contents); `data-sg-dialog`/`data-sg-drawer` openers are real links to `no-js.html`, a real page, so nothing here is ever unreachable.
+All `<section>` blocks remain visible in document order, and `data-sg-dialog` / `data-sg-drawer` triggers are standard links pointing to `no-js.html` so no content becomes unreachable.
 
 ## Verification
 

@@ -29,7 +29,7 @@ The event template wires it to its registration form: the form fires `sg-registe
 |---|---|---|
 | `event` | the event's name | Shown on the card, in the page's language. |
 | `event-id` | a name for the event in no language, such as `mandovi-conclave` | What a kept ticket is matched by. The event's name is written differently on each language's page, so matching on it made a ticket made on one page vanish on the next; with an id the same ticket shows on every page of the event. Give every page the same one. Without it the name and the time must match. |
-| `at` | `2026-11-21T09:30`, read in IST | When it is, written in words in the page's language ("Saturday 21 November, 9:30 am"; in Konkani "शेनवार 21 नोव्हेंबर, सकाळीं 9:30"). A date and time with an offset (`+05:30`, `Z`) is read at that offset. |
+| `at` | `2026-11-21T09:30`, read in IST | Event timestamp formatted in the page language ("Saturday 21 November, 9:30 am"; Konkani `"शेनवार 21 नोव्हेंबर, सकाळीं 9:30"`). Offsets such as `+05:30` or `Z` are honoured. |
 | `register` | `quiet`, `warm`, `playful` | Inherited from the page by default. |
 
 ## Methods and events
@@ -38,20 +38,20 @@ The event template wires it to its registration form: the form fires `sg-registe
 |---|---|
 | `el.issue(name, { id?, issued? })` | Make a ticket for `name`, keep it, show it, finish. Resolves to `{ ticket, kept }` (`kept` says whether the browser kept it; the ticket shows either way), or `null` when the name, the event or the time is missing or wrong. `id` and `issued` are for tests. |
 | `el.show(ticket, { isNew?, kept? })` | Show a ticket (a record from `makeTicket()`) without the finishing moment. Returns whether it was valid. Does not keep it. |
-| `el.forget()` | Forget the ticket on this device and take the card away. It says "Forgotten. The ticket is no longer on this device." once, and moves focus on if it was on the card. The card has a **Forget this ticket** button that does the same. |
-| `el.ticket` | The ticket on show, or `null`. |
+| `el.forget()` | Remove the ticket from this device and hide the card. Announces "Ticket removed from this device." once, and moves focus forward if focus was on the card. The card also provides a **Forget this ticket** button. |
+| `el.ticket` | The displayed ticket object, or `null`. |
 | `sg-ticket` | Bubbles when a ticket is shown: `{ ticket, kept, isNew }`. |
-| `sg-ticket-forget` | Bubbles when the ticket has been forgotten. |
+| `sg-ticket-forget` | Bubbles when the ticket is removed. |
 
 ## What is on the card
 
-A heading ("Your ticket"), the closing line ("You are on the list. See you there."), then the facts (name, event, time in IST) beside the stub: the QR code with the ticket id as real text next to it and what to do at the door. Below: the line that it opens again without a connection, the line that the ticket is kept on this device only and nothing was sent to a server, and the Save as picture button with a status line under it. The words are in `ticket.strings.js`, in English and in Konkani (Devanagari and Romi), from the words written for the conclave kit; the language is the nearest `lang` above the card. The Konkani is a draft for a native reader.
+A heading ("Your ticket"), confirmation line ("Registration confirmed."), attendee details (name, event, time in IST), and a stub containing the QR code, ticket ID text, and entry instructions. Below that sits the offline availability note, the local-storage privacy notice, and a Save as picture button with a status line. Copy lives in `ticket.strings.js` (English, Devanagari Konkani, and Romi Konkani), selected by the nearest ancestor `lang`. Konkani strings await native review.
 
 ## The id
 
-Eight characters in two groups, "K7QD-M3PX", made on the device from the browser's own random numbers (`crypto.getRandomValues`). The 31 characters have no 0, O, 1, I or L, because an id is read aloud and typed at a door. Bytes that would make some characters likelier than others are thrown away, so every character is equally likely. `newId()`, `isId()` and `spokenId()` ("K 7 Q D, M 3 P X") are in `ticket.core.js`.
+Eight characters in two groups, "K7QD-M3PX", generated locally via `crypto.getRandomValues`. The 31-character alphabet omits 0, O, 1, I, and L to avoid confusion when read aloud at entry. Rejection sampling removes modulo bias so every character is equally likely. `newId()`, `isId()`, and `spokenId()` ("K 7 Q D, M 3 P X") live in `ticket.core.js`.
 
-The QR code holds the id and **nothing else**. The picture's accessible name says so ("QR code for ticket K7QD-M3PX. It holds the ticket id and nothing else."), and a unit test and a browser check decode the code the page drew, and the saved picture, with an independent decoder (jsQR) to prove it reads as the id beside it. If you ever put more in the code, change that name to match.
+The QR code encodes the ticket ID only. Its accessible label states the ticket ID ("Ticket K7QD-M3PX QR code"), and both unit and browser checks decode the rendered QR matrix and exported PNG with jsQR to verify they match the displayed ID. Update `qrAlt` if you ever encode additional data.
 
 ## What the device keeps, and what it never does
 
@@ -86,25 +86,25 @@ To replace it, change the `finish()` call in `ticket.js`'s `issue()`; it takes t
 
 The tear runs between the facts and the QR stub: down the card on a wide screen (the stub beside the facts) and across it on a phone (the stub below). The skins read where the stub starts, so it follows the layout. The drawing is `aria-hidden`, sits under the words and lets every click through. Under reduced motion every register is simply drawn. In forced colours the drawing is dropped and the card gets a plain border.
 
-## Without JavaScript
+## Without JS
 
-The ticket is made and drawn by script, so without it there is no ticket: the element is empty and hidden. A site that must work without script keeps its registration on a server and renders the confirmation itself; this component is for a ticket that lives on the visitor's device. The page around it (the event, the form with its consent notice) reads with no script, and the offline recipe's pages say honestly what still works.
+Because tickets are generated client-side, the element renders empty and hidden when JavaScript is disabled. Sites requiring no-JS fallback should issue confirmations server-side; this component is built for local browser-stored tickets. Surrounding event details and consent forms remain readable without JS, and offline recipe pages document offline capabilities directly.
 
 ## Accessibility
 
-- The card is a `<section>` named by its heading ("Your ticket"). The facts are a description list, and the time is a `<time datetime>` so the machine-readable time stays beside the words.
-- The QR picture has a name that says what it holds. Its words (the id as text, and what to do if it will not scan) are real text beside it, so a person who cannot scan can read the id out.
-- The new-ticket announcement is made once, and the card is not a live region, so nothing is read twice. The save result is a polite status line.
-- Save as picture is a native button, at least 44 px tall, and answers a press in every register (`docs/contributing/touch-contract.md`). The heading takes focus programmatically only, after a new ticket.
-- Nothing shows by colour alone, and nothing flashes.
+- The card is a `<section>` named by its heading ("Your ticket"). Facts use a description list, and the time uses `<time datetime>` so machine-readable timestamps stay paired with display text.
+- The QR code carries an accessible name stating its contents ("Ticket ID QR code"). The ticket ID text and fallback instructions sit directly beside it so anyone unable to scan can read or quote the ID.
+- The new-ticket announcement fires once, and the card avoids `aria-live` to prevent duplicate announcements. Save confirmation uses a polite status line.
+- Save as PNG is a native `<button>` at least 44 px tall and responds to touch across all registers (`docs/contributing/touch-contract.md`). Focus moves to the heading programmatically only after issuing a new ticket.
+- Meaning is never conveyed by colour alone, and nothing flashes.
 
 ### Conformance (WCAG 2.2 AA)
 
 | Criterion | Status | How it was checked |
 |---|---|---|
-| 1.1.1 Non-text content | Meets | The QR picture has a name that says what it holds ("QR code for ticket K7QD-M3PX. It holds the ticket id and nothing else.") and its words sit beside it as text; the pencil frame, the tear and the ticket outline are `aria-hidden`: `packages/components/ticket/ticket.check.mjs`, "the code is named, and says it holds the id and nothing else" and "<register> at <width> px: the drawing is hidden from assistive technology and lets clicks through". |
-| 1.3.1 Info and relationships | Meets | The card is a `<section>` named by its heading, the facts are a description list, and the time is a `<time datetime>`: `packages/components/ticket/ticket.check.mjs`, "the card is a group named "Your ticket"", "the facts carry the deck's labels and the time in words, read in IST" and "the time is a <time> with its IST datetime". |
-| 1.4.1 Use of color | Meets | Everything the card says is words: the closing line, the labels and values, the id. The accent colour on the closing line adds nothing the words do not say: `packages/components/ticket/ticket.check.mjs`, "the facts carry the deck's labels and the time in words, read in IST". |
+| 1.1.1 Non-text content | Meets | The QR image carries a descriptive name (`Ticket K7QD-M3PX QR code`) alongside visible text ID and entry instructions; decorative borders, perforations, and outlines are `aria-hidden`: `packages/components/ticket/ticket.check.mjs`. |
+| 1.3.1 Info and relationships | Meets | `<section>` named by its heading, facts in a `<dl>`, and timestamp in `<time datetime>`: `packages/components/ticket/ticket.check.mjs`. |
+| 1.4.1 Use of color | Meets | All ticket details (closing message, field labels and values, ticket ID) are plain text; accent colour on the closing line adds emphasis only: `packages/components/ticket/ticket.check.mjs`. |
 | 1.4.3 Contrast (minimum) | Meets | `packages/components/ticket/ticket.check.mjs`, "every line of text on the card holds 4.5:1 in every register and theme" reads the painted colours in the browser (lowest 5.96:1, the labels in light warm). Manual test, 2026-10-08 (throwaway Playwright script, the demo, six register and theme pairs): values and the id 10.27:1 to 15.27:1; labels and notes 5.96:1 to 9.60:1; the closing line 6.09:1 to 9.05:1 (it was 3.72:1 in dark playful until the check found it, and is now the accent pulled toward the ink); the Save as picture label on its button 4.69:1 in light and 6.34:1 in dark. Axe, 0 violations: `tools/axe.mjs --url /packages/components/ticket/demo.html` (desktop and phone, 6 runs each). Axe lists contrast as "incomplete" under the drawing, so the numbers above are the evidence. |
 | 1.4.4 Resize text | Meets | `packages/components/ticket/ticket.check.mjs`, "<register> at 320 px with text at 200 percent: no sideways scroll": the QR plate shrinks to fit (190 px wide) instead of running off the screen, which it did at 336 px before that check. Manual test, 2026-10-08: the demo at 320 px with the root font size at 200 percent, three registers: page width 320 and every card inside the screen with its text in full (throwaway Playwright script). |
 | 1.4.10 Reflow | Meets | Manual test, 2026-10-08: the demo at 320 CSS px, three registers: page width 320, every card inside the screen, the stub below the facts. `packages/components/ticket/ticket.check.mjs`, "<register> at 390 px: no sideways scroll". |
@@ -117,22 +117,22 @@ The ticket is made and drawn by script, so without it there is no ticket: the el
 | 2.4.3 Focus order | Meets | The card has one control, Save as picture, after the words; a new ticket moves focus to its heading, then Tab goes on to the button: `packages/components/ticket/ticket.check.mjs`, "focus is on the ticket's heading". |
 | 2.4.7 Focus visible | Meets | `packages/components/ticket/ticket.css` draws the token focus outline on the button and on the heading; `tools/touch.check.mjs` requires a focus style. |
 | 2.4.11 Focus not obscured (minimum) | Meets | The card is in the flow of the page and never fixed or sticky (`packages/components/ticket/ticket.css` sets no `position: fixed` or `sticky`), and the heading is focused with scrolling allowed, so it comes into view. |
-| 2.5.3 Label in name | Meets | The button's name is its visible text, "Save as picture" (and its Konkani), set from the one string in `packages/components/ticket/ticket.strings.js`; `packages/components/ticket/ticket.check.mjs`, "the status says it saved, in words" presses it by its visible name. |
+| 2.5.3 Label in name | Meets | The button's accessible name matches its visible text (`"Save as picture"` and its Konkani translations in `packages/components/ticket/ticket.strings.js`); `packages/components/ticket/ticket.check.mjs` presses it by visible name. |
 | 2.5.8 Target size (minimum) | Meets | `packages/components/ticket/ticket.check.mjs`, "<register> at <width> px: Save as picture is a thumb's height": 44 px tall in every register at 1000 and 390 px. |
 | 4.1.2 Name, role, value | Meets | A named section, a native button with its name, and a named QR picture; axe, 0 violations on the demo in both themes and every register, and with a ticket just made and its heading focused: `packages/components/ticket/ticket.check.mjs`, "axe, <theme>, with a ticket just made and its heading focused: 0 violations". |
-| 4.1.3 Status messages | Meets | A new ticket is announced once through `announce()`, in words, with the id a character at a time, and a ticket shown again says nothing; the save result is a polite status line: `packages/components/ticket/ticket.check.mjs`, "one sentence is said, once: the closing line and the id a character at a time", "after a reload the same ticket shows again, quietly" and "the status says it saved, in words". |
+| 4.1.3 Status messages | Meets | A new ticket announces once via `announce()` with the ID spoken character by character, while reloaded tickets remain silent; save confirmations update a polite status line (`packages/components/ticket/ticket.check.mjs`). |
 
 **The page author owns:**
 
-- The words of the event and the name the visitor typed, in the language of the page; `lang` on a value in another language (3.1.2).
-- Telling the visitor the ticket is only on their device if the site keeps no copy: the card says so, but a site that also keeps a record on a server must say that too, in its own notice.
-- A way to get a ticket back if the visitor clears their browser or changes phones. The component keeps nothing elsewhere.
-- Not putting the card under a sticky header that could cover it when it takes focus (2.4.11).
+- Event copy and attendee name in the page language, with `lang` on passages in another language (3.1.2).
+- Disclosing if tickets live only on the visitor's device when no server backup exists.
+- Providing a recovery path if users clear browser data or switch devices, as the component writes nothing off-device.
+- Avoiding sticky headers that could obscure the card heading on programmatic focus (2.4.11).
 
 ## Words
 
-`ticket.strings.js` holds every string, keyed `en`, `gom-Deva`, `gom-Latn`. The page's own facts (the name, the event) are whatever the page gives, in the page's language.
+`ticket.strings.js` holds every string, keyed `en`, `gom-Deva`, `gom-Latn`. Event details and attendee names follow whatever the page provides.
 
 ## Checks
 
-`node --test packages/components/ticket/` covers the pure core: the id (no look-alikes, no bias), the record, the time in words (English and both Konkani scripts, under three machine zones), the rows and the picture's blocks, that the matrix decodes to the id beside it, storage that is missing, blocked, full or damaged, the line-wrapping of the picture and the shapes the skins draw. `node packages/components/ticket/ticket.check.mjs` checks the behaviour in a browser: the card, a ticket made and kept, a reload that shows it quietly, storage trouble, a downloaded PNG that decodes to the id, Konkani, the three registers at 1000 and 390 px, motion and axe.
+`node --test packages/components/ticket/` covers the pure core: ID generation (omitting look-alikes, bias-free), record serialization, IST timestamp formatting (English and both Konkani scripts across three time zones), field layout, QR encoding and decoding verification, storage error fallbacks, line wrapping, and skin geometry. `node packages/components/ticket/ticket.check.mjs` tests browser behaviour: card rendering, persistence across reloads, storage failure states, downloadable PNG QR decoding, Konkani rendering, all three registers at 1000 and 390 px, reduced motion, and axe.

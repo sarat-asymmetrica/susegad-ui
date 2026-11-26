@@ -3,7 +3,7 @@
   "type": "recipe",
   "stability": "experimental",
   "title": "Room details",
-  "description": "A guest-facing room card for a homestay. A skeleton stands in until the room's details really arrive, then inks them in: a painted view, name, beds, the rate in rupees with Indian digit grouping, what is included, and availability as a badge. If the details cannot be loaded it says so plainly, with Try again. Driven by a pure, seeded fake source you swap for your own.",
+  "description": "Guest-facing homestay room card with layout-preserving skeleton loading, illustrated room view, bed and capacity summary, Indian-grouped rupee pricing, included amenities, and availability badges. Displays a clear error alert with a Try again button on failure. Backed by a pure, seeded mock data source ready to swap for a real API.",
   "version": "0.1.0",
   "files": ["recipe.js", "room.core.js", "source.js", "recipe.css", "index.html", "README.md", "recipe.prompt.md"],
   "dependencies": ["skeleton", "badge", "core-component", "core", "engine", "tokens", "core-intl"],

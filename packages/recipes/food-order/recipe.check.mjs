@@ -93,7 +93,7 @@ const headings = p => p.$$eval('h1, h2', hs => hs.map(h => h.textContent.trim())
     };
   });
   r.overflow = (await sidewaysScroll(p)).overflow;
-  check('no JS: the three steps read in order', r.steps.join('|') === 'Choose.|Say when and where.|Send it in WhatsApp.' && r.stepsVisible, JSON.stringify(r.steps));
+  check('no JS: the three steps read in order', r.steps.join('|') === 'Select items:|Add delivery details:|Send on WhatsApp:' && r.stepsVisible, JSON.stringify(r.steps));
   check('no JS: the menu is a readable list of every dish', r.dishes === 9 && r.dishesVisible, `${r.dishes} dishes`);
   check('no JS: one plain wa.me link, 44 px or more, and nothing that would not work (no buttons, no fields)', r.links.length === 1 && /^https:\/\/wa\.me\/919000012345\?text=/.test(r.links[0]) && r.height >= 44 && r.controls === 0, JSON.stringify({ links: r.links.length, h: r.height, c: r.controls }));
   check('no JS: nothing scrolls sideways at 390', r.overflow <= 0, `${r.overflow}px`);
@@ -121,7 +121,7 @@ for (const reg of ['quiet', 'warm', 'playful']) {
   const ctx = await ctxFor({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true });
   const p = await open(ctx, reg);
   const first = await headings(p);
-  check(`phone ${reg}: reading order of the page: heading, how it works, the menu, your order`, first.join('|') === 'Order fresh pasta, in a few taps|How ordering works|The menu|Your order', first.join('|'));
+  check(`phone ${reg}: reading order of the page: heading, how it works, menu, your order`, first.join('|') === 'Order fresh pasta|How ordering works|Menu|Your order', first.join('|'));
   await p.tap('#menu [data-id=fettuccine] .sg-menu-plus');
   await p.tap('#menu [data-id=fettuccine] .sg-menu-plus');
   await p.tap('#menu [data-id=pesto] .sg-menu-plus');
@@ -149,7 +149,7 @@ for (const reg of ['quiet', 'warm', 'playful']) {
   await pop.close();
   await p.waitForTimeout(100);
   s = await linkState(p);
-  check(`phone ${reg}: journey: the tap opens that link, and the page says it is written, not placed`, popUrl === s.href && s.written === "Your order is written; send it in WhatsApp and we'll confirm.", s.written);
+  check(`phone ${reg}: journey: the tap opens that link, and the page says it is written, not placed`, popUrl === s.href && s.written === 'Opened in WhatsApp. Send the message to confirm.', s.written);
   const everything = (await p.evaluate(() => document.body.innerText)).replace(/\s+/g, ' ');
   check(`phone ${reg}: honest: nowhere does the page say the order is placed, booked, confirmed or received`, !/\b(is|been|was) (placed|booked|confirmed|received)\b|\border (placed|booked|confirmed|received)\b|thank you for your order/i.test(everything) && /Nothing is final until we reply and confirm/.test(everything), '');
   if (shots) { await p.evaluate(() => scrollTo(0, 0)); await p.screenshot({ path: `.shots/food-order/${reg}-390-top.png` }); await p.evaluate(() => document.getElementById('order').scrollIntoView()); await p.screenshot({ path: `.shots/food-order/${reg}-390-order.png` }); }
@@ -194,7 +194,7 @@ for (const reg of ['quiet', 'warm', 'playful']) {
   await p.keyboard.type('Gate code 4821');
   const gotLink = await tabTo('sg-wa-send');
   const s = await linkState(p);
-  check('keyboard: Tab walks date, time, how, area, name, notes and ends on the Send link, and the order is complete', gotDate && gotSlot && gotRadio && gotArea && gotName && gotNotes && gotLink && s.href && s.text === s.preview && s.preview === EXPECT, s.preview === EXPECT ? '' : JSON.stringify(s.preview));
+  check('keyboard: Tab walks date, slot, fulfilment, area, name, notes and ends on the Send link, and the order is complete', gotDate && gotSlot && gotRadio && gotArea && gotName && gotNotes && gotLink && s.href && s.text === s.preview && s.preview === EXPECT, s.preview === EXPECT ? '' : JSON.stringify(s.preview));
   const popup = ctx.waitForEvent('page');
   await p.keyboard.press('Enter');
   const pop = await popup;
@@ -220,7 +220,7 @@ for (const reg of ['quiet', 'warm', 'playful']) {
     const p = await open(ctx, reg, `&theme=${theme}`);
     await p.tap?.call(p, '#menu [data-id=fettuccine] .sg-menu-plus').catch(() => p.click('#menu [data-id=fettuccine] .sg-menu-plus'));
     const r = await contrastReport(p, 'main.food-order', { ruled: 'sg-field textarea' });
-    check(`contrast ${reg}/${theme}: every piece of text on the page meets 4.5:1 (3:1 when large), from painted colours`, r.checked > 80 && r.failures.length === 0 && r.skipped.length === 0,
+    check(`contrast ${reg}/${theme}: all text on the page meets 4.5:1 (3:1 when large), from painted colours`, r.checked > 80 && r.failures.length === 0 && r.skipped.length === 0,
       `${r.checked} measured${r.failures[0] ? `, failing: ${JSON.stringify(r.failures.slice(0, 3))}` : ''}${r.skipped[0] ? `, unmeasured: ${r.skipped[0].path} (${r.skipped[0].why})` : ''}`);
     await ctx.close();
   }

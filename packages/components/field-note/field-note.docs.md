@@ -1,6 +1,6 @@
 # Field note
 
-`<sg-field-note>` is the note under a form field that says what is wrong and how to fix it. It follows the browser's own validation, or shows a message from your server. It never nags while someone is still typing their first try.
+`<sg-field-note>` renders a validation message, hint, or unconfirmed blank note beneath a form control. It syncs with browser constraint validation or displays a server message, and avoids interrupting users during initial input.
 
 ## Use
 
@@ -24,6 +24,13 @@ A server can render an error directly, or swap one in with htmx:
 <sg-field-note for="dates">Those dates are booked. The next free nights start on 16 October.</sg-field-note>
 ```
 
+A value that is not known yet is a blank. Write what is missing:
+
+```html
+<span class="label">Key handover time</span>
+<sg-field-note tone="blank">Not yet known. The host confirms it two days before you arrive.</sg-field-note>
+```
+
 Style the field yourself from `aria-invalid`, which the note sets:
 
 ```css
@@ -35,8 +42,8 @@ input[aria-invalid="true"] { border-color: var(--sg-danger); }
 | Attribute | Values | Default |
 |---|---|---|
 | `for` | the field's id | the nearest field before the note |
-| `validate` | follow constraint validation | absent: show the note's own text |
-| `tone` | `error`, `hint` | `error` |
+| `validate` | follow constraint validation | absent: display the element's text |
+| `tone` | `error`, `hint`, `blank` | `error` |
 | `data-value-missing`, `data-type-mismatch`, `data-pattern-mismatch`, `data-too-short`, `data-too-long`, `data-range-underflow`, `data-range-overflow`, `data-step-mismatch`, `data-bad-input` | your wording for that check | ours |
 | `register` | `quiet`, `warm`, `playful` | inherited |
 
@@ -57,6 +64,16 @@ input[aria-invalid="true"] { border-color: var(--sg-danger); }
 4. Trying to submit: every note shows, focus goes to the first problem, and only that one is read aloud.
 5. Resetting the form clears every note.
 
+## A blank: what is not yet known
+
+`tone="blank"` shows a short dashed rule, as a blank on a printed form, followed by words that say what is missing. Write the words yourself ("Key handover time not yet known"). With none, a page running the script says "Not yet known". It is a blank and never a guess: it holds no estimate, no placeholder figure and no example value, and the default words have no digits.
+
+- **Always there:** a blank shows from the first paint and follows no validation, so typing in a field beside it does not take it away. The page removes the note, or writes new words in it, once the value is known.
+- **Not a mistake:** it is set in the soft ink and never in the danger colour, it draws no arrow, no underline and no error mark, and it never sets `aria-invalid`. A field it belongs to (`for`, or the nearest field before it) is described by it.
+- **The same in every register:** the hand face in warm and playful, the body face in quiet. It does not move, so reduced motion changes nothing.
+- **Without JavaScript:** write the words in the element, because the default words come from the script. The dashed rule is CSS.
+- **Forced colours:** the rule and the words are the system's grey.
+
 ## Registers
 
 | | Look | Motion |
@@ -69,7 +86,7 @@ A `hint` is a margin note in the soft ink, with no arrow. Under reduced motion e
 
 ## Starting over
 
-A component that empties a field as part of a new choice (a date range starting a new stay empties the departure) dispatches `sg-reset` on the field. The note starts over, as on a form reset: nothing is wrong until the person leaves the field empty or submits.
+A component that clears a field on a new selection (such as `<sg-date-range>` picking a new check-in date) dispatches `sg-reset` on the field. The note resets its state, as on form reset: no error appears until the user blurs the empty field or submits.
 
 ## Accessibility
 
@@ -81,22 +98,22 @@ A component that empties a field as part of a new choice (a date range starting 
 - A note never appears in the middle of a click. Pressing Send blurs the field you were in; if its note appeared then, it would push Send down and the click would miss. While a pointer is down, the note waits until the click has finished.
 - A note that is asked to show what it already shows writes nothing, so a screen reader never reads it twice.
 - Contrast: the danger colour is 5.1:1 or more on every surface, in every palette and theme.
-- In warm and playful the sentence is in the hand, but anything a person must copy (an example, a number, an email or web address) is set in the body face with tabular figures, because in the hand a 1 reads as an l. `valueRuns()` in the warm skin finds them.
+- In warm and playful the sentence uses the hand face, while copyable values (examples, numbers, email or web addresses) use the body face with tabular figures so `1` never reads like `l`. `valueRuns()` in the warm skin locates them.
 
 ### Conformance (WCAG 2.2 AA)
 
 | Criterion | Status | How it was checked |
 |---|---|---|
-| 1.1.1 Non-text content | Meets | The error mark and the pencil arrow are `aria-hidden="true"` (`packages/components/field-note/field-note.js`, `mark` and `deco`; the warm and playful skins set it on their drawings). The note's words carry the meaning, with a hidden "Error:" first: `packages/components/field-note/field-note.check.mjs`, "leaving it shows the note, in words, with the tone spoken". |
+| 1.1.1 Non-text content | Meets | The error mark and the pencil arrow are `aria-hidden="true"` (`packages/components/field-note/field-note.js`, `mark` and `deco`; the warm and playful skins set it on their drawings). The note's text carries the meaning, with a hidden "Error:" prefix: `packages/components/field-note/field-note.check.mjs`, "leaving it shows the note, in words, with the tone spoken". |
 | 1.3.1 Info and relationships | Meets | The note's id is added to the field's `aria-describedby` (the ids already there are kept) and the field gets `aria-invalid="true"`: `field-note.check.mjs`, "the field points at the note and is marked invalid", "the field keeps the ids it already had in aria-describedby", and "a hint is described but never marks the field invalid". A note written inside the label steps out so it never joins the field's name ("refused: the field's name is just its label"). |
-| 1.4.1 Use of color | Meets | The error is words ("Error: Enter an email address like name@example.com.") with a mark beside them; the danger colour is never the only cue (`field-note.check.mjs`, "leaving it shows the note, in words, with the tone spoken"). |
-| 1.4.3 Contrast (minimum) | Meets | The note's ink is `--sg-danger` (a hint uses `--sg-text-soft`), both text roles in `packages/tokens/tokens.test.js` ("AA: every text role on every surface is 4.5:1 or more") for every palette and theme. Axe: `tools/axe.mjs --url /packages/components/field-note/demo.html`, 0 violations across 6 runs (3 registers, light and dark), desktop, 2026-10-07. With every note showing (7 on the demo, after a submit and a blur of each field) axe finds 0 violations in all three registers, light and dark (axe-core 4.13.0 run on that state, 2026-10-07). |
+| 1.4.1 Use of color | Meets | Errors render as text ("Error: Enter an email address like name@example.com.") beside a mark; colour is never the sole cue (`field-note.check.mjs`, "leaving it shows the note, in words, with the tone spoken"). A blank combines text and a dashed rule, never relying on colour alone (`packages/components/field-note/field-note.check.mjs`: "it is visibly a blank: a dashed ruled line at least 3 em long beside the words"). |
+| 1.4.3 Contrast (minimum) | Meets | The note's ink is `--sg-danger` (a hint uses `--sg-text-soft`), both text roles in `packages/tokens/tokens.test.js` ("AA: every text role on every surface is 4.5:1 or more") for every palette and theme. Axe: `tools/axe.mjs --url /packages/components/field-note/demo.html`, 0 violations across 6 runs (3 registers, light and dark), desktop, 2026-10-07. With every note showing (7 on the demo, after a submit and a blur of each field) axe finds 0 violations in all three registers, light and dark (axe-core 4.13.0 run on that state, 2026-10-07). A blank's words are 4.5:1 or more on the page in light and dark, in every register and with JavaScript off (`field-note.check.mjs`: "the words are 4.5:1 or more and the ruled line 3:1 or more on the page"). |
 | 1.4.4 Resize text | Meets | Manual test, 2026-10-07: demo with the root font size at 200 percent, three registers, no sideways scroll and no clipped note (throwaway Playwright script). |
-| 1.4.10 Reflow | Meets | Manual test, 2026-10-07: demo at 320 CSS px, three registers, no sideways scroll (document width 320). `packages/components/field/field.check.mjs` also covers the note at narrow widths ("<register> at <width>px: the field note wraps inside its field, whole, and no field overflows"). |
-| 1.4.11 Non-text contrast | Meets | The error mark is `currentColor` in `--sg-danger`, 4.5:1 or more on every surface in every palette and theme (`packages/tokens/tokens.test.js`, danger is in `textRoles`). It repeats what the words say. |
-| 1.4.12 Text spacing | Meets | Manual test, 2026-10-07: the WCAG text-spacing values (line height 1.5, letter 0.12em, word 0.16em, paragraph 2em) injected on the demo, three registers, no clipped or overlapping text (throwaway Playwright script). No check in the repository asserts it yet. |
-| 4.1.2 Name, role, value | Meets | The note has no role of its own to misreport; it names the field's problem through `aria-describedby`, and the field keeps its native name, role and value (`field-note.check.mjs`, "refused: the field's name is just its label"). Axe with JavaScript off: `tools/axe.mjs --no-js --url /packages/components/field-note/demo.html`, 0 violations across 6 runs, 2026-10-07. |
-| 4.1.3 Status messages | Meets | The note is a polite live region that starts silent for first-time typing and speaks once when it shows: `field-note.check.mjs`, "a single note is spoken politely", "typing into a field the first time shows nothing", "<register>: the note's words are written once". After a submit it is `aria-live="off"` because focus moves to the first problem and the field reads its own note ("after a submit the notes do not all speak at once"). |
+| 1.4.10 Reflow | Meets | Manual test, 2026-10-07: demo at 320 CSS px, three registers, no sideways scroll (document width 320). `packages/components/field/field.check.mjs` also covers the note at narrow widths ("<register> at <width>px: the field note wraps inside its field, whole, and no field overflows"). A blank in a narrow column wraps its words and stays inside it, also at 200 percent text (`field-note.check.mjs`: "in a narrow column the blank wraps its words"). |
+| 1.4.11 Non-text contrast | Meets | The error mark is `currentColor` in `--sg-danger`, 4.5:1 or more on every surface in every palette and theme (`packages/tokens/tokens.test.js`, danger is in `textRoles`). It repeats what the words say. A blank's dashed rule is 3:1 or more on the page (same clause as above). |
+| 1.4.12 Text spacing | Meets | Manual test, 2026-10-07: the WCAG text-spacing values (line height 1.5, letter 0.12em, word 0.16em, paragraph 2em) injected on the demo, three registers, no clipped or overlapping text (throwaway Playwright script). Not yet covered by an automated check. |
+| 4.1.2 Name, role, value | Meets | The note has no separate ARIA role to misreport; it exposes the field's message via `aria-describedby`, and the field retains its native name, role, and value (`field-note.check.mjs`, "refused: the field's name is just its label"). Axe with JavaScript off: `tools/axe.mjs --no-js --url /packages/components/field-note/demo.html`, 0 violations across 6 runs, 2026-10-07. |
+| 4.1.3 Status messages | Meets | The note is a polite live region that starts silent for initial typing and announces once when shown: `field-note.check.mjs`, "a single note is spoken politely", "typing into a field the first time shows nothing", "<register>: the note's words are written once". After a submit it sets `aria-live="off"` because focus moves to the first problem and the field reads its own note ("after a submit the notes do not all speak at once"). A blank appears from first paint and carries no "Error:" prefix, so no false error status is announced (`field-note.check.mjs`: "the blank is on screen from the start, in the page's own words, with no error prefix"). |
 
 **The page author owns:**
 

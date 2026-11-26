@@ -2,7 +2,7 @@
   "name": "tabs",
   "type": "component",
   "title": "Tabs",
-  "description": "A row of headed sections, read one at a time. Without JavaScript it is a table of contents: every section shows and each link jumps to its heading. With JavaScript it is the ARIA APG tabs pattern, automatic activation, and the selected tab is marked by an ink underline that travels to it: a static hairline in quiet, an eased line in warm, the same line with a bead in playful. Panel swaps use a same-document View Transition where the browser has one, else an instant swap.",
+  "description": "ARIA APG tabs component built from a semantic table of contents. By default every section is visible and each link jumps to its heading; JavaScript upgrades it to automatic-activation tabs with an active underline (static hairline in quiet, eased ink line in warm, eased line plus travelling bead in playful) and same-document View Transitions where supported.",
   "version": "0.1.0",
   "files": [
     "tabs.js",

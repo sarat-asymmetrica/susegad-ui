@@ -1,6 +1,6 @@
 # Button
 
-`<sg-button>` wraps one native `<button>` or `<a href>`. It takes the keyboard, submits a form, or follows a link with or without JavaScript. The register lays a drawing over it; the native element carries every behaviour.
+`<sg-button>` wraps a native `<button>` or `<a href>`. Keyboard navigation, form submission, and link routing work natively regardless of JavaScript. Each register layers its visual treatment over the native control.
 
 ## Use
 

@@ -12,11 +12,11 @@
     - radio "Warm" [checked]
     - radio "Playful"
   - checkbox "Dark"
-  - checkbox "Words on the leaf" [checked]
+  - checkbox "Overlay text" [checked]
   - combobox "Renderer":
     - option "auto" [selected]
     - option "webgl"
     - option "2d"
-  - button "Lose the WebGL context"
-  - button "Start again"
+  - button "Simulate WebGL context loss"
+  - button "Restart"
   - paragraph

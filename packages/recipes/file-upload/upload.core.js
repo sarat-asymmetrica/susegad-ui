@@ -2,24 +2,24 @@
 // what this says and nothing else, so the screen can never run ahead of the
 // bytes the transport has actually reported.
 
-/** Every string a person reads. Kathakar's copy pass edits these. */
+/** UI copy strings for file upload validation, progress, and status. */
 export const STRINGS = {
   field: 'Photos and PDFs',
-  hint: max => `JPG, PNG, WebP or PDF, up to ${max} each.`,
+  hint: max => `JPG, PNG, WebP, or PDF, up to ${max} each.`,
   choose: 'Choose files',
   empty: {
     heading: 'No files yet',
-    text: 'Photos and PDFs you add start uploading straight away, and appear here with a progress bar each.',
+    text: 'Selected photos and PDFs start uploading automatically, each with its own progress bar.',
   },
-  tooLarge: (name, size, max) => `${name} is ${size}, over the ${max} limit, so it wasn't added. Choose a smaller file, or compress it first.`,
-  tooLargeMany: (n, max) => `${n} files are over the ${max} limit, so they weren't added. Choose smaller files, or compress them first.`,
-  wrongType: name => `${name} isn't a photo or a PDF, so it wasn't added. Choose a JPG, PNG, WebP or PDF.`,
+  tooLarge: (name, size, max) => `${name} (${size}) exceeds the ${max} limit and was skipped. Choose a smaller file or compress it first.`,
+  tooLargeMany: (n, max) => `${n} files exceed the ${max} limit and were skipped. Choose smaller files or compress them first.`,
+  wrongType: name => `${name} is not a supported image or PDF and was skipped. Choose a JPG, PNG, WebP, or PDF.`,
   row: (name, size) => `${name}, ${size}`,
-  checking: (name, size) => `${name}, ${size}: checking the file`,
-  failedRow: (name, size) => `${name}, ${size}: didn't upload`,
+  checking: (name, size) => `${name}, ${size}: verifying on server`,
+  failedRow: (name, size) => `${name}, ${size}: upload failed`,
   retry: 'Try again',
-  retryNamed: name => `Try ${name} again`,
-  toastFailed: name => `${name} didn't upload. Check your connection and try again.`,
+  retryNamed: name => `Retry ${name}`,
+  toastFailed: name => `${name} failed to upload. Check your connection and try again.`,
   toastDone: (n, name) => (n === 1 ? `${name} uploaded.` : `${n} files uploaded.`),
   stamp: 'Received',
   stampDetail: (n, size) => `${n === 1 ? '1 file' : `${n} files`}, ${size}`,

@@ -7,21 +7,23 @@
 
 /** Every string a person reads or hears. Kathakar edits these. */
 export const STRINGS = {
-  prefix: { error: 'Error: ', hint: '' },
+  prefix: { error: 'Error: ', hint: '', blank: '' },
+  // a blank says what is not yet known, and nothing more: it never offers a guess
+  blank: 'Not yet known',
   valueMissing: ({ label }) => (label ? `Enter ${yours(label)}.` : 'Fill in this field.'),
   valueMissingChoice: ({ label }) => (label ? `Choose ${yours(label)}.` : 'Choose an option.'),
-  valueMissingCheck: () => 'Tick this box to continue.',
+  valueMissingCheck: () => 'Select this box to continue.',
   typeMismatch: ({ type }) =>
     type === 'email' ? 'Enter an email address like name@example.com.'
       : type === 'url' ? 'Enter a web address starting with https://.'
-        : 'Check the format of this field.',
-  patternMismatch: ({ title }) => (title ? `Use this format: ${title}` : 'Check the format of this field.'),
+        : 'Enter a valid value.',
+  patternMismatch: ({ title }) => (title ? `Use this format: ${title}` : 'Enter a value in the expected format.'),
   tooShort: ({ minLength, length }) => `Use at least ${minLength} characters. You have ${length}.`,
   tooLong: ({ maxLength, length }) => `Use ${maxLength} characters or fewer. You have ${length}.`,
   rangeUnderflow: ({ min, max, type }) => (isNum(type) && has(max) ? `Enter a number from ${min} to ${max}.` : isDate(type) ? `Choose ${min} or later.` : `Enter ${min} or more.`),
   rangeOverflow: ({ min, max, type }) => (isNum(type) && has(min) ? `Enter a number from ${min} to ${max}.` : isDate(type) ? `Choose ${max} or earlier.` : `Enter ${max} or less.`),
   stepMismatch: ({ step }) => (step && Number(step) === 1 ? 'Enter a whole number.' : `Use steps of ${step}.`),
-  badInput: ({ type }) => (type === 'number' ? 'Enter a number, using digits.' : 'Check what you entered here.'),
+  badInput: ({ type }) => (type === 'number' ? 'Enter digits only.' : 'Enter a valid value.'),
 };
 
 const lower = s => String(s).replace(/[:*]\s*$/, '').trim().replace(/^[A-Z](?![A-Z])/, c => c.toLowerCase());
@@ -99,6 +101,17 @@ export function nextShown(prev, event, valid) {
     default:
       return s;
   }
+}
+
+/** The tone an attribute asks for: a blank, a hint, or (anything else) an error. */
+export function toneOf(attr) {
+  return attr === 'blank' ? 'blank' : attr === 'hint' ? 'hint' : 'error';
+}
+
+/** The words a blank shows: what the page wrote, or the default when it wrote none. Never a value. */
+export function blankText(authored) {
+  const t = String(authored ?? '').replace(/\s+/g, ' ').trim();
+  return t || STRINGS.blank;
 }
 
 /** Add or remove one id in a space-separated id list (aria-describedby), keeping the others. */
