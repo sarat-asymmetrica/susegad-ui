@@ -12,6 +12,38 @@ public surface or a drawing's composition.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-11-26
+
+Registry expansion to 163 items (85 custom elements), the `susegad create` scaffolder, the htmx 4.0 adapter, editorial and document components, `/postcard`, unified browser verification machinery, and the Waves 0 to 3 copy and nomenclature overhaul.
+
+### Added
+
+**CLI, MCP, and distribution**
+
+- **`susegad create` (`@susegad/cli` 0.2.0)**: Scaffolds complete static sites from registry templates, starting with `template-event` (English and Konkani in Devanagari and Romi scripts, offline service worker, and client-side ticket generation).
+- **MCP template support (`@susegad/mcp` 0.2.0)**: Recognizes `template` as a registry kind across `search`, `list`, and `info`, and depends on `@susegad/cli` `^0.2.0`.
+- **shadcn registry view and Agent Skills**: Serves `/r/*.json` alongside `/registry/registry.json` and aligns `SKILL.md` with the Agent Skills specification.
+
+**Components, adapters, and recipes**
+
+- **htmx 4.0 adapter (`packages/htmx`)**: Thin server-driven adapter with vendored `htmx 4.0.1` and `hx-sse`, paired with the `server-brief` recipe.
+- **Editorial and document components**: Added `issue-card`, `slip` (A7 print-ready verification slip), `seal`, `hand`, `holdup`, `erratum`, `strike`, `series-row`, `margin-figure`, `ornament`, `notice`, `ledger-statement`, `field-note`, `month-grid`, `outcome`, `receipt`, `stat`, `thumb-dock`, and `ticket`, plus the `picture-postcard` recipe.
+- **Postcard maker (`/postcard`)**: Browser-side Goa postcard creator across seven Goan scenes with PNG/GIF export and a zero-tracking email snippet kit.
+
+**Verification and accessibility machinery**
+
+- **Unified check harness and baselines**: Consolidated browser checks onto `harness()`, added virtual-time stepping for `tinto`, `vaati`, and `khazan`, added the scene-check profiler (`SG_PROFILE=1`), mutant guard (`260` needles), forced-colours checks, ARIA snapshot baselines (`tools/a11y-baseline/`), typecheck baseline, and `docs/DEBT.md`.
+
+### Changed
+
+- **Three-surface copy and nomenclature overhaul**: Split copy standards across screen UI microcopy, website and document prose, and developer/CLI/MCP docs; replaced quaint English labels (`component`, `item`, `registry`) while preserving Goan and Konkani cultural terms; updated `apps/docs/`, CLI, MCP, all `74` components, `18` recipes, `template-event`, folio, and `33` scenes, and rebuilt `registry/registry.json`, `custom-elements.json`, `references/`, `docs/reference/accessibility.md`, and ARIA baselines.
+- **Workflow decisions**: Codified rigour at promotion (decision 0031) and the Two Benches checkout policy (decision 0032) in `docs/RUNBOOK.md` and `tools/gate-tier.mjs`.
+
+### Fixed
+
+- Closed DEBT 121 by switching `packages/components/slip/demo.html` to literal fixture URLs so static docs builds ship `slip.second-person.json` (`131` of `131` demo pages and deep 404 pass root-shape verification).
+- Fixed `wa-order` playful stamp overflow at `390 px`, `chat-thread` note width and forced-colours start border, `radio` forced-colours disabled pill and keyboard focus ring, `ticket` tear layout offsets, `veranda/words` settle timing, and removed a hardcoded local path from `tools/lib/guard-shell.test.mjs` so public exports pass the `DENY` scan.
+
 ## [0.1.0] - 2026-10-06
 
 The first tagged release. It matches `@susegad/cli` and `@susegad/mcp`
@@ -223,5 +255,6 @@ this changelog existed. The registry lists 116 items. Every item is
 - `susegad add` does not yet write `three` into a consumer's `package.json`.
 - Browser differences are listed in [`docs/BROWSERS.md`](docs/BROWSERS.md).
 
-[Unreleased]: https://github.com/sarat-asymmetrica/susegad-ui/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/sarat-asymmetrica/susegad-ui/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/sarat-asymmetrica/susegad-ui/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/sarat-asymmetrica/susegad-ui/releases/tag/v0.1.0
