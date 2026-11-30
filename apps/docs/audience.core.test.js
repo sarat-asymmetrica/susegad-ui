@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SHOWCASE, HOME_SHOWCASE, showcaseGroups, showcasePage, teamsPage, developersPage, agentPrompt, plain, homeShowcase } from './audience.core.js';
+import { SHOWCASE, HOME_SHOWCASE, HOME_SCENES, HOME_PAPER, showcaseGroups, showcasePage, teamsPage, developersPage, agentPrompt, plain, homeShowcase, homeScenes, homePaper } from './audience.core.js';
 import { W } from './words.core.js';
 import { bar } from './site.core.js';
 
@@ -79,7 +79,7 @@ test('the home page leads with the showcase and the agent, and keeps the develop
   assert.match(mast, /href="showcase">See live examples</);
   assert.match(mast, /href="start#path-agent">Build with an AI agent</);
   assert.match(mast, /href="developers">For developers</);
-  for (const m of ['site:showcase', 'site:scenes', 'site:doors', 'site:newest']) assert.ok(home.includes(`<!-- ${m}:start -->`), m);
+  for (const m of ['site:showcase', 'site:paper', 'site:scenes', 'site:doors', 'site:newest']) assert.ok(home.includes(`<!-- ${m}:start -->`), m);
   assert.ok(home.indexOf('id="showcase"') < home.indexOf('id="library"'), 'what it makes comes before what is inside');
 });
 
@@ -112,4 +112,19 @@ test('the page for teams shows real pages from the showcase beside its words, ea
   assert.match(pics, /href="packages\/recipes\/booking\/index\.html"/);
   assert.match(pics, /href="showcase">Explore full showcase</);
   assert.doesNotMatch(teamsPage(), /teams-pics/, 'no pictures without the registry');
+});
+
+test('the home page paper and scene strips feature real 0.3.0 pieces with posters and plain captions', () => {
+  const posters = Object.fromEntries(registry.items.map(i => [i.name, { w: 640, h: 400 }]));
+  const paper = homePaper(registry.items, posters, 70);
+  assert.equal((paper.match(/class="paper-pic"/g) || []).length, HOME_PAPER.length);
+  for (const n of HOME_PAPER) {
+    assert.ok(paper.includes(`href="components/${n}"`), n);
+    assert.ok(W.audience.home.paperLines[n], `${n} has a plain caption`);
+  }
+  assert.match(paper, /href="components">Explore all 70 components</);
+  const scenes = homeScenes(registry.items, posters, 34);
+  assert.equal((scenes.match(/class="goa-pic"/g) || []).length, HOME_SCENES.length);
+  assert.ok(scenes.includes('href="scenes/pataka"'));
+  assert.ok(scenes.includes('href="scenes/maad"'));
 });

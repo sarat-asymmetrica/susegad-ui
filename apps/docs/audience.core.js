@@ -28,8 +28,11 @@ export const SHOWCASE = [
 /** The pieces the home page's strip leads with (each must be in SHOWCASE). */
 export const HOME_SHOWCASE = ['template-event', 'booking', 'food-order', 'proposal', 'greeting-card', 'studio-home'];
 
-/** The scenes the home page's strip shows: one of each kind of place. */
-export const HOME_SCENES = ['scene-paus', 'scene-shet', 'scene-ferry', 'scene-kolam', 'scene-toran', 'scene-tollem'];
+/** The scenes the home page's strip shows: shore banners, rain, palm grove, ferry, kolam, garland. */
+export const HOME_SCENES = ['scene-pataka', 'scene-paus', 'scene-maad', 'scene-ferry', 'scene-kolam', 'scene-toran'];
+
+/** The spatial paper and storytelling objects featured on the home page. */
+export const HOME_PAPER = ['leporello', 'pata', 'plate', 'cutout', 'kaavad', 'unfold'];
 
 /** Group the showcase's pieces: SHOWCASE's order, then anything new in a group of its own. */
 export function showcaseGroups(items) {
@@ -111,6 +114,17 @@ export function homeScenes(items, posters, total) {
         ${picks.map(i => `<li><a href="scenes/${esc(i.name.replace(/^scene-/, ''))}"><span class="goa-pic">${posterImg(i.name, posters[i.name], 0)}</span><span class="goa-name">${esc(i.title)}</span></a></li>`).join('\n        ')}
       </ul>
       <p class="more-link"><a href="scenes">${esc(A().home.goaAll.replace('{n}', total))}</a></p>`;
+}
+
+/** The home page's strip of spatial paper objects: posters that open each component's page. */
+export function homePaper(items, posters, total) {
+  const byName = new Map(items.map(i => [i.name, i]));
+  const lines = A().home.paperLines || {};
+  const picks = HOME_PAPER.map(n => byName.get(n)).filter(i => i && posters[i.name]);
+  return `<ul class="paper-strip" role="list">
+        ${picks.map(i => `<li><a href="components/${esc(i.name)}"><span class="paper-pic">${posterImg(i.name, posters[i.name], 0)}</span><span class="paper-name">${esc(i.title)}</span>${lines[i.name] ? `<span class="paper-sub">${esc(lines[i.name])}</span>` : ''}</a></li>`).join('\n        ')}
+      </ul>
+      <p class="more-link"><a href="components">${esc(A().home.paperAll.replace('{n}', total))}</a></p>`;
 }
 
 /** The pages the page for teams shows beside its words (each must be in SHOWCASE). */

@@ -68,17 +68,20 @@
 .note-card .copy.btn { text-transform: none; letter-spacing: 0.01em; font-size: 14px; min-height: 40px; padding-inline: 16px; border-color: currentColor; color: inherit; }
 .note-card .copy.btn:hover { background: var(--inland-ink); color: var(--inland); }
 
-/* ── drawn in Goa ─────────────────────────────────────────────────── */
-.goa-strip { list-style: none; padding: 0; margin: 22px 0 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
-.goa-strip a { display: block; color: var(--ink); text-decoration: none; }
-.goa-pic { display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 3px; box-shadow: var(--r-lift); border: var(--r-mount-edge); background: color-mix(in oklab, var(--ink) 5%, var(--paper)); transition: transform var(--r-dur) var(--r-ease); }
-.goa-pic picture { display: block; height: 100%; }
-.goa-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.goa-strip a:hover .goa-pic { transform: translateY(var(--r-lift-hover)); }
-.goa-strip a:focus-visible { outline: none; }
-.goa-strip a:focus-visible .goa-pic { outline: 2px solid var(--focus); outline-offset: 3px; }
-.goa-name { display: block; margin-top: 8px; font-family: var(--r-hand); font-weight: var(--r-hand-weight); font-size: calc(17px * var(--r-hand-scale)); }
-[data-register="quiet"] .goa-name { font-family: var(--body); font-size: 14px; }
+/* ── drawn in Goa & folded paper strips ───────────────────────────── */
+.goa-strip, .paper-strip { list-style: none; padding: 0; margin: 16px 0 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+.goa-strip a, .paper-strip a { display: block; color: var(--ink); text-decoration: none; }
+.goa-pic, .paper-pic { display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 3px; box-shadow: var(--r-lift); border: var(--r-mount-edge); background: color-mix(in oklab, var(--ink) 5%, var(--paper)); transition: transform var(--r-dur) var(--r-ease); }
+.goa-pic picture, .paper-pic picture { display: block; height: 100%; }
+.goa-pic img, .paper-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.paper-pic { aspect-ratio: 16 / 9; }
+.paper-pic img { object-position: center bottom; }
+.goa-strip a:hover .goa-pic, .paper-strip a:hover .paper-pic { transform: translateY(var(--r-lift-hover)); }
+.goa-strip a:focus-visible, .paper-strip a:focus-visible { outline: none; }
+.goa-strip a:focus-visible .goa-pic, .paper-strip a:focus-visible .paper-pic { outline: 2px solid var(--focus); outline-offset: 3px; }
+.goa-name, .paper-name { display: block; margin-top: 8px; font-family: var(--r-hand); font-weight: var(--r-hand-weight); font-size: calc(17px * var(--r-hand-scale)); line-height: 1.2; }
+[data-register="quiet"] .goa-name, [data-register="quiet"] .paper-name { font-family: var(--body); font-size: 14px; font-weight: 600; }
+.paper-sub { display: block; margin-top: 3px; font-size: 13px; line-height: 1.35; color: var(--ink-2); }
 
 /* ── facts (home's "what you can count on", the page for teams) ──── */
 .facts { list-style: none; padding: 0; margin: 20px 0 0; }
@@ -121,18 +124,18 @@
   .way-list { grid-template-columns: 1fr 1fr; }
   .way-agent { grid-column: 1 / -1; }
   .facts-grid { grid-template-columns: 1fr 1fr; }
-  .goa-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .goa-strip, .paper-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .devs-grid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 700px) {
   .moods { grid-template-columns: 1fr; }
   .way-list, .facts-grid, .devs-grid, .devs-two { grid-template-columns: 1fr; }
-  .goa-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .goa-strip, .paper-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .show-grid-home { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .show-poster, .goa-pic { transition: none; }
-  .show-card:hover .show-poster, .goa-strip a:hover .goa-pic { transform: none; }
+  .show-poster, .goa-pic, .paper-pic { transition: none; }
+  .show-card:hover .show-poster, .goa-strip a:hover .goa-pic, .paper-strip a:hover .paper-pic { transform: none; }
 }
 
 /* On a phone door.css stacks the hero as a column in a set order; the developer's line goes last, after the paragraphs. */
@@ -186,13 +189,30 @@
   .mast-line { font-size: calc(16px * var(--r-hand-scale)); margin-top: 6px; }
   /* the nav scrolls sideways (door 3); a fade at its right edge says there is more */
   .nav { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
-  /* a shorter phone home (review finding 6): four scenes, not six */
-  .goa-strip li:nth-child(n+5) { display: none; }
+  /* a shorter phone home (review finding 6): four scenes and four paper pieces, not six */
+  .goa-strip li:nth-child(n+5), .paper-strip li:nth-child(n+5) { display: none; }
 }
 
-/* Five screens at 1440 with the fuller words: a little less air between bands, and scene pictures at 4:3 */
-.band, .devs-home, .newest { padding-block: 22px clamp(22px, 2.6vw, 30px); }
-.goa-pic { aspect-ratio: 4 / 3; }
+/* Five screens at 1440 with the paper strip and fuller words: steady editorial rhythm and 16:10 / 16:9 frames */
+.mast { padding-block: clamp(20px, 3vw, 38px) clamp(18px, 2.2vw, 26px); }
+.band, .devs-home, .newest { padding-block: 16px clamp(16px, 1.8vw, 20px); }
+.band .section-intro, .devs-home .section-intro { max-width: 78ch; }
+.band .section-head + *, .devs-home .section-head + * { margin-top: 12px; }
+.show-grid-home { gap: 16px 22px; margin-top: 12px; }
+.show-grid-home .show-poster { margin-bottom: 8px; }
+.show-grid-home .show-acts { margin-top: 8px; }
+.way-list { margin-top: 14px; }
+.note-card { margin-top: 12px; padding: 14px 16px 12px; }
+.facts { margin-top: 14px; }
+.facts li { padding-top: 10px; margin-bottom: 6px; }
+.more-link { margin-top: 12px; }
+.goa-pic { aspect-ratio: 16 / 10; }
+.paper-pic { aspect-ratio: 16 / 9; }
+.devs-home .door-art { aspect-ratio: 16 / 9; }
+.devs-home .doors { gap: 14px clamp(16px, 2vw, 24px); }
+.newest .new-list { margin: 10px 0 6px; gap: 12px clamp(18px, 2.5vw, 32px); }
+.newest .new-item { padding-top: 8px; }
+.newest .new-item p:not(.new-meta) { font-size: 14px; line-height: 1.4; margin-top: 4px; }
 @media (max-width: 620px) {
   /* four whole pages on a phone home, then "See all" (the showcase has every one) */
   .show-grid-home .show-card:nth-child(n+5) { display: none; }

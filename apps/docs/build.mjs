@@ -407,8 +407,8 @@ for (const f of siteFiles) {
       ${text.slice(b)}`;
   }
   if (relToSite === 'index.html') {
-    // front door 4: the showcase strip and the strip of scenes (audience.core.js)
-    for (const [key, html] of [['showcase', generated.showcaseHtml], ['scenes', generated.scenesHtml]]) {
+    // front door 4: the showcase strip, paper strip, and strip of scenes (audience.core.js)
+    for (const [key, html] of [['showcase', generated.showcaseHtml], ['paper', generated.paperHtml], ['scenes', generated.scenesHtml]]) {
       const a = text.indexOf(`<!-- site:${key}:start -->`), z = text.indexOf(`<!-- site:${key}:end -->`);
       if (a < 0 || z < a) throw new Error(`index.html: the site:${key} markers are missing`);
       text = `${text.slice(0, a)}<!-- site:${key}:start -->

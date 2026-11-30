@@ -18,7 +18,7 @@ import { parseSummary, accessibilityPage, docPage, templatesExtras, newestItems,
 import { headings } from './a11y.core.js';
 import { rewriteLinks } from './links.core.js';
 import { W } from './words.core.js';
-import { showcasePage, teamsPage, developersPage, homeShowcase, homeScenes, showcaseGroups } from './audience.core.js';
+import { showcasePage, teamsPage, developersPage, homeShowcase, homeScenes, homePaper, showcaseGroups } from './audience.core.js';
 import { joinedDates } from './joined.mjs';
 import { SCENES as POSTCARD_SCENES, DEFAULT_SCENE as POSTCARD_SCENE } from '../../packages/recipes/picture-postcard/scenes.js';
 import { GOA_OCT_2026 } from '../../packages/recipes/picture-postcard/events/goa-oct-2026.js';
@@ -172,6 +172,7 @@ export async function writePages({ root, out, registry, posters, write }) {
   const showTotal = showcaseGroups(registry.items).reduce((s, g) => s + g.items.length, 0);
   const showcaseHtml = homeShowcase(registry.items, showInfo, showTotal);
   const scenesHtml = homeScenes(registry.items, posters, of('scene').length);
+  const paperHtml = homePaper(registry.items, posters, of('component').length);
 
   // ── the home page: a signature picture for each door, and what joined last ─
   const all = type => (type === 'package' ? [...of('package'), ...of('surface')] : of(type));
@@ -202,5 +203,5 @@ export async function writePages({ root, out, registry, posters, write }) {
       footer: kokFoot({ lang, up: '../', github: 'https://github.com/sarat-asymmetrica/susegad-ui', englishLicence: 'MIT licensed code; documentation under CC BY 4.0.', englishPrivacy: '' }),
     }));
   }
-  return { pages, doorsHtml, newestHtml: newest, showcaseHtml, scenesHtml };
+  return { pages, doorsHtml, newestHtml: newest, showcaseHtml, scenesHtml, paperHtml };
 }
