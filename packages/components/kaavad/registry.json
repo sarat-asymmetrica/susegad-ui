@@ -1,0 +1,41 @@
+{
+  "name": "kaavad",
+  "type": "component",
+  "stability": "experimental",
+  "title": "Kaavad",
+  "description": "Hinged storytelling cabinet whose nested lacquered wooden doors swing open layer by layer to reveal inner wings and a central sanctum, with flat accessible fallback in quiet and reduced motion.",
+  "version": "0.1.0",
+  "files": [
+    "kaavad.js",
+    "kaavad.core.js",
+    "kaavad.css",
+    "skins/quiet.js",
+    "skins/warm.js",
+    "skins/playful.js",
+    "kaavad.prompt.md",
+    "kaavad.docs.md"
+  ],
+  "dependencies": [
+    "core-component",
+    "core-announce",
+    "core",
+    "paper",
+    "tokens"
+  ],
+  "registers": [
+    "quiet",
+    "warm",
+    "playful"
+  ],
+  "prompt": "kaavad.prompt.md",
+  "docs": "kaavad.docs.md",
+  "budget": {
+    "jsBytes": 49152,
+    "reason": "Showcase Tier spatial storytelling cabinet: includes sculpted pediment crown, carved cusped sanctum arch, forged brass butterfly hinges, central latch hardware, and painted lacquer shutter artwork in addition to hinge kinematics."
+  },
+  "motif": {
+    "origin": "india",
+    "tier": "everyday",
+    "gloss": "Hinged storytelling cabinet inspired by the Rajasthani Kaavad portable wooden shrine."
+  }
+}

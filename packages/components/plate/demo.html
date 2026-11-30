@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/tools/harness/demo.js"></script>
+<link rel="stylesheet" href="/packages/tokens/fonts.css">
+<link rel="stylesheet" href="/packages/tokens/tokens.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plate</title>
+<link rel="stylesheet" href="./plate.css">
+<style>
+  body {
+    margin: 0;
+    padding: clamp(1rem, 3vw, 1.75rem);
+    background: var(--sg-ground, var(--sg-surface));
+    color: var(--sg-text);
+    font-family: var(--sg-font-body, system-ui, sans-serif);
+  }
+  .shell {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: grid;
+    gap: 1.5rem;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .title-block {
+    max-width: 58ch;
+  }
+  h1 {
+    margin: 0;
+    font-family: var(--sg-font-display, Georgia, serif);
+    font-size: var(--sg-step-3, 1.75rem);
+    line-height: 1.15;
+  }
+  .lede {
+    margin: 0.35rem 0 0;
+    color: var(--sg-text-soft);
+    line-height: 1.45;
+  }
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+  }
+  .bar button {
+    appearance: none;
+    min-block-size: 38px;
+    padding: 0.4rem 0.85rem;
+    border-radius: var(--sg-radius-2, 4px);
+    border: 1px solid var(--sg-rule-strong);
+    background: var(--sg-surface-raised, var(--sg-surface));
+    color: var(--sg-text);
+    font: 500 var(--sg-step--1, 0.875rem) / 1.2 var(--sg-font-body, system-ui, sans-serif);
+    cursor: pointer;
+    transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease, transform 90ms ease;
+  }
+  .bar button:hover {
+    border-color: var(--sg-accent);
+  }
+  .bar button:active {
+    transform: translateY(1px);
+  }
+  .bar button:focus-visible {
+    outline: var(--sg-focus-width, 2px) solid var(--sg-focus);
+    outline-offset: 2px;
+  }
+  .bar button[aria-pressed="true"] {
+    background: var(--sg-text);
+    color: var(--sg-surface);
+    border-color: var(--sg-text);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bar button { transition: none; }
+    .bar button:active { transform: none; }
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 1.75rem 1.5rem;
+    align-items: start;
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <div class="title-block">
+      <h1>Living plates</h1>
+      <p class="lede">Archival cotton-rag mounts with seeded deckled contours, debossed plate-marks, copperplate ink studies, and living atmosphere overlays.</p>
+    </div>
+    <div class="bar" role="group" aria-label="Register and theme">
+      <button type="button" data-reg="warm" aria-pressed="true">Warm</button>
+      <button type="button" data-reg="playful" aria-pressed="false">Playful</button>
+      <button type="button" data-reg="quiet" aria-pressed="false">Quiet</button>
+      <button type="button" data-theme-toggle aria-pressed="false">Dark</button>
+    </div>
+  </header>
+
+  <div class="grid">
+    <sg-plate grade="paper" deckle reveal="ink" revealed atmosphere="sunbeam" seed="sun-verandah">
+      <figure>
+        <img src="./fixtures/mosaico.svg" alt="Sunlit patterned Goan cement tiles across an afternoon floor">
+        <figcaption>Sunbeam shafts, golden halation, and bokeh dust motes over warm rag paper.</figcaption>
+      </figure>
+    </sg-plate>
+
+    <sg-plate grade="dusk" deckle reveal="ink" revealed atmosphere="rain" seed="monsoon-alley">
+      <figure>
+        <img src="./fixtures/khazan.svg" alt="Twilight brackish tidewater beside laterite bunds">
+        <figcaption>Dusk paper grade with three-depth parallax monsoon rain and bottom splash mist.</figcaption>
+      </figure>
+    </sg-plate>
+
+    <sg-plate grade="paper" deckle reveal="ink" manual atmosphere="steam" seed="chai-study">
+      <figure>
+        <img src="./fixtures/paus.svg" alt="Monsoon courtyard seen from a sheltered doorway">
+        <figcaption>Copperplate pen-and-ink etching study with rising steam ribbons (click to reveal wash colour).</figcaption>
+      </figure>
+    </sg-plate>
+  </div>
+</div>
+
+<script type="module">
+  import './plate.js';
+
+  const root = document.documentElement;
+  const regButtons = [...document.querySelectorAll('[data-reg]')];
+  const themeBtn = document.querySelector('[data-theme-toggle]');
+
+  const syncReg = (reg) => {
+    for (const b of regButtons) b.setAttribute('aria-pressed', String(b.dataset.reg === reg));
+  };
+
+  const isDarkNow = () => {
+    if (root.dataset.theme === 'dark') return true;
+    if (root.dataset.theme === 'light') return false;
+    return window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
+  };
+
+  const syncThemeBtn = () => {
+    const dark = isDarkNow();
+    themeBtn.setAttribute('aria-pressed', String(dark));
+    themeBtn.textContent = dark ? 'Light' : 'Dark';
+  };
+
+  syncReg(root.dataset.register || 'warm');
+  syncThemeBtn();
+
+  for (const b of regButtons) {
+    b.addEventListener('click', () => {
+      root.dataset.register = b.dataset.reg;
+      syncReg(b.dataset.reg);
+    });
+  }
+
+  themeBtn.addEventListener('click', () => {
+    const dark = !isDarkNow();
+    root.dataset.theme = dark ? 'dark' : 'light';
+    syncThemeBtn();
+  });
+</script>
+</body>
+</html>

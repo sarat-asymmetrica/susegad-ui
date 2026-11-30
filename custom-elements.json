@@ -493,6 +493,59 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/cutout/cutout.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "SgCutout",
+          "tagName": "sg-cutout",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "register"
+            },
+            {
+              "name": "margin"
+            },
+            {
+              "name": "edge"
+            },
+            {
+              "name": "folded"
+            },
+            {
+              "name": "foldable"
+            },
+            {
+              "name": "reveal"
+            },
+            {
+              "name": "revealed"
+            }
+          ],
+          "events": [
+            {
+              "name": "sg-cutout-toggle",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sg-cutout",
+          "declaration": {
+            "name": "SgCutout",
+            "module": "packages/components/cutout/cutout.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/data-table/data-table.js",
       "declarations": [
         {
@@ -1241,6 +1294,67 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/kaavad/kaavad.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "SgKaavad",
+          "tagName": "sg-kaavad",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "register"
+            },
+            {
+              "name": "progress"
+            },
+            {
+              "name": "layers"
+            },
+            {
+              "name": "label"
+            }
+          ],
+          "events": [
+            {
+              "name": "sg-kaavad-change",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--sg-kaavad-leaf"
+            },
+            {
+              "name": "--sg-kaavad-sanctum"
+            },
+            {
+              "name": "--sg-kaavad-shade"
+            },
+            {
+              "name": "--sg-kaavad-shadow"
+            },
+            {
+              "name": "--sg-kaavad-w"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sg-kaavad",
+          "declaration": {
+            "name": "SgKaavad",
+            "module": "packages/components/kaavad/kaavad.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/lang/lang.js",
       "declarations": [
         {
@@ -1312,6 +1426,85 @@
           "declaration": {
             "name": "SgLedgerStatement",
             "module": "packages/components/ledger-statement/ledger-statement.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/leporello/leporello.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "SgLeporello",
+          "tagName": "sg-leporello",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "register"
+            },
+            {
+              "name": "open"
+            },
+            {
+              "name": "label"
+            },
+            {
+              "name": "data-panorama"
+            }
+          ],
+          "events": [
+            {
+              "name": "sg-leporello-change",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--sg-leporello-border"
+            },
+            {
+              "name": "--sg-leporello-cos"
+            },
+            {
+              "name": "--sg-leporello-count"
+            },
+            {
+              "name": "--sg-leporello-cover"
+            },
+            {
+              "name": "--sg-leporello-cover-edge"
+            },
+            {
+              "name": "--sg-leporello-cover-trim"
+            },
+            {
+              "name": "--sg-leporello-deg"
+            },
+            {
+              "name": "--sg-leporello-inv-cos"
+            },
+            {
+              "name": "--sg-leporello-paper"
+            },
+            {
+              "name": "--sg-leporello-paper-fiber"
+            },
+            {
+              "name": "--sg-leporello-table-shadow"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sg-leporello",
+          "declaration": {
+            "name": "SgLeporello",
+            "module": "packages/components/leporello/leporello.js"
           }
         }
       ]
@@ -1776,6 +1969,52 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/pata/pata.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "SgPata",
+          "tagName": "sg-pata",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "register"
+            },
+            {
+              "name": "progress"
+            },
+            {
+              "name": "label"
+            }
+          ],
+          "events": [
+            {
+              "name": "sg-pata-change",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--sg-pata-stops"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sg-pata",
+          "declaration": {
+            "name": "SgPata",
+            "module": "packages/components/pata/pata.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/person-card/person-card.js",
       "declarations": [
         {
@@ -1811,6 +2050,79 @@
           "declaration": {
             "name": "SgPersonCard",
             "module": "packages/components/person-card/person-card.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/plate/plate.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "SgPlate",
+          "tagName": "sg-plate",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "register"
+            },
+            {
+              "name": "grade"
+            },
+            {
+              "name": "deckle"
+            },
+            {
+              "name": "reveal"
+            },
+            {
+              "name": "atmosphere"
+            },
+            {
+              "name": "seed"
+            },
+            {
+              "name": "revealed"
+            },
+            {
+              "name": "manual"
+            }
+          ],
+          "events": [
+            {
+              "name": "sg-plate-reveal",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--sg-plate-basin"
+            },
+            {
+              "name": "--sg-plate-catch"
+            },
+            {
+              "name": "--sg-plate-crease"
+            },
+            {
+              "name": "--sg-plate-rag"
+            },
+            {
+              "name": "--sg-plate-rag-edge"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sg-plate",
+          "declaration": {
+            "name": "SgPlate",
+            "module": "packages/components/plate/plate.js"
           }
         }
       ]
@@ -2206,6 +2518,9 @@
             },
             {
               "name": "seed"
+            },
+            {
+              "name": "forbid"
             }
           ],
           "events": [],
@@ -3150,6 +3465,53 @@
           "declaration": {
             "name": "SgTumble",
             "module": "packages/components/tumble/tumble.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/unfold/unfold.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "SgUnfold",
+          "tagName": "sg-unfold",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "register"
+            },
+            {
+              "name": "open"
+            },
+            {
+              "name": "spread"
+            },
+            {
+              "name": "layout"
+            },
+            {
+              "name": "label"
+            }
+          ],
+          "events": [
+            {
+              "name": "sg-unfold-change",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sg-unfold",
+          "declaration": {
+            "name": "SgUnfold",
+            "module": "packages/components/unfold/unfold.js"
           }
         }
       ]

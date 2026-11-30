@@ -1,0 +1,430 @@
+/* <sg-leporello>: physically connected concertina Z-fold brochure and panoramic map. */
+
+sg-leporello {
+  --sg-leporello-paper: light-dark(#f6f0e3, #17213a);
+  --sg-leporello-paper-fiber: light-dark(#ede3cf, #121a30);
+  --sg-leporello-border: light-dark(rgba(58, 46, 34, 0.24), rgba(196, 212, 244, 0.22));
+  --sg-leporello-cover: light-dark(#2c354c, #0c1324);
+  --sg-leporello-cover-edge: light-dark(#44506e, #1d2948);
+  --sg-leporello-cover-trim: light-dark(#c79b4b, #dfb867);
+  --sg-leporello-table-shadow: light-dark(rgba(20, 22, 36, 0.42), rgba(2, 4, 12, 0.78));
+
+  display: block;
+  color: var(--sg-text);
+  font-family: var(--sg-font-body);
+}
+sg-leporello[hidden] { display: none; }
+
+sg-leporello .sg-leporello-stage {
+  position: relative;
+  padding: clamp(1rem, 2.8vw, 2.15rem) clamp(1rem, 2.5vw, 1.9rem) clamp(0.85rem, 2vw, 1.45rem);
+  border: 1px solid var(--sg-rule);
+  border-radius: var(--sg-radius, 8px);
+  background:
+    radial-gradient(ellipse at 50% 35%, light-dark(rgba(255, 252, 244, 0.65), rgba(38, 52, 92, 0.26)) 0%, transparent 72%),
+    var(--sg-surface);
+  overflow: clip;
+  touch-action: pan-y;
+  cursor: grab;
+}
+sg-leporello .sg-leporello-stage:active { cursor: grabbing; }
+sg-leporello .sg-leporello-stage:focus-visible {
+  outline: var(--sg-focus-width, 2px) solid var(--sg-focus);
+  outline-offset: 2px;
+}
+
+sg-leporello .sg-leporello-scene {
+  position: relative;
+  z-index: 1;
+  perspective: 1250px;
+  perspective-origin: 50% 42%;
+}
+
+sg-leporello .sg-leporello-track {
+  display: grid;
+  grid-template-columns: repeat(var(--sg-leporello-count, 4), minmax(0, 1fr));
+  gap: 0;
+  inline-size: calc(100% * var(--sg-leporello-cos, 1));
+  margin-inline: auto;
+  transform-style: preserve-3d;
+  transition: inline-size 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+sg-leporello .sg-leporello-slot {
+  position: relative;
+  min-inline-size: 0;
+  transform-style: preserve-3d;
+}
+
+sg-leporello .sg-leporello-leaf {
+  position: relative;
+  left: 50%;
+  inline-size: calc(100% * var(--sg-leporello-inv-cos, 1) + 0.6px);
+  block-size: 100%;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: linear-gradient(180deg, var(--sg-leporello-paper) 0%, var(--sg-leporello-paper-fiber) 100%);
+  border-block: 1px solid var(--sg-leporello-border);
+  transform-origin: center center;
+  transform: translateX(-50%) rotateY(var(--sg-leporello-deg, 0deg));
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+  will-change: transform;
+}
+
+/* Embossed hardcover end-board edges on outer first and last panels */
+sg-leporello .sg-leporello-cover-start .sg-leporello-card {
+  padding-inline-start: 1.35rem;
+}
+sg-leporello .sg-leporello-cover-end .sg-leporello-card {
+  padding-inline-end: 1.35rem;
+}
+sg-leporello .sg-leporello-cover-start::before,
+sg-leporello .sg-leporello-cover-end::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inline-size: 10px;
+  z-index: 4;
+  pointer-events: none;
+}
+sg-leporello .sg-leporello-cover-start::before {
+  inset-inline-start: 0;
+  background:
+    linear-gradient(90deg,
+      var(--sg-leporello-cover-edge) 0%,
+      var(--sg-leporello-cover) 58%,
+      rgba(0, 0, 0, 0.22) 86%,
+      var(--sg-leporello-cover-trim) 88%,
+      var(--sg-leporello-cover-trim) 94%,
+      rgba(0, 0, 0, 0.16) 100%);
+  box-shadow: inset 1px 0 0 rgba(255, 245, 222, 0.18);
+}
+sg-leporello .sg-leporello-cover-end::after {
+  inset-inline-end: 0;
+  background:
+    linear-gradient(270deg,
+      var(--sg-leporello-cover-edge) 0%,
+      var(--sg-leporello-cover) 58%,
+      rgba(0, 0, 0, 0.22) 86%,
+      var(--sg-leporello-cover-trim) 88%,
+      var(--sg-leporello-cover-trim) 94%,
+      rgba(0, 0, 0, 0.16) 100%);
+  box-shadow: inset -1px 0 0 rgba(255, 245, 222, 0.18);
+}
+
+/* Continuous panoramic map slice */
+sg-leporello .sg-leporello-art {
+  position: relative;
+  z-index: 1;
+  inline-size: 100%;
+  overflow: hidden;
+  border-block-end: 1px solid var(--sg-leporello-border);
+  background: var(--sg-leporello-paper-fiber);
+}
+sg-leporello .sg-leporello-pano-svg,
+sg-leporello .sg-leporello-pano-img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* Panel text card */
+sg-leporello .sg-leporello-card {
+  position: relative;
+  z-index: 1;
+  padding: 0.9rem 1rem 0.75rem;
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+}
+sg-leporello .sg-leporello-card h2,
+sg-leporello .sg-leporello-card h3,
+sg-leporello .sg-leporello-card h4 {
+  margin: 0;
+  font-family: var(--sg-font-display);
+  font-size: var(--sg-step-1, 1.15rem);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+sg-leporello .sg-leporello-card p {
+  margin: 0;
+  color: var(--sg-text-soft);
+  font-size: var(--sg-step--1, 0.9rem);
+  line-height: 1.5;
+}
+
+/* Continuous cartographic latitude / compass-tick footer border */
+sg-leporello .sg-leporello-ruler {
+  position: relative;
+  z-index: 1;
+  block-size: 18px;
+  padding-block-end: 3px;
+  opacity: 0.88;
+}
+sg-leporello .sg-leporello-ruler-svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+sg-leporello .sg-ruler-line,
+sg-leporello .sg-ruler-major,
+sg-leporello .sg-ruler-minor {
+  stroke: var(--sg-leporello-border);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+sg-leporello .sg-ruler-fill {
+  fill: light-dark(rgba(45, 55, 84, 0.14), rgba(208, 220, 246, 0.15));
+}
+sg-leporello .sg-ruler-diamond {
+  fill: light-dark(rgba(166, 86, 48, 0.65), rgba(226, 178, 96, 0.7));
+}
+
+/* Mountain ridge highlights & valley crease occlusion overlays */
+sg-leporello .sg-leporello-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  transition: opacity 260ms ease;
+}
+
+sg-leporello .sg-leporello-shade-valley {
+  mix-blend-mode: multiply;
+}
+
+sg-leporello .sg-leporello-leaf[data-left-fold="valley"][data-right-fold="mountain"] .sg-leporello-shade-valley {
+  background: linear-gradient(
+    90deg,
+    light-dark(rgba(22, 24, 42, 0.56), rgba(2, 4, 12, 0.78)) 0%,
+    light-dark(rgba(28, 30, 48, 0.25), rgba(4, 7, 18, 0.42)) 15%,
+    light-dark(rgba(28, 30, 48, 0.04), rgba(4, 7, 18, 0.08)) 48%,
+    transparent 74%
+  );
+  box-shadow: inset 1.5px 0 3px light-dark(rgba(16, 18, 34, 0.42), rgba(0, 0, 0, 0.65));
+}
+
+sg-leporello .sg-leporello-leaf[data-left-fold="mountain"][data-right-fold="valley"] .sg-leporello-shade-valley {
+  background: linear-gradient(
+    270deg,
+    light-dark(rgba(22, 24, 42, 0.58), rgba(2, 4, 12, 0.80)) 0%,
+    light-dark(rgba(28, 30, 48, 0.28), rgba(4, 7, 18, 0.46)) 18%,
+    light-dark(rgba(28, 30, 48, 0.11), rgba(4, 7, 18, 0.18)) 58%,
+    light-dark(rgba(28, 30, 48, 0.05), rgba(4, 7, 18, 0.08)) 100%
+  );
+  box-shadow: inset -1.5px 0 3px light-dark(rgba(16, 18, 34, 0.45), rgba(0, 0, 0, 0.68));
+}
+
+sg-leporello .sg-leporello-leaf[data-left-fold="cover"][data-right-fold="valley"] .sg-leporello-shade-valley {
+  background: linear-gradient(
+    270deg,
+    light-dark(rgba(22, 24, 42, 0.56), rgba(2, 4, 12, 0.78)) 0%,
+    light-dark(rgba(28, 30, 48, 0.26), rgba(4, 7, 18, 0.42)) 18%,
+    light-dark(rgba(28, 30, 48, 0.09), rgba(4, 7, 18, 0.14)) 55%,
+    light-dark(rgba(28, 30, 48, 0.03), rgba(4, 7, 18, 0.05)) 100%
+  );
+  box-shadow: inset -1.5px 0 3px light-dark(rgba(16, 18, 34, 0.42), rgba(0, 0, 0, 0.65));
+}
+
+sg-leporello .sg-leporello-leaf[data-left-fold="valley"][data-right-fold="cover"] .sg-leporello-shade-valley {
+  background: linear-gradient(
+    90deg,
+    light-dark(rgba(22, 24, 42, 0.56), rgba(2, 4, 12, 0.78)) 0%,
+    light-dark(rgba(28, 30, 48, 0.24), rgba(4, 7, 18, 0.40)) 16%,
+    light-dark(rgba(28, 30, 48, 0.04), rgba(4, 7, 18, 0.06)) 46%,
+    transparent 74%
+  );
+  box-shadow: inset 1.5px 0 3px light-dark(rgba(16, 18, 34, 0.42), rgba(0, 0, 0, 0.65));
+}
+
+/* Sunlit paper bevel on outward-pointing mountain ridges */
+sg-leporello .sg-leporello-leaf[data-right-fold="mountain"] .sg-leporello-shade-ridge {
+  background: linear-gradient(
+    90deg,
+    transparent 55%,
+    light-dark(rgba(255, 251, 240, 0.16), rgba(220, 232, 255, 0.07)) 84%,
+    light-dark(rgba(255, 252, 244, 0.48), rgba(245, 234, 206, 0.22)) 96%,
+    light-dark(rgba(255, 254, 248, 0.74), rgba(255, 244, 218, 0.34)) 100%
+  );
+  box-shadow: inset -1px 0 0 light-dark(rgba(255, 253, 246, 0.78), rgba(255, 242, 210, 0.38));
+}
+
+sg-leporello .sg-leporello-leaf[data-left-fold="mountain"] .sg-leporello-shade-ridge {
+  background: linear-gradient(
+    270deg,
+    transparent 76%,
+    light-dark(rgba(255, 251, 240, 0.14), rgba(220, 232, 255, 0.06)) 90%,
+    light-dark(rgba(255, 253, 246, 0.42), rgba(245, 234, 206, 0.18)) 98%,
+    light-dark(rgba(255, 254, 248, 0.68), rgba(255, 244, 218, 0.30)) 100%
+  );
+  box-shadow: inset 1px 0 0 light-dark(rgba(255, 253, 246, 0.72), rgba(255, 242, 210, 0.34));
+}
+
+sg-leporello .sg-leporello-leaf[data-right-fold="cover"] .sg-leporello-shade-ridge {
+  background: linear-gradient(
+    90deg,
+    transparent 75%,
+    light-dark(rgba(255, 251, 240, 0.14), rgba(220, 232, 255, 0.06)) 94%,
+    light-dark(rgba(255, 253, 246, 0.32), rgba(245, 234, 206, 0.16)) 100%
+  );
+}
+
+/* Grounded tabletop sawtooth accordion shadow */
+sg-leporello .sg-leporello-ground-shadow {
+  display: block;
+  inline-size: calc(100% * var(--sg-leporello-cos, 1));
+  block-size: 62px;
+  margin-inline: auto;
+  margin-block-start: -22px;
+  position: relative;
+  z-index: 0;
+  pointer-events: none;
+  overflow: visible;
+  transition: inline-size 340ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms ease;
+}
+
+/* Playful register: livelier spring settle */
+:is([data-register="playful"], [register="playful"]) sg-leporello[data-mode="pleat"] .sg-leporello-track,
+:is([data-register="playful"], [register="playful"]) sg-leporello[data-mode="pleat"] .sg-leporello-leaf,
+:is([data-register="playful"], [register="playful"]) sg-leporello[data-mode="pleat"] .sg-leporello-ground-shadow {
+  transition-timing-function: var(--sg-ease-spring, cubic-bezier(0.34, 1.38, 0.64, 1));
+  transition-duration: 460ms;
+}
+
+/* Quiet / flat / reduced-motion mode */
+sg-leporello[data-mode="flat"] .sg-leporello-stage,
+:is([data-register="quiet"], [register="quiet"]) sg-leporello .sg-leporello-stage {
+  background: var(--sg-surface);
+  cursor: default;
+}
+sg-leporello[data-mode="flat"] .sg-leporello-track,
+:is([data-register="quiet"], [register="quiet"]) sg-leporello .sg-leporello-track {
+  inline-size: 100% !important;
+}
+sg-leporello[data-mode="flat"] .sg-leporello-leaf,
+:is([data-register="quiet"], [register="quiet"]) sg-leporello .sg-leporello-leaf {
+  left: 0;
+  inline-size: 100%;
+  transform: none !important;
+  background: var(--sg-surface-raised);
+  border-color: var(--sg-rule);
+}
+sg-leporello[data-mode="flat"] .sg-leporello-slot + .sg-leporello-slot .sg-leporello-leaf,
+:is([data-register="quiet"], [register="quiet"]) sg-leporello .sg-leporello-slot + .sg-leporello-slot .sg-leporello-leaf {
+  border-inline-start: 1px solid var(--sg-rule);
+}
+sg-leporello[data-mode="flat"] .sg-leporello-cover-start::before,
+sg-leporello[data-mode="flat"] .sg-leporello-cover-end::after,
+:is([data-register="quiet"], [register="quiet"]) sg-leporello .sg-leporello-cover-start::before,
+:is([data-register="quiet"], [register="quiet"]) sg-leporello .sg-leporello-cover-end::after {
+  opacity: 0.45;
+}
+sg-leporello[data-mode="flat"] .sg-leporello-shade,
+:is([data-register="quiet"], [register="quiet"]) sg-leporello .sg-leporello-shade {
+  opacity: 0 !important;
+}
+sg-leporello[data-mode="flat"] .sg-leporello-ground-shadow,
+:is([data-register="quiet"], [register="quiet"]) sg-leporello .sg-leporello-ground-shadow {
+  display: none;
+}
+
+sg-leporello[data-springing="true"] .sg-leporello-track,
+sg-leporello[data-springing="true"] .sg-leporello-leaf,
+sg-leporello[data-springing="true"] .sg-leporello-shade,
+sg-leporello[data-springing="true"] .sg-leporello-ground-shadow {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  sg-leporello .sg-leporello-stage { cursor: default; }
+  sg-leporello .sg-leporello-track,
+  sg-leporello .sg-leporello-leaf,
+  sg-leporello .sg-leporello-shade,
+  sg-leporello .sg-leporello-ground-shadow {
+    transition: none !important;
+  }
+  sg-leporello .sg-leporello-track { inline-size: 100% !important; }
+  sg-leporello .sg-leporello-leaf {
+    left: 0;
+    inline-size: 100%;
+    transform: none !important;
+  }
+  sg-leporello .sg-leporello-shade { opacity: 0 !important; }
+  sg-leporello .sg-leporello-ground-shadow { display: none; }
+}
+
+/* Narrow mobile reflow (390px): stack panels vertically with zero horizontal overflow */
+@media (max-width: 640px) {
+  sg-leporello .sg-leporello-stage {
+    padding: 0.85rem;
+    cursor: default;
+  }
+  sg-leporello .sg-leporello-track {
+    grid-template-columns: 1fr;
+    inline-size: 100% !important;
+    gap: 0.75rem;
+  }
+  sg-leporello .sg-leporello-leaf {
+    left: 0;
+    inline-size: 100%;
+    transform: none !important;
+    padding-inline: 0;
+    border: 1px solid var(--sg-leporello-border);
+    border-radius: var(--sg-radius-sm, 4px);
+  }
+  sg-leporello .sg-leporello-cover-start::before,
+  sg-leporello .sg-leporello-cover-end::after,
+  sg-leporello .sg-leporello-shade,
+  sg-leporello .sg-leporello-ground-shadow {
+    display: none;
+  }
+}
+
+/* Controls */
+sg-leporello .sg-leporello-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-block-start: 0.75rem;
+}
+sg-leporello .sg-leporello-range {
+  flex: 1 1 8rem;
+  min-inline-size: 6rem;
+  accent-color: var(--sg-accent);
+}
+sg-leporello .sg-leporello-status {
+  font-size: var(--sg-step--1, 0.875rem);
+  color: var(--sg-text-soft);
+}
+sg-leporello .sg-leporello-btn {
+  appearance: none;
+  padding: 0.45rem 0.85rem;
+  min-block-size: 38px;
+  font: 500 var(--sg-step--1, 0.875rem) / 1.2 var(--sg-font-body);
+  border: 1px solid var(--sg-rule-strong);
+  border-radius: var(--sg-radius-sm, 4px);
+  background: var(--sg-surface-raised);
+  color: var(--sg-text);
+  cursor: pointer;
+}
+sg-leporello .sg-leporello-btn:hover {
+  border-color: var(--sg-accent);
+  color: var(--sg-accent-text);
+}
+sg-leporello .sg-leporello-btn:active {
+  transform: translateY(1px);
+  border-color: var(--sg-accent);
+  background: var(--sg-surface);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  sg-leporello .sg-leporello-btn:active { transform: none; }
+}
+sg-leporello .sg-leporello-btn:focus-visible {
+  outline: var(--sg-focus-width, 2px) solid var(--sg-focus);
+  outline-offset: 2px;
+}

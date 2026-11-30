@@ -13,10 +13,12 @@
 //    console errors.
 
 import { harness } from '../../../tools/lib/component-check.mjs';
+import { rafs } from '../../../tools/lib/wait.mjs';
 
 const h = await harness();
 const { check } = h;
 const GARLAND = { x: 330, y: 140, w: 540, h: 330 };
+const ready = async page => { await page.waitForFunction(() => window.__ready === true, null, { timeout: 20000 }); await rafs(page, 2); };
 
 /** The canvas inside a box (logical units), downsampled 3x, as a flat [r, g, b, ...] array. */
 const grab = (page, box = GARLAND) => page.evaluate(b => {
@@ -47,7 +49,7 @@ const pct = v => `${(v * 100).toFixed(2)}%`;
 // 1. reduced motion: hanging, and still
 {
   const { ctx, page, errors } = await h.open('/packages/scenes/toran/demo.html?register=warm&content=0', { reduced: true });
-  await page.waitForTimeout(1500);
+  await ready(page);
   const a = await grab(page);
   await page.waitForTimeout(3000);
   const b = await grab(page);
@@ -56,7 +58,7 @@ const pct = v => `${(v * 100).toFixed(2)}%`;
   check('no console errors (reduced motion)', errors.length === 0, errors.join(' | '));
   await ctx.close();
   const live = await h.open('/packages/scenes/toran/demo.html?register=warm&content=0');
-  await live.page.waitForTimeout(1500);
+  await ready(live.page);
   const c = await grab(live.page);
   await live.page.waitForTimeout(3000);
   const d = await grab(live.page);
@@ -68,6 +70,7 @@ const pct = v => `${(v * 100).toFixed(2)}%`;
 {
   const swing = async brushIt => {
     const { ctx, page, errors } = await h.open('/packages/scenes/toran/demo.html?register=playful&content=0&seed=1');
+    await ready(page);
     await page.waitForTimeout(2500); // let the opening brush die down
     const box = await page.locator('sg-scene').evaluate(el => { const r = el.shadowRoot.querySelector('.stage').getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; });
     const at = (lx, ly) => [box.x + (lx / 1200) * box.w, box.y + (ly / 900) * box.h];
@@ -95,6 +98,7 @@ const pct = v => `${(v * 100).toFixed(2)}%`;
 // 3. playful: keyboard
 {
   const { ctx, page, errors } = await h.open('/packages/scenes/toran/demo.html?register=playful&content=0');
+  await ready(page);
   await page.waitForTimeout(2500);
   const stage = page.locator('sg-scene').locator('.stage');
   const role = await stage.getAttribute('role');

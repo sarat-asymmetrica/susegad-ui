@@ -61,7 +61,7 @@ function foldStrip() {
  * @param {(g:CanvasRenderingContext2D, path:Path2D) => void} [o.within] called while clipped to the curtain, for a spotlight
  * @returns {Path2D|null} the curtain's outline, or null if nothing was drawn
  */
-export function drawCurtain(g, box, { drop, hem, t = 0, scale = 1, within } = {}) {
+export function drawCurtain(g, box, { drop, hem, t = 0, scale = 1, within, billow = 0, gather = 0, sway = 0 } = {}) {
   const { x0, x1, y0, y1 } = box;
   if (drop <= 0.001) return null;
   const pts = curtainEdge(box, drop, hem, 10 * scale);
@@ -72,14 +72,29 @@ export function drawCurtain(g, box, { drop, hem, t = 0, scale = 1, within } = {}
   g.save();
   g.clip(path);
   FOLD ||= foldStrip();
+  let pat = null;
   if (FOLD) {
-    const pat = g.createPattern(FOLD, 'repeat');
-    pat.setTransform(new DOMMatrix([1.1 * scale, 0, 0, 1, x0 + 6 * scale * Math.sin(t * 0.4), 0]));
+    pat = g.createPattern(FOLD, 'repeat');
+    pat.setTransform(new DOMMatrix([(1.1 - 0.14 * Math.min(1, Math.max(0, gather))) * scale, 0, 0, 1, x0 + 6 * scale * Math.sin(t * 0.4), 0]));
     g.fillStyle = pat;
-  } else {
-    g.fillStyle = '#8a1a24';
+  } else g.fillStyle = '#8a1a24';
+  const fullH = y1 - y0 + 40 * scale;
+  g.fillRect(x0, y0, x1 - x0, fullH);
+  if (pat && gather > 0.01) {
+    g.save(); g.globalCompositeOperation = 'multiply'; g.globalAlpha = 0.35 * Math.min(1, gather);
+    g.fillStyle = pat; g.fillRect(x0, y0, x1 - x0, fullH); g.restore();
   }
-  g.fillRect(x0, y0, x1 - x0, y1 - y0 + 40 * scale);
+  if (billow > 0.01) {
+    const b = Math.min(1, billow), bot = y0 + (y1 - y0 + 30 * scale) * drop, bh = (y1 - y0) * 0.36 * drop;
+    if (bh > 4) {
+      const bg = g.createLinearGradient(0, bot - bh, 0, bot);
+      bg.addColorStop(0, 'rgba(255,214,178,0)');
+      bg.addColorStop(0.48, `rgba(255,214,178,${(0.18 * b).toFixed(3)})`);
+      bg.addColorStop(0.86, `rgba(28,4,10,${(0.2 * b).toFixed(3)})`);
+      bg.addColorStop(1, 'rgba(28,4,10,0)');
+      g.fillStyle = bg; g.fillRect(x0, bot - bh, x1 - x0, bh);
+    }
+  }
   const sh = g.createLinearGradient(0, y0, 0, y0 + 120 * scale);
   sh.addColorStop(0, 'rgba(20,4,8,0.55)');
   sh.addColorStop(1, 'rgba(20,4,8,0)');
@@ -91,7 +106,9 @@ export function drawCurtain(g, box, { drop, hem, t = 0, scale = 1, within } = {}
   const fr = pts.slice(1, -1);
   ink(g, fr, { width: 5 * scale, color: '#d8a93e', jitter: 0.4, seed: boil(t, 6), taper: 0 });
   for (let k = 0; k < fr.length; k += 1) {
-    ink(g, [fr[k], [fr[k][0] + scale, fr[k][1] + 10 * scale]], { width: 1.2 * scale, color: '#c8952e', jitter: 0.2, seed: k, taper: 2 });
+    const p0 = fr[Math.max(0, k - 1)][1], p1 = fr[Math.min(fr.length - 1, k + 1)][1];
+    const dx = scale + (p1 - p0) * 0.25 + sway * 2 * scale * Math.sin(k * 0.65 - t * 6.5);
+    ink(g, [fr[k], [fr[k][0] + dx, fr[k][1] + 10 * scale]], { width: 1.2 * scale, color: '#c8952e', jitter: 0.2, seed: k, taper: 2 });
   }
   return path;
 }

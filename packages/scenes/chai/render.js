@@ -10,7 +10,7 @@
 import { stage, rng, N, clamp, lerp, phase, ease, TAU, paper, boil, ink, hatch, wash, ellipse, measure, catmull, smoothstep } from '../../engine/index.js';
 import { readColors } from '../../core/colors.js';
 import {
-  W, H, INK, GROUND, GLASS, DIYA, SPOUT, FLAME, VINE, VINE_GEO, streamline, wispWindow, leafShape, place, STEAM, wispsAt, VINE_DUR, vineGrowth,
+  W, H, INK, GROUND, GLASS, DIYA, SPOUT, FLAME, VINE, VINE_GEO, streamline, wispWindow, leafShape, place, STEAM, wispsAt, VINE_DUR, vineGrowth, flameState,
 } from './model.js';
 
 const HAND = '"Kalam", "Segoe Print", cursive';
@@ -65,11 +65,11 @@ function drawGlass(g, t) {
   ink(g, [[cx - 170, GROUND], [cx + 150, GROUND + 1]], { width: 1.1, color: INK, alpha: 0.55, jitter: 0.8, seed: b + 60, taper: 40 });
 }
 
-function drawSteam(g, t, calm = []) {
+function drawSteam(g, t, calm = [], wake = null) {
   const { life } = STEAM, { cx, level } = GLASS;
   for (const { i, age, alpha } of wispsAt(t)) {
     const r = rng(`wisp:${i}`);
-    const pts = streamline(cx + r.range(-28, 28), level - 4, t, i * 0.37, 100, 2.2, 0.6);
+    const pts = streamline(cx + r.range(-28, 28), level - 4, t, i * 0.37, 100, 2.2, 0.6, wake);
     let win = wispWindow(pts, age, life);
     // a wisp stops where the page's words begin
     if (calm.length) { const k = win.findIndex(([x, y]) => nearCalm(x, y, calm)); if (k >= 0) win = win.slice(0, k); }
@@ -87,7 +87,7 @@ function flamePath(bx, by, tx, ty, w) {
   return p;
 }
 
-function drawDiya(g, t, s) {
+function drawDiya(g, t, s, wake = null) {
   const b = boil(t, 6), { cx: dx, rim, rx, ry } = DIYA;
   const o = { width: 1.7, color: INK, jitter: 0.55 };
   ink(g, [...ellipse(dx, rim, rx, ry + 8, { start: Math.PI, end: 0.3, n: 40 }), ...catmull([[dx + rx - 2, rim + 12], [dx + rx + 10, rim - 4], SPOUT], 6).slice(1)], { ...o, seed: b + 20 });
@@ -98,16 +98,14 @@ function drawDiya(g, t, s) {
   ink(g, [[dx + rx - 6, rim - 8], [FLAME.x - 3, FLAME.y + 6], [FLAME.x, FLAME.y + 1]], { width: 2.6, color: '#2a1a12', jitter: 0.2, seed: 31, taper: 3 });
   ink(g, [[dx - 200, GROUND], [dx + 200, GROUND + 1]], { width: 1.1, color: INK, alpha: 0.55, jitter: 0.8, seed: b + 61, taper: 40 });
 
-  const L = s.lit;
-  if (L > 0.01) {
-    const fl = 1 + 0.13 * N(t * 3.1, 1.1) + 0.05 * N(t * 11, 2.2);
-    const h = 56 * L * fl, w = 10 * Math.min(1, 0.4 + L * 0.6) * (1 + 0.06 * N(t * 5, 3.3));
+  const f = flameState(t, s.lean, s.lit);
+  if (f.lit > 0.01) {
     const bx = FLAME.x, by = FLAME.y - 2;
-    const tx = bx + s.lean + 3 * N(t * 2.4, 4.4) + 1.3 * N(t * 9, 5.5), ty = by - h;
+    const { h, w, tipX: tx, tipY: ty, haloRadius, haloAlpha, lean: effLean, lit: L } = f;
     // light on the paper
-    const glow = g.createRadialGradient(bx, by - h * 0.4, 4, bx, by - h * 0.4, 150);
-    glow.addColorStop(0, `rgba(255,196,110,${0.28 * L})`); glow.addColorStop(0.5, `rgba(255,190,100,${0.09 * L})`); glow.addColorStop(1, 'rgba(255,190,100,0)');
-    g.fillStyle = glow; g.fillRect(bx - 160, by - 200, 320, 300);
+    const glow = g.createRadialGradient(bx + effLean * 0.25, by - h * 0.4, 4, bx + effLean * 0.25, by - h * 0.4, haloRadius);
+    glow.addColorStop(0, `rgba(255,196,110,${haloAlpha})`); glow.addColorStop(0.5, `rgba(255,190,100,${haloAlpha * 0.32})`); glow.addColorStop(1, 'rgba(255,190,100,0)');
+    g.fillStyle = glow; g.fillRect(bx - 180, by - 210, 360, 320);
     g.save();
     g.fillStyle = 'rgba(236,139,48,0.9)'; g.fill(flamePath(bx, by, tx, ty, w));
     g.fillStyle = 'rgba(248,202,96,0.95)'; g.fill(flamePath(bx, by + 1, lerp(bx, tx, 0.8), by - h * 0.72, w * 0.72));
@@ -126,7 +124,7 @@ function drawDiya(g, t, s) {
   if (s.smokeAt != null) {
     const age = t - s.smokeAt, life = 3.6;
     if (age >= 0 && age < life) {
-      const pts = streamline(FLAME.x, FLAME.y - 4, t, 9.1 + s.smokeAt, 90, 2.2, 0.8);
+      const pts = streamline(FLAME.x, FLAME.y - 4, t, 9.1 + s.smokeAt, 90, 2.2, 0.8, wake);
       const win = wispWindow(pts, age, life, 34, 90);
       if (win.length > 2) ink(g, win, { width: 1.5, color: '#646a7e', alpha: 0.75 * (1 - age / life), jitter: 0.3, seed: 90, taper: 20 });
     }
@@ -216,8 +214,8 @@ const onDiya = p => near(p, DIYA.cx, 310, 130, 110);
 
 export function createRenderer(host, { invalidate = () => {} } = {}) {
   const st = stage(host, { W, H });
-  // the lamp and the creeper keep a little state: the flame's spring, the toggle, when the vine last began to grow
-  const s = { lit: 1, target: 1, lean: 0, leanV: 0, smokeAt: null, growAt: 0.3, inVine: false };
+  // the lamp and the creeper keep a little state: the flame's spring, the toggle, when the vine last began to grow, pointer wake
+  const s = { lit: 1, target: 1, lean: 0, leanV: 0, smokeAt: null, growAt: 0.3, inVine: false, px: null, py: null, wx: null, wy: null, vx: 0, vy: 0, wake: 0 };
   let colors = null, lastKey = '', lastT = null, epoch = -1, litParam = true;
   st.onresize = () => { lastKey = ''; invalidate(); };
   const palette = () => (colors ??= readColors(host, { dark: 'light-dark(#000000, #ffffff)' }));
@@ -254,8 +252,23 @@ export function createRenderer(host, { invalidate = () => {} } = {}) {
       const inVine = look.hand && p.inside && p.x > 800;
       if (inVine && !s.inVine && t - s.growAt > 4.6) s.growAt = t;
       s.inVine = inVine;
-    } else if (still) { s.lit = s.target; s.lean = 0; s.leanV = 0; }
+      // gentle pointer wake over the steam / smoke in playful
+      const decay = Math.exp(-dt * 2.4);
+      s.wake *= decay; s.vx *= decay; s.vy *= decay;
+      if (look.hand && p.inside) {
+        if (s.px !== null) {
+          const spd = Math.hypot(p.x - s.px, p.y - s.py) / dt;
+          const a = 1 - Math.exp(-dt * 12);
+          s.vx += (clamp((p.x - s.px) / (dt * 120), -3, 3) - s.vx) * a;
+          s.vy += (clamp((p.y - s.py) / (dt * 120), -3, 3) - s.vy) * a;
+          if (spd > 6) s.wake = clamp(lerp(s.wake, clamp(spd / 190, 0.12, 1.15), a), 0, 1.2);
+        }
+        s.px = s.wx = p.x; s.py = s.wy = p.y;
+      } else { s.px = s.py = null; }
+      if (!look.hand) { s.wake = 0; s.vx = s.vy = 0; }
+    } else if (still) { s.lit = s.target; s.lean = 0; s.leanV = 0; s.wake = 0; s.vx = s.vy = 0; s.px = s.py = null; }
     const shown = { ...s, lit: s.target > s.lit ? ease.outBack(s.lit) : s.lit };
+    const wake = look.hand && !still && s.wake > 0.01 && s.wx !== null ? { x: s.wx, y: s.wy, vx: s.vx, vy: s.vy, strength: s.wake } : null;
 
     // a steady beat: 24 redraws a second while things move, none in a still
     const calmKey = calm.map(r => `${r.x | 0},${r.y | 0},${r.w | 0},${r.h | 0}`).join(';');
@@ -265,9 +278,9 @@ export function createRenderer(host, { invalidate = () => {} } = {}) {
 
     const g = st.begin();
     st.blit(st.cached('still', gg => paintStill(gg)));
-    drawSteam(g, t, calm);
+    drawSteam(g, t, calm, wake);
     drawGlass(g, t);
-    drawDiya(g, t, shown);
+    drawDiya(g, t, shown, wake);
     drawVine(g, t, s);
     labels(g);
     if (look.hand && p.keyboard && p.inside) {
@@ -276,11 +289,13 @@ export function createRenderer(host, { invalidate = () => {} } = {}) {
     // dusk on a dark page: the same ink and paper under an evening light; the flame stays bright
     if (dark) {
       g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgba(96,104,150,0.55)'; g.fillRect(0, 0, W, H); g.restore();
-      if (shown.lit > 0.01) {
+      const f = flameState(t, shown.lean, shown.lit);
+      if (f.lit > 0.01) {
         // the lamp's light is not dimmed by dusk: lay its glow back on top
-        const gl = g.createRadialGradient(FLAME.x, FLAME.y - 20, 2, FLAME.x, FLAME.y - 20, 120);
-        gl.addColorStop(0, `rgba(255,200,120,${0.45 * shown.lit})`); gl.addColorStop(1, 'rgba(255,200,120,0)');
-        g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = gl; g.fillRect(FLAME.x - 120, FLAME.y - 140, 240, 240); g.restore();
+        const gx = FLAME.x + f.lean * 0.25, gy = FLAME.y - 20, gr = 120 * (f.haloRadius / 150);
+        const gl = g.createRadialGradient(gx, gy, 2, gx, gy, gr);
+        gl.addColorStop(0, `rgba(255,200,120,${0.45 * f.lit * f.haloPulse})`); gl.addColorStop(1, 'rgba(255,200,120,0)');
+        g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = gl; g.fillRect(gx - gr, gy - gr, gr * 2, gr * 2); g.restore();
       }
     }
     host.dataset.lit = String(s.target);

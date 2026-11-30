@@ -1,0 +1,15 @@
+{
+  "_readme": [
+    "Sample captions for the demo; replace them with your own. The Konkani line is a first draft and wants a Goan Konkani reader.",
+    "sets: which painted backdrops the show may use, as numbers: 0 church square, 1 beach at dusk, 2 balcao at night. Beach and balcao are the default; write \"sets\": [0, 1, 2] to bring the church back.",
+    "Each caption: text (required), kicker (small line above), set (force one backdrop, if it is in the sets list), dwell (seconds; default 3 s plus 1 s a word, never under 6), lang (the language tag a screen reader uses: en for English, gom-Deva for Konkani in Devanagari, gom-Latn for Konkani in Roman letters), review (a note shown next to the placeholder tag)."
+  ],
+  "sets": [1, 2],
+  "captions": [
+    { "kicker": "Tonight", "text": "The curtain rises at eight", "lang": "en" },
+    { "text": "Welcome", "lang": "en", "set": 1 },
+    { "kicker": "Next on stage", "text": "A song about the monsoon", "lang": "en", "set": 2 },
+    { "text": "सगळ्यांक येवकार", "lang": "gom-Deva", "review": "Konkani line waits for a Goan reader" },
+    { "text": "Thank you for coming", "lang": "en" }
+  ]
+}

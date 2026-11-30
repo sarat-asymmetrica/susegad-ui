@@ -5,7 +5,7 @@
 // and reseed-on-activate in playful (the plate's own control).
 
 import { stage, ink, hatch, wash, rng, N, clamp, lerp, TAU, boil, rgba, mix, ellipse, catmull, grainPattern, toPath } from '../../engine/index.js';
-import { W, H, palmSway, birdX } from './model.js';
+import { W, H, swellAt, shoreWind, palmPose, birdX } from './model.js';
 
 const PAPER = '#f3ebd9', BLUE = '#2a4596', INK = '#18214a';
 
@@ -64,16 +64,30 @@ function drawBackground(g, S, dark) {
 
 // ── Per frame: sea, shore, boat, palms, birds ──────────────────────────────
 
-const shoreAt = (S, x, t) => S.shore + 5 + Math.sin(t * 0.45 + S.seed) * 7 + N(x * 0.005, t * 0.15, S.seed * 1.3) * 9;
+const shoreAt = (S, x, t, wind = 0) => {
+  if (!wind) return S.shore + 5 + N(x * 0.005, 0, S.seed * 1.3) * 7;
+  const sw = swellAt(x, t, S.seed, wind);
+  return S.shore + 5 - sw.heave * 0.85 + Math.sin(t * 0.45 + S.seed) * 4 * wind + N(x * 0.005, t * 0.15, S.seed * 1.3) * 7;
+};
 
-function drawSea(g, S, t, bs, dark) {
+function drawSea(g, S, t, bs, wind, dark) {
   const blue = dark ? '#8fa6e6' : BLUE;
   const top = S.horizon, bot = S.shore + 22, nRows = 52;
   const sunUp = S.sun.y < S.horizon + S.sun.r * 0.35;
+  // 41-point swell LUT across [-80, W + 80] so every sea stroke lifts smoothly with the two-component swell.
+  const lutN = 40, xMin = -80, xSpan = W + 160;
+  const lut = new Float32Array(lutN + 1);
+  if (wind > 0) for (let i = 0; i <= lutN; i++) lut[i] = swellAt(xMin + (i / lutN) * xSpan, t, S.seed, wind).heave;
+  const heaveAt = x => {
+    if (!wind) return 0;
+    const f = clamp((x - xMin) / xSpan) * lutN, i = Math.min(lutN - 1, f | 0);
+    return lerp(lut[i], lut[i + 1], f - i);
+  };
+
   g.save();
   const clip = new Path2D();
   clip.moveTo(-10, top - 2); clip.lineTo(W + 10, top - 2);
-  for (let x = W + 10; x >= -10; x -= 12) clip.lineTo(x, shoreAt(S, x, t));
+  for (let x = W + 10; x >= -10; x -= 12) clip.lineTo(x, shoreAt(S, x, t, wind));
   clip.closePath();
   g.clip(clip);
   g.lineCap = 'round';
@@ -92,7 +106,7 @@ function drawSea(g, S, t, bs, dark) {
       const spread = lerp(S.sun.r * 0.5, S.sun.r * 2.8, u) * (0.7 + 0.6 * rr());
       const glitter = sunUp && Math.abs(xx + L / 2 - S.sun.x) < spread;
       if (keep) {
-        const yj = y0 + N(xx * 0.01, k * 0.37, t * 0.25) * lerp(0.4, 3, u) + (jr() - 0.5) * lerp(0.3, 1.2, u);
+        const yj = y0 - heaveAt(xx) * lerp(0.12, 0.55, u) + N(xx * 0.01, k * 0.37, t * 0.25) * lerp(0.4, 3, u) + (jr() - 0.5) * lerp(0.3, 1.2, u);
         const seg = [xx + (jr() - 0.5) * 1.2, yj, xx + L * (glitter ? 0.6 : 1) + (jr() - 0.5) * 1.5, yj + (jr() - 0.5) * lerp(0.3, 1.2, u), (jr() - 0.5) * lerp(0.4, 1.6, u)];
         (glitter && jr() < 0.8 ? warmSegs : blueSegs).push(seg);
       }
@@ -108,36 +122,97 @@ function drawSea(g, S, t, bs, dark) {
     stroke(blueSegs, blue, lerp(0.55, 0.85, u), lerp(0.55, 1.35, u));
     stroke(warmSegs, S.warm, 0.9, lerp(0.8, 1.8, u));
   }
+
+  // Subtle cat's-paw sea shimmer patches under passing coastal wind puffs (paused in quiet/still).
+  if (wind > 0) {
+    const field = shoreWind(S), seaMid = lerp(top, bot, 0.56);
+    g.strokeStyle = dark ? mix(blue, '#ffffff', 0.35) : mix(blue, INK, 0.45);
+    g.lineWidth = dark ? 0.95 : 1.05;
+    for (const p of field.puffs(t, t)) {
+      const cx = field.center - field.span / 2 - p.R + p.speed * (t - p.born);
+      if (cx < -p.R || cx > W + p.R) continue;
+      const env = Math.sin(Math.PI * clamp((t - p.born) / p.life)) * clamp(p.strength, 0, 1.4) * wind;
+      if (env < 0.06) continue;
+      const cy = seaMid + p.lane * 0.14, ry = 14 + p.R * 0.055, pr = rng(`paw:${p.id}:${bs}`);
+      const bins = [new Path2D(), new Path2D(), new Path2D()];
+      for (let i = 0; i < 34; i++) {
+        const a = pr() * TAU, d = Math.sqrt(pr());
+        const x = cx + Math.cos(a) * d * p.R * 0.9, y = cy + Math.sin(a) * d * ry;
+        if (y < top + 3 || y > bot - 6) continue;
+        const u = clamp((y - top) / (bot - top)), len = lerp(5, 22, u) * pr.range(0.6, 1.25);
+        const q = clamp(env * (1 - d * d) * 0.65), b = bins[q > 0.3 ? 2 : q > 0.14 ? 1 : 0];
+        b.moveTo(x, y); b.lineTo(x + len, y + pr.range(-0.45, 0.45));
+      }
+      [0.11, 0.22, 0.36].forEach((al, idx) => {
+        g.globalAlpha = Math.min(dark ? 0.34 : 0.46, al * (0.45 + env * 0.65));
+        g.stroke(bins[idx]);
+      });
+    }
+  }
+
   g.restore();
   g.globalAlpha = 1;
   ink(g, [[-10, top + 0.5], [W + 10, top + 0.5]], { width: 0.9, color: blue, alpha: 0.55, jitter: 0.4, seed: bs, taper: 0 });
 }
 
-function drawShore(g, S, t, bs, dark) {
+function drawShore(g, S, t, bs, wind, dark) {
   const blue = dark ? '#8fa6e6' : BLUE;
   const line = [];
-  for (let x = -10; x <= W + 10; x += 8) line.push([x, shoreAt(S, x, t)]);
+  for (let x = -10; x <= W + 10; x += 8) line.push([x, shoreAt(S, x, t, wind)]);
   ink(g, line, { width: 1.3, color: blue, alpha: 0.8, jitter: 1, seed: bs, taper: 0 });
 }
 
-function drawBoat(g, S, t, bs, dark) {
+function drawBoat(g, S, t, bs, wind, dark) {
   const B = S.boat, jr = rng(bs * 19 + S.seed), inkC = dark ? '#e4e6ef' : INK, paperC = dark ? '#171a24' : PAPER;
-  const bob = Math.sin(t * 1.25 + B.phase) * 2.2 * B.s, roll = Math.sin(t * 0.9 + B.phase * 2) * 0.03;
+  const blue = dark ? '#8fa6e6' : BLUE, sunUp = S.sun.y < S.horizon + S.sun.r * 0.35;
+  const sw = swellAt(B.x, t, S.seed, wind);
+  const heave = -sw.heave * B.s, pitch = sw.pitch;
+
+  // Hull reflection & waterline ripples beneath the canoe, coupled to the swell.
   g.save();
   g.strokeStyle = inkC; g.lineCap = 'round';
   for (let i = 0; i < 6; i++) {
-    const y = B.y + bob + (6 + i * 3.4) * B.s, len = (130 - i * 14) * B.s * (0.55 + jr() * 0.5);
-    const cx = B.x + N(i * 0.7, t * 0.8, S.seed) * 7 * B.s;
-    g.globalAlpha = 0.5 - i * 0.06; g.lineWidth = 1.3 * B.s;
+    const y = B.y + heave + (6.5 + i * 3.4) * B.s, len = (130 - i * 14) * B.s * (0.55 + jr() * 0.5);
+    const cx = B.x + sw.slope * (14 + i * 5) * B.s + N(i * 0.7, t * 0.8, S.seed) * 6 * B.s * (wind > 0 ? 1 : 0.25);
+    g.globalAlpha = 0.48 - i * 0.06; g.lineWidth = 1.25 * B.s;
     g.beginPath();
     let x = cx - len / 2;
     while (x < cx + len / 2) { const l = jr.range(6, 20) * B.s; g.moveTo(x, y + (jr() - 0.5)); g.lineTo(Math.min(cx + len / 2, x + l), y + (jr() - 0.5)); x += l + jr.range(3, 9) * B.s; }
     g.stroke();
   }
+
+  // Soft waterline ripple pair and swell-driven foam glint hugging the hull base.
+  g.save();
+  g.translate(B.x, B.y + heave); g.rotate(pitch * 0.35);
+  g.strokeStyle = blue; g.lineWidth = 1.05 * B.s;
+  for (let r = 0; r < 2; r++) {
+    const ry = (3.4 + r * 2.2) * B.s, span = (72 - r * 14) * B.s;
+    g.globalAlpha = 0.36 - r * 0.1;
+    g.beginPath();
+    let x = -span;
+    while (x < span) {
+      const l = jr.range(10, 26) * B.s;
+      g.moveTo(x, ry + (jr() - 0.5) * 0.9 * B.s);
+      g.lineTo(Math.min(span, x + l), ry + (jr() - 0.5) * 0.9 * B.s);
+      x += l + jr.range(4, 11) * B.s;
+    }
+    g.stroke();
+  }
+  const glintA = wind > 0 ? 0.16 + 0.38 * sw.foam : 0.14;
+  g.strokeStyle = dark ? mix('#8fa6e6', '#ffffff', 0.55) : mix(PAPER, S.warm, sunUp ? 0.24 : 0);
+  g.lineWidth = 1.6 * B.s; g.globalAlpha = glintA;
+  g.beginPath();
+  for (let i = 0; i < 6; i++) {
+    const gx = lerp(-58, 52, i / 5 + jr.range(-0.05, 0.05)) * B.s;
+    const gy = (2 + jr() * 2.8) * B.s, gl = jr.range(7, 16) * B.s;
+    g.moveTo(gx, gy); g.lineTo(gx + gl, gy + jr.range(-0.5, 0.5) * B.s);
+  }
+  g.stroke();
+  g.restore();
   g.restore();
 
   g.save();
-  g.translate(B.x, B.y + bob); g.rotate(roll); g.scale(B.s * B.dir, B.s);
+  g.translate(B.x, B.y + heave); g.rotate(pitch); g.scale(B.s * B.dir, B.s);
   const L = 150;
   const float = ellipse(12, -17, 54, 3.3, { n: 40 });
   g.fillStyle = paperC; g.fill(toPath(float));
@@ -178,12 +253,16 @@ function ribbon(g, pts, w0, w1, color, seed) {
   return { L: Lft, R: Rgt };
 }
 
-function drawPalm(g, S, P, t, bs, wind, inkC, paperC) {
-  const sway = palmSway(P, t, S, wind);
+function drawPalm(g, S, P, t, bs, wind, inkC, paperC, pose) {
+  const ps = pose ?? palmPose(P, t, S, wind), sway = ps.sway;
   const trunk = [];
+  let prevDx = 0, shorten = 0;
   for (let i = 0; i <= 24; i++) {
     const s = i / 24;
-    trunk.push([P.x + P.lean * P.h * Math.pow(s, 1.3) + sway * P.h * s * s * 0.6 + Math.sin(s * Math.PI) * P.bend * P.h, P.y - P.h * s]);
+    const dx = P.lean * P.h * Math.pow(s, 1.3) + sway * P.h * s * s * (3 - s) * 0.36 + Math.sin(s * Math.PI) * P.bend * P.h;
+    if (i) { const dd = dx - prevDx, dl = P.h / 24; shorten += 0.35 * (dd * dd) / dl; }
+    prevDx = dx;
+    trunk.push([P.x + dx, P.y - P.h * s + shorten]);
   }
   const edges = ribbon(g, trunk, P.w, P.w * 0.55, inkC, P.id);
   ink(g, edges.L, { width: 1.1, color: inkC, jitter: 0.5, seed: bs + P.id, taper: 0 });
@@ -192,20 +271,22 @@ function drawPalm(g, S, P, t, bs, wind, inkC, paperC) {
   const [cx, cy] = trunk[trunk.length - 1];
   const leaves = new Path2D();
   const jr = rng(bs * 23 + P.id);
-  for (const f of P.fronds) {
-    const a = f.a + sway * 1.4, len = f.len, bendW = S.windDir * (wind === 0 ? 0 : 0.35);
-    const at = u => [cx + Math.cos(a) * len * u + bendW * len * u * u, cy + Math.sin(a) * len * u + len * f.droop * u * u];
-    const tan = u => { const tx = Math.cos(a) * len + 2 * bendW * len * u, ty = Math.sin(a) * len + 2 * len * f.droop * u; const l = Math.hypot(tx, ty) || 1; return [tx / l, ty / l]; };
+  for (let idx = 0; idx < P.fronds.length; idx++) {
+    const f = P.fronds[idx], fp = ps.fronds[idx];
+    const a = fp.angle, len = f.len, bendW = fp.bendW, droop = fp.droop, whip = fp.whip;
+    const at = u => [cx + Math.cos(a) * len * u + bendW * len * u * u + whip * len * 0.22 * u * u * u, cy + Math.sin(a) * len * u + len * droop * u * u];
+    const tan = u => { const tx = Math.cos(a) * len + 2 * bendW * len * u + 3 * whip * len * 0.22 * u * u, ty = Math.sin(a) * len + 2 * len * droop * u; const l = Math.hypot(tx, ty) || 1; return [tx / l, ty / l]; };
     const spine = [];
     for (let u = 0; u <= 1.0001; u += 1 / 14) spine.push(at(u));
     ink(g, spine, { width: 3.4 * P.k, color: inkC, seed: bs + f.i * 3 + P.id, taper: 40 * P.k, jitter: 0.6 });
     for (let u = 0.1; u <= 0.98; u += 0.05) {
       const [x, y] = at(u), [tx, ty] = tan(u);
       const Ll = len * 0.21 * (1 - 0.55 * u) * (0.85 + 0.3 * jr());
+      const shiver = wind > 0 ? Math.sin(t * 13 + u * 10 + f.i * 1.7 + P.id) * 0.14 * fp.flutter : 0;
       for (const sd of [-1, 1]) {
-        const ang = 1.05 * sd + (jr() - 0.5) * 0.12, ca = Math.cos(ang), sa = Math.sin(ang);
+        const ang = 1.05 * sd + (jr() - 0.5) * 0.12 + shiver, ca = Math.cos(ang), sa = Math.sin(ang);
         let dx = tx * ca - ty * sa, dy = tx * sa + ty * ca;
-        dy += 0.9; dx += S.windDir * 0.35 * wind;
+        dy += 0.9; dx += S.windDir * (0.15 + 0.32 * fp.flutter);
         const l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l;
         const ex = x + dx * Ll, ey = y + dy * Ll, bend = (jr() - 0.5) * 3;
         leaves.moveTo(x, y); leaves.quadraticCurveTo((x + ex) / 2 - dy * bend, (y + ey) / 2 + dx * bend, ex, ey);
@@ -248,6 +329,7 @@ export function createRenderer(host, { register = 'warm', seed = 1, invalidate =
 
   function render(data, frame) {
     const g = st.begin(), t = frame.still ? 0 : data.time, S = data.S;
+    const wind = frame.still ? 0 : data.look.wind;
     const nowDark = readTheme() === 'dark';
     if (nowDark !== dark) { dark = nowDark; st.memo.clear(); }
     const bg = st.cached(`bg:${S.seed}|${dark}`, gg => drawBackground(gg, S, dark));
@@ -255,11 +337,11 @@ export function createRenderer(host, { register = 'warm', seed = 1, invalidate =
     // quiet, or a register with no boil (still): one frame, no per-frame wobble
     const bs = data.look.fps > 0 && !frame.still ? boil(t, data.look.fps) : 0;
     st.blit(bg);
-    drawSea(g, S, t, bs, dark);
-    drawShore(g, S, t, bs, dark);
+    drawSea(g, S, t, bs, wind, dark);
+    drawShore(g, S, t, bs, wind, dark);
     drawBirds(g, data.birds, t, inkC);
-    drawBoat(g, S, t, bs, dark);
-    for (const P of S.palms) drawPalm(g, S, P, t, bs, data.look.wind, inkC, paperC);
+    drawBoat(g, S, t, bs, wind, dark);
+    for (let i = 0; i < S.palms.length; i++) drawPalm(g, S, S.palms[i], t, bs, wind, inkC, paperC, frame.still ? null : data.palms?.[i]);
   }
 
   return {

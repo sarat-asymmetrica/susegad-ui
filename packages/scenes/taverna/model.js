@@ -306,11 +306,15 @@ export function model({
       headX = tr.x0 + Math.sin((headY - tr.y0) * tr.wobbleFreq + seed) * tr.wobbleAmp;
     } else {
       const elapsed = Math.max(0, t - tr.startDelay);
-      const ease = isPlayful ? 1 : 1 - smoothstep(REST - 2.5, REST, t);
-      const effectiveSpeed = tr.speed * (0.5 + 0.7 * rainParam) * ease;
-      const progress = elapsed * effectiveSpeed;
+      // Monotonic deceleration to rest at REST so settled drops stay naturally distributed down the glass
+      const runTime = isPlayful
+        ? elapsed
+        : Math.min(elapsed, Math.max(0, REST - 2.5 - tr.startDelay)) +
+          1.25 * smoothstep(REST - 2.5, REST, t) * (t > tr.startDelay ? 1 : 0);
+      const effectiveSpeed = tr.speed * (0.45 + 0.65 * rainParam);
+      const progress = runTime * effectiveSpeed;
       // Slip-stick motion: drops gather water and dart forward
-      const slip = Math.sin(elapsed * 3.4 + i) * 6;
+      const slip = Math.sin(runTime * 3.4 + i) * 6;
       const totalY = progress + (progress > 10 ? slip : 0);
       headY = Math.min(tr.yEnd, tr.y0 + totalY);
       headX = tr.x0 + Math.sin((headY - tr.y0) * tr.wobbleFreq + seed * 1.7 + i) * tr.wobbleAmp;

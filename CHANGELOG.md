@@ -12,6 +12,40 @@ public surface or a drawing's composition.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-11-29
+
+Registry expansion to 174 items (91 custom elements): the shore and wind graduation (`maad`, `pataka`, `bunting`, `palm`, `curtain`, `wind`, `carrier`, `layout.around`), the Atelier visual polish across seven scenes, the paper substrate and six tactile spatial paper components (`unfold`, `kaavad`, `pata`, `leporello`, `plate`, `cutout`), Wright UI field fixes, and the physics and realism sweep across nine pieces.
+
+### Added
+
+**Shore, wind, and theatre graduation**
+
+- **Engine wind and carrier kit (`packages/engine/src/{wind,carrier}.js`)**: Travelling wind fields (`sea`, `calm`, `today`) with a soft-knee gust cap, the `defineCarrier` contract for text printed on moving cloth, legibility gauges (`Tally`, `verdict`, `LIMITS.dwell`), and `tools/lib/spectra.mjs` for spectral measurements.
+- **Palm, Bunting, and the shore scenes (`packages/palm`, `packages/bunting`, `scene-maad`, `scene-pataka`)**: Botanical coconut palms answering the travelling sea wind, word-carrying pennants and wind-swept sea banners with 3D perspective taper (`blowAway` + `SEA_FOCAL`), pre-perspective ground shadows, travelling water cat's-paws, and a visiting koel.
+- **Layered tiatr stage (`packages/curtain`)**: Cached velvet curtain stage with hoist gather deepening, air-cushion drop billow, damped bottom-hem settling wave, and caption timeline.
+- **Moving-obstacle text layout (`packages/type/layout.around.js`)**: Holds reading zones clear around moving obstacles over a time window.
+
+**Paper substrate and spatial components**
+
+- **Paper substrate (`packages/paper`)**: Pure kinematics (`fold.core.js`, `hinge.core.js`, `pleat.core.js`, `roller.core.js`, `spring.core.js` spring-damper inertia and flick momentum), ink-to-wash WebGL shader (`paper-material.js` with 3x3 Sobel pen-and-ink edges and crease AO), and `scene-bridge.js` for live `<sg-scene>` textures.
+- **Six spatial paper components**: Added `<sg-unfold>` (3D carousel pop-up book), `<sg-kaavad>` (nested hinged storytelling cabinet), `<sg-pata>` (unrolling painted scroll with teak rollers), `<sg-leporello>` (Z-fold concertina panorama), `<sg-plate>` (archival living photo/artwork plate with sunbeam/rain/steam overlays), and `<sg-cutout>` (die-cut handmade-paper pop-up wrapper).
+
+### Changed
+
+- **Atelier visual polish across seven scenes**: Elevated `taverna`, `posta`, `dar`, `pahat`, `vahi`, `nod`, and `ferry` with directional lighting, smooth gradients replacing grainy `wash()` static on large surfaces, twilight/lamp dark modes, and foreshortened human right-hand anatomy with height-coupled tap contact shadows in `nod`.
+- **Physics and realism sweep**:
+  - `rampon`: Coupled the fishing canoe to a two-component sea swell (heave + pitch) and upgraded palms to travelling coastal wind gusts.
+  - `themb`: Added Rayleigh capillary coalescence wobble ring-down across WebGL and 2D fallback plus damped elastic stalk recoil after pouring.
+  - `tollem`: Added wave-slope tilt and bob on floating champa flowers plus damped coping wall ripple reflections.
+  - `chai`: Added thermal buoyancy acceleration with optional pointer-wake deflection on curl-noise steam and multi-harmonic diya flame convection.
+  - `toran`: Coupled the Verlet marigold garland to travelling `windField` gusts and added aerodynamic tumbling glide on falling petals.
+  - `unfold`, `kaavad`, `pata`, `leporello`, `cutout`: Wired register-calibrated spring-damper inertia and momentum flick gestures (`quiet` and reduced motion remain instant).
+
+### Fixed
+
+- **Wright UI field fixes**: Added a Chromium 143 `Document.parseHTMLUnsafe` 1-arg compatibility shim in `packages/htmx/htmx.client.js`, switched `stamp` warm skin to `toDataURL('image/png')` for strict CSP compliance, extended `slip` and `erratum` shapes, added whole-word `forbid` checks to `seal`, and scoped `tabular-nums` off prose roots across six stylesheets.
+- **Build and check hardening**: Replaced `out/docs/posters/` references in `plate/demo.html` and `unfold/unfold.js` with self-contained archival SVG assets (`140` of `140` demo pages and deep 404 pass `apps/docs/build.mjs` root-shape verify), and replaced fixed sleeps in `toran.check.mjs` with ready-state waiting (DEBT 108).
+
 ## [0.2.0] - 2026-11-26
 
 Registry expansion to 163 items (85 custom elements), the `susegad create` scaffolder, the htmx 4.0 adapter, editorial and document components, `/postcard`, unified browser verification machinery, and the Waves 0 to 3 copy and nomenclature overhaul.
@@ -255,6 +289,7 @@ this changelog existed. The registry lists 116 items. Every item is
 - `susegad add` does not yet write `three` into a consumer's `package.json`.
 - Browser differences are listed in [`docs/BROWSERS.md`](docs/BROWSERS.md).
 
-[Unreleased]: https://github.com/sarat-asymmetrica/susegad-ui/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/sarat-asymmetrica/susegad-ui/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/sarat-asymmetrica/susegad-ui/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/sarat-asymmetrica/susegad-ui/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/sarat-asymmetrica/susegad-ui/releases/tag/v0.1.0

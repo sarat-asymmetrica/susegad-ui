@@ -1,0 +1,552 @@
+/* <sg-kaavad>: Rajasthani/Goan lacquered storytelling cabinet with nested hinged doors,
+   sculpted pediment crown, beveled rosewood plinth, and recessed cusped-arch sanctum. */
+
+sg-kaavad {
+  display: block;
+  color: var(--sg-text);
+  font-family: var(--sg-font-body);
+}
+sg-kaavad[hidden] { display: none; }
+
+/* Studio backdrop: warm museum gallery light in light mode, rich nocturnal study light in dark mode */
+sg-kaavad .sg-kaavad-stage {
+  position: relative;
+  container-type: inline-size;
+  padding: clamp(2rem, 4vw, 3.25rem) clamp(0.85rem, 2.5vw, 1.5rem) clamp(2.25rem, 4.5vw, 3.5rem);
+  border: 1px solid var(--sg-rule);
+  border-radius: var(--sg-radius, 6px);
+  background:
+    radial-gradient(ellipse 68% 58% at 50% 36%,
+      light-dark(rgba(255, 241, 209, 0.72), rgba(214, 152, 74, 0.14)),
+      transparent 74%),
+    linear-gradient(180deg,
+      light-dark(#f3ead7, #161822) 0%,
+      light-dark(#eadcc2, #12131c) 68%,
+      light-dark(#dfcca9, #0e0f17) 68.5%,
+      light-dark(#d4bc94, #0b0c12) 100%);
+  perspective: 1550px;
+  perspective-origin: 50% 48%;
+  overflow: hidden;
+}
+sg-kaavad .sg-kaavad-stage:focus-visible {
+  outline: var(--sg-focus-width, 2px) solid var(--sg-focus);
+  outline-offset: 2px;
+}
+
+/* Central cabinet assembly */
+sg-kaavad .sg-kaavad-cabinet {
+  --sg-kaavad-w: clamp(16.5rem, 29.5cqi, 20.5rem);
+  --sg-kaavad-leaf: calc(var(--sg-kaavad-w) * 0.5);
+  position: relative;
+  inline-size: var(--sg-kaavad-w);
+  max-inline-size: 100%;
+  margin-inline: auto;
+  transform-style: preserve-3d;
+}
+
+/* Sculpted pediment crown / cornice */
+sg-kaavad .sg-kaavad-crown {
+  position: relative;
+  inline-size: calc(100% + 1.5rem);
+  margin-inline: -0.75rem;
+  margin-block-end: -2px;
+  line-height: 0;
+  transform: translateZ(8px);
+  pointer-events: none;
+  filter: drop-shadow(0 6px 10px light-dark(rgba(38, 18, 8, 0.28), rgba(0, 0, 0, 0.55)));
+}
+sg-kaavad .sg-kaavad-crown-art {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+/* Main carved cabinet body */
+sg-kaavad .sg-kaavad-body {
+  position: relative;
+  min-block-size: 23.5rem;
+  border: 7px solid #591c10;
+  border-radius: 3px;
+  background: #3d1209;
+  box-shadow:
+    inset 0 0 0 2px rgba(235, 194, 114, 0.45),
+    0 18px 36px light-dark(rgba(26, 14, 7, 0.3), rgba(0, 0, 0, 0.62));
+  transform-style: preserve-3d;
+}
+
+/* Beveled rosewood plinth & grounded tabletop cast shadow */
+sg-kaavad .sg-kaavad-plinth {
+  position: relative;
+  inline-size: calc(100% + 2.2rem);
+  margin-inline: -1.1rem;
+  margin-block-start: -2px;
+  transform: translateZ(8px);
+  pointer-events: none;
+}
+sg-kaavad .sg-kaavad-plinth-tier {
+  border-radius: 2px;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(25, 10, 4, 0.14) 0 3px, transparent 3px 11px),
+    linear-gradient(180deg, #714023 0%, #4e2a15 48%, #2e160a 100%);
+  border: 1px solid #261106;
+  box-shadow:
+    inset 0 1px 0 rgba(246, 209, 145, 0.38),
+    inset 0 -1px 0 rgba(12, 5, 2, 0.65);
+}
+sg-kaavad .sg-kaavad-plinth-upper {
+  inline-size: calc(100% - 1rem);
+  margin-inline: auto;
+  block-size: 0.65rem;
+  border-bottom: 1px solid rgba(226, 186, 106, 0.45);
+}
+sg-kaavad .sg-kaavad-plinth-lower {
+  inline-size: 100%;
+  block-size: 0.9rem;
+  box-shadow:
+    inset 0 1.5px 0 rgba(248, 214, 150, 0.42),
+    inset 0 -2px 3px rgba(10, 4, 1, 0.7),
+    0 4px 10px rgba(15, 7, 3, 0.38);
+}
+sg-kaavad .sg-kaavad-plinth-feet {
+  display: flex;
+  justify-content: space-between;
+  padding-inline: 0.75rem;
+}
+sg-kaavad .sg-kaavad-plinth-feet span {
+  display: block;
+  inline-size: 2.25rem;
+  block-size: 0.45rem;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(180deg, #3c1e0e 0%, #220f06 100%);
+  border: 1px solid #170a03;
+  border-top: none;
+  box-shadow: 0 4px 6px rgba(12, 5, 2, 0.42);
+}
+sg-kaavad .sg-kaavad-table-shadow {
+  position: relative;
+  z-index: -1;
+  inline-size: 94%;
+  block-size: 1.15rem;
+  margin-inline: auto;
+  margin-block-start: -0.35rem;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 45%,
+    light-dark(rgba(30, 16, 8, 0.48), rgba(0, 0, 0, 0.78)) 0%,
+    light-dark(rgba(30, 16, 8, 0.2), rgba(0, 0, 0, 0.38)) 55%,
+    transparent 82%);
+  filter: blur(2px);
+}
+
+/* Recessed central sanctum behind cusped wooden arch */
+sg-kaavad .sg-kaavad-sanctum {
+  position: relative;
+  z-index: 1;
+  min-block-size: 23.5rem;
+  padding: 3.1rem 1.7rem 1.55rem;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.55rem;
+  text-align: center;
+  transform: translateZ(0px);
+  background:
+    radial-gradient(circle at 50% 34%,
+      light-dark(
+        rgba(255, 214, 134, calc(0.34 * var(--sg-kaavad-sanctum, 1))),
+        rgba(246, 178, 86, calc(0.22 * var(--sg-kaavad-sanctum, 1)))
+      ),
+      transparent 66%),
+    light-dark(#f8efdc, #211a14);
+  box-shadow:
+    inset 0 18px 34px rgba(24, 10, 4, 0.38),
+    inset 0 0 22px rgba(24, 10, 4, 0.28);
+}
+sg-kaavad .sg-kaavad-sanctum::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background: rgba(18, 9, 4, calc(0.36 * (1 - var(--sg-kaavad-sanctum, 1))));
+}
+sg-kaavad .sg-kaavad-arch {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+sg-kaavad .sg-kaavad-arch-svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+sg-kaavad .sg-kaavad-sanctum [data-sanctum] {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 0.45rem;
+  justify-items: center;
+}
+
+/* Hinged door pairs & leaves */
+sg-kaavad .sg-kaavad-pair {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+sg-kaavad .sg-kaavad-layer-0 { z-index: 4; }
+sg-kaavad .sg-kaavad-layer-1 { z-index: 3; }
+
+sg-kaavad .sg-kaavad-leaf {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: translate3d(var(--sg-leaf-tx, 0%), 0, var(--sg-leaf-tz, 0px)) rotateY(var(--sg-leaf-deg, 0deg));
+  transition: transform 520ms var(--sg-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+  pointer-events: auto;
+  cursor: pointer;
+}
+:is([data-register="playful"], [register="playful"]) sg-kaavad .sg-kaavad-leaf {
+  transition: transform 540ms cubic-bezier(0.22, 1.12, 0.36, 1);
+}
+sg-kaavad[data-springing="true"] .sg-kaavad-leaf {
+  transition: none;
+}
+sg-kaavad .sg-kaavad-left { transform-origin: left center; }
+sg-kaavad .sg-kaavad-right { transform-origin: right center; }
+
+sg-kaavad .sg-kaavad-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  display: grid;
+  align-content: center;
+  gap: 0.4rem;
+}
+
+/* Hand-painted lacquered wooden outer doors */
+sg-kaavad .sg-kaavad-outer {
+  transform: translateZ(1.5px);
+  overflow: visible;
+  padding: 0;
+  border: 1.5px solid #3c1008;
+  box-shadow:
+    inset 1.5px 1.5px 0 rgba(255, 224, 165, 0.24),
+    inset -1.5px -1.5px 0 rgba(18, 6, 3, 0.45),
+    0 4px 12px rgba(18, 7, 3, 0.28);
+}
+sg-kaavad .sg-kaavad-layer-1 .sg-kaavad-outer {
+  border-color: #0e1e29;
+  box-shadow:
+    inset 1.5px 1.5px 0 rgba(240, 220, 175, 0.2),
+    inset -1.5px -1.5px 0 rgba(8, 14, 20, 0.5),
+    0 4px 10px rgba(8, 12, 18, 0.28);
+}
+sg-kaavad .sg-kaavad-outer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: rgba(16, 8, 4, calc(0.28 * var(--sg-kaavad-shadow, 0)));
+}
+sg-kaavad .sg-kaavad-door-art {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  display: block;
+}
+
+/* Forged brass butterfly hinges */
+sg-kaavad .sg-kaavad-hinge {
+  position: absolute;
+  inline-size: 2.05rem;
+  block-size: auto;
+  pointer-events: none;
+  z-index: 2;
+}
+sg-kaavad .sg-kaavad-hinge-top { top: 15%; }
+sg-kaavad .sg-kaavad-hinge-bottom { bottom: 15%; }
+sg-kaavad .sg-kaavad-left .sg-kaavad-hinge { inset-inline-start: -4px; }
+sg-kaavad .sg-kaavad-right .sg-kaavad-hinge {
+  inset-inline-end: -4px;
+  transform: scaleX(-1);
+}
+sg-kaavad .sg-kaavad-layer-1 .sg-kaavad-hinge { inline-size: 1.65rem; }
+sg-kaavad .sg-kaavad-hinge-svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+/* Central brass hasp & drop-ring latch */
+sg-kaavad .sg-kaavad-latch {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 3;
+}
+sg-kaavad .sg-kaavad-left .sg-kaavad-latch {
+  inset-inline-end: -1px;
+  inline-size: 1.7rem;
+}
+sg-kaavad .sg-kaavad-right .sg-kaavad-latch {
+  inset-inline-start: -15px;
+  inline-size: 2.65rem;
+}
+sg-kaavad .sg-kaavad-layer-1 .sg-kaavad-left .sg-kaavad-latch {
+  inset-inline-end: -1px;
+  inline-size: 1.15rem;
+}
+sg-kaavad .sg-kaavad-layer-1 .sg-kaavad-right .sg-kaavad-latch {
+  inset-inline-start: -1px;
+  inline-size: 1.15rem;
+}
+sg-kaavad .sg-kaavad-latch-svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+/* Illuminated inner storytelling wings: warm handmade gesso inside real wood frame */
+sg-kaavad .sg-kaavad-inner {
+  transform: rotateY(180deg) translateZ(1.5px);
+  padding: 2.35rem 0.9rem 1.35rem;
+  align-content: start;
+  overflow: auto;
+  border: 6px solid #6b2214;
+  border-radius: 2px;
+  background:
+    radial-gradient(circle at 22% 18%, light-dark(rgba(255, 250, 236, 0.65), rgba(255, 224, 175, 0.08)), transparent 55%),
+    radial-gradient(circle at 78% 84%, light-dark(rgba(218, 186, 134, 0.24), rgba(0, 0, 0, 0.22)), transparent 58%),
+    light-dark(#f6edd8, #241d17);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(226, 182, 102, 0.42),
+    inset 0 0 22px rgba(24, 14, 8, calc(0.24 * var(--sg-kaavad-shadow, 0.2) + 0.08)),
+    0 8px 18px rgba(18, 8, 4, 0.22);
+}
+sg-kaavad .sg-kaavad-layer-1 .sg-kaavad-inner {
+  border-color: #1c3d4f;
+}
+sg-kaavad .sg-kaavad-inner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: rgba(24, 14, 8, calc(0.22 * (1 - var(--sg-kaavad-shade, 1))));
+}
+sg-kaavad .sg-kaavad-wing-frame-wrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+sg-kaavad .sg-kaavad-wing-frame {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+sg-kaavad .sg-kaavad-inner [data-door] {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 0.4rem;
+  align-content: start;
+}
+
+/* Authored wing & sanctum typography */
+sg-kaavad .sg-kaavad-inner h3,
+sg-kaavad .sg-kaavad-sanctum h3 {
+  margin: 0;
+  font-family: var(--sg-font-display, Georgia, serif);
+  font-size: clamp(0.95rem, 0.9rem + 0.22vw, 1.08rem);
+  line-height: 1.2;
+  color: var(--sg-text);
+}
+sg-kaavad .sg-kaavad-inner p,
+sg-kaavad .sg-kaavad-sanctum p {
+  margin: 0;
+  font-size: clamp(0.8125rem, 0.78rem + 0.14vw, 0.9rem);
+  line-height: 1.45;
+  color: var(--sg-text-soft);
+}
+sg-kaavad .kaavad-mini {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 9.5rem;
+  block-size: auto;
+  margin-inline: auto;
+  margin-block-end: 0.2rem;
+  border-radius: 3px;
+}
+sg-kaavad .sg-kaavad-sanctum .kaavad-mini {
+  max-inline-size: 12rem;
+}
+
+/* Mobile & narrow-container adaptation (< 700px): keep cabinet interactive & text unclipped */
+@container (max-width: 700px) {
+  sg-kaavad .sg-kaavad-stage {
+    padding: 1.35rem 0.75rem 1.75rem;
+  }
+  sg-kaavad .sg-kaavad-cabinet {
+    --sg-kaavad-w: min(21rem, 94%);
+  }
+  sg-kaavad .sg-kaavad-body {
+    min-block-size: 21.5rem;
+  }
+  sg-kaavad .sg-kaavad-sanctum {
+    min-block-size: 21.5rem;
+    block-size: 21.5rem;
+    overflow: auto;
+    padding: 2.75rem 1.35rem 1.35rem;
+  }
+  sg-kaavad .sg-kaavad-pair[data-open="false"] {
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: auto;
+    block-size: 21.5rem;
+  }
+  sg-kaavad .sg-kaavad-pair[data-open="true"] {
+    position: relative;
+    inset: auto;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    border-top: 2px solid rgba(226, 184, 102, 0.35);
+    background: light-dark(rgba(68, 20, 10, 0.08), rgba(0, 0, 0, 0.22));
+    pointer-events: auto;
+  }
+  sg-kaavad .sg-kaavad-pair[data-open="true"] .sg-kaavad-leaf {
+    transform: none;
+  }
+  sg-kaavad .sg-kaavad-pair[data-open="true"] .sg-kaavad-outer {
+    display: none;
+  }
+  sg-kaavad .sg-kaavad-pair[data-open="true"] .sg-kaavad-inner {
+    position: static;
+    transform: none;
+    backface-visibility: visible;
+    padding: 1.85rem 1.1rem 1.15rem;
+  }
+}
+
+/* Quiet & reduced motion: flat readable triptych deck, zero 3D distortion or overlap */
+@media (prefers-reduced-motion: reduce) {
+  sg-kaavad .sg-kaavad-leaf { transition: none; }
+}
+sg-kaavad[data-mode="flat"] .sg-kaavad-stage {
+  padding: clamp(1rem, 3vw, 1.75rem);
+  background: var(--sg-surface);
+  perspective: none;
+}
+sg-kaavad[data-mode="flat"] .sg-kaavad-cabinet {
+  inline-size: 100%;
+  max-inline-size: 100%;
+}
+sg-kaavad[data-mode="flat"] .sg-kaavad-crown,
+sg-kaavad[data-mode="flat"] .sg-kaavad-plinth,
+sg-kaavad[data-mode="flat"] .sg-kaavad-arch,
+sg-kaavad[data-mode="flat"] .sg-kaavad-outer,
+sg-kaavad[data-mode="flat"] .sg-kaavad-wing-frame-wrap {
+  display: none;
+}
+sg-kaavad[data-mode="flat"] .sg-kaavad-body {
+  min-block-size: auto;
+  border: 1px solid var(--sg-rule);
+  border-radius: var(--sg-radius, 6px);
+  background: var(--sg-surface-raised);
+  box-shadow: none;
+  display: grid;
+  gap: 0.9rem;
+  padding: 1rem;
+}
+sg-kaavad[data-mode="flat"] .sg-kaavad-pair {
+  position: static;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.75rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  pointer-events: auto;
+}
+sg-kaavad[data-mode="flat"] .sg-kaavad-leaf {
+  transform: none;
+  cursor: default;
+}
+sg-kaavad[data-mode="flat"] .sg-kaavad-inner {
+  position: static;
+  transform: none;
+  backface-visibility: visible;
+  padding: 1rem;
+  border: 1px solid var(--sg-rule);
+  background: var(--sg-surface);
+  box-shadow: none;
+}
+sg-kaavad[data-mode="flat"] .sg-kaavad-inner::after,
+sg-kaavad[data-mode="flat"] .sg-kaavad-sanctum::after {
+  display: none;
+}
+sg-kaavad[data-mode="flat"] .sg-kaavad-sanctum {
+  min-block-size: auto;
+  padding: 1.15rem;
+  text-align: start;
+  justify-items: start;
+  background: var(--sg-surface);
+  border: 1px solid var(--sg-rule-strong);
+  border-radius: var(--sg-radius-sm, 4px);
+  box-shadow: none;
+}
+sg-kaavad[data-mode="flat"] .sg-kaavad-sanctum [data-sanctum] {
+  justify-items: start;
+}
+
+/* Controls */
+sg-kaavad .sg-kaavad-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-block-start: 0.75rem;
+}
+sg-kaavad .sg-kaavad-range {
+  flex: 1 1 8rem;
+  min-inline-size: 6rem;
+  accent-color: var(--sg-accent);
+}
+sg-kaavad .sg-kaavad-status {
+  font-size: var(--sg-step--1, 0.875rem);
+  color: var(--sg-text-soft);
+}
+sg-kaavad .sg-kaavad-btn {
+  appearance: none;
+  padding: 0.45rem 0.85rem;
+  min-block-size: 38px;
+  font: 500 var(--sg-step--1, 0.875rem) / 1.2 var(--sg-font-body);
+  border: 1px solid var(--sg-rule-strong);
+  border-radius: var(--sg-radius-sm, 4px);
+  background: var(--sg-surface-raised);
+  color: var(--sg-text);
+  cursor: pointer;
+}
+sg-kaavad .sg-kaavad-btn:hover:not(:disabled) {
+  border-color: var(--sg-accent);
+  color: var(--sg-accent-text);
+}
+sg-kaavad .sg-kaavad-btn:active:not(:disabled) {
+  transform: translateY(1px);
+  border-color: var(--sg-accent);
+  background: var(--sg-surface);
+}
+@media (prefers-reduced-motion: reduce) {
+  sg-kaavad .sg-kaavad-btn:active:not(:disabled) { transform: none; }
+}
+sg-kaavad .sg-kaavad-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+sg-kaavad .sg-kaavad-btn:focus-visible {
+  outline: var(--sg-focus-width, 2px) solid var(--sg-focus);
+  outline-offset: 2px;
+}

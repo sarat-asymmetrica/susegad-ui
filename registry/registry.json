@@ -663,6 +663,62 @@
       "hash": "sha256-bcc312a8a3696c580fb74c229b17df9425c38ade839f76df9076aa99ba05deca"
     },
     {
+      "name": "bunting",
+      "type": "package",
+      "title": "Bunting: a cord of pennants and a cloth banner",
+      "description": "A carrier of words tied between two palms, with its physics. bunting.js is pure and runs in Node: makeScene stands the palms under the engine's capped wind, tieOn finds the points on the posed trunks, catenary is the exact hanging cord of fixed length, makeRig lays a caption playlist in the carrier's own flat coordinates, and pennantFrame and bannerFrame give a string of pennants (damped pendulums with flutter) or a cloth banner (a modal cloth on fixed-length ropes, a stiffer printed panel, swept back toward the sea between captions) at any time, with the lull that draws the ropes taut while a caption is read. bannerCarrier and pennantCarriers hand each frame to the engine's carrier kit (defineCarrier), so its legibility gauges read them. draw.js is the canvas side: ropes, the wrap round the trunk, cloth shaded from one sun, glyphs printed through the cloth's own map, shadows on sand and trunk. koel.js is the bird that lands on the rope. The Pataka scene is built on it.",
+      "version": "0.1.0",
+      "stability": "experimental",
+      "manifest": "packages/bunting/registry.json",
+      "files": [
+        {
+          "path": "packages/bunting/bunting.js",
+          "bytes": 64058,
+          "hash": "sha256-f7865f77fc057d32d4bd2079ab79cd9803466fdc362d8067954c78705c85fd01"
+        },
+        {
+          "path": "packages/bunting/bunting.prompt.md",
+          "bytes": 2572,
+          "hash": "sha256-3d369848e15b4e4f019c0e9c1a6df9216b6fd58d9ca0f9a278154f24bb33b8b8"
+        },
+        {
+          "path": "packages/bunting/draw.js",
+          "bytes": 30309,
+          "hash": "sha256-d5d8bf72dedfd07038cfb0622aa9f645ace2544dce184f2ccec2ab740807e86f"
+        },
+        {
+          "path": "packages/bunting/kit.js",
+          "bytes": 4483,
+          "hash": "sha256-32a026ad85ec8a6a544ed827c145ba916a1fe1feb49483a209abde5baadf613d"
+        },
+        {
+          "path": "packages/bunting/koel.js",
+          "bytes": 9085,
+          "hash": "sha256-1dabe8b9257b05ee949696186a4ae8609408b1f2820a348bd28260a340522ad9"
+        }
+      ],
+      "dependencies": [
+        "engine",
+        "palm",
+        "type"
+      ],
+      "registers": [],
+      "motif": {
+        "origin": "goa",
+        "tier": "everyday",
+        "gloss": "A string of pennants or a feast banner tied between two coconut palms, carrying words printed on cloth that moves in the wind."
+      },
+      "budget": {
+        "jsBytes": 108544,
+        "reason": "The physics of two carriers and their playlist in bunting.js (about half of it comments), the whole drawing in draw.js (cloth, shading wash, folds, border, ropes, ties, shadows) and the koel in koel.js. Opt-in by import: a page that draws no bunting never loads it. Raised 2 KB at fix round 1 (19 Oct) for the legibility floor (a banner caption too long for it is cut into beats, pennantFits for a forced string) and the print-check's no-print switch."
+      },
+      "prompt": "packages/bunting/bunting.prompt.md",
+      "bytes": 110507,
+      "jsBytes": 107935,
+      "codeBytes": 76513,
+      "hash": "sha256-615cf6d3f1d6567f61109b35239a1776542a3d1fdbdafb5d2cfe9e5883ba21b5"
+    },
+    {
       "name": "button",
       "type": "component",
       "title": "Button",
@@ -1652,6 +1708,82 @@
       "hash": "sha256-a76384616ff9ea0df0afa15aec4d4695a3b6856d9187b425472e286efc620458"
     },
     {
+      "name": "cutout",
+      "type": "component",
+      "title": "Cutout",
+      "description": "Die-cut paper pop-up wrapper for transparent PNG, WebP, and inline SVG silhouettes: adds handmade paper margins, cardstock thickness edges, grounded hinge shadows, fold-flat controls, and playful pointer tilt.",
+      "version": "0.1.0",
+      "stability": "experimental",
+      "manifest": "packages/components/cutout/registry.json",
+      "files": [
+        {
+          "path": "packages/components/cutout/cutout.core.js",
+          "bytes": 3811,
+          "hash": "sha256-8a24f7313b0850448b3df7b372abeb582473888e94cfeeb57a71bbf6940757ef"
+        },
+        {
+          "path": "packages/components/cutout/cutout.css",
+          "bytes": 5054,
+          "hash": "sha256-ccdee77350efa407651a2bc78e33e277cc61c9e72b673280be162cdcf786ca3e"
+        },
+        {
+          "path": "packages/components/cutout/cutout.docs.md",
+          "bytes": 4614,
+          "hash": "sha256-e8376a2b0a819cc8dd7b228febbb85f089359c99b91eaf56670d035e58b2b9ed"
+        },
+        {
+          "path": "packages/components/cutout/cutout.js",
+          "bytes": 5309,
+          "hash": "sha256-31bb8926dae82087fd70aa7a7684272101690bc3a5d4fabb33a7e3adc0f1063c"
+        },
+        {
+          "path": "packages/components/cutout/cutout.prompt.md",
+          "bytes": 1193,
+          "hash": "sha256-ab5e7fcdadcdf1eab2e601c453acda63461a5224dc306891d0ed5b3a0715f17f"
+        },
+        {
+          "path": "packages/components/cutout/skins/playful.js",
+          "bytes": 2998,
+          "hash": "sha256-050615c418f6354bc6f4a956eee99039926d82d39a8b58c046b3be6ae495cafa"
+        },
+        {
+          "path": "packages/components/cutout/skins/quiet.js",
+          "bytes": 282,
+          "hash": "sha256-d4c88b45481103a93ab0b5f13bb4944474715296db3f4ca323f1f5f1c2cbce4b"
+        },
+        {
+          "path": "packages/components/cutout/skins/warm.js",
+          "bytes": 2546,
+          "hash": "sha256-95ed39cae788c49c21634669c26e74005dd76081c5ca6be17507ca01076d82a1"
+        }
+      ],
+      "dependencies": [
+        "core",
+        "core-component",
+        "tokens"
+      ],
+      "registers": [
+        "quiet",
+        "warm",
+        "playful"
+      ],
+      "motif": {
+        "origin": "none",
+        "tier": "everyday",
+        "gloss": "No cultural motif; die-cut paper pop-up treatment for user silhouettes."
+      },
+      "budget": {
+        "jsBytes": 36864,
+        "reason": "Decision 0005: 12 KB of behaviour plus 8 KB for each of three skins; the pure core is budgeted apart."
+      },
+      "docs": "packages/components/cutout/cutout.docs.md",
+      "prompt": "packages/components/cutout/cutout.prompt.md",
+      "bytes": 25807,
+      "jsBytes": 14946,
+      "codeBytes": 13486,
+      "hash": "sha256-092d095349341513723d977415a394b8dc4128caf99738c83e1488859412763a"
+    },
+    {
       "name": "data-table",
       "type": "component",
       "title": "Data table",
@@ -2234,20 +2366,35 @@
       "name": "engine",
       "type": "package",
       "title": "Engine",
-      "description": "The pencil box every scene draws with: seeded randomness and noise, geometry, fields, ink and paper, the stage and loop, the quality governor, the sun and what it casts, things that lag and ring, fronts that cross a field, and a small WebGL helper.",
+      "description": "The pencil box every scene draws with: seeded randomness and noise, geometry, fields, ink and paper, the stage and loop, the quality governor, the sun and what it casts, things that lag and ring, fronts that cross a field, a small WebGL helper, a wind that travels from gust to gust (with a cap on the strongest), and a kit for words printed on moving cloth (carriers, laying text into them, and gauges that say whether the words can still be read).",
       "version": "0.2.0",
       "stability": "experimental",
       "manifest": "packages/engine/registry.json",
       "files": [
         {
           "path": "packages/engine/index.js",
-          "bytes": 892,
-          "hash": "sha256-6c4baefd5bf6896e89b9661a10e289844f54343a154cd1366af8d71bfa21a901"
+          "bytes": 1168,
+          "hash": "sha256-05e532e42534e618a55d5234700b6953166ef4e224275c8cc01d9aba685ed931"
         },
         {
           "path": "packages/engine/README.md",
-          "bytes": 4329,
-          "hash": "sha256-23507e45503f62109067e1cd47996b14a8606b75856ebd24253a76e54c6b6a24"
+          "bytes": 6790,
+          "hash": "sha256-80bb48a46bdf3844d7e50097bbb0c62347e9b097500b00c2eb3dcc14af15067c"
+        },
+        {
+          "path": "packages/engine/src/carrier-controls.js",
+          "bytes": 4861,
+          "hash": "sha256-bf5199fc9148017eb223508d09f9aaca4095c49c9ee5aaf10975eceb91338402"
+        },
+        {
+          "path": "packages/engine/src/carrier-text.js",
+          "bytes": 6752,
+          "hash": "sha256-985f089cd88151af9051fad1ba43d0f0868b57c585507d1efed10b760de10c44"
+        },
+        {
+          "path": "packages/engine/src/carrier.js",
+          "bytes": 7465,
+          "hash": "sha256-72dc0a00a6f43202b16106c157a7580bc383f1e6ca8631af82b14c9c78437fc5"
         },
         {
           "path": "packages/engine/src/color.js",
@@ -2283,6 +2430,11 @@
           "path": "packages/engine/src/ink.js",
           "bytes": 2506,
           "hash": "sha256-11e6dbd617e2a18d3adfcb1178047c6b9dd50967c68966f19e3c908d4941cebb"
+        },
+        {
+          "path": "packages/engine/src/legibility.js",
+          "bytes": 12755,
+          "hash": "sha256-5a8aa291c117b72ff042bc3e41552f06cd3b1f8df0f225bcfcf28f202fc4bd7f"
         },
         {
           "path": "packages/engine/src/light.js",
@@ -2338,9 +2490,16 @@
           "path": "packages/engine/src/wave.js",
           "bytes": 9911,
           "hash": "sha256-0647d9b9ea64f706a92e93f8af376a7026d1f78d1af8d47f60220e7421aeba45"
+        },
+        {
+          "path": "packages/engine/src/wind.js",
+          "bytes": 13791,
+          "hash": "sha256-94fea43f23720270c7e8a4a00ee26bfe9481d6f41aa1aabf2412955a88fd3392"
         }
       ],
-      "dependencies": [],
+      "dependencies": [
+        "type"
+      ],
       "registers": [],
       "motif": {
         "origin": "none",
@@ -2348,14 +2507,14 @@
         "gloss": "No cultural motif; shared infrastructure, nothing drawn from a tradition."
       },
       "budget": {
-        "jsBytes": 81920,
-        "reason": "Raised from 53,248 for light.js, motion.js and wave.js. All three are opt-in by import, so a scene pays only for what it names: mithagar draws on rng, math and color, 4,483 B of it. This figure is the whole pencil box, not a per-scene cost."
+        "jsBytes": 131072,
+        "reason": "Raised from 81,920 to 131,072 in the lab graduation (16 October): wind.js (13,239 B; the wind that travels, three spectra and the gust cap) and the carrier kit (carrier.js, carrier-text.js, legibility.js, carrier-controls.js: 30,858 B, about half of it comments), about 122,400 B for the whole box; all opt-in by import. Earlier: raised from 53,248 for light.js, motion.js and wave.js. All three are opt-in by import, so a scene pays only for what it names: mithagar draws on rng, math and color, 4,483 B of it. This figure is the whole pencil box, not a per-scene cost. One caveat on \"opt-in by import\": a scene that imports the barrel (index.js) fetches the modules it re-exports whether or not it uses them, because browser module graphs are eager. Today that is wind.js (14,069 B), carrier.js, carrier-text.js and legibility.js (27,279 B) and the type tier's layout.core.js (16,132 B): about 57,500 B a scene never uses. carrier-controls.js (4,929 B, deliberately broken carriers) is a test aid and is no longer in the barrel. Not restructured; the owner has said not to chase size."
       },
       "docs": "packages/engine/README.md",
-      "bytes": 82622,
-      "jsBytes": 78293,
-      "codeBytes": 41607,
-      "hash": "sha256-1d8ee6d3e51031abc94082a14883122e6bfd0827d3a84a99ef2c837cad4c7ab9"
+      "bytes": 130983,
+      "jsBytes": 124193,
+      "codeBytes": 69394,
+      "hash": "sha256-7c943c0ed94c4ca783225f99813dbc7dd2871f0dd47e3a7d4840c54037e53536"
     },
     {
       "name": "enquiry",
@@ -2450,13 +2609,13 @@
       "files": [
         {
           "path": "packages/components/erratum/erratum.core.js",
-          "bytes": 3985,
-          "hash": "sha256-1c3cf55c1d1ccc3ed6f569789a77761c3cf8fe632737932821996d72e74fd854"
+          "bytes": 3230,
+          "hash": "sha256-2b39af5c840bb590a61c037c58ff64cc505f761d2f6ebcbb3faf95d06c85f81d"
         },
         {
           "path": "packages/components/erratum/erratum.css",
-          "bytes": 5788,
-          "hash": "sha256-b4c7ae61e050195dec400008788131f47e180ff6a54d6aecb321c6cd914e2a35"
+          "bytes": 5838,
+          "hash": "sha256-555ef59ebf2217301cdc4c0809450f216190333cd57f6b0d12cd58e61fc0550b"
         },
         {
           "path": "packages/components/erratum/erratum.docs.md",
@@ -2518,10 +2677,10 @@
       },
       "docs": "packages/components/erratum/erratum.docs.md",
       "prompt": "packages/components/erratum/erratum.prompt.md",
-      "bytes": 27837,
-      "jsBytes": 11909,
-      "codeBytes": 8005,
-      "hash": "sha256-b8c4725ab157468a7fc4d92de1bd332809d6325587991a472799911b634eaf41"
+      "bytes": 27132,
+      "jsBytes": 11154,
+      "codeBytes": 8429,
+      "hash": "sha256-68883794c13da0460a869201fed9508967084aabfe50936004479aa912218ede"
     },
     {
       "name": "event-card",
@@ -3675,8 +3834,8 @@
       "files": [
         {
           "path": "packages/htmx/htmx.client.js",
-          "bytes": 17940,
-          "hash": "sha256-fb75f22b90bb9575bbabd454ddd4b9b5f8a59ec80aebcfd08d6d848a430dd78f"
+          "bytes": 18659,
+          "hash": "sha256-3e60aaad7f4ea85d524e61afaef906417e1a3afdb861066bf741aabe4793710e"
         },
         {
           "path": "packages/htmx/htmx.core.js",
@@ -3712,9 +3871,9 @@
       },
       "docs": "packages/htmx/htmx.docs.md",
       "prompt": "packages/htmx/htmx.prompt.md",
-      "bytes": 63986,
-      "jsBytes": 37032,
-      "codeBytes": 21111,
+      "bytes": 64705,
+      "jsBytes": 37751,
+      "codeBytes": 21592,
       "checkDeps": [
         "data-table",
         "dialog",
@@ -3723,7 +3882,7 @@
         "scene-kolam",
         "tabs"
       ],
-      "hash": "sha256-943d815393d248cc0a16fffb59d38011b94c35cfa98e94d658902824fb329c57"
+      "hash": "sha256-63474c1d7e27c7c863e0a9115464ff8cba70ba131146f6bbcd11a4675d5a7a76"
     },
     {
       "name": "image",
@@ -3821,8 +3980,8 @@
         },
         {
           "path": "packages/components/issue-card/issue-card.css",
-          "bytes": 17196,
-          "hash": "sha256-dc7dd36960f37aa173a4e1aa96bd1db40d7e09711b45ea90fbae6c6096131cb3"
+          "bytes": 17279,
+          "hash": "sha256-ff77ff1007fb1f9ab5a63c618ebce88dc5b0381a7cc1f356c7c37282f8656ddf"
         },
         {
           "path": "packages/components/issue-card/issue-card.docs.md",
@@ -3879,36 +4038,156 @@
       },
       "docs": "packages/components/issue-card/issue-card.docs.md",
       "prompt": "packages/components/issue-card/issue-card.prompt.md",
-      "bytes": 88854,
+      "bytes": 88937,
       "jsBytes": 37274,
       "codeBytes": 26646,
       "checkDeps": [
         "seal"
       ],
-      "hash": "sha256-1b6529340506dc9e9ea09c69d582eb9b73a1566b523a7ec932d5ecd45f02acef"
+      "hash": "sha256-59b642d70aafa1dcfc767a638fd937e6a200013891543806bdc88673ae89b57f"
+    },
+    {
+      "name": "kaavad",
+      "type": "component",
+      "title": "Kaavad",
+      "description": "Hinged storytelling cabinet whose nested lacquered wooden doors swing open layer by layer to reveal inner wings and a central sanctum, with flat accessible fallback in quiet and reduced motion.",
+      "version": "0.1.0",
+      "stability": "experimental",
+      "manifest": "packages/components/kaavad/registry.json",
+      "files": [
+        {
+          "path": "packages/components/kaavad/kaavad.core.js",
+          "bytes": 4629,
+          "hash": "sha256-703855dd7d859e5d6c8b3c7d7f05eb7cca2bf6d71c52b1ae9641b7bff3784077"
+        },
+        {
+          "path": "packages/components/kaavad/kaavad.css",
+          "bytes": 15373,
+          "hash": "sha256-af8f301ada02a479be2b229c6b0d3e7af23c8dc8e022f5c27209f4555f0eb212"
+        },
+        {
+          "path": "packages/components/kaavad/kaavad.docs.md",
+          "bytes": 4926,
+          "hash": "sha256-3be2c1d4d1b5ac24c2ed50ef46db7479197ad69b3f6a0de723663c167431c9e3"
+        },
+        {
+          "path": "packages/components/kaavad/kaavad.js",
+          "bytes": 38552,
+          "hash": "sha256-73aabcf0f5f9682a38e065fa774ce2e432ea3700a8f194084a49cefcdbc92763"
+        },
+        {
+          "path": "packages/components/kaavad/kaavad.prompt.md",
+          "bytes": 1108,
+          "hash": "sha256-6658185bd8fdd90db2b7d98e296adaf37389a64467b13b99fffbf697fd350840"
+        },
+        {
+          "path": "packages/components/kaavad/skins/playful.js",
+          "bytes": 160,
+          "hash": "sha256-388edab3b40991bec7bf1746ebfb6c0ebc2462b3a293a77f94befa4de7b46e2b"
+        },
+        {
+          "path": "packages/components/kaavad/skins/quiet.js",
+          "bytes": 160,
+          "hash": "sha256-388edab3b40991bec7bf1746ebfb6c0ebc2462b3a293a77f94befa4de7b46e2b"
+        },
+        {
+          "path": "packages/components/kaavad/skins/warm.js",
+          "bytes": 160,
+          "hash": "sha256-388edab3b40991bec7bf1746ebfb6c0ebc2462b3a293a77f94befa4de7b46e2b"
+        }
+      ],
+      "dependencies": [
+        "core",
+        "core-announce",
+        "core-component",
+        "paper",
+        "tokens"
+      ],
+      "registers": [
+        "quiet",
+        "warm",
+        "playful"
+      ],
+      "motif": {
+        "origin": "india",
+        "tier": "everyday",
+        "gloss": "Hinged storytelling cabinet inspired by the Rajasthani Kaavad portable wooden shrine."
+      },
+      "budget": {
+        "jsBytes": 49152,
+        "reason": "Showcase Tier spatial storytelling cabinet: includes sculpted pediment crown, carved cusped sanctum arch, forged brass butterfly hinges, central latch hardware, and painted lacquer shutter artwork in addition to hinge kinematics."
+      },
+      "docs": "packages/components/kaavad/kaavad.docs.md",
+      "prompt": "packages/components/kaavad/kaavad.prompt.md",
+      "bytes": 65068,
+      "jsBytes": 43661,
+      "codeBytes": 42267,
+      "hash": "sha256-50caf4f18eaa3a99403749c378b26099d95d60d422876c2e57c6d1371b95daa4"
     },
     {
       "name": "kantar-curtain",
       "type": "package",
       "title": "The tiatr curtain",
-      "description": "The tiatr's red velvet curtain, drawn once: a tiled velvet strip with a slow sideways drift, a soft shadow under the pelmet, a gold fringe along a hem whose shape the caller supplies. The Kantar scene and the Kantar interlude both draw it from here, so there is one curtain in the library, not two. curtainEdge is pure and tested in Node; drawCurtain is the canvas side. It draws no text.",
-      "version": "0.1.0",
+      "description": "The tiatr's red velvet curtain, in two layers of the library. The drawn curtain (curtain.js) is unchanged: a tiled velvet strip, a pelmet shadow and a gold fringe along a hem the caller shapes, shared by the Kantar scene and the Kantar interlude. New: a layered curtain stage (core.js, layers.js, stage.js, demo) where the velvet is painted once and rises as a whole-pixel translation, the hem is a strip repainted from a reservoir while the cloth moves, the lamps are opacity layers, and a timeline of captions rides the cloth. Three registers (quiet still, warm breathing, playful chasing) and a reduced-motion still. The core is pure and tested in Node; it draws no text.",
+      "version": "0.2.0",
       "stability": "experimental",
       "manifest": "packages/curtain/registry.json",
       "files": [
         {
+          "path": "packages/curtain/core.js",
+          "bytes": 14945,
+          "hash": "sha256-b0fd4c5b80559dbc8670bbfbe6d97459188712e9fe1bbbac7a0be2a4b13ca3da"
+        },
+        {
           "path": "packages/curtain/curtain.js",
-          "bytes": 4104,
-          "hash": "sha256-c711a0455666b095954902eee2e4ceb834154594e60e9f16de6fbfed1f60e380"
+          "bytes": 5108,
+          "hash": "sha256-f3201937b1ccac69291540c248cd0889860ac9db22dcb57f43f144c0d7bf3bcc"
         },
         {
           "path": "packages/curtain/curtain.prompt.md",
-          "bytes": 1030,
-          "hash": "sha256-c9464c5a2ea70b62742a3ad242cef7ec4f3b490753a349cfea8cef2973d572a8"
+          "bytes": 2674,
+          "hash": "sha256-0c8ab1b8ac472e8b9a70fe311312b3165ed7503926a30aa542e0c3469d980768"
+        },
+        {
+          "path": "packages/curtain/demo.html",
+          "bytes": 7488,
+          "hash": "sha256-040d8b85a4bc0bdbd57d77116f9fdbbb0064e11fe013956e8db2d8ddeea9ce80"
+        },
+        {
+          "path": "packages/curtain/demo.js",
+          "bytes": 18811,
+          "hash": "sha256-3127a94160ffb71869a4995a65e2655ddb9e54959ad8b8da2b1a40dc2efb1eec"
+        },
+        {
+          "path": "packages/curtain/layers.js",
+          "bytes": 10101,
+          "hash": "sha256-ecf7dcf87b07fdcb81a8a81adccc0923030d7ee804ad2ee13a74e15caab5471c"
+        },
+        {
+          "path": "packages/curtain/painters.js",
+          "bytes": 22123,
+          "hash": "sha256-42bd906e8af4b1cdc32939916d46d9097a7d954e4d24ccfa75cb7bf1c57d5f48"
+        },
+        {
+          "path": "packages/curtain/playlist.json",
+          "bytes": 1179,
+          "hash": "sha256-3cce63f92e6af7db20c88afc8f22378f310e6d90a6e21ff09d3370ab99cf20ce"
+        },
+        {
+          "path": "packages/curtain/sheet.js",
+          "bytes": 461,
+          "hash": "sha256-d576213a8be0879affe87b667380987ec7c4ed93648915b16fce699a939a1954"
+        },
+        {
+          "path": "packages/curtain/stage.js",
+          "bytes": 1580,
+          "hash": "sha256-818913777d526b10cb26125f94d588474c3a79d8603e3c90ad7f7a3797afe64b"
         }
       ],
       "dependencies": [
-        "engine"
+        "engine",
+        "tokens",
+        "type"
       ],
       "registers": [],
       "motif": {
@@ -3917,14 +4196,14 @@
         "gloss": "The tiatr stage's curtain, drawn: folds, a rippling hem and the proscenium's valance, shared by the Kantar scene and interlude."
       },
       "budget": {
-        "jsBytes": 6144,
-        "reason": "One small drawing module shared by the Kantar scene and the Kantar interlude; the velvet strip, the pelmet shadow and the fringe, with the hem supplied by the caller."
+        "jsBytes": 73728,
+        "reason": "The drawn curtain is 4 KB. The layered stage adds the pure core (timeline, motion, lamps, sizing), the layer painters, and painters.js (about 22 KB: house, three sets, boards, pelmet, mic stand), the one copy of the Kantar painters that the scene and the stage both draw with. It lives here because the scene depends on this package and not the other way round. Measured 68.9 KB."
       },
       "prompt": "packages/curtain/curtain.prompt.md",
-      "bytes": 5134,
-      "jsBytes": 4104,
-      "codeBytes": 2238,
-      "hash": "sha256-ce4942a4c704437a72cf59ab596a2747e10ee16b94264668e96d56ed347b7a64"
+      "bytes": 84470,
+      "jsBytes": 73129,
+      "codeBytes": 50614,
+      "hash": "sha256-4cab1d5d214682af18905a59b32623e553c8fab61fd923d94c6d526427a8398f"
     },
     {
       "name": "kantar-interlude",
@@ -4225,6 +4504,84 @@
       "jsBytes": 10781,
       "codeBytes": 6106,
       "hash": "sha256-5fb753a178c56f9a1c36fc747e21a95a80b1bd40622391e667b1b86893f5bc74"
+    },
+    {
+      "name": "leporello",
+      "type": "component",
+      "title": "Leporello",
+      "description": "Concertina Z-fold pleated brochure and panoramic map: alternates mountain and valley facets with directional crease shading, drag-to-unfold interaction, and flat accessible fallback in quiet and reduced motion.",
+      "version": "0.1.0",
+      "stability": "experimental",
+      "manifest": "packages/components/leporello/registry.json",
+      "files": [
+        {
+          "path": "packages/components/leporello/leporello.core.js",
+          "bytes": 5127,
+          "hash": "sha256-c16133bfcdb46fc2b0361e087f68967ae8c5d7e0454dbf7d7e48c1904e80e988"
+        },
+        {
+          "path": "packages/components/leporello/leporello.css",
+          "bytes": 14370,
+          "hash": "sha256-542af8669188f4eaf9a6a8e4078c6b61a23f84ae93cf484a8cad9bbbebeefd14"
+        },
+        {
+          "path": "packages/components/leporello/leporello.docs.md",
+          "bytes": 5354,
+          "hash": "sha256-91abd27dc3511af2ea5f52512608b770f569dcf106ffc2d8d3c7dd98d2d2a029"
+        },
+        {
+          "path": "packages/components/leporello/leporello.js",
+          "bytes": 19846,
+          "hash": "sha256-b1bbc6c4dd07326f50129ad9ad3080640a03be37b3c73a317b5b898adb35e23d"
+        },
+        {
+          "path": "packages/components/leporello/leporello.prompt.md",
+          "bytes": 1060,
+          "hash": "sha256-8e03e724223eb87f2ded53e388086b93e40c7e123b9e1e352faa448eb9ddebe9"
+        },
+        {
+          "path": "packages/components/leporello/skins/playful.js",
+          "bytes": 84,
+          "hash": "sha256-777f7a45a0989c3d7953fa2aa9747115217c1b4e55c48a18f24888fc63a06851"
+        },
+        {
+          "path": "packages/components/leporello/skins/quiet.js",
+          "bytes": 84,
+          "hash": "sha256-777f7a45a0989c3d7953fa2aa9747115217c1b4e55c48a18f24888fc63a06851"
+        },
+        {
+          "path": "packages/components/leporello/skins/warm.js",
+          "bytes": 84,
+          "hash": "sha256-777f7a45a0989c3d7953fa2aa9747115217c1b4e55c48a18f24888fc63a06851"
+        }
+      ],
+      "dependencies": [
+        "core",
+        "core-announce",
+        "core-component",
+        "paper",
+        "tokens"
+      ],
+      "registers": [
+        "quiet",
+        "warm",
+        "playful"
+      ],
+      "motif": {
+        "origin": "none",
+        "tier": "everyday",
+        "gloss": "No cultural motif; concertina Z-fold accordion book geometry."
+      },
+      "budget": {
+        "jsBytes": 36864,
+        "reason": "Decision 0005: 12 KB of behaviour plus 8 KB for each of three skins; the shared paper pleat core is budgeted apart."
+      },
+      "docs": "packages/components/leporello/leporello.docs.md",
+      "prompt": "packages/components/leporello/leporello.prompt.md",
+      "bytes": 46009,
+      "jsBytes": 25225,
+      "codeBytes": 23197,
+      "hash": "sha256-72db0c7cf80ce96015deb2b18b566e6c3b605bcaf629c4b14e1cd546e495332d"
     },
     {
       "name": "link",
@@ -5338,6 +5695,208 @@
       "hash": "sha256-12070263cc7102364e7ec79def15b46131a45afaf967cff116f17f1e92afb832"
     },
     {
+      "name": "palm",
+      "type": "package",
+      "title": "The coconut palm",
+      "description": "A coconut palm grown from the tree's own rules and drawn in the house hand. palm.js is pure and runs in Node: coconut(seed) grows the anatomy (a rooted cantilever trunk, 27 to 33 fronds on a golden spiral sorted by age, leaflets, nuts in bunches), palmWind and sway answer the engine's windField with a damped oscillator for the trunk, each frond and each leaflet, posePalm gives the palm at a moment in the picture plane, and looseBits and koelFlight give the dry leaflets, lifted sand and the koel the gust brings. draw.js is the canvas side: ink contours, hatching for form from one sun, washes under the ink, the trunk painted once and laid along its curve, fronds batched into a handful of draw calls. The Maad scene draws its palms from here; the bunting scene will too.",
+      "version": "0.1.0",
+      "stability": "experimental",
+      "manifest": "packages/palm/registry.json",
+      "files": [
+        {
+          "path": "packages/palm/draw.js",
+          "bytes": 42892,
+          "hash": "sha256-444d57f5621ad532d53dd3d119d65ed6b012de3db30f50a46f6b0cc92f1f33d5"
+        },
+        {
+          "path": "packages/palm/palm.js",
+          "bytes": 23281,
+          "hash": "sha256-84d40847d40ee3f1d23092ef1139683b85c5f50f615abf3d5d94b44ee33ddee3"
+        },
+        {
+          "path": "packages/palm/palm.prompt.md",
+          "bytes": 2105,
+          "hash": "sha256-08ef63f043e702bbdde713612c368efc8defaeb8d0c6431d95823b32d0058412"
+        }
+      ],
+      "dependencies": [
+        "engine"
+      ],
+      "registers": [],
+      "motif": {
+        "origin": "goa",
+        "tier": "everyday",
+        "gloss": "The coconut palm of the Goan shore, grown from botany and swaying in a travelling gust, shared by the scenes that stand on that shore."
+      },
+      "budget": {
+        "jsBytes": 73728,
+        "reason": "The North Star palm: botany and the damped sway in palm.js (22.8 KB, a third of it comments), and the whole drawing in draw.js (43.5 KB: trunk texture, batched fronds, sheaths, nuts, roots, the close-up path). Shared by Maad now and the bunting scene next; opt-in by import, so a page that draws no palm never loads it."
+      },
+      "prompt": "packages/palm/palm.prompt.md",
+      "bytes": 68278,
+      "jsBytes": 66173,
+      "codeBytes": 53255,
+      "hash": "sha256-e52812969d807f968a04014836cdd608a868bba387cd2762650a7837f8179d60"
+    },
+    {
+      "name": "paper",
+      "type": "package",
+      "title": "Paper: fold, hinge, pleat, and scroll substrate",
+      "description": "Shared pure kinematics (carousel pop-up book folds after Dakshi Goel's MIT unfold, Kaavad nested hinges, Leporello concertina pleats, and Patachitra scroll rollers), an ink-to-wash GLSL paper shader, and a throttled live <sg-scene> CanvasTexture bridge.",
+      "version": "0.1.0",
+      "stability": "experimental",
+      "manifest": "packages/paper/registry.json",
+      "files": [
+        {
+          "path": "packages/paper/fold.core.js",
+          "bytes": 5094,
+          "hash": "sha256-a7870a07779ed0b8b4ff65519b738b3b5e030f06f870d2156334eaab83252159"
+        },
+        {
+          "path": "packages/paper/hinge.core.js",
+          "bytes": 1972,
+          "hash": "sha256-2cc956b7a76594d3522c7c2f622dc1ea441f6dfce4448c23e08535a8a5ca9dfb"
+        },
+        {
+          "path": "packages/paper/index.js",
+          "bytes": 405,
+          "hash": "sha256-b20f22ba5ee28924a405b97679a6f77c797e8a098811975884b729da152721a1"
+        },
+        {
+          "path": "packages/paper/paper-material.js",
+          "bytes": 8098,
+          "hash": "sha256-7acc3578d90bb633dbb7c222166152e4cfe39395ec95eaa1b35af4c2f5743b86"
+        },
+        {
+          "path": "packages/paper/paper.docs.md",
+          "bytes": 1398,
+          "hash": "sha256-981cde8ee5d9c03e0e914f97a23bbdef2931b8cb06cdd8102f064026d57e3b09"
+        },
+        {
+          "path": "packages/paper/paper.prompt.md",
+          "bytes": 1421,
+          "hash": "sha256-8d4ae8057834dede380fef4726d1ea893b78e9709b25fd43d09518e8048afefa"
+        },
+        {
+          "path": "packages/paper/pleat.core.js",
+          "bytes": 2231,
+          "hash": "sha256-90a32ac75f709f180f32ba0ea0b3be965fcd1c66092f20946c68f249e8240579"
+        },
+        {
+          "path": "packages/paper/roller.core.js",
+          "bytes": 2705,
+          "hash": "sha256-f4c78b14080dad42484cf276bc724349b8ff5db58e83872ae4760365d7ce2296"
+        },
+        {
+          "path": "packages/paper/scene-bridge.js",
+          "bytes": 4712,
+          "hash": "sha256-211c07463dbe5608bae2484fbc6413dc093af15f3e73f73aea3aa4fc0978c3ee"
+        },
+        {
+          "path": "packages/paper/spring.core.js",
+          "bytes": 3318,
+          "hash": "sha256-2af38c6986d953dcf3cf5ff382924094a0ac484d19f2d926fcddcef80aa0e3bd"
+        }
+      ],
+      "dependencies": [
+        "stage3d"
+      ],
+      "registers": [],
+      "motif": {
+        "origin": "none",
+        "tier": "everyday",
+        "gloss": "Shared geometric kinematics and paper shading infrastructure for spatial disclosure components."
+      },
+      "budget": {
+        "jsBytes": 28672,
+        "reason": "Four zero-dependency pure kinematics cores (fold, hinge, pleat, roller), the shared 3x3 Sobel ink-to-wash paper ShaderMaterial with crease occlusion, and the throttled live <sg-scene> CanvasTexture bridge. Lazy-loaded by Showcase Tier structures only."
+      },
+      "docs": "packages/paper/paper.docs.md",
+      "prompt": "packages/paper/paper.prompt.md",
+      "bytes": 31354,
+      "jsBytes": 28535,
+      "codeBytes": 20976,
+      "hash": "sha256-eeb8cde21ec6ba1db07e9b80f640fd718a08dcc4018dc0886187c3af5aea0693"
+    },
+    {
+      "name": "pata",
+      "type": "component",
+      "title": "Pata",
+      "description": "Unrolling painted narrative scroll held between turned wooden rollers whose thicknesses transfer physically with progress, with curl shading, drag-to-unroll, and vertical chapter fallback in quiet.",
+      "version": "0.1.0",
+      "stability": "experimental",
+      "manifest": "packages/components/pata/registry.json",
+      "files": [
+        {
+          "path": "packages/components/pata/pata.core.js",
+          "bytes": 2868,
+          "hash": "sha256-6b0346dd282bc663bba05798ac196707012a78de2199ad7c2a51b3e59925619f"
+        },
+        {
+          "path": "packages/components/pata/pata.css",
+          "bytes": 19657,
+          "hash": "sha256-d5d5dcfa5b6d35228ea40e5ac66a93502e1ebf34e2f67ddd39c0d9df30c8755b"
+        },
+        {
+          "path": "packages/components/pata/pata.docs.md",
+          "bytes": 5083,
+          "hash": "sha256-c2ad818f0273d24a2cf2ae3fece2457660885f562aa7c4d1f780809e830d08a4"
+        },
+        {
+          "path": "packages/components/pata/pata.js",
+          "bytes": 17101,
+          "hash": "sha256-83dc7fa5984dd68977ea905c2052b7f95ff3a6a9e7c7a34c5251e83c9101d326"
+        },
+        {
+          "path": "packages/components/pata/pata.prompt.md",
+          "bytes": 1078,
+          "hash": "sha256-c4dabadbd3d7512625f643923932ed41424ede087c47b8ce3736927546adad40"
+        },
+        {
+          "path": "packages/components/pata/skins/playful.js",
+          "bytes": 84,
+          "hash": "sha256-777f7a45a0989c3d7953fa2aa9747115217c1b4e55c48a18f24888fc63a06851"
+        },
+        {
+          "path": "packages/components/pata/skins/quiet.js",
+          "bytes": 84,
+          "hash": "sha256-777f7a45a0989c3d7953fa2aa9747115217c1b4e55c48a18f24888fc63a06851"
+        },
+        {
+          "path": "packages/components/pata/skins/warm.js",
+          "bytes": 84,
+          "hash": "sha256-777f7a45a0989c3d7953fa2aa9747115217c1b4e55c48a18f24888fc63a06851"
+        }
+      ],
+      "dependencies": [
+        "core",
+        "core-announce",
+        "core-component",
+        "paper",
+        "tokens"
+      ],
+      "registers": [
+        "quiet",
+        "warm",
+        "playful"
+      ],
+      "motif": {
+        "origin": "india",
+        "tier": "everyday",
+        "gloss": "Unrolling painted narrative scroll inspired by Bengal Patachitra storytelling scrolls."
+      },
+      "budget": {
+        "jsBytes": 36864,
+        "reason": "Decision 0005: 12 KB of behaviour plus 8 KB for each of three skins; the shared paper roller core is budgeted apart."
+      },
+      "docs": "packages/components/pata/pata.docs.md",
+      "prompt": "packages/components/pata/pata.prompt.md",
+      "bytes": 46039,
+      "jsBytes": 20221,
+      "codeBytes": 18747,
+      "hash": "sha256-450a646333db72707e9f8be9a5a8671c81a2de3460134be9f9cda30a2cc93a1a"
+    },
+    {
       "name": "person-card",
       "type": "component",
       "title": "Person card",
@@ -5512,6 +6071,87 @@
       "jsBytes": 61191,
       "codeBytes": 41161,
       "hash": "sha256-52435d9919b31f965b8a57b73515c17ba4c5a60a9f3b2d280d8d535b0349bb50"
+    },
+    {
+      "name": "plate",
+      "type": "component",
+      "title": "Plate",
+      "description": "Living photo and artwork plate: applies paper grading, seeded deckled edges, an ink-to-wash colour reveal, and transparent atmosphere overlays (sunbeam, rain, steam) over authored photography.",
+      "version": "0.1.0",
+      "stability": "experimental",
+      "manifest": "packages/components/plate/registry.json",
+      "files": [
+        {
+          "path": "packages/components/plate/plate.core.js",
+          "bytes": 5136,
+          "hash": "sha256-a02374e1c5205f5a7f54b638a81826907bb016f20af5d63cf950f9994216a0ed"
+        },
+        {
+          "path": "packages/components/plate/plate.css",
+          "bytes": 7968,
+          "hash": "sha256-4a28e6777ba6a9a6ed6a455e6802b3261ae5d440964b95ba006ef6c026cc4dcf"
+        },
+        {
+          "path": "packages/components/plate/plate.docs.md",
+          "bytes": 5336,
+          "hash": "sha256-625ae5dc3a53354e938f5ecff95924b8381e50c29f8113f9c17330b96381f678"
+        },
+        {
+          "path": "packages/components/plate/plate.js",
+          "bytes": 6069,
+          "hash": "sha256-fe84f1c8cbde9689a5a0f4011c6a4eda1c91a29e03f0fb0e55461887010304d8"
+        },
+        {
+          "path": "packages/components/plate/plate.prompt.md",
+          "bytes": 1482,
+          "hash": "sha256-128640e9e2d241e3a1f8208533f9a78efce0e1a93e56e077c3be2fdd50ff4b33"
+        },
+        {
+          "path": "packages/components/plate/skins/atmosphere.js",
+          "bytes": 13774,
+          "hash": "sha256-384d290ed414e5fc8916740698c76d0f83f75f106773907c5fc5df7c1c3889ce"
+        },
+        {
+          "path": "packages/components/plate/skins/playful.js",
+          "bytes": 156,
+          "hash": "sha256-200e52e38072f38a125f8a90a86078cc21a20a247e86f34523d9e58ca6f7ad67"
+        },
+        {
+          "path": "packages/components/plate/skins/quiet.js",
+          "bytes": 176,
+          "hash": "sha256-f1c3d219357a2846f8555d330b85de69c81fd0c9b9b76e20a1d870b1093ceacc"
+        },
+        {
+          "path": "packages/components/plate/skins/warm.js",
+          "bytes": 156,
+          "hash": "sha256-e8a17b784181d7bd690aee265d27ce6e4426ced71ed29144ff0ded7f34201f62"
+        }
+      ],
+      "dependencies": [
+        "core",
+        "core-component",
+        "tokens"
+      ],
+      "registers": [
+        "quiet",
+        "warm",
+        "playful"
+      ],
+      "motif": {
+        "origin": "none",
+        "tier": "everyday",
+        "gloss": "No cultural motif; handmade paper plate framing and weather overlay for user photography."
+      },
+      "budget": {
+        "jsBytes": 36864,
+        "reason": "Decision 0005: 12 KB of behaviour plus 8 KB for each of three skins; the pure core is budgeted apart."
+      },
+      "docs": "packages/components/plate/plate.docs.md",
+      "prompt": "packages/components/plate/plate.prompt.md",
+      "bytes": 40253,
+      "jsBytes": 25467,
+      "codeBytes": 22472,
+      "hash": "sha256-d7de1ba47c0504e13a98ec0035efdc883b6129e5703b15f1f46dc3c221893724"
     },
     {
       "name": "player",
@@ -6635,8 +7275,8 @@
         },
         {
           "path": "packages/scenes/chai/index.js",
-          "bytes": 762,
-          "hash": "sha256-8dbce93c0e158ef1cbf17be54410d3c33355c0b34b747eb3786889cf5ff0f526"
+          "bytes": 774,
+          "hash": "sha256-b27ca3ff82134e06e3e9e40052bc683f083aab51e8609ffcf9cc00adf104a135"
         },
         {
           "path": "packages/scenes/chai/meta.js",
@@ -6645,13 +7285,13 @@
         },
         {
           "path": "packages/scenes/chai/model.js",
-          "bytes": 5346,
-          "hash": "sha256-33914c6e83c1d7cbd1bc644b1e258b9efb32ee16ea392aeed15d25e842d7749b"
+          "bytes": 8289,
+          "hash": "sha256-bd1481a4f9475446b32730c4fe02aa61346cb794ff297111f3248d4dc2c9cb05"
         },
         {
           "path": "packages/scenes/chai/render.js",
-          "bytes": 17099,
-          "hash": "sha256-4c987ce916c9584bb89f9f7c8a066af43ffd38a492f14418378656d2e514aace"
+          "bytes": 18182,
+          "hash": "sha256-ec01964d14eb54d87f0f5a70a4c88f180aebf274e982f8aa4c1289a5281fa815"
         }
       ],
       "dependencies": [
@@ -6678,10 +7318,10 @@
         "jsBytes": 40960
       },
       "prompt": "packages/scenes/chai/chai.prompt.md",
-      "bytes": 32015,
-      "jsBytes": 27141,
-      "codeBytes": 22940,
-      "hash": "sha256-8df46246c0edb1427ce7ab5452c4ce6c338d7ec2553b9abd14b1105fd00e52a3"
+      "bytes": 36053,
+      "jsBytes": 31179,
+      "codeBytes": 26562,
+      "hash": "sha256-08dbd89a44d386eca9dcb65cb9352b753df6dfef3952efa3fa4d309ea6e77294"
     },
     {
       "name": "scene-chiro",
@@ -6779,8 +7419,8 @@
         },
         {
           "path": "packages/scenes/dar/render.js",
-          "bytes": 28481,
-          "hash": "sha256-887be2a2910c0facab17d3c5e739c3c2d203e50fb97429cc05fe868422287e75"
+          "bytes": 47326,
+          "hash": "sha256-39f527e2886f003e9711375810246d231a755f4d23806676191f3dde6ac83faf"
         }
       ],
       "dependencies": [
@@ -6804,13 +7444,14 @@
         "gloss": "Yours to keep: a Goan house front in elevation, with a laterite wall under lime plaster, a painted door in a lime-white surround, a window of oyster-shell panes and bougainvillea."
       },
       "budget": {
-        "jsBytes": 40960
+        "jsBytes": 61440,
+        "reason": "Full Goan heritage facade painted in Canvas2D: multi-course Mangalore tiles, recessed coursed laterite reveals with pores and flecks, bevelled teak door with antique brass hardware, louvered indigo shutters over carepa oyster-shell lattice, and cascading bougainvillea with wall shadow."
       },
       "prompt": "packages/scenes/dar/dar.prompt.md",
-      "bytes": 42931,
-      "jsBytes": 38323,
-      "codeBytes": 32951,
-      "hash": "sha256-d743a7b948052c105fbe9687c34dda34316382d51609ad18076bffb03879dd4e"
+      "bytes": 61776,
+      "jsBytes": 57168,
+      "codeBytes": 53450,
+      "hash": "sha256-ac4a4d107df09912362dc2a39dec3dac9a40b934499b34d0343f48332971f79d"
     },
     {
       "name": "scene-ferry",
@@ -6843,8 +7484,8 @@
         },
         {
           "path": "packages/scenes/ferry/render.js",
-          "bytes": 33576,
-          "hash": "sha256-0527f7af03b1683485fa231e9614e3413a2002a48ebbb777bd02ca76f5d843bb"
+          "bytes": 48580,
+          "hash": "sha256-03a2cf15311bb1651f9fd21d983edcfa30ee8b29e856b941806e7bdcc25c0139"
         }
       ],
       "dependencies": [
@@ -6868,14 +7509,14 @@
         "gloss": "Four stops across the Mandovi: a river ferry in ballpoint hatching, with a small jetty on the far side, two channel posts and a big jetty on the near bank, each with a lamp."
       },
       "budget": {
-        "jsBytes": 47104,
-        "reason": "a whole river view drawn by hand: far bank, jetties, posts, near bank, a canoe and the ferry, in ink and in hairline"
+        "jsBytes": 61440,
+        "reason": "a whole river view drawn by hand: layered Western Ghats hills, varied palms with pinnae, sky and dusk atmosphere, soft current band, jetties, posts, organic laterite bank, canoe, and detailed Goan ferry"
       },
       "prompt": "packages/scenes/ferry/ferry.prompt.md",
-      "bytes": 50831,
-      "jsBytes": 45453,
-      "codeBytes": 38350,
-      "hash": "sha256-9c430875afd7ad5c00c59c7e388d480f60e1a9c560742dac2058b3159bfe8101"
+      "bytes": 65835,
+      "jsBytes": 60457,
+      "codeBytes": 52575,
+      "hash": "sha256-1e29c860538d8c96b592c0a5a80e2783509dae3d338c1dc18041a12ba0f64aae"
     },
     {
       "name": "scene-ghat",
@@ -7037,8 +7678,8 @@
         },
         {
           "path": "packages/scenes/kantar/render.js",
-          "bytes": 37022,
-          "hash": "sha256-f92e44c3d617960135c529a7606fc1412a5072b719fa821ce35cde06a0a52b60"
+          "bytes": 17978,
+          "hash": "sha256-e0ea7fdec97ff2534b1a8522283e17423a43b50b1d51a31915e279ed170d9779"
         }
       ],
       "dependencies": [
@@ -7064,14 +7705,14 @@
         "gloss": "The tiatr stage and curtain: painted proscenium with gold-fringed pelmet, footlights, orchestra pit, and three backdrops (church square, dusk beach, balcão night) behind a heavy red velvet curtain."
       },
       "budget": {
-        "jsBytes": 61440,
-        "reason": "The singer performs, the house sits in the front row and answers her, the pit plays in the same beat, and the painted flats carry form and shadows. Under the 64 KB ceiling in decision 0003."
+        "jsBytes": 40960,
+        "reason": "The singer performs, the house sits in the front row and answers her, and the pit plays in the same beat. The painted sets, house, pelmet and mic stand are drawn by the shared painters in kantar-curtain (painters.js), so they no longer count here. Measured 38.3 KB."
       },
       "prompt": "packages/scenes/kantar/kantar.prompt.md",
-      "bytes": 64873,
-      "jsBytes": 57288,
-      "codeBytes": 43157,
-      "hash": "sha256-123e96c760a2e544a1a15f6cd15a0d967ece151769f0debed9db97975fb3266a"
+      "bytes": 45829,
+      "jsBytes": 38244,
+      "codeBytes": 27863,
+      "hash": "sha256-8cb201b79f9716bc84a2c425af5c399942cb69829d1b03260b66d725660c960c"
     },
     {
       "name": "scene-khazan",
@@ -7200,6 +7841,71 @@
       "jsBytes": 38254,
       "codeBytes": 31504,
       "hash": "sha256-0843fc2aab97f3fedfd7360b2398e1842a565c497bc59da3b613f8ad67166c92"
+    },
+    {
+      "name": "scene-maad",
+      "type": "scene",
+      "title": "Maad",
+      "description": "Coconut palms on a Goan shore at dusk, each grown from the botany of the tree (27 to 33 fronds on a golden spiral, a rooted trunk that bends like a beam) and all of them under one wind that travels: a gust crosses the shore and reaches each palm in turn, the trunk answering slowly, the fronds sooner, the leaflets in a shiver. Quiet is the shore still, in ink alone; warm is the wind and the palms answering it; playful adds dry leaflets let go from the old fronds, the gust's brush marks on sky and sea, and a koel flitting between palms.",
+      "version": "0.1.0",
+      "stability": "experimental",
+      "manifest": "packages/scenes/maad/registry.json",
+      "files": [
+        {
+          "path": "packages/scenes/maad/index.js",
+          "bytes": 724,
+          "hash": "sha256-aae20b121661390bd4ec7554d1829f5432cd7ff36713df67bace5759fc951ea6"
+        },
+        {
+          "path": "packages/scenes/maad/maad.prompt.md",
+          "bytes": 7143,
+          "hash": "sha256-ded6523f5d3cdfa3f0d91ee9936e42e3c57ac565787c1c16cac7fd0d2e3659c1"
+        },
+        {
+          "path": "packages/scenes/maad/meta.js",
+          "bytes": 6535,
+          "hash": "sha256-71eb421cf67820e18357f54ffb21c75338f5cee24c5ea94a3a785edea9955264"
+        },
+        {
+          "path": "packages/scenes/maad/model.js",
+          "bytes": 6732,
+          "hash": "sha256-3383984531dfc6d36ca390f82a4da48980da8febc184a3044a9ed3b427e66f26"
+        },
+        {
+          "path": "packages/scenes/maad/render.js",
+          "bytes": 17615,
+          "hash": "sha256-af46200dd3229ac65650723b0882c3678a053bc3fcd04b72ccc7329187aabd83"
+        }
+      ],
+      "dependencies": [
+        "core",
+        "core-lazy",
+        "engine",
+        "palm",
+        "tokens"
+      ],
+      "registers": [
+        "quiet",
+        "warm",
+        "playful"
+      ],
+      "useFor": [
+        "background",
+        "hero"
+      ],
+      "motif": {
+        "origin": "goa",
+        "tier": "everyday",
+        "gloss": "Coconut palms on a Goan shore at dusk, grown from the tree's own botany and swaying under one travelling wind."
+      },
+      "budget": {
+        "jsBytes": 40960
+      },
+      "prompt": "packages/scenes/maad/maad.prompt.md",
+      "bytes": 38749,
+      "jsBytes": 31606,
+      "codeBytes": 25286,
+      "hash": "sha256-fd694460ac253fdfed998bcdfdc7e12f3d0547dd76d012cff91b3192c843dd00"
     },
     {
       "name": "scene-mankurad",
@@ -7554,8 +8260,8 @@
         },
         {
           "path": "packages/scenes/nod/render.js",
-          "bytes": 22997,
-          "hash": "sha256-b1a3810053ded71e35a2bc035e1ea0e346e29308035b1ba7fffd4f372060e81a"
+          "bytes": 46014,
+          "hash": "sha256-40ab465e5592008333455d8bf0b844a388b48d1382dcc93de05eeb0d1285112c"
         }
       ],
       "dependencies": [
@@ -7578,13 +8284,14 @@
         "gloss": "The helper that asks first: a cutting chai steams beside a phone on a marble café table; a message arrives, a helper drafts a reply in a dashed card with an empty tick, and it sends only when the user approves."
       },
       "budget": {
-        "jsBytes": 40960
+        "jsBytes": 57344,
+        "reason": "Atelier polish: smooth offscreen plaster and sunbeam masks, veined marble table, ceramic saucer with tea caustic, fluted glass refraction, teak cradle, layered vapour wisps, and curved finger shading."
       },
       "prompt": "packages/scenes/nod/nod.prompt.md",
-      "bytes": 38669,
-      "jsBytes": 34037,
-      "codeBytes": 28919,
-      "hash": "sha256-43f26a9489e4e1bb9669e9092c84ef0be6a1402689f139902a03af4d94bcd7a7"
+      "bytes": 61686,
+      "jsBytes": 57054,
+      "codeBytes": 48850,
+      "hash": "sha256-110fb276e94e0e939b4d32714fbb7f1e8fee98317fe0f32647a4365fe17c4f3f"
     },
     {
       "name": "scene-pahat",
@@ -7617,8 +8324,8 @@
         },
         {
           "path": "packages/scenes/pahat/render.js",
-          "bytes": 24384,
-          "hash": "sha256-260804512214a1ce2c03aab684307a44bbf547b7fb3539ed22643ce60666b75a"
+          "bytes": 48479,
+          "hash": "sha256-547ccade97bb47f0c8dbf9612292f865efdbab4b5c9e2514cd08b1e7969cfa41"
         }
       ],
       "dependencies": [
@@ -7642,13 +8349,83 @@
         "gloss": "The desk at dawn: a barred window at half past four over a laptop and a steel tumbler."
       },
       "budget": {
-        "jsBytes": 40960
+        "jsBytes": 61440,
+        "reason": "Elevated atelier scene: dimensional teak joinery, louvered shutters, layered Goan hills and cottage, swaying palms, curled cat, 3/4 laptop, curved notebook, steel tumbler, dark-mode lighting, and three registers."
       },
       "prompt": "packages/scenes/pahat/pahat.prompt.md",
-      "bytes": 37596,
-      "jsBytes": 32975,
-      "codeBytes": 28893,
-      "hash": "sha256-7f8b0d6fabe93b883cea1bf34a45b430833ad9f08513770081209b00646fab10"
+      "bytes": 61691,
+      "jsBytes": 57070,
+      "codeBytes": 50618,
+      "hash": "sha256-5d2bd8a3e49dcd167a52094a100664cf0bf73908338d9bb4b8ef3b503f2e33b3"
+    },
+    {
+      "name": "scene-pataka",
+      "type": "scene",
+      "title": "Pataka",
+      "description": "A feast banner or a string of pennants tied between two coconut palms on a Goan shore at dusk, carrying your captions one at a time. The words are printed on the cloth and move with it: the banner is let down to be read, drawn taut while it is, and gathered away again; pennants carry a word each. The wind is the engine's capped sea wind, so the strongest gust never scrunches the cloth. Quiet is the cloth at rest with the first caption; warm is the wind and the playlist; playful adds a koel that now and then lands on the rope.",
+      "version": "0.1.0",
+      "stability": "experimental",
+      "manifest": "packages/scenes/pataka/registry.json",
+      "files": [
+        {
+          "path": "packages/scenes/pataka/index.js",
+          "bytes": 1399,
+          "hash": "sha256-acb91dd0da49c7d38c84ed43669546b51f967c30bb23669f10ad2c51119d791e"
+        },
+        {
+          "path": "packages/scenes/pataka/meta.js",
+          "bytes": 7815,
+          "hash": "sha256-cd99528d7e5dc2145343c5d21eb2e1f43bb91d143307d5113e99c7b2b29f0c79"
+        },
+        {
+          "path": "packages/scenes/pataka/model.js",
+          "bytes": 5533,
+          "hash": "sha256-04b0d15579a9b0f3334d1d0da7489ac9a3d10537e8cf31984d84fff7eda4706b"
+        },
+        {
+          "path": "packages/scenes/pataka/pataka.prompt.md",
+          "bytes": 7372,
+          "hash": "sha256-0a86a2ce7bf677cb904561d45023a7baf0568130c5f6b0180bb4e51005d7f8a2"
+        },
+        {
+          "path": "packages/scenes/pataka/render.js",
+          "bytes": 16909,
+          "hash": "sha256-3431230363f8a6e88fc092ffd10c78f484a628eb1db8d15953049316c058a0ec"
+        }
+      ],
+      "dependencies": [
+        "bunting",
+        "core",
+        "core-lazy",
+        "engine",
+        "palm",
+        "tokens",
+        "type"
+      ],
+      "registers": [
+        "quiet",
+        "warm",
+        "playful"
+      ],
+      "useFor": [
+        "background",
+        "hero",
+        "interlude"
+      ],
+      "motif": {
+        "origin": "goa",
+        "tier": "everyday",
+        "gloss": "A feast banner or string of pennants between two palms on the Goan shore, carrying captions printed on cloth that moves in the wind."
+      },
+      "budget": {
+        "jsBytes": 32768,
+        "reason": "The shore backdrop (sky hatching, sea, sand), the text kit and the frame loop that keeps the rope on the painted trunk; the carriers, the palms and the koel are in their own packages. Raised 2 KB at fix round 1 (19 Oct): the still held at a sentinel time, the dusk wash laid under the cloth, the legibility floor that follows the scene's width, the caption announced once, and the carrier-alone layers the print-check draws."
+      },
+      "prompt": "packages/scenes/pataka/pataka.prompt.md",
+      "bytes": 39028,
+      "jsBytes": 31656,
+      "codeBytes": 26557,
+      "hash": "sha256-f5082d824c9c33e0064c84a29fc2d38c9dff10057d9feeae3705a1834162cf85"
     },
     {
       "name": "scene-paus",
@@ -7745,8 +8522,8 @@
         },
         {
           "path": "packages/scenes/posta/render.js",
-          "bytes": 33005,
-          "hash": "sha256-46c4e8d5d93e4feb08abb6e3a7fa0f5b2c89697767fa3a51af7fdd5aa848bbfc"
+          "bytes": 37533,
+          "hash": "sha256-bb1458abaaf45ae9ff1f072b97a452ceca9e9caeab1f6b615f1c2780b6efdad6"
         }
       ],
       "dependencies": [
@@ -7776,10 +8553,10 @@
         "reason": "The room now carries a customer at the window and a beam that swings and narrows with the day, and the three contact sounds are shaped per voice instead of being one beep. Under the 64 KB ceiling in decision 0003."
       },
       "prompt": "packages/scenes/posta/posta.prompt.md",
-      "bytes": 59439,
-      "jsBytes": 52585,
-      "codeBytes": 43245,
-      "hash": "sha256-e1edbae6567cb4863dc81ab69ebdecddce954cab48e314f35c8fc6d5e8b1cd96"
+      "bytes": 63967,
+      "jsBytes": 57113,
+      "codeBytes": 53136,
+      "hash": "sha256-ab7ce1cd3c90edc558274ad53c0fe8a930852ad929bf4f15938c33edd13d656e"
     },
     {
       "name": "scene-prahar",
@@ -7856,8 +8633,8 @@
       "files": [
         {
           "path": "packages/scenes/rampon/index.js",
-          "bytes": 609,
-          "hash": "sha256-539642520fc5b712c174b92d90b8e97ac3d6d70e3988209a770b01e20ac98eb2"
+          "bytes": 639,
+          "hash": "sha256-c7da702f9b6954f5006b4220881eb4c9a171cd7be6e73129db9e9b12f81b638a"
         },
         {
           "path": "packages/scenes/rampon/meta.js",
@@ -7866,8 +8643,8 @@
         },
         {
           "path": "packages/scenes/rampon/model.js",
-          "bytes": 4954,
-          "hash": "sha256-883e8cdc127bb8656c7c1ac9ecd686dae7d913cf79a1c2f027c5cb675dc7f390"
+          "bytes": 9346,
+          "hash": "sha256-9b6c1d83a308333db1095edc0e393ab1fa807296a1f92b52b67725c6294ad6cf"
         },
         {
           "path": "packages/scenes/rampon/rampon.prompt.md",
@@ -7876,8 +8653,8 @@
         },
         {
           "path": "packages/scenes/rampon/render.js",
-          "bytes": 14353,
-          "hash": "sha256-dad8957a2c03328613851f50a41029116e5eb063ea84dfa0dcc855e79c57c967"
+          "bytes": 18442,
+          "hash": "sha256-77e2063ef0d58eb99e658f080c586e3b2be9c5bdf478e9b788e03283602fc8ea"
         }
       ],
       "dependencies": [
@@ -7904,10 +8681,10 @@
         "jsBytes": 40960
       },
       "prompt": "packages/scenes/rampon/rampon.prompt.md",
-      "bytes": 28366,
-      "jsBytes": 23714,
-      "codeBytes": 20566,
-      "hash": "sha256-7a57d2e33c20de2a999fae31769129ba248d0531c30e9d9af3622494c376cebc"
+      "bytes": 36877,
+      "jsBytes": 32225,
+      "codeBytes": 28178,
+      "hash": "sha256-96a4bc33ff326eddaed0b8f834226cffcfb5c53a399906dcb82fd16227b3313f"
     },
     {
       "name": "scene-saanj",
@@ -8072,13 +8849,13 @@
         },
         {
           "path": "packages/scenes/taverna/model.js",
-          "bytes": 10509,
-          "hash": "sha256-69bdf4c7635cde5dbf4db7dcf7f3a7c282c8716a7d99f4b6b5c12087fe06c266"
+          "bytes": 10740,
+          "hash": "sha256-7c8f017ba90c98126f6c3da0e059286d9af118bcbcd2a5da4df8918ed4ab97ca"
         },
         {
           "path": "packages/scenes/taverna/render.js",
-          "bytes": 35505,
-          "hash": "sha256-aeb9d5442a4915a21fc4a6e81626321e7bcf0c46ea3ec1b5603b20c630ae081f"
+          "bytes": 41434,
+          "hash": "sha256-022521ee139dbd3894a7f1c4489b454e929610bdff41ef9a1f640e41604c2bd9"
         },
         {
           "path": "packages/scenes/taverna/taverna.prompt.md",
@@ -8109,14 +8886,14 @@
         "gloss": "Rain on bottle glass: a village taverna window on a rainy monsoon night with dark wooden bars, dark green wine bottles, a ceramic jug, and a slate blackboard."
       },
       "budget": {
-        "jsBytes": 57344,
-        "reason": "Adds the person crossing the alley under a lantern, the bar shadows it throws across the sill, and a struck-glass chime instead of a single tone. Under the 64 KB ceiling in decision 0003."
+        "jsBytes": 61440,
+        "reason": "Adds the person crossing the alley under a lantern, feathered bar shadows across the oiled teak sill, Bezier bottles and stoneware jug, carved condensation rivulets, and a struck-glass chime. Under the 64 KB ceiling in decision 0003."
       },
       "prompt": "packages/scenes/taverna/taverna.prompt.md",
-      "bytes": 58609,
-      "jsBytes": 52504,
-      "codeBytes": 43846,
-      "hash": "sha256-fd1de8b63f041b629ebc5bf1c5deca675bc82d984a33679b4b13da891de46021"
+      "bytes": 64769,
+      "jsBytes": 58664,
+      "codeBytes": 55446,
+      "hash": "sha256-faf5464df9ac4e5f974ff49511b45e69344fd2cc4a6fe6154b282baa9ef165f8"
     },
     {
       "name": "scene-themb",
@@ -8139,13 +8916,13 @@
         },
         {
           "path": "packages/scenes/themb/model.js",
-          "bytes": 13536,
-          "hash": "sha256-23d922bcfad1840b0d5dbdaa542f3ece61cf9a89fc86e9e0c22f0f6d9532faaf"
+          "bytes": 14968,
+          "hash": "sha256-3a7afc302d064f6c74aae258695a2d5488b01044da15c2e224418d708731bb5e"
         },
         {
           "path": "packages/scenes/themb/render.js",
-          "bytes": 21050,
-          "hash": "sha256-7b9863d27091b56aaadf289bb0175f69f29fa329ab66b96bce84deee93d76c69"
+          "bytes": 22147,
+          "hash": "sha256-5cf62b86adadd411e7264dd802c10f256a8afd78418816f068afe808f7a48464"
         },
         {
           "path": "packages/scenes/themb/themb.prompt.md",
@@ -8178,10 +8955,10 @@
         "reason": "Two complete renderers: the WebGL shader and a full 2D fallback, with the plate's physics."
       },
       "prompt": "packages/scenes/themb/themb.prompt.md",
-      "bytes": 48208,
-      "jsBytes": 41259,
-      "codeBytes": 34600,
-      "hash": "sha256-2314d9439580550e5ae709966d710789313effe70e953e04b41790d8f801abba"
+      "bytes": 50737,
+      "jsBytes": 43788,
+      "codeBytes": 37107,
+      "hash": "sha256-d4b123f1b7ab714cdf9a3dd5f46912fc14a5844c06b82e342c3e17919a89815a"
     },
     {
       "name": "scene-tinto",
@@ -8275,13 +9052,13 @@
         },
         {
           "path": "packages/scenes/tollem/model.js",
-          "bytes": 13532,
-          "hash": "sha256-0f045b280e2198bae5308f0c39de5b7ea23d7a2861e1b70279143a0089c5eae4"
+          "bytes": 14302,
+          "hash": "sha256-53d0fb8b18a07e64c6817b09a24548d12fd2d7026791b1144211d482bb46a080"
         },
         {
           "path": "packages/scenes/tollem/render.js",
-          "bytes": 23326,
-          "hash": "sha256-6310c3b34d95b1cf042c16eb0d44f65caa6ad112b164d8457ab3d927e1f005d2"
+          "bytes": 22070,
+          "hash": "sha256-84816eef9fa2bce6c4ede3967636f74dfb94f0f40525442b9c650e1ccd85f835"
         },
         {
           "path": "packages/scenes/tollem/tollem.prompt.md",
@@ -8314,10 +9091,10 @@
         "reason": "Two complete renderers: the WebGL shader and a full 2D fallback."
       },
       "prompt": "packages/scenes/tollem/tollem.prompt.md",
-      "bytes": 53639,
-      "jsBytes": 44485,
-      "codeBytes": 38950,
-      "hash": "sha256-9b390ebcf3f7b4a06ff8a1a4918fdd856870bf6d318f991c687c39c5ffa2c2cb"
+      "bytes": 53153,
+      "jsBytes": 43999,
+      "codeBytes": 40374,
+      "hash": "sha256-6c32837d768ee344029b0b9a42c961b262d31c6e0f758ce85bebe4286d910e62"
     },
     {
       "name": "scene-toran",
@@ -8340,13 +9117,13 @@
         },
         {
           "path": "packages/scenes/toran/model.js",
-          "bytes": 15144,
-          "hash": "sha256-88728a47ecb4bc139296e44bab5d160ca74178cd214b25b49345f645a89ec4e5"
+          "bytes": 16250,
+          "hash": "sha256-3cf8dd26a8281f13ea173ef3fa8f3b10c69be5ebac05524b056cc10bc49af106"
         },
         {
           "path": "packages/scenes/toran/render.js",
-          "bytes": 38962,
-          "hash": "sha256-142c85d43264e1fe63efe45d11ff260fc04e002bbb4090673db55134ba663624"
+          "bytes": 38871,
+          "hash": "sha256-06805eb92022f0b9ddae2a30102249f329a090f4111c2711ca3c213c4ec011e7"
         },
         {
           "path": "packages/scenes/toran/toran.prompt.md",
@@ -8379,10 +9156,10 @@
         "reason": "The plate's whole doorway (wall, frame, teak door, step, balcão, eave, lota, chappals) and its marigold sprites are painted in code, ported line for line."
       },
       "prompt": "packages/scenes/toran/toran.prompt.md",
-      "bytes": 66750,
-      "jsBytes": 60335,
-      "codeBytes": 51554,
-      "hash": "sha256-0196887061492a0aa99d4ec882d5afd75e4081afb548170715119eb2aeb87f73"
+      "bytes": 67765,
+      "jsBytes": 61350,
+      "codeBytes": 52530,
+      "hash": "sha256-a0cc241b0a810e3bd30958aba9cbc3a4b7233d9c245804717dcd9bd7448a3ec2"
     },
     {
       "name": "scene-vaati",
@@ -8535,8 +9312,8 @@
         },
         {
           "path": "packages/scenes/vahi/render.js",
-          "bytes": 41840,
-          "hash": "sha256-d209e7d53b0b381ed51c7290da581f4d128778be76793730f966c7383b1068c7"
+          "bytes": 44800,
+          "hash": "sha256-b3f40ad1301cd19d06ed3064f076d30b1076c013f67a655be11a8210421b2136"
         },
         {
           "path": "packages/scenes/vahi/vahi.prompt.md",
@@ -8568,10 +9345,10 @@
         "reason": "four kinds of paper, the book that closes, a pen, a clip and a string, each painted by hand in ink and in hairline"
       },
       "prompt": "packages/scenes/vahi/vahi.prompt.md",
-      "bytes": 63984,
-      "jsBytes": 58247,
-      "codeBytes": 50546,
-      "hash": "sha256-64d3e71603346edc4ed04311f9a95787aa0893fcae05bce388576c31443f988d"
+      "bytes": 66944,
+      "jsBytes": 61207,
+      "codeBytes": 56262,
+      "hash": "sha256-a4fa4284f7ba2201d8f4d4d61d6ae0d7a05fe09d9a3766ae70c556283e414cf0"
     },
     {
       "name": "scene-vel",
@@ -8818,8 +9595,8 @@
       "files": [
         {
           "path": "packages/components/seal/seal.core.js",
-          "bytes": 18077,
-          "hash": "sha256-6b6528c1903951de745b51f31e993cf5c0807da9e99fe3029ef71cc6fb943c3d"
+          "bytes": 18811,
+          "hash": "sha256-d1533abf58ec01a5976a23b3ecb419ce0c2c14495a35d4e5fab507d2f0da7e85"
         },
         {
           "path": "packages/components/seal/seal.css",
@@ -8833,8 +9610,8 @@
         },
         {
           "path": "packages/components/seal/seal.js",
-          "bytes": 2314,
-          "hash": "sha256-3c0ee41eb94be7aa269d272b749a3d787173cd5c3160224ed1e7703af442fe7b"
+          "bytes": 2413,
+          "hash": "sha256-e5dca4a110fb91745a04e9ff4bee381f6a90f89c45e0ff528bb332dc0b151ca3"
         },
         {
           "path": "packages/components/seal/seal.prompt.md",
@@ -8886,10 +9663,10 @@
       },
       "docs": "packages/components/seal/seal.docs.md",
       "prompt": "packages/components/seal/seal.prompt.md",
-      "bytes": 35114,
-      "jsBytes": 21365,
-      "codeBytes": 15042,
-      "hash": "sha256-ff4d8af36047862e01f076f046852e9281089a5d912b2c367afc1f575c0fb24e"
+      "bytes": 35947,
+      "jsBytes": 22198,
+      "codeBytes": 15874,
+      "hash": "sha256-c50a75af29537cdeef8e1d3e60a5bcc0cb5341054ef2d30878961c6232087c48"
     },
     {
       "name": "select",
@@ -8980,8 +9757,8 @@
         },
         {
           "path": "packages/components/series-row/series-row.css",
-          "bytes": 5808,
-          "hash": "sha256-f062065dea25d1b8eaf8dfac4614ba93bece46082b9db64e9087dec10479e7de"
+          "bytes": 5770,
+          "hash": "sha256-05b54e4f867d3318ca73a1956569ad2b3dd3e821409ee4310f86f740d95e6eee"
         },
         {
           "path": "packages/components/series-row/series-row.docs.md",
@@ -9022,10 +9799,10 @@
       },
       "docs": "packages/components/series-row/series-row.docs.md",
       "prompt": "packages/components/series-row/series-row.prompt.md",
-      "bytes": 32753,
+      "bytes": 32715,
       "jsBytes": 11220,
       "codeBytes": 7912,
-      "hash": "sha256-3eecd1805be1d2d7014c4f49d4b435bac3a8b6c70ec225a60c02f9a96506ec94"
+      "hash": "sha256-8415b85668cb1c933424a6ec755da00ef70fa6a429649c0fd3c15bdb075e279a"
     },
     {
       "name": "server-brief",
@@ -9533,13 +10310,13 @@
         },
         {
           "path": "packages/components/slip/slip.core.js",
-          "bytes": 5862,
-          "hash": "sha256-916580771a1199e6b8835f2a6fb91c432ea20c1188ed137afd216e54035ad111"
+          "bytes": 7096,
+          "hash": "sha256-ed124cb3684d4c066710a7a42505f25f4a56bdb95754e2d0d513e74fd6d5f848"
         },
         {
           "path": "packages/components/slip/slip.css",
-          "bytes": 6101,
-          "hash": "sha256-8978623d54a8fd3a0b51b2a51130c7f9a5d71fa253f88e2a30ba71c113583214"
+          "bytes": 6173,
+          "hash": "sha256-efb8173fda6a7a2bd8d9e8b615c8efb8edd1faca0602fe64cfa4b8440129f9a6"
         },
         {
           "path": "packages/components/slip/slip.docs.md",
@@ -9588,10 +10365,10 @@
       },
       "docs": "packages/components/slip/slip.docs.md",
       "prompt": "packages/components/slip/slip.prompt.md",
-      "bytes": 31467,
-      "jsBytes": 11797,
-      "codeBytes": 8441,
-      "hash": "sha256-61fc38db55ef3792f9d6c8d7156cf109601c1671044eb31b293cab2ed035c5a7"
+      "bytes": 32773,
+      "jsBytes": 13031,
+      "codeBytes": 9552,
+      "hash": "sha256-90e0cb768d62f0fe22340bd497ed95486a3239c5588cd5c9e67beee63b2ec2e4"
     },
     {
       "name": "sound",
@@ -10019,8 +10796,8 @@
         },
         {
           "path": "packages/components/stamp/skins/warm.js",
-          "bytes": 3989,
-          "hash": "sha256-747a5b7a19e95ecf7f51653b36a9d450436c77e6c8582f3ac0e7c24ea2158708"
+          "bytes": 3871,
+          "hash": "sha256-6a629486de56086917b50d50c6c7154e686304966b7ce6822bcb24f1eba0a3ca"
         },
         {
           "path": "packages/components/stamp/stamp.core.js",
@@ -10034,8 +10811,8 @@
         },
         {
           "path": "packages/components/stamp/stamp.docs.md",
-          "bytes": 8362,
-          "hash": "sha256-23ba2d968346c7b3545fc56717ddb5b684a76642b9f44e58cddd54c4d5276d9b"
+          "bytes": 8452,
+          "hash": "sha256-fd4c483895adc653c3ebc4b7a72e28745866a6688c80662e079bcc68ac5391fd"
         },
         {
           "path": "packages/components/stamp/stamp.js",
@@ -10071,10 +10848,10 @@
       },
       "docs": "packages/components/stamp/stamp.docs.md",
       "prompt": "packages/components/stamp/stamp.prompt.md",
-      "bytes": 34852,
-      "jsBytes": 14866,
-      "codeBytes": 10348,
-      "hash": "sha256-66a7bf6785f226dd6a4a473af8328ee5c269dd4e80439df19a849d81896d9b2e"
+      "bytes": 34824,
+      "jsBytes": 14748,
+      "codeBytes": 10230,
+      "hash": "sha256-ff36ee04a0250ed795ae93b88a7b0868422089d2c5e70cd83abfafb7513957f9"
     },
     {
       "name": "stat",
@@ -10092,8 +10869,8 @@
         },
         {
           "path": "packages/components/stat/stat.css",
-          "bytes": 4439,
-          "hash": "sha256-065d833473e747ba9cf848ac5b9c445d3b3eb7d549e77d6ae11eaabc48487ab8"
+          "bytes": 4401,
+          "hash": "sha256-99076b16848ad7c4b7bee7751697093f7c55a6b669879eea7f224b2eeb55161c"
         },
         {
           "path": "packages/components/stat/stat.docs.md",
@@ -10133,10 +10910,10 @@
       },
       "docs": "packages/components/stat/stat.docs.md",
       "prompt": "packages/components/stat/stat.prompt.md",
-      "bytes": 28826,
+      "bytes": 28788,
       "jsBytes": 12082,
       "codeBytes": 8396,
-      "hash": "sha256-64d4f561c78ecad8739095645c8910cbd338b0c2bec9f7eae19ae60d12c437a0"
+      "hash": "sha256-16475b2ed5b9fc02acda5472e1504a6e60e8556433a9ac45cfbf5f5d9f5b289b"
     },
     {
       "name": "stepper",
@@ -10349,8 +11126,8 @@
         },
         {
           "path": "packages/components/strike/strike.css",
-          "bytes": 2819,
-          "hash": "sha256-f5267d66a9e0c7a0ef19a66bc7967d835f5dd7ff7a35120b4e0905d6a5cc6d2b"
+          "bytes": 2867,
+          "hash": "sha256-f6b5e5344b77f2a1487b3543b426c4bbdd823ef53a19ddcc3b3e25f1fc2cb0ec"
         },
         {
           "path": "packages/components/strike/strike.docs.md",
@@ -10396,10 +11173,10 @@
       },
       "docs": "packages/components/strike/strike.docs.md",
       "prompt": "packages/components/strike/strike.prompt.md",
-      "bytes": 16195,
+      "bytes": 16243,
       "jsBytes": 6637,
       "codeBytes": 4142,
-      "hash": "sha256-c67fd4012950be24bc15f5a8e0669b02fea8b639c62ebf7cbabebc14931d7fcc"
+      "hash": "sha256-88fdddab99411607dde3c775e4ad6e898533b69f1b75e8ec872f41e49802efdc"
     },
     {
       "name": "studio-home",
@@ -11666,9 +12443,14 @@
           "hash": "sha256-1edbffae16e1762a94ad485f40dd0b29a0387a50dd1e20e7fd09ec4357ae5120"
         },
         {
+          "path": "packages/type/layout.around.js",
+          "bytes": 19012,
+          "hash": "sha256-f9ff850c09b74a667909805863e1454eeec0f00e0e42e6a8bd1764ee654adbb6"
+        },
+        {
           "path": "packages/type/layout.core.js",
-          "bytes": 16132,
-          "hash": "sha256-dac34399760cceb16e2db23cb702a22231ac63b7f220f1085e23ad1ebf02f409"
+          "bytes": 16275,
+          "hash": "sha256-650cf7bce1f194a57804e6a1a72d2f9e8ba3fa5f180aea31eb5cbb02dc10911b"
         },
         {
           "path": "packages/type/layout.operators.js",
@@ -11691,9 +12473,14 @@
           "hash": "sha256-cbc524cc321cd5ccbb1c6ece309f4c6d7f50a31ad3f5f0f6a2fcb47925ba044e"
         },
         {
+          "path": "packages/type/oracle.fake.js",
+          "bytes": 2291,
+          "hash": "sha256-51b5006e9ead4ddcb8e9f05a9446c9746fee6920b11ef67c24f460add2edb0db"
+        },
+        {
           "path": "packages/type/README.md",
-          "bytes": 21156,
-          "hash": "sha256-53ec271037a3c74da6099d219248c74d6ca60a1feba69505807925daf2e305dc"
+          "bytes": 24760,
+          "hash": "sha256-8454a748c043a496b6dcad07ad2c173a7e90d8f0547223b5189232f626d9eb1f"
         },
         {
           "path": "packages/type/stacks.js",
@@ -11716,14 +12503,98 @@
         "gloss": "No cultural motif; shared infrastructure, nothing drawn from a tradition."
       },
       "budget": {
-        "jsBytes": 61440,
-        "reason": "The oracle door for pages without a usable OffscreenCanvas (Safari before 17: a detached DOM canvas stand-in, NoMeasuringCanvas) raises it from 57344 to 61440 (57798 raw JS bytes on 9 October), under the owner's flexible-budgets ruling; to be optimized later. Rung 3 (shapes as data and text zones: ellipse, polygon, shapeOf, boundsOf, layZones, about 10 KB with their comments) raises it from 49152 to 57344; to be optimized later. On the tree merged with the text gate (stacks.js) the item counts 53932 raw JS bytes of 10 files (29172 of code), 94 percent of the budget. Before that: A pure layout core (layout.core.js), the oracle boundary (measure.js) and the DOM edge (lines, junctions and surfaces), budgeted apart from Pretext's own bytes (decisions 0010 and 0019); the raise to 49152 is the pure named operators (layout.operators.js, 12 KB) with generous headroom while the foundations go in, a shared core budgeted apart like the first (decisions 0010 and 0029); to be optimized later."
+        "jsBytes": 81920,
+        "reason": "Current figure (19 October 2026, after the layout.around fix round): 80294 raw JS bytes of 11 files, 98 percent of 81920. Two corrections to the story below. (1) oracle.fake.js (2188 bytes) SHIPS and is counted: Node-side text kits (bunting/kit.js, image/layout.props.js) import it at run time; its header said it did not, and now says it does. (2) The tier is budgeted as one lump while its doors load separately: the around door (layout.around.js, 19012 bytes with its comments, plus the shared layout.core.js it imports, 16275) is its own line here, and a scene that uses layZones does not load it, nor the reverse; give it its own registry item before the next raise (DEBT row 5). No new item today. Words round moving obstacles (layout.around.js: slots, flow in column or row order, the envelope over a time window, polygon outlines read exactly, reading-time plan; pure, no vendor) raised it from 61440 to 81920 (74163 raw JS bytes on 16 October), under the owner's word of 16 October; to be optimized later. The oracle door for pages without a usable OffscreenCanvas (Safari before 17: a detached DOM canvas stand-in, NoMeasuringCanvas) raises it from 57344 to 61440 (57798 raw JS bytes on 9 October), under the owner's flexible-budgets ruling; to be optimized later. Rung 3 (shapes as data and text zones: ellipse, polygon, shapeOf, boundsOf, layZones, about 10 KB with their comments) raises it from 49152 to 57344; to be optimized later. On the tree merged with the text gate (stacks.js) the item counts 53932 raw JS bytes of 10 files (29172 of code), 94 percent of the budget. Before that: A pure layout core (layout.core.js), the oracle boundary (measure.js) and the DOM edge (lines, junctions and surfaces), budgeted apart from Pretext's own bytes (decisions 0010 and 0019); the raise to 49152 is the pure named operators (layout.operators.js, 12 KB) with generous headroom while the foundations go in, a shared core budgeted apart like the first (decisions 0010 and 0029); to be optimized later."
       },
       "docs": "packages/type/README.md",
-      "bytes": 80107,
-      "jsBytes": 58951,
-      "codeBytes": 31536,
-      "hash": "sha256-201e950d95afea0368c8c313ab842fe595033503d989fde3278fd9d5594cb926"
+      "bytes": 105157,
+      "jsBytes": 80397,
+      "codeBytes": 42547,
+      "hash": "sha256-530107941ffe61bfa3d9331030668ac597d8080584b1963889bafd64a02b4e83"
+    },
+    {
+      "name": "unfold",
+      "type": "component",
+      "title": "Unfold",
+      "description": "Carousel pop-up book hosting live Susegad scenes on its folding spreads: fans walls around a spine, flattens a diagonally creased floor at 90 degrees, reveals colour from monochrome ink, and falls back to an accessible chapter-card deck in quiet or reduced motion.",
+      "version": "0.1.0",
+      "stability": "experimental",
+      "manifest": "packages/components/unfold/registry.json",
+      "files": [
+        {
+          "path": "packages/components/unfold/skins/playful.js",
+          "bytes": 125,
+          "hash": "sha256-b79a4fc8dd7cdd9856b04fa81c78b06ff718e611f3d5fa9e9dfdededd7f2a552"
+        },
+        {
+          "path": "packages/components/unfold/skins/quiet.js",
+          "bytes": 244,
+          "hash": "sha256-ae6e8da01d8abfbecbb5eaec797e39ac1bd8710eff502786da61b3a99fc4978f"
+        },
+        {
+          "path": "packages/components/unfold/skins/stage.js",
+          "bytes": 63180,
+          "hash": "sha256-40ef9e70a7e3d5eac5b77c29aa72d351e491317671dcd9c93579158938ee1e56"
+        },
+        {
+          "path": "packages/components/unfold/skins/warm.js",
+          "bytes": 122,
+          "hash": "sha256-8ba80428a11c1fbbb92015d6f6e25c6d660acd05f48f76fff454ed6a4e785231"
+        },
+        {
+          "path": "packages/components/unfold/unfold.core.js",
+          "bytes": 3651,
+          "hash": "sha256-cbc7997bcd8124f73ebac2168468281fa5912fbb577d047a105f0b24e16c1328"
+        },
+        {
+          "path": "packages/components/unfold/unfold.css",
+          "bytes": 5437,
+          "hash": "sha256-ef438e477cdf76210ac8ca998a99679ed1ec97f92317e1ac6ea4f062519f113b"
+        },
+        {
+          "path": "packages/components/unfold/unfold.docs.md",
+          "bytes": 7216,
+          "hash": "sha256-823ae3b6b753ab31e7172b3b35cdaf517c9bb82f8fa628272211702c4183ae1e"
+        },
+        {
+          "path": "packages/components/unfold/unfold.js",
+          "bytes": 13061,
+          "hash": "sha256-c346b7eefc37529fc1722cfc1630c78a5b347aa55420f627566185ddd4620f2a"
+        },
+        {
+          "path": "packages/components/unfold/unfold.prompt.md",
+          "bytes": 2106,
+          "hash": "sha256-c871b68707727e9cfa055e4bdbd747bf55fc025ceed7ffbcac877987a318f5ff"
+        }
+      ],
+      "dependencies": [
+        "core",
+        "core-announce",
+        "core-component",
+        "paper",
+        "stage3d",
+        "tokens"
+      ],
+      "registers": [
+        "quiet",
+        "warm",
+        "playful"
+      ],
+      "motif": {
+        "origin": "none",
+        "tier": "everyday",
+        "gloss": "No cultural motif; carousel pop-up book geometry adapted from Dakshi Goel's unfold (MIT)."
+      },
+      "budget": {
+        "jsBytes": 81920,
+        "reason": "Showcase Tier 3D diorama pop-up book: lazy-loaded only in warm and playful with WebGL; bundles four spread-specific architectural floors, twelve painted cut-paper diorama props, bookbinding spine ribs and ribbon, and interactive camera parallax."
+      },
+      "docs": "packages/components/unfold/unfold.docs.md",
+      "prompt": "packages/components/unfold/unfold.prompt.md",
+      "bytes": 95142,
+      "jsBytes": 80383,
+      "codeBytes": 71846,
+      "hash": "sha256-2683fb9c7c9fd63901a98709565f57ce61b5325a9cba78ab6dad01cac33e6aad"
     },
     {
       "name": "venue",

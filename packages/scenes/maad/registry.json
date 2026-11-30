@@ -1,0 +1,19 @@
+{
+  "name": "scene-maad",
+  "type": "scene",
+  "stability": "experimental",
+  "useFor": ["hero","background"],
+  "title": "Maad",
+  "description": "Coconut palms on a Goan shore at dusk, each grown from the botany of the tree (27 to 33 fronds on a golden spiral, a rooted trunk that bends like a beam) and all of them under one wind that travels: a gust crosses the shore and reaches each palm in turn, the trunk answering slowly, the fronds sooner, the leaflets in a shiver. Quiet is the shore still, in ink alone; warm is the wind and the palms answering it; playful adds dry leaflets let go from the old fronds, the gust's brush marks on sky and sea, and a koel flitting between palms.",
+  "version": "0.1.0",
+  "files": ["index.js", "model.js", "render.js", "meta.js", "maad.prompt.md"],
+  "dependencies": ["core", "core-lazy", "engine", "palm", "tokens"],
+  "registers": ["quiet", "warm", "playful"],
+  "prompt": "maad.prompt.md",
+  "budget": { "jsBytes": 40960 },
+  "motif": {
+    "origin": "goa",
+    "tier": "everyday",
+    "gloss": "Coconut palms on a Goan shore at dusk, grown from the tree's own botany and swaying under one travelling wind."
+  }
+}

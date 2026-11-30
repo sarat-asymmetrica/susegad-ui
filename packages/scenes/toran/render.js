@@ -163,12 +163,15 @@ function* buildSprites(px, S) {
   yield S.lshadow;
 }
 
-function drawPetal(g, p, alpha = 1) {
+/** A loose petal, foreshortened by its tumble tilt and pulled toward night on dark pages. */
+function drawPetal(g, p, dark = false) {
   const H0 = HUES[p.colour];
-  g.save(); g.translate(p.x, p.y); g.rotate(p.rot); g.globalAlpha = alpha;
+  const sx = 0.22 + 0.78 * Math.abs(Math.cos(p.tilt ?? 0));
+  g.save(); g.translate(p.x, p.y); g.rotate(p.rot); g.scale(sx, 1);
   g.fillStyle = hsl(lerp(H0.h[0], H0.h[1], p.shade), 88, lerp(H0.l[0], H0.l[1], p.shade));
   petalShape(g, p.s, 5); g.fill();
   g.strokeStyle = rgba(H0.rim, 0.45); g.lineWidth = 0.5; g.stroke();
+  if (dark) { g.fillStyle = 'rgba(38,42,86,0.45)'; g.fill(); }
   g.restore();
 }
 
@@ -531,15 +534,10 @@ export function createRenderer(host, { scene: sceneEl = null, invalidate = () =>
   }
   st.onresize = () => { lastKey = ''; invalidate(); };
 
-  /** A petal, pulled toward the night on a dark page (the same shape, filled again in dusk blue). */
-  function petal(g, p, dark) {
-    drawPetal(g, p, 1);
-    if (dark) { g.save(); g.translate(p.x, p.y); g.rotate(p.rot); g.fillStyle = 'rgba(38,42,86,0.45)'; petalShape(g, p.s, 5); g.fill(); g.restore(); }
-  }
   function bakePetal(g, p, dark) {
     g.save(); g.globalAlpha = 0.25; g.fillStyle = '#3a2418';
     g.beginPath(); g.ellipse(p.x + 1.5, p.y + 1.5, p.s * 0.7, p.s * 0.35, 0, 0, TAU); g.fill(); g.restore();
-    petal(g, p, dark);
+    drawPetal(g, p, dark);
   }
 
   function render(data, frame) {
@@ -636,7 +634,7 @@ export function createRenderer(host, { scene: sceneEl = null, invalidate = () =>
     }
     sim.knots.forEach((pi, i) => drawFlower(P[pi].x, P[pi].y, i * 2.1, { colour: i === 1 ? 'orange' : 'saffron', variant: i + 2 }, 1.12));
 
-    for (const pt of d.petals) petal(g, pt, dark);
+    for (const pt of d.petals) drawPetal(g, pt, dark);
     // the keyboard hand, so a sighted keyboard user sees where it is
     if (look.touch && p.keyboard && p.inside) {
       const ic = dark ? '#f4ecd8' : '#1d2742';

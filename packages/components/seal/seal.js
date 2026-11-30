@@ -14,7 +14,7 @@ let count = 0;
 const FIELDS = ['name', 'date', 'number', 'hash'];
 
 export class SgSeal extends SgElement {
-  static observedAttributes = ['register', ...FIELDS, 'seed'];
+  static observedAttributes = ['register', ...FIELDS, 'seed', 'forbid'];
   static skins = {
     quiet: () => import('./skins/quiet.js'),
     warm: () => import('./skins/warm.js'),
@@ -28,13 +28,14 @@ export class SgSeal extends SgElement {
 
   /** Draw the seal in a register. The skins call this; so does the first paint, in quiet, before any skin has loaded. */
   draw(register = 'quiet') {
-    const key = `${register}|${FIELDS.map(k => this.getAttribute(k)).join('|')}|${this.getAttribute('seed')}`;
+    const key = `${register}|${FIELDS.map(k => this.getAttribute(k)).join('|')}|${this.getAttribute('seed')}|${this.getAttribute('forbid')}`;
     if (key === this.#drawn) return;
     this.#drawn = key;
     try {
       this.innerHTML = sealSvg(this.fields, {
         register,
         seed: this.getAttribute('seed') ?? undefined,
+        forbid: this.getAttribute('forbid') ?? undefined,
         ink: 'var(--sg-seal-ink, #A3482C)',
         idPrefix: this.#uid,
       });

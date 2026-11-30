@@ -155,3 +155,17 @@ test('"US" in capitals (the country) passes; "us" in any other case is still cau
   d.line.source = 'EIA, tell us';
   assert.equal(slipModel(d).ok, false);
 });
+
+// ── Wright UI findings: flexible m1/m3/y1 windows and { amount, unit } / null values ──
+test('slip accepts m1/m3/y1 window subsets and null windows cleanly', () => {
+  const d = good();
+  d.windows = ['m1', 'm3', 'y1'];
+  d.line.windows = { m1: { amount: 1.5, unit: 'percent' }, m3: null, y1: { amount: -2.0, unit: 'pct' } };
+  const m = slipModel(d);
+  assert.equal(m.ok, true);
+  assert.deepEqual(m.view.windows.map(w => w.key), ['m1', 'm3', 'y1']);
+  assert.equal(m.view.windows[0].label, 'On the month');
+  assert.equal(m.view.windows[1].words, 'no figure');
+  assert.equal(m.view.windows[2].sign, '−');
+  assert.match(m.view.windows[2].words, /^down /);
+});

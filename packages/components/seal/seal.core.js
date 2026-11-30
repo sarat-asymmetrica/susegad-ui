@@ -148,9 +148,22 @@ function fitLine(raw, sizes, y, tracking, bold = 1) {
   return { latin: isLatin(raw), text: '…', size, tracking, width: n2(textWidth('…', size)), room: n2(r), y, truncated: true };
 }
 
+const ZERO_WIDTH = /[\u200b-\u200d\u2060\ufeff]/g;
+const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function checkForbid(name, forbid) {
+  const list = (typeof forbid === 'string' ? forbid.split(',') : Array.isArray(forbid) ? forbid : [])
+    .map(w => String(w ?? '').replace(ZERO_WIDTH, '').replace(/\s+/g, ' ').trim()).filter(Boolean);
+  if (!list.length) return;
+  const cleanName = name.replace(ZERO_WIDTH, '');
+  const re = new RegExp(`(?<![\\p{L}\\p{N}_])(${list.map(w => escRe(w).replace(/ /g, '\\s+')).join('|')})(?![\\p{L}\\p{N}_])`, 'iu');
+  const m = re.exec(cleanName);
+  if (m) throw new TypeError(`seal: name contains forbidden word "${m[1]}"`);
+}
+
 /** Everything measured, nothing drawn: what the tests read and the drawing follows. */
-export function sealModel(input, { zone = IST } = {}) {
+export function sealModel(input, { zone = IST, forbid = [] } = {}) {
   const name = clean(input?.name, 'name', MAX_NAME), number = clean(input?.number, 'number', MAX_NUMBER);
+  checkForbid(name, forbid);
   const short = shortHash(input?.hash);
   const date = ymd(input?.date, zone);
   const dateText = `${date.d} ${MONTH_SHORT[date.m - 1]} ${date.y}`;
@@ -263,8 +276,8 @@ const idFor = (m, seed) => `sgs-${fnv(`${seed ?? m.key}|id`).toString(36)}`;
  * @param {{ name: string, date: string|Date, number: string, hash: string }} input
  * @param {{ register?: 'quiet'|'warm'|'playful', seed?: string, ink?: string, paper?: string, idPrefix?: string, zone?: string }} [opts]
  */
-export function sealSvg(input, { register = 'quiet', seed, ink = INK, paper = PAPER, idPrefix, zone } = {}) {
-  const m = sealModel(input, { zone });
+export function sealSvg(input, { register = 'quiet', seed, ink = INK, paper = PAPER, idPrefix, zone, forbid } = {}) {
+  const m = sealModel(input, { zone, forbid });
   const s = seed ?? m.key;
   // an id and a url(#id) must be plain: word characters and hyphens only, or the derived one
   const id = String(idPrefix ?? '').replace(/[^\w-]/g, '') || idFor(m, seed);

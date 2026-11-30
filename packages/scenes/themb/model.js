@@ -83,9 +83,11 @@ export const areaOf = beads => beads.filter(b => b.fall < 0).reduce((s, b) => s 
 export function createLeaf(seed = 1, look = LOOKS.playful) {
   const r = rng(`themb:${seed}`);
   const beads = [], splashes = [], incoming = [];
-  const st = { t: 0, phase: 'shower', since: 0, dip: 0, tilt: [0, 0], rain: 0, beads, splashes, incoming, calm: [], merged: 0 };
+  const st = { t: 0, phase: 'shower', since: 0, dip: 0, recoil: 0, recoilVel: 0, tilt: [0, 0], rain: 0, beads, splashes, incoming, calm: [], merged: 0 };
   const wind = r.range(-0.35, -0.15);
   const TIPV = [Math.cos(TIPA), Math.sin(TIPA)];
+  const baseTilt = [0, 0];
+  let shed = 0;
 
   const grad = (x, y) => {
     const e = 1.5;
@@ -115,7 +117,13 @@ export function createLeaf(seed = 1, look = LOOKS.playful) {
       // the leaf is crowded: the drop joins whichever bead is nearest
       let best = live[0], bd = Infinity;
       for (const b of live) { const dd = Math.hypot(b.x - d.x, b.y - d.y) - b.r; if (dd < bd) { bd = dd; best = b; } }
-      if (best) { best.r = Math.sqrt(best.r * best.r + d.r * d.r); best.wob = Math.min(0.3, best.wob + 0.12); }
+      if (best) {
+        const ma = best.r * best.r, mb = d.r * d.r, m = ma + mb;
+        best.r = Math.sqrt(m);
+        best.wob = Math.min(0.36, best.wob * 0.4 + 0.32 * ((4 * ma * mb) / (m * m)));
+        best.wax = Math.atan2(d.y - best.y, d.x - best.x);
+        best.wph = Math.PI / 2;
+      }
       return;
     }
     beads.push({ x: d.x, y: d.y, r: d.r, vx: 0, vy: 0, wob: 0.22, wph: r() * TAU, wax: r() * TAU, fall: -1 });
@@ -127,7 +135,9 @@ export function createLeaf(seed = 1, look = LOOKS.playful) {
     a.x = (a.x * ma + b.x * mb) / m; a.y = (a.y * ma + b.y * mb) / m;
     a.vx = (a.vx * ma + b.vx * mb) / m; a.vy = (a.vy * ma + b.vy * mb) / m;
     a.r = Math.sqrt(m);
-    a.wob = Math.min(0.34, a.wob + 0.28 * Math.min(ma, mb) / m + 0.08); a.wax = ax; a.wph = 0;
+    const red = (4 * ma * mb) / (m * m);
+    a.wob = Math.min(0.36, a.wob * 0.35 + 0.34 * red);
+    a.wax = ax; a.wph = Math.PI / 2;
     st.merged++;
   }
 
@@ -152,22 +162,31 @@ export function createLeaf(seed = 1, look = LOOKS.playful) {
       if (st.since > 3) { st.phase = 'shower'; st.since = 0; }
     }
     st.rain *= look.rain;
+    const prevDip = st.dip;
     const dipTo = st.phase === 'dip' ? 1 : 0;
     st.dip += (dipTo - st.dip) * (1 - Math.exp(-dt * (dipTo ? 0.9 : 1.6)));
+    const dipVel = (st.dip - prevDip) / dt;
     const expect = st.rain * 9 * dt;
     if (r() < expect) drop(st.phase === 'shower' ? 1 : 0.8);
     for (let i = incoming.length - 1; i >= 0; i--) if (st.t >= incoming[i].at) { land(incoming[i]); incoming.splice(i, 1); }
 
-    // tilt: a slow sway, the dip, and whatever the viewer asks for
+    // tilt: a slow sway, the dip, elastic stalk recoil, and whatever the viewer asks for
     const sway = [N(st.t * 0.07, seed * 3.1, 0.5) * 0.03, N(st.t * 0.07, seed * 3.1 + 7, 0.5) * 0.03];
     const dipS = ease.inOutSine(clamp(st.dip)) * 0.3;
     const target = [sway[0] + TIPV[0] * dipS + (input ? input[0] : 0), sway[1] + TIPV[1] * dipS + (input ? input[1] : 0)];
     const k = 1 - Math.exp(-dt * 2.4);
-    st.tilt[0] += (target[0] - st.tilt[0]) * k; st.tilt[1] += (target[1] - st.tilt[1]) * k;
+    baseTilt[0] += (target[0] - baseTilt[0]) * k; baseTilt[1] += (target[1] - baseTilt[1]) * k;
+    st.tilt[0] = baseTilt[0] + TIPV[0] * st.recoil;
+    st.tilt[1] = baseTilt[1] + TIPV[1] * st.recoil;
 
     // roll
+    let fellArea = 0;
     for (const b of beads) {
-      b.wob *= Math.exp(-dt * 4.5); b.wph += dt * (34 - Math.min(20, b.r * 0.5));
+      const rr = Math.max(4, b.r);
+      const wFreq = clamp(28 * Math.pow(10 / rr, 1.5), 6.5, 84);
+      const wDamp = 1.6 + 16 / rr;
+      b.wob *= Math.exp(-dt * wDamp);
+      b.wph += dt * wFreq;
       const [gx, gy] = grad(b.x, b.y);
       if (b.fall >= 0) {
         b.fall += dt / 0.55;
@@ -187,9 +206,28 @@ export function createLeaf(seed = 1, look = LOOKS.playful) {
       // over the edge: it goes
       if (leafSd(b.x, b.y) > -b.r * 0.3) {
         b.fall = 0;
+        fellArea += b.r * b.r;
         const qx = b.x - LC[0], qy = b.y - LC[1], ql = Math.hypot(qx, qy) || 1;
         b.vx += (qx / ql) * 40; b.vy += (qy / ql) * 40;
       }
+    }
+    if (look.pace === 0) {
+      st.recoil = 0; st.recoilVel = 0;
+    } else {
+      if (fellArea > 0 && (st.phase === 'dip' || st.dip > 0.1)) {
+        shed += fellArea;
+        st.recoilVel -= Math.min(0.12, (fellArea / 1400) * 0.12);
+      }
+      if (dipTo === 0 && dipVel < 0 && st.dip > 0.02) {
+        const gain = 0.32 + 0.48 * clamp(shed / 2000);
+        st.recoilVel += dipVel * gain * dt;
+      }
+      if (st.phase === 'shower') shed *= Math.exp(-dt * 1.2);
+      const w = 3.8, damp = 2 * 0.24 * w;
+      st.recoilVel += (-w * w * st.recoil - damp * st.recoilVel) * dt;
+      st.recoil = clamp(st.recoil + st.recoilVel * dt, -0.18, 0.18);
+      st.tilt[0] = baseTilt[0] + TIPV[0] * st.recoil;
+      st.tilt[1] = baseTilt[1] + TIPV[1] * st.recoil;
     }
     // touch, pull together, merge
     for (let i = 0; i < beads.length; i++) {

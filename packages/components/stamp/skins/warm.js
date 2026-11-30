@@ -48,14 +48,10 @@ export function inked(host, ctx, { register, amount, spread = false, motif = fal
     const img = g.createImageData(mw, mh);
     for (let i = 0; i < alpha.length; i++) img.data[i * 4 + 3] = alpha[i];
     g.putImageData(img, 0, 0);
-    cv.toBlob(blob => {
-      if (!alive || !blob || key !== next) return;
-      if (url) URL.revokeObjectURL(url);
-      url = URL.createObjectURL(blob);
-      set('--sg-stamp-mask', `url("${url}")`);
-      set('--sg-stamp-mask-w', `${w}px`);
-      set('--sg-stamp-mask-h', `${h}px`);
-    });
+    const dataUrl = cv.toDataURL('image/png');
+    set('--sg-stamp-mask', `url("${dataUrl}")`);
+    set('--sg-stamp-mask-w', `${w}px`);
+    set('--sg-stamp-mask-h', `${h}px`);
   }
   const schedule = () => { if (!raf) raf = requestAnimationFrame(paint); };
   const ro = new ResizeObserver(schedule);

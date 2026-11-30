@@ -95,4 +95,4 @@ Reduced motion shows the landed stamp in every register.
 | `skins/warm.js` | 4.0 KB |
 | `skins/playful.js` (loads warm.js) | 0.4 KB + 4.0 KB |
 
-The texture is computed once per size and seed, about 29,000 pixels for a typical stamp at 2× density, and handed to CSS as a mask. Nothing runs per frame.
+The texture is computed once per size and seed, about 29,000 pixels for a typical stamp at 2× density, and handed to CSS as a `data:` PNG mask (compatible with strict `img-src 'self' data:` CSP policies; no `blob:` URLs). Nothing runs per frame.

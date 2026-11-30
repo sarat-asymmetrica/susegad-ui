@@ -44,23 +44,40 @@ export function onDate(iso) {
   return p ? `${p.day} ${p.month} ${p.year}` : '';
 }
 
-// ROW:begin  the slip's own row code: one figure, two windows. (Not shared with the issue card, on purpose.)
-const WINDOWS = [['m3', '3 months'], ['y1', '1 year']];
-const UNITS = ['gbp', 'pence', 'ppl', 'pct', 'pt', 'index'];
+// ROW:begin  the slip's own row code: one figure, flexible windows (m1/m3/y1 subset; defaults to m3 and y1).
+const WINDOW_LABELS = { m1: 'On the month', m3: '3 months', y1: '1 year' };
+const DEFAULT_WINDOWS = ['m3', 'y1'];
+const UNITS = { gbp: 'gbp', pounds: 'gbp', pence: 'pence', p: 'pence', ppl: 'ppl', 'p/l': 'ppl', pct: 'pct', percent: 'pct', pt: 'pt', points: 'pt', index: 'index' };
+const normUnit = u => (typeof u === 'string' && Object.hasOwn(UNITS, u) ? UNITS[u] : null);
 
-/** A window is a number (per cent), { delta, unit, placeholder } or nothing. Arrow, sign and words come from intl; there is no colour. */
+/** A window is a number (per cent), { delta|amount, unit, placeholder } or null/nothing. Arrow, sign and words come from intl; there is no colour. */
 function windowRow([key, label], raw) {
   const w = raw != null && typeof raw === 'object' ? raw : { delta: raw };
-  const c = Number.isFinite(w.delta) ? change(w.delta, w.unit ?? 'pct') : null;
+  const val = Number.isFinite(w.delta) ? w.delta : Number.isFinite(w.amount) ? w.amount : null;
+  const u = normUnit(w.unit ?? 'pct') ?? 'pct';
+  const c = val != null ? change(val, u) : null;
   const base = { key, label, placeholder: !!w.placeholder };
   return c?.words ? { ...base, arrow: c.arrow, sign: c.sign, text: c.text, words: c.words } : { ...base, arrow: '', sign: '', text: '', words: 'no figure' };
 }
 
+/** Resolve ordered window list from issue/data windows, or line.windows keys, defaulting to ['m3', 'y1']. */
+function windowList(line, requested) {
+  const keys = Array.isArray(requested) && requested.length
+    ? requested.filter(k => Object.hasOwn(WINDOW_LABELS, k))
+    : line?.windows && typeof line.windows === 'object' && Object.hasOwn(line.windows, 'm1')
+      ? ['m1', 'm3', 'y1'].filter(k => Object.hasOwn(line.windows, k))
+      : DEFAULT_WINDOWS;
+  return (keys.length ? keys : DEFAULT_WINDOWS).map(k => [k, WINDOW_LABELS[k]]);
+}
+
 /** The figure and its windows, or null when the figure or its unit is no good. */
-function rowOf(line) {
-  const now = UNITS.includes(line?.unit) && Number.isFinite(line.now) ? figure(line.now, line.unit) : null;
+function rowOf(line, requestedWindows) {
+  const u = normUnit(line?.unit);
+  const nowVal = typeof line?.now === 'object' && line?.now !== null ? line.now.amount : line?.now;
+  const nowUnit = typeof line?.now === 'object' && line?.now !== null ? normUnit(line.now.unit ?? line.unit) : u;
+  const now = nowUnit && Number.isFinite(nowVal) ? figure(nowVal, nowUnit) : null;
   if (!now?.text || !String(line.label ?? '').trim()) return null;
-  return { label: String(line.label).trim(), now, windows: WINDOWS.map(w => windowRow(w, line.windows?.[w[0]])) };
+  return { label: String(line.label).trim(), now, windows: windowList(line, requestedWindows).map(w => windowRow(w, line.windows?.[w[0]])) };
 }
 // ROW:end
 
@@ -75,7 +92,7 @@ const sourceOf = s => (s && typeof s === 'object' ? { text: text(s.text), href: 
  */
 export function slipModel(data, { tagline } = {}) {
   const none = reason => ({ ok: false, reason, hits: [], strings: [], view: null });
-  const row = rowOf(data?.line), src = sourceOf(data?.line?.source), seal = data?.seal, ref = data?.issueRef;
+  const row = rowOf(data?.line, data?.windows ?? data?.issueRef?.windows), src = sourceOf(data?.line?.source), seal = data?.seal, ref = data?.issueRef;
   const hash = shortHash(seal?.hash), when = sealedWhen(seal?.sealedAt), href = safeHref(seal?.verifyUrl);
   const retrieved = onDate(data?.line?.retrievedAt);
   const issueTitle = text(typeof ref === 'string' ? ref : ref?.title), issueId = text(typeof ref === 'object' ? ref?.id : '');

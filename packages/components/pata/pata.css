@@ -1,0 +1,741 @@
+/* <sg-pata>: unrolling painted narrative scroll (Patachitra / Emakimono) between
+   sculptural turned-teak wooden rollers with brass ferrules, coiled paper edge rings,
+   hand-ruled vermilion and ochre borders, and continuous panoramic frieze. */
+
+sg-pata {
+  display: block;
+  color: var(--sg-text);
+  font-family: var(--sg-font-body);
+
+  /* Daylight handmade mulberry parchment and indigo-night illuminated vellum */
+  --pata-paper-top: light-dark(#f8f1df, #141a2e);
+  --pata-paper-mid: light-dark(#f2e5c9, #19223c);
+  --pata-paper-low: light-dark(#e9d6b1, #111629);
+  --pata-paper-glow: light-dark(rgba(255, 250, 234, 0.55), rgba(235, 174, 78, 0.11));
+  --pata-fiber-a: light-dark(rgba(128, 86, 38, 0.055), rgba(224, 186, 108, 0.045));
+  --pata-fiber-b: light-dark(rgba(104, 66, 28, 0.04), rgba(146, 172, 232, 0.045));
+
+  /* Hand-ruled Patachitra pigments: vermilion & ochre by day, garnet & gold-leaf by night */
+  --pata-vermilion: light-dark(#a4321e, #9c3428);
+  --pata-ochre: light-dark(#cf9028, #e6ba5e);
+  --pata-border-ink: light-dark(#2a3146, #d9b25f);
+  --pata-border-bg: light-dark(#f5ebd4, #171e35);
+
+  /* Turned teakwood, antique brass ferrules, coiled paper rings, and silk brocade */
+  --pata-teak-dark: light-dark(#2b1308, #190b05);
+  --pata-teak-mid: light-dark(#6c3719, #4c2511);
+  --pata-teak-warm: light-dark(#9c582d, #793e1d);
+  --pata-teak-spec: light-dark(#ce8d54, #bf7a3e);
+  --pata-brass-dark: light-dark(#5a3e13, #4a320d);
+  --pata-brass-mid: light-dark(#a57b2d, #9e7325);
+  --pata-brass-bright: light-dark(#edd084, #f7df96);
+  --pata-coil-paper: light-dark(#efe1c4, #cdb68a);
+  --pata-coil-seam: light-dark(rgba(74, 48, 22, 0.52), rgba(18, 12, 6, 0.72));
+  --pata-silk-crimson: light-dark(#8b1e24, #7a1820);
+  --pata-silk-gold: light-dark(#dfb458, #ecc468);
+
+  /* Shadows and specular curl ridge */
+  --pata-table-shadow: light-dark(rgba(32, 20, 10, 0.32), rgba(0, 0, 0, 0.68));
+  --pata-curl-deep: light-dark(rgba(22, 13, 6, 0.54), rgba(4, 5, 12, 0.72));
+  --pata-curl-mid: light-dark(rgba(36, 22, 10, 0.24), rgba(8, 10, 20, 0.36));
+  --pata-curl-spec: light-dark(rgba(255, 246, 218, 0.26), rgba(246, 204, 122, 0.14));
+}
+
+sg-pata[hidden] { display: none; }
+
+/* Stage wraps rollers, finials, hanging tassel, and tabletop shadow */
+sg-pata .sg-pata-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: stretch;
+  padding-block: 28px 48px;
+  padding-inline: 2px;
+  overflow: visible;
+}
+
+sg-pata .sg-pata-stage:focus-visible {
+  outline: var(--sg-focus-width, 2px) solid var(--sg-focus);
+  outline-offset: 2px;
+  border-radius: var(--sg-radius, 6px);
+}
+
+/* Soft grounded tabletop shadow beneath rollers and suspended parchment */
+sg-pata .sg-pata-table-shadow {
+  position: absolute;
+  inset-block: 32px 44px;
+  inset-inline: 10px;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 10px;
+  background: radial-gradient(
+    ellipse at 50% 96%,
+    var(--pata-table-shadow) 0%,
+    transparent 74%
+  );
+  filter: blur(10px);
+  opacity: 0.78;
+}
+
+/* ── Sculptural turned-teak rollers ─────────────────────────────────────── */
+sg-pata .sg-pata-roller {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  inline-size: var(--sg-roller-w, 28px);
+  min-inline-size: 20px;
+  max-inline-size: 48px;
+  transition: inline-size 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 8px 12px var(--pata-table-shadow));
+}
+
+/* Lathe-turned wooden finials protruding above and below parchment edges */
+sg-pata .sg-pata-finial {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  inline-size: 16px;
+  flex: 0 0 auto;
+}
+
+sg-pata .sg-pata-finial-top {
+  margin-block-start: -22px;
+}
+
+sg-pata .sg-pata-finial-bottom {
+  margin-block-end: -22px;
+}
+
+sg-pata .sg-pata-finial-knob {
+  display: block;
+  inline-size: 14px;
+  block-size: 16px;
+  background:
+    radial-gradient(circle at 42% 35%, var(--pata-teak-spec) 0%, transparent 45%),
+    linear-gradient(
+      90deg,
+      var(--pata-teak-dark) 0%,
+      var(--pata-teak-mid) 26%,
+      var(--pata-teak-spec) 46%,
+      var(--pata-teak-warm) 68%,
+      var(--pata-teak-dark) 100%
+    );
+  box-shadow:
+    inset 0 2px 2px rgba(255, 224, 176, 0.22),
+    inset 0 -2px 3px rgba(10, 5, 2, 0.55);
+}
+
+sg-pata .sg-pata-finial-top .sg-pata-finial-knob {
+  border-radius: 50% 50% 35% 35% / 65% 65% 28% 28%;
+}
+
+sg-pata .sg-pata-finial-bottom .sg-pata-finial-knob {
+  border-radius: 35% 35% 50% 50% / 28% 28% 65% 65%;
+}
+
+/* Engraved antique brass end-caps / ferrules */
+sg-pata .sg-pata-ferrule {
+  display: block;
+  inline-size: 18px;
+  block-size: 7px;
+  border-radius: 2px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(38, 24, 6, 0.38) 0 1px,
+      transparent 1px 2.5px
+    ),
+    linear-gradient(
+      90deg,
+      var(--pata-brass-dark) 0%,
+      var(--pata-brass-mid) 25%,
+      var(--pata-brass-bright) 48%,
+      var(--pata-brass-mid) 72%,
+      var(--pata-brass-dark) 100%
+    );
+  border-block: 1px solid rgba(36, 22, 6, 0.65);
+  box-shadow: 0 1px 3px rgba(12, 8, 4, 0.45);
+}
+
+/* Layered rolled-paper edge rings scaling dynamically with --sg-roller-w */
+sg-pata .sg-pata-roll-edge {
+  display: block;
+  inline-size: 100%;
+  block-size: 7px;
+  flex: 0 0 auto;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(16, 10, 4, 0.45) 0%,
+      transparent 22%,
+      rgba(255, 246, 222, 0.28) 46%,
+      transparent 70%,
+      rgba(16, 10, 4, 0.52) 100%
+    ),
+    repeating-linear-gradient(
+      90deg,
+      var(--pata-coil-paper) 0 2px,
+      var(--pata-coil-seam) 2px 3.5px
+    );
+  border-inline: 1px solid rgba(36, 22, 10, 0.48);
+}
+
+sg-pata .sg-pata-roll-edge-top {
+  border-radius: 50% 50% 0 0 / 5px 5px 0 0;
+  border-block-start: 1px solid rgba(40, 24, 12, 0.55);
+}
+
+sg-pata .sg-pata-roll-edge-bottom {
+  border-radius: 0 0 50% 50% / 0 0 5px 5px;
+  border-block-end: 1px solid rgba(40, 24, 12, 0.55);
+}
+
+/* Cylindrical teakwood spindle + wound scroll body */
+sg-pata .sg-pata-roller-core {
+  position: relative;
+  flex: 1 1 auto;
+  inline-size: 100%;
+  overflow: hidden;
+  border-inline: 1px solid rgba(28, 14, 6, 0.62);
+}
+
+sg-pata .sg-pata-wood {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 2px,
+      rgba(22, 10, 4, 0.16) 2px 3px,
+      transparent 3px 6.5px,
+      rgba(255, 224, 178, 0.06) 6.5px 7.5px,
+      transparent 7.5px 11px
+    ),
+    radial-gradient(
+      ellipse 35% 90% at 48% 50%,
+      rgba(255, 224, 172, 0.16) 0%,
+      transparent 70%
+    ),
+    linear-gradient(
+      90deg,
+      var(--pata-teak-dark) 0%,
+      var(--pata-teak-mid) 22%,
+      var(--pata-teak-warm) 38%,
+      var(--pata-teak-spec) 49%,
+      var(--pata-teak-warm) 62%,
+      var(--pata-teak-mid) 82%,
+      var(--pata-teak-dark) 100%
+    );
+}
+
+/* Silk brocade leader trim along the inner edge where parchment meets roller */
+sg-pata .sg-pata-brocade {
+  position: absolute;
+  inset-block: 0;
+  inline-size: 6px;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      var(--pata-silk-gold) 0 1.5px,
+      transparent 1.5px 4.5px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      var(--pata-silk-gold) 0 1.5px,
+      transparent 1.5px 4.5px
+    ),
+    linear-gradient(180deg, var(--pata-silk-crimson), #591116, var(--pata-silk-crimson));
+  opacity: 0.92;
+}
+
+sg-pata .sg-pata-roller-left .sg-pata-brocade {
+  inset-inline-end: 0;
+  border-inline-start: 1px solid rgba(235, 194, 98, 0.55);
+}
+
+sg-pata .sg-pata-roller-right .sg-pata-brocade {
+  inset-inline-start: 0;
+  border-inline-end: 1px solid rgba(235, 194, 98, 0.55);
+}
+
+/* Hanging crimson-and-gold silk cord tassel on the right finial */
+sg-pata .sg-pata-tassel {
+  position: absolute;
+  inset-block-start: calc(100% + 18px);
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  pointer-events: none;
+}
+
+sg-pata .sg-pata-tassel-cord {
+  display: block;
+  inline-size: 3px;
+  block-size: 9px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(
+    45deg,
+    var(--pata-silk-crimson) 0 2px,
+    var(--pata-silk-gold) 2px 4px
+  );
+}
+
+sg-pata .sg-pata-tassel-cap {
+  display: block;
+  inline-size: 8px;
+  block-size: 5px;
+  border-radius: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--pata-brass-dark),
+    var(--pata-brass-bright),
+    var(--pata-brass-dark)
+  );
+  box-shadow: 0 1px 2px rgba(10, 6, 2, 0.45);
+}
+
+sg-pata .sg-pata-tassel-fringe {
+  display: block;
+  inline-size: 13px;
+  block-size: 18px;
+  clip-path: polygon(22% 0%, 78% 0%, 100% 100%, 0% 100%);
+  background:
+    repeating-linear-gradient(
+      90deg,
+      var(--pata-silk-crimson) 0 1.5px,
+      #b42830 1.5px 2.5px,
+      var(--pata-silk-gold) 2.5px 3.2px
+    );
+}
+
+@keyframes sg-pata-tassel-sway {
+  0%, 100% { transform: translateX(-50%) rotate(-2.2deg); }
+  50% { transform: translateX(-50%) rotate(2.4deg); }
+}
+
+:is([data-register="playful"], [register="playful"]) sg-pata[data-mode="scroll"] .sg-pata-tassel {
+  animation: sg-pata-tassel-sway 4.4s ease-in-out infinite;
+}
+
+/* ── Parchment viewport & physical curl shadows ─────────────────────────── */
+sg-pata .sg-pata-viewport {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  border-block: 2px solid var(--pata-vermilion);
+  background: var(--pata-paper-mid);
+  box-shadow:
+    0 14px 26px -12px var(--pata-table-shadow),
+    0 2px 6px rgba(18, 12, 6, 0.16);
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+sg-pata .sg-pata-viewport:active { cursor: grabbing; }
+
+/* Multi-stop cylindrical curl shadows with specular catch-light ridge */
+sg-pata .sg-pata-curl {
+  position: absolute;
+  inset-block: 0;
+  inline-size: clamp(2.1rem, 5vw, 3.6rem);
+  pointer-events: none;
+  z-index: 4;
+  transition: opacity 200ms ease;
+}
+
+sg-pata .sg-pata-curl-left {
+  inset-inline-start: 0;
+  background: linear-gradient(
+    90deg,
+    var(--pata-curl-deep) 0%,
+    var(--pata-curl-mid) 22%,
+    rgba(28, 18, 10, 0.08) 46%,
+    var(--pata-curl-spec) 68%,
+    transparent 100%
+  );
+}
+
+sg-pata .sg-pata-curl-right {
+  inset-inline-end: 0;
+  background: linear-gradient(
+    270deg,
+    var(--pata-curl-deep) 0%,
+    var(--pata-curl-mid) 22%,
+    rgba(28, 18, 10, 0.08) 46%,
+    var(--pata-curl-spec) 68%,
+    transparent 100%
+  );
+}
+
+/* ── Continuous mulberry paper strip & Patachitra borders ───────────────── */
+sg-pata .sg-pata-strip {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  inline-size: calc(var(--sg-pata-stops, 4) * 50%);
+  min-inline-size: 100%;
+  block-size: 100%;
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  background-color: var(--pata-paper-mid);
+  background-image:
+    radial-gradient(ellipse at 50% 45%, var(--pata-paper-glow), transparent 72%),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 2.5px,
+      var(--pata-fiber-a) 2.5px 3.2px,
+      transparent 3.2px 11px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 18px,
+      var(--pata-fiber-b) 18px 19px,
+      transparent 19px 44px
+    ),
+    linear-gradient(
+      180deg,
+      var(--pata-paper-top) 0%,
+      var(--pata-paper-mid) 52%,
+      var(--pata-paper-low) 100%
+    );
+}
+
+:is([data-register="playful"], [register="playful"]) sg-pata .sg-pata-strip {
+  transition: transform 420ms var(--sg-ease-spring, cubic-bezier(0.22, 1.15, 0.36, 1));
+}
+
+@media (max-width: 639px) {
+  sg-pata .sg-pata-strip {
+    inline-size: calc(var(--sg-pata-stops, 4) * 100%);
+  }
+  sg-pata .sg-pata-roller {
+    min-inline-size: 18px;
+    max-inline-size: 34px;
+  }
+}
+
+/* Hand-ruled top and bottom Patachitra lotus-vine borders */
+sg-pata .sg-pata-border {
+  position: relative;
+  block-size: 18px;
+  background: var(--pata-border-bg);
+  border-block-start: 2px solid var(--pata-ochre);
+  border-block-end: 2px solid var(--pata-vermilion);
+  box-shadow: inset 0 1px 0 var(--pata-border-ink), inset 0 -1px 0 var(--pata-border-ink);
+  overflow: hidden;
+}
+
+sg-pata .sg-pata-border-bottom {
+  border-block-start: 2px solid var(--pata-vermilion);
+  border-block-end: 2px solid var(--pata-ochre);
+}
+
+sg-pata .sg-pata-border-svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+sg-pata .sg-pata-vine-stroke {
+  stroke: var(--pata-vermilion);
+}
+
+sg-pata .sg-pata-petal-fill {
+  fill: var(--pata-ochre);
+  stroke: var(--pata-border-ink);
+  stroke-width: 0.45;
+}
+
+sg-pata .sg-pata-bud-fill {
+  fill: var(--pata-vermilion);
+}
+
+sg-pata .sg-pata-dot-fill {
+  fill: var(--pata-ochre);
+}
+
+/* Continuous unbroken panoramic painted frieze */
+sg-pata .sg-pata-frieze {
+  position: relative;
+  inline-size: 100%;
+  block-size: clamp(128px, 19vw, 184px);
+  border-block-end: 1.5px solid var(--pata-border-ink);
+  box-shadow:
+    inset 0 2px 6px rgba(24, 16, 8, 0.14),
+    inset 0 -2px 6px rgba(24, 16, 8, 0.14);
+  overflow: hidden;
+}
+
+@media (max-width: 639px) {
+  sg-pata .sg-pata-frieze {
+    block-size: clamp(104px, 28vw, 136px);
+  }
+}
+
+sg-pata .sg-pata-frieze-content,
+sg-pata .sg-pata-frieze svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+:is([data-theme="dark"], .sg-dark) sg-pata .sg-pata-frieze svg {
+  filter: brightness(0.92) contrast(1.06);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) sg-pata .sg-pata-frieze svg {
+    filter: brightness(0.92) contrast(1.06);
+  }
+}
+
+/* ── Narrative stops, chapter medallions & Patachitra pillar dividers ───── */
+sg-pata .sg-pata-stops {
+  display: grid;
+  grid-template-columns: repeat(var(--sg-pata-stops, 4), minmax(0, 1fr));
+}
+
+sg-pata .sg-pata-stop {
+  position: relative;
+  padding: 1rem 1.75rem 1.2rem 1.45rem;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  align-content: start;
+  gap: 0.45rem 0.7rem;
+}
+
+sg-pata .sg-pata-stop h2,
+sg-pata .sg-pata-stop h3,
+sg-pata .sg-pata-stop h4 {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  margin: 0;
+  font-family: var(--sg-font-display);
+  font-size: var(--sg-step-1, 1.22rem);
+  line-height: 1.25;
+}
+
+sg-pata .sg-pata-stop > :not(.sg-pata-medallion):not(.sg-pata-pillar):not(h2):not(h3):not(h4) {
+  grid-column: 1 / -1;
+}
+
+sg-pata .sg-pata-stop p {
+  margin: 0;
+  color: var(--sg-text-soft);
+  line-height: 1.55;
+  font-size: var(--sg-step-0, 1rem);
+}
+
+/* Hand-painted chapter numeral medallion */
+sg-pata .sg-pata-medallion {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+  display: inline-grid;
+  place-items: center;
+  inline-size: 28px;
+  block-size: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 35%, var(--pata-ochre), var(--pata-vermilion));
+  border: 1.5px solid var(--pata-border-ink);
+  box-shadow:
+    inset 0 0 0 2px var(--pata-border-bg),
+    0 1px 3px rgba(18, 10, 4, 0.24);
+  color: var(--pata-border-bg);
+  font-family: var(--sg-font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* Hand-painted vertical Patachitra pillar divider between stops */
+sg-pata .sg-pata-pillar {
+  position: absolute;
+  inset-block: 0.55rem;
+  inset-inline-end: -7px;
+  inline-size: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  z-index: 1;
+}
+
+sg-pata .sg-pata-pillar-cap {
+  display: block;
+  inline-size: 10px;
+  block-size: 8px;
+  flex: 0 0 auto;
+  border-radius: 50% 50% 2px 2px;
+  background: var(--pata-ochre);
+  border: 1.2px solid var(--pata-vermilion);
+}
+
+sg-pata .sg-pata-pillar-cap-bottom {
+  border-radius: 2px 2px 50% 50%;
+}
+
+sg-pata .sg-pata-pillar-shaft {
+  display: block;
+  flex: 1 1 auto;
+  inline-size: 4px;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      var(--pata-vermilion) 0 4px,
+      var(--pata-ochre) 4px 7px,
+      var(--pata-border-bg) 7px 9px
+    );
+  border-inline: 1px solid var(--pata-border-ink);
+}
+
+/* ── Quiet & reduced-motion: clean linear chapter list, zero overflow ───── */
+sg-pata[data-mode="flat"] .sg-pata-stage {
+  display: block;
+  padding-block: 0;
+  padding-inline: 0;
+  border: 1px solid var(--sg-rule);
+  border-radius: var(--sg-radius, 6px);
+  overflow: hidden;
+  background: var(--sg-surface-raised);
+}
+
+sg-pata[data-mode="flat"] .sg-pata-roller,
+sg-pata[data-mode="flat"] .sg-pata-curl,
+sg-pata[data-mode="flat"] .sg-pata-table-shadow,
+sg-pata[data-mode="flat"] .sg-pata-border,
+sg-pata[data-mode="flat"] .sg-pata-pillar,
+sg-pata[data-mode="flat"] .sg-pata-tassel {
+  display: none;
+}
+
+sg-pata[data-mode="flat"] .sg-pata-viewport {
+  border-block: none;
+  overflow: visible;
+  cursor: default;
+  box-shadow: none;
+  background: transparent;
+}
+
+sg-pata[data-mode="flat"] .sg-pata-strip {
+  display: grid;
+  grid-template-rows: auto auto;
+  inline-size: 100%;
+  transform: none !important;
+  background: var(--sg-surface-raised);
+}
+
+sg-pata[data-mode="flat"] .sg-pata-frieze {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1600 / 190;
+  max-block-size: 10.5rem;
+  border-block-end: 1px solid var(--sg-rule);
+  box-shadow: none;
+}
+
+sg-pata[data-mode="flat"] .sg-pata-stops {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+sg-pata[data-mode="flat"] .sg-pata-stop {
+  padding: 1.15rem 1.25rem;
+  border-block-end: 1px solid var(--sg-rule);
+}
+
+sg-pata[data-mode="flat"] .sg-pata-stop:last-child {
+  border-block-end: none;
+}
+
+sg-pata[data-mode="flat"] .sg-pata-medallion {
+  inline-size: 24px;
+  block-size: 24px;
+  background: var(--sg-surface);
+  border: 1px solid var(--sg-rule-strong);
+  box-shadow: none;
+  color: var(--sg-text);
+  font-size: 0.75rem;
+}
+
+/* Reduced motion & active spring CSS safeguards */
+sg-pata[data-springing="true"] .sg-pata-roller,
+sg-pata[data-springing="true"] .sg-pata-strip,
+sg-pata[data-springing="true"] .sg-pata-curl {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  sg-pata .sg-pata-roller,
+  sg-pata .sg-pata-strip,
+  sg-pata .sg-pata-curl {
+    transition: none;
+  }
+  sg-pata .sg-pata-tassel {
+    animation: none !important;
+  }
+  sg-pata .sg-pata-btn:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* ── Controls ───────────────────────────────────────────────────────────── */
+sg-pata .sg-pata-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-block-start: 0.5rem;
+}
+
+sg-pata .sg-pata-range {
+  flex: 1 1 8rem;
+  min-inline-size: 6rem;
+  accent-color: var(--sg-accent);
+}
+
+sg-pata .sg-pata-status {
+  font-size: var(--sg-step--1, 0.875rem);
+  color: var(--sg-text-soft);
+}
+
+sg-pata .sg-pata-btn {
+  appearance: none;
+  padding: 0.45rem 0.9rem;
+  min-block-size: 38px;
+  font: 500 var(--sg-step--1, 0.875rem) / 1.2 var(--sg-font-body);
+  border: 1px solid var(--sg-rule-strong);
+  border-radius: var(--sg-radius-sm, 4px);
+  background: var(--sg-surface-raised);
+  color: var(--sg-text);
+  cursor: pointer;
+  transition: border-color 140ms ease, color 140ms ease, transform 90ms ease;
+}
+
+sg-pata .sg-pata-btn:hover:not(:disabled) {
+  border-color: var(--sg-accent);
+  color: var(--sg-accent-text);
+}
+
+sg-pata .sg-pata-btn:active:not(:disabled) {
+  transform: translateY(1px);
+  border-color: var(--sg-accent);
+  background: var(--sg-surface);
+}
+
+sg-pata .sg-pata-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+sg-pata .sg-pata-btn:focus-visible {
+  outline: var(--sg-focus-width, 2px) solid var(--sg-focus);
+  outline-offset: 2px;
+}

@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  model, createPool, clearMemo, flowerShape, progressPose, ringImpulse, paletteFor, rectDistance,
-  W, H, COPING, RING_C, MAX_TOUCH, MAX_FLOWERS, MAX_CALM, FALL, STILL_TIME, PALETTE_NAMES,
+  model, createPool, clearMemo, flowerShape, progressPose, ringImpulse, reflectedHeight, surfaceSlope, paletteFor, rectDistance,
+  W, H, COPING, RING_C, MAX_TOUCH, MAX_FLOWERS, MAX_CALM, FALL, STILL_TIME, PALETTE_NAMES, WALL_REFL,
 } from './model.js';
 
 const round = v => JSON.parse(JSON.stringify(v, (k, x) => (typeof x === 'number' ? Math.round(x * 1e6) / 1e6 : x)));
@@ -179,4 +179,67 @@ test('with text on the water, flowers land clear of it', () => {
     assert.ok(lands.length > 0);
     for (const [x, y] of lands) assert.ok(rectDistance(x, y, calm[0]) > 0, `seed ${seed} landed at ${x},${y}`);
   }
+});
+
+test('surfaceSlope returns non-zero gradient on ring flank and decays cleanly after RING_LIFE', () => {
+  const ring = { x: 500, y: 400, t: 1, amp: 1 };
+  // at age 1s, ring front is at r = 150 (x = 650, y = 400) where sin=0 and |cos|=1 -> peak radial slope
+  const flank = surfaceSlope([ring], 500 + RING_C, 400, 2);
+  assert.ok(Number.isFinite(flank.h) && Number.isFinite(flank.gx) && Number.isFinite(flank.gy));
+  assert.ok(Math.abs(flank.gx) > 0.05, `expected strong radial gx on ring flank, got ${flank.gx}`);
+  assert.ok(Math.abs(flank.gy) < 1e-6, `radial symmetry along x-axis means gy ~ 0, got ${flank.gy}`);
+  // quarter-wave ahead of crest has non-zero height
+  const crest = surfaceSlope([ring], 500 + RING_C + 14, 400, 2);
+  assert.ok(Math.abs(crest.h) > 0.3, `expected non-zero height near crest, got ${crest.h}`);
+  // decays cleanly after RING_LIFE (7s -> t > 8)
+  const after = surfaceSlope([ring], 500 + RING_C, 400, 8.1);
+  assert.deepEqual(after, { h: 0, gx: 0, gy: 0 });
+  assert.deepEqual(surfaceSlope([], 500, 400, 2), { h: 0, gx: 0, gy: 0 });
+});
+
+test('landed flowers tilt and bob as a ripple passes, and stay level when calm or in quiet', () => {
+  // Warm pool at t=14: first flower landed at 3.4s, landing ring (>10.4s) & splash bob have cleared
+  const calmFrame = model({ time: 14, seed: 1, register: 'warm' });
+  const fCalm = calmFrame.flowers[0];
+  assert.equal(fCalm.h, 0);
+  assert.equal(fCalm.tiltX, 0);
+  assert.equal(fCalm.tiltY, 0);
+  assert.equal(fCalm.bob, 0);
+
+  // Drop a touch 150px left of the flower at t=13 so its flank hits the flower at t=14
+  const touch = { x: fCalm.x - RING_C, y: fCalm.y, t: 13, amp: 1 };
+  const waveFrame = model({ time: 14, seed: 1, register: 'warm', touches: [touch] });
+  const fWave = waveFrame.flowers[0];
+  assert.ok(Math.abs(fWave.tiltX) > 0.05 || Math.abs(fWave.bob) > 0.05, 'passing ripple tilts/bobs landed flower');
+
+  // Quiet register keeps flowers completely level even when touches are supplied (e.g. with progress)
+  const qTouch = { x: 400, y: 400, t: 1, amp: 1 };
+  const qPose = progressPose(0.5, 2);
+  const qFrame = model({ time: 1 + Math.hypot(qPose.x - 400, qPose.y - 400) / RING_C, seed: 2, register: 'quiet', params: { progress: 0.5 }, touches: [qTouch] });
+  assert.equal(qFrame.flowers[0].tiltX, 0);
+  assert.equal(qFrame.flowers[0].tiltY, 0);
+  assert.equal(qFrame.flowers[0].bob, 0);
+});
+
+test('coping wall reflection produces strictly damped finite secondary wave near all walls', () => {
+  assert.ok(WALL_REFL > 0.3 && WALL_REFL < 0.45);
+  // Ring near top coping wall (y=COPING=66): mirror is at y=12; probe at y=102 (r=90) at crest offset (+14px)
+  const topRing = { x: 600, y: 120, t: 0, amp: 1 };
+  const tRefl = (54 + 36 + 14) / RING_C;
+  const hRefl = reflectedHeight(topRing, 600, 102, tRefl);
+  const primaryCrest = ringImpulse(topRing, 600 + RING_C * tRefl, 120, tRefl).env;
+  assert.ok(Number.isFinite(hRefl) && Math.abs(hRefl) > 0.2, `expected visible reflected height, got ${hRefl}`);
+  assert.ok(Math.abs(hRefl) < 0.5 * primaryCrest, `reflection ${Math.abs(hRefl)} must be < 0.5x primary ${primaryCrest}`);
+
+  // Check left, right, and bottom coping walls too
+  for (const [ring, px, py, age] of [
+    [{ x: 120, y: 400, t: 0, amp: 1 }, 102, 400, (54 + 36 + 14) / RING_C],
+    [{ x: W - 120, y: 400, t: 0, amp: 1 }, W - 102, 400, (54 + 36 + 14) / RING_C],
+    [{ x: 600, y: H - 120, t: 0, amp: 1 }, 600, H - 102, (54 + 36 + 14) / RING_C],
+  ]) {
+    const hr = reflectedHeight(ring, px, py, age);
+    const pc = ringImpulse(ring, ring.x, ring.y + RING_C * age * (ring.y > H / 2 ? -1 : 1), age).env;
+    assert.ok(Number.isFinite(hr) && Math.abs(hr) > 0.2 && Math.abs(hr) < 0.5 * pc);
+  }
+  assert.equal(reflectedHeight(topRing, 600, 102, 8), 0, 'decays after RING_LIFE');
 });

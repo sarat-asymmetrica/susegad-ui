@@ -36,11 +36,13 @@ sg-issue-card .sg-ic {
   box-sizing: border-box;
   padding: 1.25em 16px 1.5em;
   font: 400 max(18px, 1.125rem) / 1.45 var(--sg-font-body);
-  font-variant-numeric: tabular-nums;
   font-kerning: normal;
   color: var(--sg-ic-ink);
   background: var(--sg-ic-paper);
   overflow-wrap: break-word;
+}
+sg-issue-card .sg-ic-fig, sg-issue-card .sg-ic-num, sg-issue-card .sg-ic-issue {
+  font-variant-numeric: tabular-nums;
 }
 /* the ledger columns (wide screens, print, the picture): the label, the level a little wider for its date, then each window */
 sg-issue-card .sg-ic { --sg-ic-cols: minmax(0, 1.35fr) minmax(0, 1.15fr) repeat(3, minmax(0, 1fr)); }

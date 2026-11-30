@@ -1,0 +1,40 @@
+{
+  "name": "plate",
+  "type": "component",
+  "stability": "experimental",
+  "title": "Plate",
+  "description": "Living photo and artwork plate: applies paper grading, seeded deckled edges, an ink-to-wash colour reveal, and transparent atmosphere overlays (sunbeam, rain, steam) over authored photography.",
+  "version": "0.1.0",
+  "files": [
+    "plate.js",
+    "plate.core.js",
+    "plate.css",
+    "skins/quiet.js",
+    "skins/warm.js",
+    "skins/playful.js",
+    "skins/atmosphere.js",
+    "plate.prompt.md",
+    "plate.docs.md"
+  ],
+  "dependencies": [
+    "core-component",
+    "core",
+    "tokens"
+  ],
+  "registers": [
+    "quiet",
+    "warm",
+    "playful"
+  ],
+  "prompt": "plate.prompt.md",
+  "docs": "plate.docs.md",
+  "budget": {
+    "jsBytes": 36864,
+    "reason": "Decision 0005: 12 KB of behaviour plus 8 KB for each of three skins; the pure core is budgeted apart."
+  },
+  "motif": {
+    "origin": "none",
+    "tier": "everyday",
+    "gloss": "No cultural motif; handmade paper plate framing and weather overlay for user photography."
+  }
+}

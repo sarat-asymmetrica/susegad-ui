@@ -31,8 +31,8 @@
   ],
   "prompt": "taverna.prompt.md",
   "budget": {
-    "jsBytes": 57344,
-    "reason": "Adds the person crossing the alley under a lantern, the bar shadows it throws across the sill, and a struck-glass chime instead of a single tone. Under the 64 KB ceiling in decision 0003."
+    "jsBytes": 61440,
+    "reason": "Adds the person crossing the alley under a lantern, feathered bar shadows across the oiled teak sill, Bezier bottles and stoneware jug, carved condensation rivulets, and a struck-glass chime. Under the 64 KB ceiling in decision 0003."
   },
   "motif": {
     "origin": "goa",

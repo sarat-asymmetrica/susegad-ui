@@ -1,0 +1,26 @@
+{
+  "name": "palm",
+  "type": "package",
+  "stability": "experimental",
+  "title": "The coconut palm",
+  "description": "A coconut palm grown from the tree's own rules and drawn in the house hand. palm.js is pure and runs in Node: coconut(seed) grows the anatomy (a rooted cantilever trunk, 27 to 33 fronds on a golden spiral sorted by age, leaflets, nuts in bunches), palmWind and sway answer the engine's windField with a damped oscillator for the trunk, each frond and each leaflet, posePalm gives the palm at a moment in the picture plane, and looseBits and koelFlight give the dry leaflets, lifted sand and the koel the gust brings. draw.js is the canvas side: ink contours, hatching for form from one sun, washes under the ink, the trunk painted once and laid along its curve, fronds batched into a handful of draw calls. The Maad scene draws its palms from here; the bunting scene will too.",
+  "version": "0.1.0",
+  "files": [
+    "palm.js",
+    "draw.js",
+    "palm.prompt.md"
+  ],
+  "dependencies": [
+    "engine"
+  ],
+  "prompt": "palm.prompt.md",
+  "budget": {
+    "jsBytes": 73728,
+    "reason": "The North Star palm: botany and the damped sway in palm.js (22.8 KB, a third of it comments), and the whole drawing in draw.js (43.5 KB: trunk texture, batched fronds, sheaths, nuts, roots, the close-up path). Shared by Maad now and the bunting scene next; opt-in by import, so a page that draws no palm never loads it."
+  },
+  "motif": {
+    "origin": "goa",
+    "tier": "everyday",
+    "gloss": "The coconut palm of the Goan shore, grown from botany and swaying in a travelling gust, shared by the scenes that stand on that shore."
+  }
+}

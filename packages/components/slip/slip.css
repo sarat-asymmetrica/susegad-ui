@@ -17,9 +17,11 @@ sg-slip {
   inline-size: min(100%, 26rem);
   color: var(--sg-text);
   font: 400 var(--slip-base) / 1.45 var(--sg-font-body);
+  overflow-wrap: anywhere;
+}
+sg-slip .sg-slip-now, sg-slip .sg-slip-delta, sg-slip .sg-slip-seal {
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum" 1;
-  overflow-wrap: anywhere;
 }
 sg-slip *, sg-slip *::before, sg-slip *::after { border-radius: 0; box-shadow: none; }
 sg-slip[hidden] { display: none; }

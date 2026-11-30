@@ -9,7 +9,7 @@
 // timestamped list fed in as their moment comes; loose petals shed on a seeded
 // clock inside the steps. Same seed and same strokes, the same garland.
 
-import { rng, N, clamp, lerp, TAU, ease } from '../../engine/index.js';
+import { rng, N, clamp, lerp, TAU, ease, windField } from '../../engine/index.js';
 
 export const W = 1200, H = 900;
 export const FRAME = { x0: 352, x1: 848, y0: 150, y1: 790 };
@@ -35,11 +35,30 @@ export const LOOKS = {
   playful: { wind: 1, shed: [10, 24], opening: true, touch: true },
 };
 
-/** Seeded, eased breeze: slow noise decides the gusts, faster noise the ripples. */
-export function breeze(t, x, y) {
-  const base = 0.5 + 0.5 * N(t * 0.06, 3.1, 0.5);
-  const gust = Math.pow(Math.max(0, N(t * 0.19, 7.7, 1.2) * 1.6), 1.6);
-  return (0.25 + 0.45 * base + 1.4 * gust) * (N(x * 0.004 - t * 0.55, y * 0.004, t * 0.09) * 1.4 + 0.3);
+const WINDS = new Map(), NX = 17, DX = W / (NX - 1), lut = new Float64Array(NX);
+let lutKey = '';
+
+function windAt(seed, t, x) {
+  let f = WINDS.get(seed);
+  if (!f) {
+    if (WINDS.size > 8) WINDS.delete(WINDS.keys().next().value);
+    f = windField(seed, { spectrum: 'calm', meanSpeed: 0.14, gustStrength: 0.58, speed: 140, center: W / 2, span: W + 200, tmin: 0.8, tmax: 24 });
+    WINDS.set(seed, f);
+  }
+  if (x < 0 || x > W) { const w = f.at(x, 0, t); return w.dx * w.speed; }
+  const key = `${seed}|${t}`;
+  if (key !== lutKey) {
+    for (let i = 0; i < NX; i++) { const w = f.at(i * DX, 0, t); lut[i] = w.dx * w.speed; }
+    lutKey = key;
+  }
+  const u = x / DX, i = Math.min(NX - 2, u | 0);
+  return lerp(lut[i], lut[i + 1], u - i);
+}
+
+/** Seeded travelling breeze: coastal gusts across the doorway, blended with local turbulence. */
+export function breeze(t, x, y, seed = 1) {
+  const turb = N(x * 0.008 - t * 0.65, y * 0.008, t * 0.14);
+  return windAt(seed, t, x) * (0.45 + 0.85 * turb) + 0.06 * turb;
 }
 
 export function buildToran(seed) {
@@ -104,7 +123,7 @@ export function buildToran(seed) {
   }
   for (const t of [t1, t2, t3]) leaf(t[t.length - 1], r.range(40, 48), Math.PI / 2, { end: true });
 
-  return { P, C, chains, leaves, flowers, knots: [s1[0], s2[0], s2[s2.length - 1]], t: 0, acc: 0 };
+  return { seed, P, C, chains, leaves, flowers, knots: [s1[0], s2[0], s2[s2.length - 1]], t: 0, acc: 0 };
 }
 
 /** One fixed step of Verlet integration, then the constraints. `calmAt(x, y)` in 0..1 turns the wind down near the page's words. */
@@ -116,7 +135,7 @@ export function step(sim, h, t, windScale = 1, calmAt = null) {
     const k = calmAt ? calmAt(q.x, q.y) : 0, damp = DAMP * (1 - 0.04 * k);
     const vx = (q.x - q.px) * damp, vy = (q.y - q.py) * damp;
     q.px = q.x; q.py = q.y;
-    const w = windScale ? breeze(t, q.x, q.y) * windScale * (1 - k) : 0;
+    const w = windScale ? breeze(t, q.x, q.y, sim.seed ?? 1) * windScale * (1 - k) : 0;
     q.x += vx + w * 120 * q.wind * h2;
     q.y += vy + (GRAV - Math.abs(w) * q.lift) * h2;
   }
@@ -176,22 +195,25 @@ export const sweepStrokes = (t, x, y, dir = 1) => Array.from({ length: 4 }, (_, 
   t: t + k * HSTEP, ax: x + dir * (k * 18 - 36), ay: y, bx: x + dir * (k * 18 - 18), by: y, vx: dir * 700, vy: 0, R: 54,
 }));
 
-/** Loose petals: gravity, air drag and a sideways flutter, stepped with Euler. */
+/** Loose petals: gravity, area-dependent drag, coupled falling-leaf glide lift (sin 2*theta) and pitch tumble. */
 export function stepPetals(petals, dt, t) {
   const landed = [];
   for (const p of petals) {
+    const c = Math.cos(p.tilt), s2 = Math.sin(2 * p.tilt);
     p.vy += 300 * dt;
-    const drag = Math.exp(-2.4 * dt);
-    p.vx *= drag; p.vy *= drag;
-    const flutter = Math.sin(t * p.fw + p.ph);
-    p.x += (p.vx + flutter * 42) * dt;
+    p.vy *= Math.exp(-(1.8 + 1.1 * c * c) * dt);
+    p.vx = (p.vx + Math.max(0, p.vy) * 1.6 * s2 * dt) * Math.exp(-2.2 * dt);
+    p.vtilt = (p.vtilt + (-p.fw * p.fw * 0.55 * Math.sin(p.tilt) - p.vx * 0.16) * dt) * Math.exp(-1.1 * dt);
+    p.tilt += p.vtilt * dt;
+    p.vr *= Math.exp(-1.2 * dt);
+    p.x += (p.vx + Math.sin(t * p.fw + p.ph) * 10) * dt;
     p.y += p.vy * dt;
-    p.rot += (p.vr + flutter * 3) * dt;
+    p.rot += (p.vr + s2 * 2.2) * dt;
     // over a seat it settles on the seat; below the seats' top it is in the stairwell
     const overSeat = p.x < STEP.x0 || p.x > STEP.x1;
-    if (overSeat && p.y >= p.seat && p.y - p.vy * dt <= p.seat + 1) { p.y = p.seat; landed.push(p); continue; }
+    if (overSeat && p.y >= p.seat && p.y - p.vy * dt <= p.seat + 1) { p.y = p.seat; p.tilt = 0; landed.push(p); continue; }
     if (p.y > SEAT.top) p.x = clamp(p.x, STEP.x0 + 5, STEP.x1 - 5);
-    if (p.y >= p.land) { p.y = p.land; landed.push(p); }
+    if (p.y >= p.land) { p.y = p.land; p.tilt = 0; landed.push(p); }
   }
   return landed;
 }
@@ -199,6 +221,7 @@ export function stepPetals(petals, dt, t) {
 export function makePetal(r, x, y, vx, vy, colour) {
   return {
     x, y, vx: vx + r.range(-40, 40), vy: vy + r.range(-60, 10), rot: r() * TAU, vr: r.range(-5, 5),
+    tilt: r.range(-1.3, 1.3), vtilt: r.range(-7, 7),
     fw: r.range(3, 6), ph: r() * TAU, s: r.range(5.5, 7.5), colour, shade: r(),
     land: r.range(STEP.top + 5, STEP.edge - 4), seat: r.range(SEAT.top + 3, SEAT.face - 3),
   };
@@ -225,7 +248,7 @@ export function createDoorway(seed, register = 'warm') {
   for (let i = 0; i < 6; i++) {
     const fl = prng.pick(sim.flowers);
     const p = makePetal(prng, clamp(sim.P[fl.p].x + prng.range(-30, 30), STEP.x0 + 30, STEP.x1 - 30), 0, 0, 0, fl.colour);
-    p.x = clamp(p.x, OPEN.x0 - 20, OPEN.x1 + 20); p.y = p.land; fallen.push(p);
+    p.x = clamp(p.x, OPEN.x0 - 20, OPEN.x1 + 20); p.y = p.land; p.tilt = 0; fallen.push(p);
   }
   const d = { seed, register, look, sim, petals, fallen, n: 0, si: 0, strokes: null, nextShed: look.shed ? prng.range(8, 16) : Infinity, opened: false, energy: 0 };
 
@@ -286,7 +309,7 @@ export function createDoorway(seed, register = 'warm') {
 // A few doorways stay warm: one per seed and register, rebuilt only when time goes back or the strokes are replaced.
 const memo = new Map();
 const EMPTY = Object.freeze([]);
-export const clearMemo = () => memo.clear();
+export const clearMemo = () => { memo.clear(); WINDS.clear(); lutKey = ''; };
 
 /**
  * The doorway at `time`: pure in what it returns (the same seed, register,

@@ -1,0 +1,24 @@
+- main:
+  - heading "Pataka" [level=1]
+  - paragraph
+  - img "A feast banner between two palms"
+  - status
+  - button "Pause animation"
+  - status
+  - group "Register":
+    - radio "Quiet"
+    - radio "Warm" [checked]
+    - radio "Playful"
+  - combobox "Carrier":
+    - option "auto" [selected]
+    - option "banner"
+    - option "pennants"
+  - textbox "Captions (| between)": Welcome to the feast|Mass at nine, music after|Sorpotel and sannas under the almond tree|Everyone is welcome
+  - combobox "Pace":
+    - option "read" [selected]
+    - option "demo"
+  - slider "Wind": "1"
+  - checkbox "Dark"
+  - button "Another seed"
+  - button "Start again"
+  - paragraph

@@ -1,0 +1,41 @@
+{
+  "name": "pata",
+  "type": "component",
+  "stability": "experimental",
+  "title": "Pata",
+  "description": "Unrolling painted narrative scroll held between turned wooden rollers whose thicknesses transfer physically with progress, with curl shading, drag-to-unroll, and vertical chapter fallback in quiet.",
+  "version": "0.1.0",
+  "files": [
+    "pata.js",
+    "pata.core.js",
+    "pata.css",
+    "skins/quiet.js",
+    "skins/warm.js",
+    "skins/playful.js",
+    "pata.prompt.md",
+    "pata.docs.md"
+  ],
+  "dependencies": [
+    "core-component",
+    "core-announce",
+    "core",
+    "paper",
+    "tokens"
+  ],
+  "registers": [
+    "quiet",
+    "warm",
+    "playful"
+  ],
+  "prompt": "pata.prompt.md",
+  "docs": "pata.docs.md",
+  "budget": {
+    "jsBytes": 36864,
+    "reason": "Decision 0005: 12 KB of behaviour plus 8 KB for each of three skins; the shared paper roller core is budgeted apart."
+  },
+  "motif": {
+    "origin": "india",
+    "tier": "everyday",
+    "gloss": "Unrolling painted narrative scroll inspired by Bengal Patachitra storytelling scrolls."
+  }
+}

@@ -1,0 +1,171 @@
+/* <sg-cutout>: die-cut paper pop-up wrapper for transparent silhouettes. */
+
+sg-cutout {
+  display: inline-grid;
+  justify-items: center;
+  gap: 0.65rem;
+  color: var(--sg-text);
+  font-family: var(--sg-font-body);
+}
+sg-cutout[hidden] { display: none; }
+
+sg-cutout .sg-cutout-stage {
+  position: relative;
+  display: grid;
+  place-items: end center;
+  padding: 1.25rem 1.25rem 1.35rem;
+  transform-style: preserve-3d;
+}
+
+sg-cutout .sg-cutout-card {
+  position: relative;
+  z-index: 2;
+  transform-origin: 50% 96%;
+  transition: transform 440ms cubic-bezier(0.22, 1, 0.36, 1), filter 380ms ease;
+}
+
+sg-cutout[data-tilting="true"] .sg-cutout-card {
+  transition: none;
+  will-change: transform;
+}
+
+sg-cutout .sg-cutout-card img,
+sg-cutout .sg-cutout-card svg {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+/* Grounded tabletop ambient contact shadow under the paper hinge and specimen. */
+sg-cutout .sg-cutout-hinge-shadow {
+  position: absolute;
+  z-index: 0;
+  inset-block-end: 0.22rem;
+  inline-size: 80%;
+  block-size: 1.15rem;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    light-dark(rgba(28, 22, 16, 0.36), rgba(2, 4, 10, 0.68)) 0%,
+    light-dark(rgba(28, 22, 16, 0.14), rgba(2, 4, 10, 0.32)) 48%,
+    rgba(24, 28, 42, 0) 76%
+  );
+  pointer-events: none;
+  transition: opacity 320ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+sg-cutout[data-tilting="true"] .sg-cutout-hinge-shadow {
+  transition: opacity 200ms ease;
+}
+
+/* Physical glued paper hinge flap seated behind/under the cutout bottom edge. */
+sg-cutout .sg-cutout-flap {
+  position: absolute;
+  z-index: 1;
+  inset-block-end: 0.42rem;
+  inline-size: 64%;
+  min-inline-size: 74px;
+  max-inline-size: 138px;
+  block-size: 1.55rem;
+  border-radius: 2px 2px 6px 6px;
+  transform-origin: 50% 0%;
+  transform: perspective(220px) rotateX(54deg);
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 22% 58%, light-dark(rgba(162, 138, 104, 0.12), rgba(92, 76, 56, 0.18)) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 76% 42%, light-dark(rgba(162, 138, 104, 0.1), rgba(92, 76, 56, 0.16)) 0 1px, transparent 1.5px),
+    linear-gradient(
+      180deg,
+      light-dark(#e7dcc8, #cfc1aa) 0%,
+      light-dark(#f6efe2, #dfd3be) 34%,
+      light-dark(#faf5eb, #e8dfd0) 100%
+    );
+  border: 1px solid light-dark(rgba(164, 144, 118, 0.62), rgba(112, 98, 78, 0.72));
+  box-shadow:
+    inset 0 1px 0 light-dark(rgba(255, 252, 245, 0.75), rgba(255, 248, 236, 0.35)),
+    0 2px 0 light-dark(rgba(176, 158, 132, 0.85), rgba(86, 74, 58, 0.9)),
+    0 5px 11px light-dark(rgba(28, 22, 16, 0.22), rgba(2, 4, 10, 0.56));
+}
+
+/* Embossed bone-folder scored fold crease along the hinge seam. */
+sg-cutout .sg-cutout-flap-crease {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 3px;
+  block-size: 3px;
+  border-radius: 2px;
+  opacity: var(--sg-crease-opacity, 0.9);
+  background: linear-gradient(
+    180deg,
+    light-dark(rgba(96, 76, 52, 0.48), rgba(46, 38, 28, 0.65)) 0%,
+    light-dark(rgba(255, 251, 242, 0.88), rgba(244, 236, 220, 0.65)) 60%,
+    transparent 100%
+  );
+  transition: opacity 280ms ease;
+}
+
+sg-cutout figcaption {
+  font-size: var(--sg-step--1, 0.875rem);
+  color: var(--sg-text-soft);
+  text-align: center;
+}
+
+sg-cutout .sg-cutout-toggle {
+  appearance: none;
+  padding: 0.42rem 0.9rem;
+  min-block-size: 38px;
+  font: 500 var(--sg-step--1, 0.875rem) / 1.2 var(--sg-font-body);
+  border: 1px solid var(--sg-rule-strong);
+  border-radius: var(--sg-radius-sm, 4px);
+  background: var(--sg-surface-raised);
+  color: var(--sg-text);
+  cursor: pointer;
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease, transform 90ms ease;
+}
+sg-cutout .sg-cutout-toggle:hover {
+  border-color: var(--sg-accent);
+  color: var(--sg-accent-text);
+}
+sg-cutout .sg-cutout-toggle:active {
+  transform: translateY(1px);
+  border-color: var(--sg-accent);
+  background: var(--sg-surface-sunk, var(--sg-surface));
+}
+sg-cutout .sg-cutout-toggle:focus-visible {
+  outline: var(--sg-focus-width, 2px) solid var(--sg-focus);
+  outline-offset: 2px;
+}
+
+/* Flat editorial presentation in quiet register or reduced motion. */
+sg-cutout[data-mode="flat"] .sg-cutout-flap,
+sg-cutout[data-mode="flat"] .sg-cutout-hinge-shadow,
+:is([data-register="quiet"], [register="quiet"]) sg-cutout .sg-cutout-flap,
+:is([data-register="quiet"], [register="quiet"]) sg-cutout .sg-cutout-hinge-shadow {
+  display: none;
+}
+
+sg-cutout[data-mode="flat"] .sg-cutout-card,
+:is([data-register="quiet"], [register="quiet"]) sg-cutout .sg-cutout-card {
+  transform: none !important;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  sg-cutout .sg-cutout-flap,
+  sg-cutout .sg-cutout-hinge-shadow {
+    display: none;
+  }
+  sg-cutout .sg-cutout-card {
+    transform: none !important;
+    transition: none;
+  }
+  sg-cutout .sg-cutout-hinge-shadow {
+    transition: none;
+  }
+  sg-cutout .sg-cutout-toggle {
+    transition: none;
+  }
+  sg-cutout .sg-cutout-toggle:active {
+    transform: none;
+  }
+}

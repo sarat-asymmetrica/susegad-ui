@@ -24,6 +24,7 @@ uniform vec2 uRes;
 uniform float uT;
 uniform float uDark;
 uniform vec2 uTilt;
+uniform float uRecoil;
 uniform int uN;
 uniform vec4 uB[${MAXB}];   // x, y, r, opacity
 uniform vec4 uWb[${MAXB}];  // wobble, axis cos, axis sin, -
@@ -118,11 +119,12 @@ vec4 water(vec2 p, out float op, out float sh) {
     vec4 b = uB[i]; vec4 wb = uWb[i];
     vec2 q = p - b.xy;
     vec2 ax = wb.yz, ay = vec2(-ax.y, ax.x);
-    float s = 1.0 + wb.x;
+    float s = 1.0 + clamp(wb.x, -0.38, 0.38);
     float d = length(vec2(dot(q, ax) / s, dot(q, ay) * s)) - b.z;
     vec2 qs = ps - b.xy;
-    sh = min(sh, length(qs) - b.z * 0.92 + (1.0 - b.w) * 40.0);
-    vec2 dir = q / max(length(q), 0.001);
+    sh = min(sh, length(vec2(dot(qs, ax) / s, dot(qs, ay) * s)) - b.z * 0.92 + (1.0 - b.w) * 40.0);
+    vec2 gradE = ax * (dot(q, ax) / (s * s)) + ay * (dot(q, ay) * (s * s));
+    vec2 dir = gradE / max(length(gradE), 0.001);
     if (d < m) {
       float c = exp(-(m - d) / k);
       sum = sum * c + 1.0; rad = rad * c + b.z; op = op * c + b.w; g = g * c + dir;
@@ -139,17 +141,23 @@ vec4 water(vec2 p, out float op, out float sh) {
 
 void main() {
   vec2 p = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y) / uRes * WH;
+  vec2 pl = p;
+  if (uRecoil != 0.0) {
+    vec2 qp = p - LC;
+    float rc = cos(uRecoil * 0.045), rs = sin(uRecoil * 0.045);
+    pl = LC + mat2(rc, -rs, rs, rc) * vec2(qp.x, qp.y / (1.0 - uRecoil * 0.16));
+  }
   float px = WH.x / uRes.x;
-  float ls = leafSdAt(p, LC, TIPA, 1.0);
-  vec3 col = ls < 3.0 ? leafCol(p, px) : vec3(0.0);
+  float ls = leafSdAt(pl, LC, TIPA, 1.0);
+  vec3 col = ls < 3.0 ? leafCol(pl, px) : vec3(0.0);
   if (ls > -3.0) col = mix(col, background(p, px), smoothstep(-px, px, ls));
-  float ew = 1.3 + 0.6 * vnoise(p * 0.03);
+  float ew = 1.3 + 0.6 * vnoise(pl * 0.03);
   col = mix(col, vec3(0.62, 0.72, 0.5), (1.0 - smoothstep(0.0, 2.2, abs(ls + 3.2))) * 0.35);
   col = mix(col, vec3(0.06, 0.11, 0.07), 1.0 - smoothstep(ew - px, ew + px, abs(ls)));
 
-  if (uN > 0 && p.x > uBox.x && p.y > uBox.y && p.x < uBox.z && p.y < uBox.w) {
+  if (uN > 0 && pl.x > uBox.x && pl.y > uBox.y && pl.x < uBox.z && pl.y < uBox.w) {
     float op, sh;
-    vec4 wv = water(p, op, sh);
+    vec4 wv = water(pl, op, sh);
     col *= 1.0 - 0.4 * (1.0 - smoothstep(-4.0, 8.0, sh));
     float f = wv.x;
     if (f < px) {
@@ -158,8 +166,8 @@ void main() {
       vec2 nxy = wv.yz * max(0.0, 1.0 - sIn / flatR) * 0.98;
       float nz = sqrt(max(0.0, 1.0 - dot(nxy, nxy)));
       vec3 n = vec3(nxy, nz);
-      vec3 refr = leafCol(p - nxy * R * 0.6, px);
-      float lsR = leafSdAt(p - nxy * R * 0.6, LC, TIPA, 1.0);
+      vec3 refr = leafCol(pl - nxy * R * 0.6, px);
+      float lsR = leafSdAt(pl - nxy * R * 0.6, LC, TIPA, 1.0);
       refr = mix(refr, background(p, px), smoothstep(-1.0, 1.0, lsR));
       vec3 bc = refr * 1.08 + vec3(0.02, 0.03, 0.03);
       float rim = pow(1.0 - nz, 1.3);
@@ -264,12 +272,22 @@ function drawLeaf2D(g) {
 function drawBeads2D(g, sim) {
   for (const b of sim.beads) {
     const op = b.fall >= 0 ? 1 - b.fall : 1, rr = b.r * (b.fall >= 0 ? 1 - b.fall * 0.4 : 1);
+    const s = 1 + clamp(b.wob * Math.sin(b.wph), -0.38, 0.38);
+    const ca = Math.cos(b.wax), sa = Math.sin(b.wax);
     g.save(); g.globalAlpha = op;
-    g.fillStyle = 'rgba(8,16,10,0.35)'; g.beginPath(); g.arc(b.x + 4, b.y + 6, rr, 0, TAU); g.fill();
-    const gr = g.createRadialGradient(b.x - rr * 0.3, b.y - rr * 0.35, rr * 0.1, b.x, b.y, rr);
+    g.save();
+    g.translate(b.x + 4, b.y + 6); g.rotate(b.wax); g.scale(s, 1 / s);
+    g.fillStyle = 'rgba(8,16,10,0.35)'; g.beginPath(); g.arc(0, 0, rr, 0, TAU); g.fill();
+    g.restore();
+    g.save();
+    g.translate(b.x, b.y); g.rotate(b.wax); g.scale(s, 1 / s);
+    const wx = -rr * 0.3, wy = -rr * 0.35;
+    const lx = (wx * ca + wy * sa) / s, ly = (-wx * sa + wy * ca) * s;
+    const gr = g.createRadialGradient(lx, ly, rr * 0.1, 0, 0, rr);
     gr.addColorStop(0, 'rgba(150,190,130,0.9)'); gr.addColorStop(0.7, 'rgba(90,130,80,0.9)'); gr.addColorStop(0.92, 'rgba(190,206,200,0.95)'); gr.addColorStop(1, 'rgba(30,44,36,0.95)');
-    g.fillStyle = gr; g.beginPath(); g.arc(b.x, b.y, rr, 0, TAU); g.fill();
-    g.fillStyle = 'rgba(255,255,250,0.95)'; g.beginPath(); g.ellipse(b.x - rr * 0.38, b.y - rr * 0.42, rr * 0.2, rr * 0.13, -0.6, 0, TAU); g.fill();
+    g.fillStyle = gr; g.beginPath(); g.arc(0, 0, rr, 0, TAU); g.fill();
+    g.restore();
+    g.fillStyle = 'rgba(255,255,250,0.95)'; g.beginPath(); g.ellipse(b.x - rr * 0.36, b.y - rr * 0.4, rr * 0.2, rr * 0.13, -0.6, 0, TAU); g.fill();
     g.restore();
   }
 }
@@ -321,13 +339,13 @@ export function createRenderer(host, opts = {}) {
       const n = Math.min(MAXB, sim.beads.length);
       let x0 = 1e4, y0 = 1e4, x1 = -1e4, y1 = -1e4;
       for (let i = 0; i < n; i++) {
-        const b = sim.beads[i], fall = b.fall >= 0 ? b.fall : 0, rr = b.r * 1.4 + 20;
+        const b = sim.beads[i], fall = b.fall >= 0 ? b.fall : 0, rr = b.r * 1.45 + 20;
         bBuf.set([b.x, b.y, b.r * (1 - fall * 0.4), 1 - ease.inQuad(fall)], i * 4);
         wBuf.set([b.wob * Math.sin(b.wph), Math.cos(b.wax), Math.sin(b.wax), 0], i * 4);
         x0 = Math.min(x0, b.x - rr); y0 = Math.min(y0, b.y - rr); x1 = Math.max(x1, b.x + rr); y1 = Math.max(y1, b.y + rr);
       }
       S.set('uRes', w, h); S.set('uT', t); S.set('uDark', dark ? 1 : 0);
-      S.set('uTilt', sim.tilt[0], sim.tilt[1]); S.set('uN', n);
+      S.set('uTilt', sim.tilt[0], sim.tilt[1]); S.set('uRecoil', frame.still ? 0 : sim.recoil); S.set('uN', n);
       S.set('uB', bBuf); S.set('uWb', wBuf); S.set('uBox', x0, y0, x1, y1);
     });
     if (glc.hidden === !!drewGL) glc.hidden = !drewGL;
@@ -341,8 +359,14 @@ export function createRenderer(host, opts = {}) {
     const g = st.begin();
     g.clearRect(0, 0, W, H);
     if (!drewGL) {
+      const rec = frame.still ? 0 : sim.recoil;
+      if (rec) {
+        g.fillStyle = '#16211b'; g.fillRect(0, 0, W, H);
+        g.save(); g.translate(LC[0], LC[1]); g.rotate(-rec * 0.045); g.scale(1, 1 - rec * 0.16); g.translate(-LC[0], -LC[1]);
+      }
       st.blit(st.cached('leaf', drawLeaf2D));
       drawBeads2D(g, sim);
+      if (rec) g.restore();
       if (dark) { g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgb(133,148,199)'; g.fillRect(0, 0, W, H); g.restore(); }
     }
     if (!frame.still) drawRain(g, sim, t, calm, quality);

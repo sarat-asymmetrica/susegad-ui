@@ -134,3 +134,12 @@ test('the tilt is a static transform in warm and playful, not in quiet, and prin
   assert.ok(!/data-skin="quiet"\][^{]*\{[^}]*transform/.test(css));
   assert.match(css, /@media print[^]*transform:\s*none/);
 });
+
+// ── Wright UI findings: compact per-line correction shape ──
+test('erratum accepts compact per-line { lineKey, window, printed, corrected, date } shape', () => {
+  const m = erratumModel({ lineKey: 'diesel', window: 'm3', printed: '148.2p/l', corrected: '146.9p/l', date: '2026-11-11', variant: 'public' });
+  assert.equal(m.ok, true);
+  assert.equal(m.view.rows.find(r => r.key === 'said').text, '148.2p/l');
+  assert.equal(m.view.rows.find(r => r.key === 'true').text, '146.9p/l');
+  assert.match(m.view.rows.find(r => r.key === 'why').text, /diesel \(m3\)/);
+});

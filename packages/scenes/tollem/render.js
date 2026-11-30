@@ -2,126 +2,105 @@
 // flowers, and paints it all when WebGL is missing, lost or too slow.
 
 import { stage, glSurface, rng, clamp, lerp, TAU, ink, grainPattern, rgba, hexToRgb } from '../../engine/index.js';
-import { model, flowerShape, rectDistance, clearMemo, W, H, TILE, COPING, RING_C, MAX_TOUCH, MAX_FLOWERS, MAX_CALM } from './model.js';
+import { model, flowerShape, rectDistance, clearMemo, W, H, TILE, COPING, RING_C, MAX_TOUCH, MAX_FLOWERS, MAX_CALM, WALL_REFL } from './model.js';
 
 const frag = prec => `precision ${prec} float;
 uniform vec2 uRes;
-uniform float uT, uWaveT, uCausticT, uSwell, uCaustic, uSeed, uDark;
-uniform vec4 uTouch[${MAX_TOUCH}], uFlower[${MAX_FLOWERS}], uCalm[${MAX_CALM}];
-uniform vec3 uTile, uTile2, uGrout, uInk, uDeep;
-const vec2 WH = vec2(${W}.0, ${H}.0);
-
-float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
-float vnoise(vec2 p) {
-  vec2 i = floor(p), f = fract(p);
-  f = f * f * (3.0 - 2.0 * f);
-  return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + 1.0), f.x), f.y);
+uniform float uT,uWaveT,uCausticT,uSwell,uCaustic,uSeed,uDark;
+uniform vec4 uTouch[${MAX_TOUCH}],uFlower[${MAX_FLOWERS}],uCalm[${MAX_CALM}];
+uniform vec3 uTile,uTile2,uGrout,uInk,uDeep;
+const vec2 WH=vec2(${W}.0,${H}.0);
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float vnoise(vec2 p){
+ vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);
+ return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.0),f.x),f.y);
 }
-// 1 inside a calm rect (text sits there), fading to 0 by 90 units out
-float calmAt(vec2 p) {
-  float c = 0.0;
-  for (int i = 0; i < ${MAX_CALM}; i++) {
-    vec4 r = uCalm[i];
-    vec2 q = abs(p - r.xy - r.zw * 0.5) - r.zw * 0.5;
-    if (r.z > 0.0) c = max(c, 1.0 - smoothstep(0.0, 90.0, length(max(q, 0.0)) + min(max(q.x, q.y), 0.0)));
-  }
-  return c;
+float calmAt(vec2 p){
+ float c=0.0;
+ for(int i=0;i<${MAX_CALM};i++){
+  vec4 r=uCalm[i];vec2 q=abs(p-r.xy-r.zw*0.5)-r.zw*0.5;
+  if(r.z>0.0)c=max(c,1.0-smoothstep(0.0,90.0,length(max(q,0.0))+min(max(q.x,q.y),0.0)));
+ }
+ return c;
 }
-// the surface: x = height, yz = slope
-vec3 wave(vec2 p, vec2 d, float k, float w, float a) { float ph = dot(p, d) * k + uWaveT * w; return vec3(a * sin(ph), a * k * cos(ph) * d); }
-vec3 surface(vec2 p, float calm, out vec3 ring) {
-  ring = vec3(0.0);
-  vec3 s = (wave(p, vec2(0.83, 0.55), 0.011, 0.55, 2.2) + wave(p, vec2(-0.47, 0.88), 0.017, 0.8, 1.3) + wave(p, vec2(0.99, -0.12), 0.029, 1.15, 0.6)) * uSwell;
-  // each touch: a damped wave packet travelling outward, fading with age
-  for (int i = 0; i < ${MAX_TOUCH}; i++) {
-    vec4 tc = uTouch[i];
-    float age = uT - tc.z;
-    if (tc.w <= 0.0 || age < 0.0 || age > 7.0) continue;
-    vec2 d = p - tc.xy;
-    float r = length(d) + 0.001, u = r - ${RING_C}.0 * age, sig = 26.0 + 30.0 * age, k = 6.2832 / (46.0 + 16.0 * age);
-    float env = tc.w * 2.8 * exp(-age * 0.62 - u * u / (sig * sig)) * inversesqrt(1.0 + r / 50.0);
-    ring += vec3(env * sin(k * u), env * (k * cos(k * u) - 2.0 * u / (sig * sig) * sin(k * u)) * d / r);
-  }
-  ring *= 1.0 - 0.75 * calm;
-  return s * (1.0 - 0.7 * calm) + ring;
+vec3 wave(vec2 p,vec2 d,float k,float w,float a){float ph=dot(p,d)*k+uWaveT*w;return vec3(a*sin(ph),a*k*cos(ph)*d);}
+vec3 oneRing(vec2 p,vec2 c,float age,float amp){
+ vec2 d=p-c;float r=length(d)+0.001,u=r-${RING_C}.0*age,sig=26.0+30.0*age;
+ if(abs(u)>sig*3.0)return vec3(0.0);
+ float k=6.2832/(46.0+16.0*age),env=amp*2.8*exp(-age*0.62-u*u/(sig*sig))*inversesqrt(1.0+r/50.0);
+ return vec3(env*sin(k*u),env*(k*cos(k*u)-2.0*u/(sig*sig)*sin(k*u))*d/r);
 }
-// iterated sine folding: the bright net is where the folds bunch up
-float caustic(vec2 uv, float t) {
-  vec2 p = uv * 6.2832 - 250.0, i = p;
-  float c = 1.0;
-  for (int n = 0; n < 5; n++) {
-    float tt = t * (1.0 - 3.5 / float(n + 1));
-    i = p + vec2(cos(tt - i.x) + sin(tt + i.y), sin(tt - i.y) + cos(tt + i.x));
-    c += 1.0 / length(vec2(p.x / (sin(i.x + tt) / 0.005), p.y / (cos(i.y + tt) / 0.005)));
-  }
-  return pow(abs(1.17 - pow(c / 5.0, 1.4)), 8.0);
+vec3 surface(vec2 p,float calm,out vec3 ring){
+ ring=vec3(0.0);
+ vec3 s=(wave(p,vec2(0.83,0.55),0.011,0.55,2.2)+wave(p,vec2(-0.47,0.88),0.017,0.8,1.3)+wave(p,vec2(0.99,-0.12),0.029,1.15,0.6))*uSwell;
+ for(int i=0;i<${MAX_TOUCH};i++){
+  vec4 tc=uTouch[i];float age=uT-tc.z;
+  if(tc.w<=0.0||age<0.0||age>7.0)continue;
+  ring+=oneRing(p,tc.xy,age,tc.w);
+  float ra=tc.w*${WALL_REFL};
+  if(tc.x>=${COPING}.0)ring+=oneRing(p,vec2(${2 * COPING}.0-tc.x,tc.y),age,ra);
+  if(tc.x<=${W - COPING}.0)ring+=oneRing(p,vec2(${2 * (W - COPING)}.0-tc.x,tc.y),age,ra);
+  if(tc.y>=${COPING}.0)ring+=oneRing(p,vec2(tc.x,${2 * COPING}.0-tc.y),age,ra);
+  if(tc.y<=${H - COPING}.0)ring+=oneRing(p,vec2(tc.x,${2 * (H - COPING)}.0-tc.y),age,ra);
+ }
+ ring*=1.0-0.75*calm;
+ return s*(1.0-0.7*calm)+ring;
 }
-// five petals, for a flower's shadow
-float flowerSd(vec2 q, float rot) {
-  float c = cos(rot), s = sin(rot);
-  q = vec2(c * q.x + s * q.y, -s * q.x + c * q.y);
-  return length(q) - 64.0 * (0.42 + 0.58 * pow(0.5 + 0.5 * cos(5.0 * (atan(q.y, q.x) - 0.62)), 1.3));
+float caustic(vec2 uv,float t){
+ vec2 p=uv*6.2832-250.0,i=p;float c=1.0;
+ for(int n=0;n<5;n++){
+  float tt=t*(1.0-3.5/float(n+1));
+  i=p+vec2(cos(tt-i.x)+sin(tt+i.y),sin(tt-i.y)+cos(tt+i.x));
+  c+=1.0/length(vec2(p.x/(sin(i.x+tt)/0.005),p.y/(cos(i.y+tt)/0.005)));
+ }
+ return pow(abs(1.17-pow(c/5.0,1.4)),8.0);
 }
-// the frangipani overhead: a whorl of long leaves at the end of a branch
-float treeShade(vec2 p) {
-  float sw = 0.035 * sin(uWaveT * 0.43) + 0.015 * sin(uWaveT * 1.07 + 1.0), s = 0.0;
-  vec2 q = p - vec2(1165.0, -40.0) - vec2(sin(uWaveT * 0.31), cos(uWaveT * 0.27)) * 5.0;
-  for (int i = 0; i < 7; i++) {
-    float fi = float(i), a = 1.72 + fi * 0.235 + sw * (1.0 + fi * 0.15), len = 250.0 - abs(fi - 3.0) * 26.0;
-    vec2 dir = vec2(cos(a), sin(a));
-    float u = (dot(q, dir) - 40.0) / len, w = 40.0 * pow(sin(3.1416 * clamp(u, 0.0, 1.0)), 0.7) * (0.65 + 0.35 * u);
-    s = max(s, 1.0 - smoothstep(-11.0, 11.0, max(abs(dot(q, vec2(-dir.y, dir.x))) - w, max(-u, u - 1.0) * len)));
-  }
-  vec2 bd = normalize(vec2(1.0, -0.35));
-  return max(s, (1.0 - smoothstep(-14.0, 14.0, abs(dot(q, vec2(-bd.y, bd.x))) - 9.0)) * step(-20.0, dot(q, bd)));
+float flowerSd(vec2 q,float rot){
+ float c=cos(rot),s=sin(rot);q=vec2(c*q.x+s*q.y,-s*q.x+c*q.y);
+ return length(q)-64.0*(0.42+0.58*pow(0.5+0.5*cos(5.0*(atan(q.y,q.x)-0.62)),1.3));
 }
-
-void main() {
-  vec2 p = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y) / uRes * WH;
-  float calm = calmAt(p);
-  vec3 ring, s = surface(p, calm, ring);
-  // refraction: the floor is seen through the tilted surface, deeper to the right
-  vec2 fp = p - s.yz * 34.0 * mix(0.85, 1.25, p.x / WH.x);
-
-  // tiles, and grout drawn as wavering ink
-  vec2 cell = floor(fp / ${TILE}.0), f = fract(fp / ${TILE}.0), g = min(f, 1.0 - f) * ${TILE}.0;
-  float wob = (vnoise(fp * 0.09 + uSeed) - 0.5) * 1.1 + (vnoise(fp * 0.3) - 0.5) * 0.4, gd = min(g.x, g.y) + wob;
-  vec3 tile = mix(uTile, uTile2, smoothstep(0.55, 0.95, hash(cell + uSeed))) * (0.955 + 0.07 * hash(cell * 1.7 + uSeed + 3.1)) * (0.97 + 0.06 * vnoise(fp * 0.05 + cell));
-  vec3 col = mix(uGrout, tile, smoothstep(1.7, 2.9, gd));
-  col = mix(col, uInk, (1.0 - smoothstep(0.35, 1.05, abs(gd - 2.65))) * (0.55 + 0.45 * vnoise(fp * 0.045 + 7.0)) * 0.42);
-
-  // light from above: the net, split slightly by colour, warped so it never repeats
-  vec2 cw = fp + s.yz * 40.0;
-  cw += vec2(sin(cw.y * 0.0053 + 1.3) + sin(cw.x * 0.0031), sin(cw.x * 0.0047 + 0.4) + sin(cw.y * 0.0029 + 2.0)) * 36.0;
-  vec2 cuv = cw / 390.0, ch = vec2(0.0035, 0.0022);
-  vec3 cau = clamp(vec3(caustic(cuv + ch, uCausticT), caustic(cuv, uCausticT), caustic(cuv - ch, uCausticT)), 0.0, 1.6);
-  // painted, not photographed: soft steps; crests focus the light
-  cau = mix(cau, floor(cau * 4.0 + 0.5) / 4.0, 0.45) * clamp(1.0 + s.x * 0.2, 0.4, 1.8) * uCaustic;
-  // under text the net flattens to an even glow, so words sit on quiet water
-  cau = mix(cau, vec3(0.22 * uCaustic), 0.72 * calm);
-
-  // shadows on the floor: the coping, the tree, the flowers, and a bright meniscus round each flower
-  float shade = max(1.0 - smoothstep(70.0, 96.0, fp.y + wob * 3.0), treeShade(fp) * 0.85), halo = 0.0;
-  for (int i = 0; i < ${MAX_FLOWERS}; i++) {
-    vec4 fl = uFlower[i];
-    if (fl.w < 0.0) continue;
-    float blur = 5.0 + 34.0 * fl.w, fsd = flowerSd(fp - fl.xy - vec2(10.0, 16.0) - vec2(90.0, 130.0) * fl.w, fl.z);
-    shade = max(shade, (1.0 - smoothstep(-blur, blur, fsd)) * (0.8 - 0.45 * fl.w));
-    halo = max(halo, exp(-pow((fsd - 7.0) / 7.0, 2.0)) * (1.0 - fl.w) * 0.55);
-  }
-  vec3 warm = vec3(1.0, 0.96, 0.84);
-  float lit = 1.0 - shade;
-  col *= vec3(0.84 - 0.36 * shade + s.x * 0.035 * lit) + (cau * 0.95 + halo) * warm * lit;
-  // water absorbs red first: deeper is bluer
-  col *= mix(vec3(1.0), uDeep, 0.35 + 0.5 * smoothstep(0.0, WH.x, p.x));
-  // ring crests catch the sky on one side and shade on the other
-  float hl = dot(ring.yz, vec2(-0.6, -0.8));
-  col = (col + warm * smoothstep(0.012, 0.07, hl) * 0.4) * (1.0 - smoothstep(0.012, 0.07, -hl) * 0.14);
-  // paper: fixed speck, soft blotches, a gentle vignette
-  vec2 v = p / WH - 0.5;
-  col *= (1.0 + (hash(floor(gl_FragCoord.xy)) - 0.5) * 0.07 + (vnoise(p * 0.012 + 3.0) - 0.5) * 0.06) * (1.0 - dot(v, v) * 0.32);
-  // dark theme: the same pool after the sun has gone behind the house
-  gl_FragColor = vec4(clamp(mix(col, col * vec3(0.66, 0.74, 0.86), uDark), 0.0, 1.0), 1.0);
+float treeShade(vec2 p){
+ float sw=0.035*sin(uWaveT*0.43)+0.015*sin(uWaveT*1.07+1.0),s=0.0;
+ vec2 q=p-vec2(1165.0,-40.0)-vec2(sin(uWaveT*0.31),cos(uWaveT*0.27))*5.0;
+ for(int i=0;i<7;i++){
+  float fi=float(i),a=1.72+fi*0.235+sw*(1.0+fi*0.15),len=250.0-abs(fi-3.0)*26.0;vec2 dir=vec2(cos(a),sin(a));
+  float u=(dot(q,dir)-40.0)/len,w=40.0*pow(sin(3.1416*clamp(u,0.0,1.0)),0.7)*(0.65+0.35*u);
+  s=max(s,1.0-smoothstep(-11.0,11.0,max(abs(dot(q,vec2(-dir.y,dir.x)))-w,max(-u,u-1.0)*len)));
+ }
+ vec2 bd=normalize(vec2(1.0,-0.35));
+ return max(s,(1.0-smoothstep(-14.0,14.0,abs(dot(q,vec2(-bd.y,bd.x)))-9.0))*step(-20.0,dot(q,bd)));
+}
+void main(){
+ vec2 p=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y)/uRes*WH;
+ float calm=calmAt(p);vec3 ring,s=surface(p,calm,ring);
+ vec2 fp=p-s.yz*34.0*mix(0.85,1.25,p.x/WH.x);
+ vec2 cell=floor(fp/${TILE}.0),f=fract(fp/${TILE}.0),g=min(f,1.0-f)*${TILE}.0;
+ float wob=(vnoise(fp*0.09+uSeed)-0.5)*1.1+(vnoise(fp*0.3)-0.5)*0.4,gd=min(g.x,g.y)+wob;
+ vec3 tile=mix(uTile,uTile2,smoothstep(0.55,0.95,hash(cell+uSeed)))*(0.955+0.07*hash(cell*1.7+uSeed+3.1))*(0.97+0.06*vnoise(fp*0.05+cell));
+ vec3 col=mix(uGrout,tile,smoothstep(1.7,2.9,gd));
+ col=mix(col,uInk,(1.0-smoothstep(0.35,1.05,abs(gd-2.65)))*(0.55+0.45*vnoise(fp*0.045+7.0))*0.42);
+ vec2 cw=fp+s.yz*40.0;
+ cw+=vec2(sin(cw.y*0.0053+1.3)+sin(cw.x*0.0031),sin(cw.x*0.0047+0.4)+sin(cw.y*0.0029+2.0))*36.0;
+ vec2 cuv=cw/390.0,ch=vec2(0.0035,0.0022);
+ vec3 cau=clamp(vec3(caustic(cuv+ch,uCausticT),caustic(cuv,uCausticT),caustic(cuv-ch,uCausticT)),0.0,1.6);
+ cau=mix(cau,floor(cau*4.0+0.5)/4.0,0.45)*clamp(1.0+s.x*0.2,0.4,1.8)*uCaustic;
+ cau=mix(cau,vec3(0.22*uCaustic),0.72*calm);
+ float shade=max(1.0-smoothstep(70.0,96.0,fp.y+wob*3.0),treeShade(fp)*0.85),halo=0.0;
+ for(int i=0;i<${MAX_FLOWERS};i++){
+  vec4 fl=uFlower[i];if(fl.w<0.0)continue;
+  float blur=5.0+34.0*fl.w,flatF=1.0-smoothstep(0.0,0.08,fl.w);
+  float fsd=flowerSd(fp-fl.xy-vec2(10.0,16.0)-vec2(90.0,130.0)*fl.w-s.yz*14.0*flatF,fl.z);
+  shade=max(shade,(1.0-smoothstep(-blur,blur,fsd))*(0.8-0.45*fl.w));
+  halo=max(halo,exp(-pow((fsd-7.0)/7.0,2.0))*(1.0-fl.w)*0.55);
+ }
+ vec3 warm=vec3(1.0,0.96,0.84);float lit=1.0-shade;
+ col*=vec3(0.84-0.36*shade+s.x*0.035*lit)+(cau*0.95+halo)*warm*lit;
+ col*=mix(vec3(1.0),uDeep,0.35+0.5*smoothstep(0.0,WH.x,p.x));
+ float hl=dot(ring.yz,vec2(-0.6,-0.8));
+ col=(col+warm*smoothstep(0.012,0.07,hl)*0.4)*(1.0-smoothstep(0.012,0.07,-hl)*0.14);
+ vec2 v=p/WH-0.5;
+ col*=(1.0+(hash(floor(gl_FragCoord.xy))-0.5)*0.07+(vnoise(p*0.012+3.0)-0.5)*0.06)*(1.0-dot(v,v)*0.32);
+ gl_FragColor=vec4(clamp(mix(col,col*vec3(0.66,0.74,0.86),uDark),0.0,1.0),1.0);
 }`;
 
 // 2D: coping, flowers, and the whole pool when there is no shader
@@ -162,11 +141,17 @@ function shapeFor(seed, id) {
   return shapes.get(key);
 }
 
-function drawFlower(g, f, shape, c, seed, t) {
-  const s = 1 + 0.8 * f.h + Math.sin(t * 9) * 0.02 * f.bob;
+function drawFlower(g, f, shape, c, seed, still) {
+  const q = still ? 0 : 1, tx = (f.tiltX || 0) * q, ty = (f.tiltY || 0) * q, bob = (f.bob || 0) * q;
+  const mag = Math.hypot(tx, ty), s = 1 + 0.8 * f.h + (f.h < 0.05 ? bob * 0.035 : 0);
   g.save();
   g.globalAlpha = f.alpha;
-  g.translate(f.x, f.y); g.rotate(f.rot); g.scale(s, s);
+  g.translate(f.x - tx * 5, f.y - ty * 5);
+  if (mag > 1e-4) {
+    const a = Math.atan2(ty, tx);
+    g.rotate(a); g.scale(Math.cos(Math.min(0.6, mag * 1.35)), 1); g.rotate(-a);
+  }
+  g.rotate(f.rot); g.scale(s, s);
   if (f.h < 0.05) {
     // the water pulls up round a floating flower: a dark line under the petals
     g.save(); g.scale(1.08, 1.08); g.fillStyle = 'rgba(30,70,78,0.16)';
@@ -240,13 +225,10 @@ function causticCPU(x, y, t) {
 
 // The renderer
 
-/** Input comes from <sg-scene>: frame.pointer (arrow keys set `keyboard`) and
- *  activate(p) on a click, Enter or Space. They become touches for the model. */
+/** Input from <sg-scene>: frame.pointer and activate(p). */
 export function createRenderer(host, opts = {}) {
   let motion = opts.motion || 'ambient';
   const st = stage(host, { W, H, maxDpr: 2 });
-  // Both canvases share one grid cell, water under ink. Neither is positioned,
-  // so the element's reading layer stays above them.
   host.style.display = 'grid';
   let glc = document.createElement('canvas');
   glc.style.cssText = 'grid-area:1/1;width:100%;height:100%;pointer-events:none';
@@ -258,12 +240,9 @@ export function createRenderer(host, opts = {}) {
   let S = null, slow = 0, wall = 0, tooSlow = false, dark = 0, last = null, lastTime = 0, lastProgress = null, lastEpoch;
   let ptr = { x: W / 2, y: H / 2 }, wasDown = false, pressed = false, lastRing = { t: -1e3 };
 
-  // renderer="2d" paints in 2D; "webgl" keeps the shader even when frames are slow
   const useGL = () => last?.data.params?.renderer !== '2d' && !tooSlow;
   function surface() {
-    // a released surface lost its context for good, so start on a fresh canvas
     if (S === false) { const c = glc.cloneNode(); glc.replaceWith(c); glc = c; }
-    // while its context is lost the surface does not draw, and the 2D painting covers it
     S = glSurface(glc, { frag, governor: gov, label: 'tollem', onlost: () => redraw(), onrestored: () => redraw() });
     S.size(st.canvas.width, st.canvas.height);
   }
@@ -342,8 +321,8 @@ export function createRenderer(host, opts = {}) {
   }
 
   // drawing
-  function draw(d, t, quality) {
-    const u = d.uniforms;
+  function draw(d, t, quality, still = false) {
+    const u = d.uniforms, quiet = still || d.register === 'quiet';
     if (!useGL()) { if (S) S.release(), S = false; } else if (!S) surface();
     // follow the governor, down to 30% resolution
     if (quality != null) gov.level = clamp(Math.round(quality * 20) / 20, 0.3, 1);
@@ -364,19 +343,26 @@ export function createRenderer(host, opts = {}) {
       g.globalCompositeOperation = 'screen';
       g.drawImage(cpuCaustics(d), 0, (COPING / H) * CH, CW, CH * (1 - COPING / H), 0, COPING, W, H - COPING);
       g.globalCompositeOperation = 'source-over';
-      // rings, as light on the water
-      g.lineWidth = 2.2;
+      // rings and damped coping wall reflections
+      const arc = (cx, cy, rr, a) => { if (rr > 2) { g.strokeStyle = `rgba(255,250,232,${a})`; g.beginPath(); g.arc(cx, cy, rr, 0, TAU); g.stroke(); } };
+      g.save(); g.lineWidth = 2.2;
+      g.beginPath(); g.rect(0, COPING, W, H - COPING); g.clip();
       for (const tc of d.rings) for (let k = 0, age = t - tc.t; k < 3 && age >= 0 && age <= 4; k++) {
-        const rr = RING_C * age - k * 18;
-        if (rr <= 2) continue;
-        g.strokeStyle = `rgba(255,250,232,${0.5 * tc.amp * Math.exp(-age * 0.9) * (1 - k * 0.3)})`;
-        g.beginPath(); g.arc(tc.x, tc.y, rr, 0, TAU); g.stroke();
+        const rr = RING_C * age - k * 18, al = 0.5 * tc.amp * Math.exp(-age * 0.9) * (1 - k * 0.3), ra = al * WALL_REFL;
+        arc(tc.x, tc.y, rr, al);
+        if (tc.x >= COPING && rr > tc.x - COPING) arc(2 * COPING - tc.x, tc.y, rr, ra);
+        if (tc.x <= W - COPING && rr > W - COPING - tc.x) arc(2 * (W - COPING) - tc.x, tc.y, rr, ra);
+        if (tc.y >= COPING && rr > tc.y - COPING) arc(tc.x, 2 * COPING - tc.y, rr, ra);
+        if (tc.y <= H - COPING && rr > H - COPING - tc.y) arc(tc.x, 2 * (H - COPING) - tc.y, rr, ra);
       }
+      g.restore();
       for (const f of d.flowers) {
-        const k = 1 + 0.8 * f.h;
+        const q = quiet ? 0 : 1, tx = (f.tiltX || 0) * q, ty = (f.tiltY || 0) * q, bob = (f.bob || 0) * q;
+        const k = 1 + 0.8 * f.h + (f.h < 0.05 ? bob * 0.03 : 0);
         g.save();
         g.globalAlpha = (0.34 - 0.18 * f.h) * f.alpha;
-        g.translate(f.x + 10 + 90 * f.h, f.y + 16 + 130 * f.h); g.rotate(f.rot); g.scale(k, k);
+        g.translate(f.x + 10 + 90 * f.h + tx * 14 + bob * 3, f.y + 16 + 130 * f.h + ty * 14 + bob * 3);
+        g.rotate(f.rot); g.scale(k, k);
         g.drawImage(shadowSprite(shapeFor(d.seed, f.id), `${d.seed}:${f.id}`), -SH, -SH, SH * 2, SH * 2);
         g.restore();
       }
@@ -390,7 +376,7 @@ export function createRenderer(host, opts = {}) {
     }
     g.filter = dark ? 'brightness(.74)' : 'none';
     // a flower still in the air passes over those afloat
-    for (const f of [...d.flowers].sort((a, b) => a.h - b.h)) drawFlower(g, f, shapeFor(d.seed, f.id), d.colors, d.seed, t);
+    for (const f of [...d.flowers].sort((a, b) => a.h - b.h)) drawFlower(g, f, shapeFor(d.seed, f.id), d.colors, d.seed, quiet);
     g.filter = 'none';
     if (ptr.keyboard && ptr.inside && interactive()) drawReticle(g);
   }
@@ -399,24 +385,21 @@ export function createRenderer(host, opts = {}) {
   function redraw() {
     if (!last) return;
     const input = withTouches(last.input);
-    draw(input.touches || input.calm ? model(input) : last.data, input.time, last.quality);
+    draw(input.touches || input.calm ? model(input) : last.data, input.time, last.quality, last.still);
   }
 
   return {
     render(data, frame = {}) {
       const t = data.time, now = performance.now();
-      // replay or reseed: forget the old run's touches; a seek back drops the future ones
       if (frame.epoch !== lastEpoch) { touches.length = 0; lastEpoch = frame.epoch; }
       while (touches.at(-1)?.t > t) touches.pop();
       lastTime = t;
       if (frame.motion) motion = frame.motion;
-      last = { data, quality: frame.quality, input: { time: t, seed: data.seed, register: data.register, params: data.params, calm: frame.calm?.length ? frame.calm : undefined } };
+      last = { data, quality: frame.quality, still: !!frame.still, input: { time: t, seed: data.seed, register: data.register, params: data.params, calm: frame.calm?.length ? frame.calm : undefined } };
       if (!frame.still) followPointer(frame.pointer);
-      // progress moved: one small ring where the flower now is
       if (data.progress != null && lastProgress != null && data.progress !== lastProgress) touches.push({ ...data.flowers[0], t, amp: 0.45 });
       lastProgress = data.progress;
-      // The governor's last step: 4 s of frames over 90 ms at the lowest resolution,
-      // or over 180 ms at any (a GPU drawing on the CPU), and the water goes 2D.
+      // 4 s over 90 ms at min res or 180 ms anywhere falls back to 2D
       if (S?.ok && data.params?.renderer !== 'webgl' && frame.dt > 0 && wall) {
         const ms = now - wall;
         slow = ms > (gov.level <= 0.3 ? 90 : 180) ? slow + ms : 0;
@@ -424,10 +407,9 @@ export function createRenderer(host, opts = {}) {
       }
       wall = frame.dt > 0 ? now : 0;
       const input = frame.still ? last.input : withTouches(last.input);
-      draw(input.touches || input.calm ? model(input) : data, t, frame.quality);
+      draw(input.touches || input.calm ? model(input) : data, t, frame.quality, !!frame.still);
     },
-    /** A click, Enter or Space. A press already answered from frame.pointer is
-     *  skipped; a click too quick for any frame to see still counts. */
+    /** Click, Enter or Space. */
     activate(p) {
       if (!p || (!p.keyboard && pressed)) { pressed = false; return; }
       if (p.keyboard) ptr = p;

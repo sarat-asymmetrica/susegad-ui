@@ -70,10 +70,10 @@ export function ellipse(cx, cy, rx, ry, pad = 0) {
   };
 }
 
-const NUDGE = 1e-7; // how far inside a band edge or a vertex a cross-section is taken
+export const NUDGE = 1e-7; // how far inside a band edge or a vertex a cross-section is taken
 
 /** The intervals of a polygon's interior along the horizontal line at y, sorted (even-odd, so a polygon with spikes or notches has several). */
-function crossing(points, y) {
+export function crossing(points, y) {
   const xs = [];
   for (let i = 0, n = points.length; i < n; i++) {
     const [x0, y0] = points[i], [x1, y1] = points[(i + 1) % n];
@@ -106,7 +106,7 @@ export function polygon(points, pad = 0) {
     area += c; sum += (x0 + x1) * c;
   }
   const anchor = Math.abs(area) > 1e-9 ? sum / (3 * area) : points.reduce((s, p) => s + p[0], 0) / n;
-  return (top, bottom) => {
+  const room = (top, bottom) => {
     const t = top - pad, b = bottom + pad;
     if (t < lo - 1e-6 || b > hi + 1e-6) return null;
     const rows = [t + NUDGE];
@@ -124,6 +124,8 @@ export function polygon(points, pad = 0) {
     }
     return run && run[1] - run[0] - 2 * pad > 1e-6 ? { x: run[0] + pad, w: run[1] - run[0] - 2 * pad } : null;
   };
+  room.points = points; // layout.around.js reads the outline itself when a polygon is asked as an obstacle
+  return room;
 }
 
 // ── Shapes as data ─────────────────────────────────────────────────────────

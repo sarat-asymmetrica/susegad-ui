@@ -10,7 +10,7 @@
   "dependencies": ["core", "core-lazy", "engine", "tokens"],
   "registers": ["quiet", "warm", "playful"],
   "prompt": "nod.prompt.md",
-  "budget": { "jsBytes": 40960 },
+  "budget": { "jsBytes": 57344, "reason": "Atelier polish: smooth offscreen plaster and sunbeam masks, veined marble table, ceramic saucer with tea caustic, fluted glass refraction, teak cradle, layered vapour wisps, and curved finger shading." },
   "motif": {
     "origin": "goa",
     "tier": "everyday",

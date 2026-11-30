@@ -14,8 +14,9 @@
 //     quads' ink (read back from the canvas) and none of the pot's;
 //  3. never a blank paragraph: forced colours, a lost WebGL context (and its restore), a quad painter that fails to load, no WebGL
 //     at all: the spans' ink is back (opaque, inside the pane, the whole paragraph in order) and no quad is on screen;
-//  4. no measuring where nothing moves: in quiet, under reduced motion and with JavaScript off the type tier (index, measure,
-//     operators) and Pretext are never requested, and a warm full-motion page, as the control, does request them;
+//  4. no measuring where nothing moves: in quiet, under reduced motion and with JavaScript off nothing of the type tier is requested
+//     (index, measure, operators, Pretext) except type/layout.core.js, the engine's pure geometry that imports nothing (decision 0032),
+//     and a warm full-motion page, as the control, does request index, measure and Pretext;
 //  3b. selecting a line shows: the highlight is on the painted words, inside the line's box and nowhere else, and the quads' ink reads on it
 //     at 4.5:1 or better in both themes;
 //  5. a slow face: with the page's web fonts delayed 2.5 s the paragraph is laid in the real face, not the fallback: the same lines as the
@@ -54,6 +55,7 @@ const skip = name => {
   gate.skipped.push(name); console.log(skipLine(name, gate.gpu));
 };
 const TYPE_TIER = /\/type\/(index|measure|operators|layout\.[a-z]+)\.js|\/type\/vendor\/pretext\.js/;
+const PURE_GEOMETRY = /\/type\/layout\.core\.js$/; // the one file of the tier a quiet page may load: it measures nothing
 const TEXT = 'The clay pot on the seat is where the water is kept cool. It has stood there since before the roof was retiled, and it turns, slowly, when nobody is looking, so that every side of it gets the same share of the evening light.';
 
 const BREAKS = {
@@ -188,14 +190,14 @@ if (!LIVE) skip('the quads show the words'); else {
 {
   const seen = [];
   for (const [label, opts] of [['quiet', { query: 'register=quiet', patches: ['measures'] }], ['reduced motion', { reduced: true, patches: ['measures'] }], ['JavaScript off', { js: false }], ['warm, full motion (the control)', {}]]) {
-    const p = await open(opts), asked = [...new Set(p.requests.filter(u => TYPE_TIER.test(u)).map(u => u.replace(/^.*\/packages\//, '')))];
+    const p = await open(opts), asked = [...new Set(p.requests.filter(u => TYPE_TIER.test(u) && !PURE_GEOMETRY.test(u)).map(u => u.replace(/^.*\/packages\//, '')))];
     let words = true;
     if (opts.js === false) words = (await p.page.locator('p[data-flow]').innerText().catch(() => '')).replace(/\s+/g, ' ').trim() === TEXT;
     seen.push({ label, asked, words });
     await p.context.close();
   }
   const control = seen.at(-1), quiet = seen.slice(0, 3);
-  check('no measuring where nothing moves: quiet, reduced motion and no JavaScript never request the type tier or Pretext; the warm, full-motion control does',
+  check('no measuring where nothing moves: quiet, reduced motion and no JavaScript request nothing of the type tier or Pretext but layout.core.js; the warm, full-motion control does',
     quiet.every(s => s.asked.length === 0 && s.words) && ['type/index.js', 'type/measure.js', 'type/vendor/pretext.js'].every(f => control.asked.includes(f)),
     seen.map(s => `${s.label}: ${s.asked.length ? s.asked.join(', ') : 'nothing from the type tier'}`).join('; '));
 }

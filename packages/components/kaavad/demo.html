@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/tools/harness/demo.js"></script>
+<link rel="stylesheet" href="/packages/tokens/fonts.css">
+<link rel="stylesheet" href="/packages/tokens/tokens.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kaavad</title>
+<link rel="stylesheet" href="./kaavad.css">
+<style>
+  body {
+    margin: 0;
+    padding: clamp(0.85rem, 2.5vw, 1.5rem);
+    background: var(--sg-ground, var(--sg-surface));
+    color: var(--sg-text);
+    font-family: var(--sg-font-body, system-ui, sans-serif);
+  }
+  .shell {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: grid;
+    gap: 1.25rem;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+  }
+  h1, h3 {
+    margin: 0;
+    font-family: var(--sg-font-display, Georgia, serif);
+  }
+  h1 { font-size: clamp(1.4rem, 1.2rem + 1vw, 1.9rem); }
+  header p {
+    margin: 0.25rem 0 0;
+    color: var(--sg-text-soft);
+    line-height: 1.5;
+    max-width: 58ch;
+  }
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .bar button {
+    appearance: none;
+    min-block-size: 38px;
+    padding: 0.35rem 0.8rem;
+    border-radius: var(--sg-radius-sm, 4px);
+    border: 1px solid var(--sg-rule-strong);
+    background: var(--sg-surface-raised, var(--sg-surface));
+    color: var(--sg-text);
+    font: 500 0.875rem/1.2 var(--sg-font-body, system-ui, sans-serif);
+    cursor: pointer;
+  }
+  .bar button:hover {
+    border-color: var(--sg-accent);
+    color: var(--sg-accent-text);
+  }
+  .bar button:active {
+    transform: translateY(1px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bar button:active { transform: none; }
+  }
+  .bar button:focus-visible {
+    outline: var(--sg-focus-width, 2px) solid var(--sg-focus);
+    outline-offset: 2px;
+  }
+  .bar button[aria-pressed="true"] {
+    background: var(--sg-text);
+    color: var(--sg-surface);
+    border-color: var(--sg-text);
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <div>
+      <h1>Kaavad storytelling cabinet</h1>
+      <p>Swing open nested lacquered shutters layer by layer to reveal illuminated wings and the central sanctum.</p>
+    </div>
+    <div class="bar" role="group" aria-label="Register and theme">
+      <button type="button" data-reg="warm" aria-pressed="true">Warm</button>
+      <button type="button" data-reg="playful" aria-pressed="false">Playful</button>
+      <button type="button" data-reg="quiet" aria-pressed="false">Quiet</button>
+      <button type="button" data-theme="toggle" aria-pressed="false">Dark</button>
+    </div>
+  </header>
+
+  <sg-kaavad id="cabinet" progress="1.92" label="Goan evening cabinet">
+    <div data-door="outer-left">
+      <svg class="kaavad-mini" viewBox="0 0 160 108" role="img" aria-label="Monsoon clouds gathering over terracotta laterite roof tiles">
+        <defs>
+          <linearGradient id="m1-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3c526b"/>
+            <stop offset="58%" stop-color="#7c8f9e"/>
+            <stop offset="100%" stop-color="#e5b880"/>
+          </linearGradient>
+          <linearGradient id="m1-tile" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#be4e2f"/>
+            <stop offset="100%" stop-color="#7c2814"/>
+          </linearGradient>
+        </defs>
+        <rect x="2" y="2" width="156" height="104" rx="4" fill="url(#m1-sky)" stroke="#6c2c19" stroke-width="1.4"/>
+        <!-- Monsoon clouds -->
+        <path d="M12 42 C12 31, 26 27, 34 32 C42 20, 62 19, 72 28 C84 21, 102 25, 106 36 C118 32, 134 36, 138 46 L12 48 Z" fill="#2c3c50" opacity="0.88"/>
+        <path d="M36 46 C42 36, 58 34, 68 40 C78 30, 104 29, 114 39 C126 35, 142 38, 148 48 L36 50 Z" fill="#4f647a" opacity="0.82"/>
+        <path d="M18 46 C44 43, 88 45, 136 47" stroke="#f4d49e" stroke-width="1.2" fill="none" opacity="0.65"/>
+        <!-- Slanted monsoon rain -->
+        <g stroke="#d8e6ef" stroke-width="0.9" opacity="0.55">
+          <line x1="28" y1="48" x2="21" y2="68"/><line x1="48" y1="46" x2="41" y2="66"/>
+          <line x1="72" y1="49" x2="65" y2="70"/><line x1="98" y1="47" x2="91" y2="67"/>
+          <line x1="124" y1="48" x2="117" y2="68"/>
+        </g>
+        <!-- Two swallows in flight -->
+        <path d="M88 55 Q93 50, 97 55 Q101 50, 106 55" fill="none" stroke="#1e2736" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M114 48 Q118 44, 121 48 Q124 44, 128 48" fill="none" stroke="#1e2736" stroke-width="1.1" stroke-linecap="round"/>
+        <!-- Laterite wall & terraced clay tiles -->
+        <rect x="2" y="88" width="156" height="18" fill="#9a442b"/>
+        <path d="M2 88 L22 66 L158 66 L158 88 Z" fill="url(#m1-tile)" stroke="#4d180c" stroke-width="1.1"/>
+        <g stroke="#5b1d0f" stroke-width="1" opacity="0.65">
+          <line x1="34" y1="66" x2="18" y2="88"/><line x1="54" y1="66" x2="38" y2="88"/>
+          <line x1="74" y1="66" x2="58" y2="88"/><line x1="94" y1="66" x2="78" y2="88"/>
+          <line x1="114" y1="66" x2="98" y2="88"/><line x1="134" y1="66" x2="118" y2="88"/>
+          <line x1="154" y1="66" x2="138" y2="88"/>
+        </g>
+        <path d="M8 88 Q14 93, 20 88 Q26 93, 32 88 Q38 93, 44 88 Q50 93, 56 88 Q62 93, 68 88 Q74 93, 80 88 Q86 93, 92 88 Q98 93, 104 88 Q110 93, 116 88 Q122 93, 128 88 Q134 93, 140 88 Q146 93, 152 88" fill="none" stroke="#45150a" stroke-width="1.2"/>
+      </svg>
+      <h3>First clouds</h3>
+      <p>Monsoon air cools along the laterite wall as evening arrives.</p>
+    </div>
+
+    <div data-door="outer-right">
+      <svg class="kaavad-mini" viewBox="0 0 160 108" role="img" aria-label="Carepa oyster-shell windowpane shutter with a forged brass bolt">
+        <defs>
+          <linearGradient id="m2-teak" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#704022"/>
+            <stop offset="100%" stop-color="#3c1e0e"/>
+          </linearGradient>
+          <radialGradient id="m2-glow" cx="50%" cy="48%" r="55%">
+            <stop offset="0%" stop-color="#fff0c1"/>
+            <stop offset="55%" stop-color="#e5bd73"/>
+            <stop offset="100%" stop-color="#b48a48"/>
+          </radialGradient>
+          <linearGradient id="m2-brass" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f6df98"/>
+            <stop offset="50%" stop-color="#c6953a"/>
+            <stop offset="100%" stop-color="#714e12"/>
+          </linearGradient>
+        </defs>
+        <rect x="2" y="2" width="156" height="104" rx="4" fill="#ecdcc0" stroke="#6c2c19" stroke-width="1.4"/>
+        <!-- Teak window frame -->
+        <rect x="18" y="8" width="124" height="92" rx="4" fill="url(#m2-teak)" stroke="#281207" stroke-width="1.2"/>
+        <!-- Glowing translucent carepa panes -->
+        <rect x="28" y="16" width="48" height="76" rx="2" fill="url(#m2-glow)" stroke="#2c1608" stroke-width="1"/>
+        <rect x="84" y="16" width="48" height="76" rx="2" fill="url(#m2-glow)" stroke="#2c1608" stroke-width="1"/>
+        <g stroke="#5c361a" stroke-width="1.2" opacity="0.72">
+          <line x1="28" y1="35" x2="76" y2="35"/><line x1="28" y1="54" x2="76" y2="54"/><line x1="28" y1="73" x2="76" y2="73"/>
+          <line x1="52" y1="16" x2="52" y2="92"/>
+          <line x1="84" y1="35" x2="132" y2="35"/><line x1="84" y1="54" x2="132" y2="54"/><line x1="84" y1="73" x2="132" y2="73"/>
+          <line x1="108" y1="16" x2="108" y2="92"/>
+        </g>
+        <!-- Forged brass sliding barrel bolt -->
+        <rect x="52" y="48" width="56" height="12" rx="2" fill="#2c1608" opacity="0.32" transform="translate(1 2)"/>
+        <rect x="56" y="49" width="22" height="10" rx="1.5" fill="url(#m2-brass)" stroke="#3b2406" stroke-width="0.9"/>
+        <rect x="84" y="49" width="20" height="10" rx="1.5" fill="url(#m2-brass)" stroke="#3b2406" stroke-width="0.9"/>
+        <rect x="46" y="51.5" width="52" height="5" rx="2.5" fill="url(#m2-brass)" stroke="#3b2406" stroke-width="0.9"/>
+        <circle cx="48" cy="54" r="4.2" fill="url(#m2-brass)" stroke="#3b2406" stroke-width="0.9"/>
+      </svg>
+      <h3>Brass bolt</h3>
+      <p>Shutters settle gently while warm light gathers behind carepa panes.</p>
+    </div>
+
+    <div data-door="inner-left">
+      <svg class="kaavad-mini" viewBox="0 0 160 108" role="img" aria-label="Glowing wrought-iron lantern reflected in wet twilight cobblestones">
+        <defs>
+          <linearGradient id="m3-night" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#17273b"/>
+            <stop offset="65%" stop-color="#283d54"/>
+            <stop offset="100%" stop-color="#1b2634"/>
+          </linearGradient>
+          <radialGradient id="m3-halo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffefc0" stop-opacity="0.95"/>
+            <stop offset="35%" stop-color="#f2b24c" stop-opacity="0.62"/>
+            <stop offset="100%" stop-color="#f2b24c" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect x="2" y="2" width="156" height="104" rx="4" fill="url(#m3-night)" stroke="#243a4d" stroke-width="1.4"/>
+        <!-- Ochre & indigo Fontainhas alley walls -->
+        <polygon points="2,2 44,18 44,80 2,92" fill="#9a5c28" stroke="#221810" stroke-width="1"/>
+        <polygon points="158,2 114,20 114,80 158,92" fill="#23455d" stroke="#112230" stroke-width="1"/>
+        <!-- Wet cobblestone street -->
+        <polygon points="2,92 44,80 114,80 158,92 158,106 2,106" fill="#1e2a38"/>
+        <!-- Lantern ambient halo -->
+        <circle cx="80" cy="40" r="38" fill="url(#m3-halo)"/>
+        <!-- Wrought-iron bracket & lantern -->
+        <path d="M44 26 Q62 24, 78 28" fill="none" stroke="#13161d" stroke-width="2" stroke-linecap="round"/>
+        <path d="M44 36 Q56 34, 62 26" fill="none" stroke="#13161d" stroke-width="1.2"/>
+        <polygon points="73,30 87,30 84,48 76,48" fill="#ffe49c" stroke="#151820" stroke-width="1.3"/>
+        <polygon points="71,30 89,30 80,23" fill="#151820"/>
+        <circle cx="80" cy="39" r="3" fill="#fff9e2"/>
+        <!-- Golden reflections on wet cobblestones -->
+        <ellipse cx="80" cy="92" rx="28" ry="8" fill="#e8aa46" opacity="0.45"/>
+        <g fill="none" stroke="#101822" stroke-width="1" opacity="0.65">
+          <ellipse cx="52" cy="94" rx="10" ry="3.5"/><ellipse cx="78" cy="96" rx="12" ry="4"/>
+          <ellipse cx="106" cy="94" rx="10" ry="3.5"/><ellipse cx="66" cy="87" rx="8" ry="2.5"/>
+          <ellipse cx="92" cy="87" rx="8" ry="2.5"/>
+        </g>
+      </svg>
+      <h3>Rain alley</h3>
+      <p>Cobblestones reflect the wrought-iron lantern outside the taverna.</p>
+    </div>
+
+    <div data-door="inner-right">
+      <svg class="kaavad-mini" viewBox="0 0 160 108" role="img" aria-label="Red khadi-cloth ledger tied with cotton cord beside an indigo inkwell">
+        <defs>
+          <linearGradient id="m4-khadi" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#b43924"/>
+            <stop offset="100%" stop-color="#761f12"/>
+          </linearGradient>
+          <linearGradient id="m4-inkwell" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#3c6788"/>
+            <stop offset="100%" stop-color="#182e46"/>
+          </linearGradient>
+        </defs>
+        <rect x="2" y="2" width="156" height="104" rx="4" fill="#dfca9f" stroke="#5c361a" stroke-width="1.4"/>
+        <!-- Oiled teak tabletop grain -->
+        <rect x="2" y="72" width="156" height="34" fill="#774828" opacity="0.28"/>
+        <!-- Red khadi bound ledger -->
+        <rect x="18" y="22" width="84" height="68" rx="3" fill="rgba(40,18,8,0.28)" transform="translate(2 3)"/>
+        <rect x="18" y="22" width="84" height="68" rx="3" fill="url(#m4-khadi)" stroke="#4c140a" stroke-width="1.2"/>
+        <!-- Cream handmade cotton ledger sheet inside -->
+        <rect x="26" y="28" width="68" height="56" rx="1.5" fill="#fbf3df" stroke="#d1b588" stroke-width="0.9"/>
+        <!-- Vertical red double accounting rules & indigo tally lines -->
+        <line x1="42" y1="28" x2="42" y2="84" stroke="#b63d28" stroke-width="0.9" opacity="0.75"/>
+        <line x1="45" y1="28" x2="45" y2="84" stroke="#b63d28" stroke-width="0.6" opacity="0.65"/>
+        <g stroke="#293d64" stroke-width="1.1" stroke-linecap="round" opacity="0.82">
+          <line x1="50" y1="38" x2="86" y2="38"/><line x1="50" y1="47" x2="82" y2="47"/>
+          <line x1="50" y1="56" x2="85" y2="56"/><line x1="50" y1="65" x2="78" y2="65"/>
+          <line x1="50" y1="74" x2="84" y2="74"/>
+        </g>
+        <!-- Twisted white cotton binding cord -->
+        <path d="M18 52 C26 55, 34 49, 102 53" fill="none" stroke="#f7eed7" stroke-width="2.1"/>
+        <circle cx="32" cy="52" r="2.6" fill="#f7eed7" stroke="#9e8762" stroke-width="0.7"/>
+        <!-- Faceted indigo inkwell & brass nib pen -->
+        <polygon points="116,84 142,84 139,62 119,62" fill="url(#m4-inkwell)" stroke="#122132" stroke-width="1.1"/>
+        <rect x="122" y="54" width="14" height="8" rx="1.5" fill="#c7943a" stroke="#472e08" stroke-width="0.9"/>
+        <line x1="112" y1="90" x2="146" y2="28" stroke="#4e2b14" stroke-width="2.4" stroke-linecap="round"/>
+        <polygon points="146,28 150,21 143,25" fill="#dfae4e" stroke="#4a3109" stroke-width="0.7"/>
+      </svg>
+      <h3>Evening ledger</h3>
+      <p>Red khadi cloth, cotton cord, and neat indigo tallies at close of day.</p>
+    </div>
+
+    <div data-sanctum>
+      <svg class="kaavad-mini" viewBox="0 0 200 120" role="img" aria-label="Sunlit Goan verandah archway overlooking palms with a steaming brass chai cup">
+        <defs>
+          <linearGradient id="m5-sun" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fff4c4"/>
+            <stop offset="55%" stop-color="#f2cd7f"/>
+            <stop offset="100%" stop-color="#d89b4f"/>
+          </linearGradient>
+          <linearGradient id="m5-brass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f8e3a1"/>
+            <stop offset="50%" stop-color="#cd9738"/>
+            <stop offset="100%" stop-color="#7c5412"/>
+          </linearGradient>
+          <linearGradient id="m5-beam" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fff8dc" stop-opacity="0.65"/>
+            <stop offset="100%" stop-color="#fff8dc" stop-opacity="0.06"/>
+          </linearGradient>
+        </defs>
+        <rect x="2" y="2" width="196" height="116" rx="4" fill="#f3e6cb" stroke="#6c2c19" stroke-width="1.4"/>
+        <!-- Lush sunlit courtyard through archway -->
+        <path d="M36 92 V46 Q36 16, 100 16 Q164 16, 164 46 V92 Z" fill="url(#m5-sun)" stroke="#682414" stroke-width="1.4"/>
+        <!-- Palm fronds & bougainvillea outside -->
+        <path d="M52 56 Q72 28, 104 34" fill="none" stroke="#456b2e" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M56 52 Q86 38, 112 52" fill="none" stroke="#5b843b" stroke-width="2" stroke-linecap="round"/>
+        <path d="M148 54 Q124 28, 96 42" fill="none" stroke="#4a7230" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="144" cy="36" r="5" fill="#b42f59" opacity="0.88"/>
+        <circle cx="152" cy="44" r="4" fill="#c9436b" opacity="0.85"/>
+        <circle cx="136" cy="43" r="3.6" fill="#a2254b" opacity="0.85"/>
+        <!-- Patterned Goan cement tiles -->
+        <polygon points="36,92 164,92 192,116 8,116" fill="#dfccb0" stroke="#7c5e3c" stroke-width="0.9"/>
+        <g stroke="#294866" stroke-width="0.9" opacity="0.55">
+          <line x1="68" y1="92" x2="48" y2="116"/><line x1="100" y1="92" x2="100" y2="116"/><line x1="132" y1="92" x2="152" y2="116"/>
+          <line x1="25" y1="102" x2="175" y2="102"/>
+        </g>
+        <!-- Diagonal morning sunbeam -->
+        <polygon points="56,22 128,22 168,114 78,114" fill="url(#m5-beam)"/>
+        <!-- Oiled teak window sill -->
+        <rect x="26" y="88" width="148" height="8" rx="1.5" fill="#633519" stroke="#2c1407" stroke-width="1"/>
+        <!-- Steaming brass chai cup & saucer -->
+        <ellipse cx="100" cy="88" rx="20" ry="4" fill="url(#m5-brass)" stroke="#472d07" stroke-width="1"/>
+        <path d="M88 70 L112 70 L108 86 Q100 89, 92 86 Z" fill="url(#m5-brass)" stroke="#472d07" stroke-width="1"/>
+        <path d="M111 73 C119 73, 119 82, 109 82" fill="none" stroke="url(#m5-brass)" stroke-width="2.2"/>
+        <!-- Cardamom chai steam ribbons -->
+        <path d="M95 66 Q91 58, 97 51 Q102 45, 96 39" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" opacity="0.78"/>
+        <path d="M104 65 Q109 57, 103 49 Q98 42, 105 36" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" opacity="0.65"/>
+      </svg>
+      <h3>The inner verandah</h3>
+      <p>At the heart of the cabinet rests a quiet square of tile light, cardamom steam, and room to breathe.</p>
+    </div>
+  </sg-kaavad>
+</div>
+
+<script type="module">
+  import './kaavad.js';
+
+  const cabinet = document.getElementById('cabinet');
+  const regButtons = [...document.querySelectorAll('[data-reg]')];
+  const themeBtn = document.querySelector('[data-theme="toggle"]');
+
+  const syncReg = reg => {
+    for (const b of regButtons) b.setAttribute('aria-pressed', String(b.dataset.reg === reg));
+  };
+  const syncTheme = () => {
+    const t = document.documentElement.dataset.theme;
+    const dark = t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    themeBtn.setAttribute('aria-pressed', String(dark));
+    themeBtn.textContent = dark ? 'Light' : 'Dark';
+  };
+
+  syncReg(document.documentElement.dataset.register || cabinet.register || 'warm');
+  syncTheme();
+
+  for (const b of regButtons) {
+    b.addEventListener('click', () => {
+      document.documentElement.dataset.register = b.dataset.reg;
+      cabinet.removeAttribute('register');
+      syncReg(b.dataset.reg);
+    });
+  }
+
+  themeBtn.addEventListener('click', () => {
+    const currentlyDark = themeBtn.getAttribute('aria-pressed') === 'true';
+    document.documentElement.dataset.theme = currentlyDark ? 'light' : 'dark';
+    syncTheme();
+  });
+</script>
+</body>
+</html>

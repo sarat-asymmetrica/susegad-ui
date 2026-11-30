@@ -6,7 +6,7 @@
 // code, unchanged. The port adds the steam's schedule, the vine's growth, the
 // registers and model(). No DOM in any of it.
 
-import { rng, makeNoise, N, clamp, phase, ease, TAU, measure } from '../../engine/index.js';
+import { rng, makeNoise, N, clamp, phase, ease, TAU, measure, smoothstep } from '../../engine/index.js';
 
 export const W = 1200, H = 520;
 export const INK = '#1d2742';
@@ -27,14 +27,40 @@ export function curl(x, y, t, z) {
   const e = 1, psi = (a, b) => field(a * FS, b * FS + t * 0.22, z + t * 0.1);
   return [(psi(x, y + e) - psi(x, y - e)) / (2 * e * FS), -(psi(x + e, y) - psi(x - e, y)) / (2 * e * FS)];
 }
-/** Trace a rising streamline through the curl field. */
-export function streamline(x, y, t, z, steps = 90, step = 2.2, drift = 0.55) {
+/** Trace a rising streamline through the curl field with thermal buoyancy and optional pointer wake. */
+export function streamline(x, y, t, z, steps = 90, step = 2.2, drift = 0.55, wake = null) {
   const pts = [[x, y]];
+  const R = 42, R2 = 2 * R * R, maxR2 = (R * 3.5) * (R * 3.5);
+  const hasWake = Boolean(wake && Number.isFinite(wake.x) && Number.isFinite(wake.y) && (wake.strength ?? 1) > 0);
+  const wStrength = hasWake ? clamp(wake.strength ?? 1, 0, 2) : 0;
+  const wvx = hasWake ? (wake.vx || 0) : 0, wvy = hasWake ? (wake.vy || 0) : 0;
+  const wSpeed = Math.hypot(wvx, wvy);
+  const wux = wSpeed > 1e-6 ? wvx / wSpeed : 0, wuy = wSpeed > 1e-6 ? wvy / wSpeed : 0;
+  const wMag = wSpeed > 1e-6 ? (wSpeed / (wSpeed + 1.2)) * wStrength : 0;
+  const swirlAmp = 0.4 * wux * wMag + 0.18 * wStrength;
+
   for (let i = 0; i < steps; i++) {
-    const [cx, cy] = curl(x, y, t, z), spread = 0.35 + i / steps;
-    let vx = cx * drift * spread, vy = -1 + cy * drift * 0.3;
+    const u = i / steps;
+    const [cx, cy] = curl(x, y, t, z);
+    // Thermal buoyancy: narrower and crisper off the hot tea, broadening into slower ambient eddies higher up
+    const spread = 0.24 + 0.45 * u + 0.68 * u * u;
+    const buoy = 1.22 - 0.34 * u;
+    const ds = step * (1 + 0.22 * Math.exp(-u * 2.8) - 0.14 * u);
+    let vx = cx * drift * spread;
+    let vy = -buoy + cy * drift * (0.22 + 0.16 * u);
+
+    if (hasWake) {
+      const dx = x - wake.x, dy = y - wake.y, r2 = dx * dx + dy * dy;
+      if (r2 < maxR2) {
+        const falloff = Math.exp(-r2 / R2) * (1 - smoothstep(R * 2.4, R * 3.5, Math.sqrt(r2)));
+        vx += (wux * wMag * 0.55 - (dy / R) * swirlAmp) * falloff;
+        vy += (wuy * wMag * 0.35 + (dx / R) * swirlAmp * 0.5) * falloff;
+      }
+    }
+
+    vy = Math.min(-0.22, vy);
     const l = Math.hypot(vx, vy) || 1;
-    x += (vx / l) * step; y += (vy / l) * step;
+    x += (vx / l) * ds; y += (vy / l) * ds;
     pts.push([x, y]);
   }
   return pts;
@@ -77,6 +103,41 @@ export const place = (pts, x, y, a, s = 1) => pts.map(([px, py]) => [x + (px * M
 
 
 // ── What the port adds ───────────────────────────────────────────────────────
+
+/**
+ * Thermal convection state for the clay diya flame: slow breathing buoyancy,
+ * subtle 6-9 Hz tip lick (bounded, no strobing), smooth draft lean, and warm halo pulse.
+ */
+export function flameState(t, lean = 0, lit = 1) {
+  const L = typeof lit === 'boolean' ? (lit ? 1 : 0) : clamp(Number.isFinite(lit) ? lit : 0, 0, 1.25);
+  if (L <= 0.01) {
+    return { lit: 0, h: 0, w: 0, lean: 0, tipX: FLAME.x, tipY: FLAME.y - 2, flicker: 1, haloPulse: 1, haloRadius: 0, haloAlpha: 0 };
+  }
+  const effLean = 24 * Math.tanh((Number.isFinite(lean) ? lean : 0) / 24);
+  const breath = 0.06 * Math.sin(t * 2.3 + 0.4) + 0.055 * clamp(N(t * 2.1, 1.1), -1, 1);
+  const lick = 0.026 * Math.sin(t * TAU * 6.8 + 0.7) + 0.022 * clamp(N(t * 8.1, 2.2), -1, 1);
+  const flicker = 1 + clamp(breath + lick, -0.14, 0.14);
+  const drop = Math.min(10, effLean * effLean * 0.015);
+  const h = Math.max(12 * L, 56 * L * flicker - drop * L);
+  const w = 10 * Math.min(1, 0.4 + L * 0.6) * (1 + clamp(0.045 * N(t * 2.6, 3.3) - 0.25 * (flicker - 1), -0.08, 0.08));
+  const sway = 2.4 * clamp(N(t * 1.6, 4.4), -1, 1) + 1.0 * Math.sin(t * 1.9 + 1.2);
+  const tipLick = 1.2 * Math.sin(t * TAU * 7.4 + 0.3) + 0.85 * clamp(N(t * 8.4, 5.5), -1, 1);
+  const tipX = FLAME.x + effLean + sway + tipLick;
+  const tipY = FLAME.y - 2 - h;
+  const haloPulse = 1 + clamp(0.07 * Math.sin(t * 2.3 - 0.3) + 0.045 * clamp(N(t * 1.7, 6.6), -1, 1), -0.11, 0.11);
+  return {
+    lit: L,
+    h,
+    w,
+    lean: effLean,
+    tipX,
+    tipY,
+    flicker,
+    haloPulse,
+    haloRadius: 150 * (0.94 + 0.06 * haloPulse),
+    haloAlpha: 0.28 * L * haloPulse,
+  };
+}
 
 /** The steam: a wisp born every 0.85 s, each living 4.6 s. Which are alive at t, and how old. */
 export const STEAM = { life: 4.6, period: 0.85 };

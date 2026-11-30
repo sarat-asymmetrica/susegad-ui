@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import chai from './index.js';
-import { model, curl, streamline, wispWindow, wispsAt, vineGeometry, vineGrowth, VINE_GEO, LOOKS, STEAM, STILL_TIME, GLASS, VINE } from './model.js';
+import { model, curl, streamline, wispWindow, wispsAt, vineGeometry, vineGrowth, flameState, VINE_GEO, LOOKS, STEAM, STILL_TIME, GLASS, DIYA, SPOUT, FLAME, VINE, W, H, leafShape, place } from './model.js';
 import { meta } from './meta.js';
 import { paramsFromAttributes } from '../../core/define-scene.js';
 
@@ -45,4 +45,76 @@ test('lit is the lamp’s state; every register’s still is the plate’s momen
   assert.equal(paramsFromAttributes(chai.params, n => (n === 'lit' ? 'false' : null)).lit, false);
   for (const r of ['quiet', 'warm', 'playful']) assert.equal(model({ time: STILL_TIME, register: r }).t, STILL_TIME);
   assert.ok(LOOKS.warm.pace < LOOKS.playful.pace && !LOOKS.warm.hand && LOOKS.playful.hand);
+});
+
+test('streamline with pointer wake smoothly deflects nearby wisps, leaves far ones untouched, and stays deterministic', () => {
+  const wake = { x: GLASS.cx + 4, y: GLASS.level - 70, vx: 1.6, vy: -0.1, strength: 1 };
+  const base = streamline(GLASS.cx, GLASS.level - 4, 2.5, 0.37);
+  const w1 = streamline(GLASS.cx, GLASS.level - 4, 2.5, 0.37, 90, 2.2, 0.55, wake);
+  const w2 = streamline(GLASS.cx, GLASS.level - 4, 2.5, 0.37, 90, 2.2, 0.55, wake);
+  assert.deepEqual(w1, w2);
+
+  // Near the wake, wisps deflect smoothly and never flip downward
+  let maxDx = 0;
+  for (let i = 1; i < w1.length; i++) {
+    assert.ok(w1[i][1] < w1[i - 1][1] + 1e-9, `step ${i} must keep rising`);
+    maxDx = Math.max(maxDx, Math.abs(w1[i][0] - base[i][0]));
+  }
+  assert.ok(maxDx > 4 && maxDx < 45, `expected gentle deflection, got maxDx=${maxDx}`);
+
+  // Smoothness: adjacent segments along the disturbed streamline never snap
+  for (let i = 1; i < w1.length; i++) {
+    const seg = Math.hypot(w1[i][0] - w1[i - 1][0], w1[i][1] - w1[i - 1][1]);
+    assert.ok(seg > 1.5 && seg < 3.2, `unexpected step length ${seg}`);
+  }
+
+  // Far-away streamlines (e.g. over the diya) are completely unaffected by a glass wake
+  const farBase = streamline(FLAME.x, FLAME.y - 4, 2.5, 9.1);
+  const farWithWake = streamline(FLAME.x, FLAME.y - 4, 2.5, 9.1, 90, 2.2, 0.55, wake);
+  assert.deepEqual(farWithWake, farBase);
+});
+
+test('flameState is deterministic, responds smoothly to lean, and stays calm and bounded', () => {
+  const a = flameState(4.2, 6, 1);
+  const b = flameState(4.2, 6, 1);
+  assert.deepEqual(a, b);
+
+  // Out state
+  const out = flameState(4.2, 6, false);
+  assert.equal(out.lit, 0);
+  assert.equal(out.h, 0);
+  assert.equal(out.haloAlpha, 0);
+
+  // Smooth monotonic response to lean
+  const left = flameState(STILL_TIME, -10, 1);
+  const mid = flameState(STILL_TIME, 0, 1);
+  const right = flameState(STILL_TIME, 10, 1);
+  assert.ok(left.tipX < mid.tipX && mid.tipX < right.tipX);
+  assert.ok(mid.h >= left.h && mid.h >= right.h, 'leaning flame dips slightly as it bends');
+
+  // Extreme lean saturates smoothly without blowing up
+  const huge = flameState(STILL_TIME, 500, 1);
+  assert.ok(Math.abs(huge.lean) <= 24);
+
+  // Bounded & smooth over time (no sudden jumps or strobing)
+  let prev = flameState(0, 2, 1);
+  for (let k = 1; k <= 500; k++) {
+    const t = k * 0.02;
+    const cur = flameState(t, 2, 1);
+    assert.ok(cur.flicker >= 0.85 && cur.flicker <= 1.15, `flicker out of bounds: ${cur.flicker}`);
+    assert.ok(cur.h >= 40 && cur.h <= 66, `h out of bounds: ${cur.h}`);
+    assert.ok(cur.haloAlpha >= 0.2 && cur.haloAlpha <= 0.35, `haloAlpha out of bounds: ${cur.haloAlpha}`);
+    assert.ok(Math.abs(cur.h - prev.h) < 3.5, `sudden height jump at t=${t}: ${Math.abs(cur.h - prev.h)}`);
+    assert.ok(Math.abs(cur.tipX - prev.tipX) < 3.0, `sudden tip jump at t=${t}: ${Math.abs(cur.tipX - prev.tipX)}`);
+    assert.ok(Math.abs(cur.haloAlpha - prev.haloAlpha) < 0.02, `halo strobe at t=${t}`);
+    prev = cur;
+  }
+});
+
+test('all expected model exports remain backward-compatible', () => {
+  assert.equal(typeof W, 'number');
+  assert.equal(typeof H, 'number');
+  assert.ok(DIYA.cx > 0 && SPOUT.length === 2 && FLAME.x > 0);
+  assert.equal(typeof leafShape, 'function');
+  assert.equal(typeof place, 'function');
 });

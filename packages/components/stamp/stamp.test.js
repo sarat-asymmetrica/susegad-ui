@@ -65,3 +65,10 @@ test('landing: none under reduced motion, a quick fade in quiet, a press in warm
   assert.ok(p.frames.some(f => /scale\(0\.9/.test(f.transform)), 'playful presses past flat');
   assert.ok(p.spread && p.spread.frames.at(-1).opacity === 0, 'the spread fades away');
 });
+
+test('warm skin uses a data: URL mask rather than blob: URLs for strict CSP', async () => {
+  const { readFileSync } = await import('node:fs');
+  const src = readFileSync(new URL('./skins/warm.js', import.meta.url), 'utf8');
+  assert.match(src, /toDataURL\(['"]image\/png['"]\)/);
+  assert.equal(src.includes('createObjectURL'), false);
+});

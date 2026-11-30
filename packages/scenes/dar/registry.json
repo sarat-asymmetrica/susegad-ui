@@ -10,7 +10,7 @@
   "dependencies": ["core", "core-lazy", "engine", "tokens"],
   "registers": ["quiet", "warm", "playful"],
   "prompt": "dar.prompt.md",
-  "budget": { "jsBytes": 40960 },
+  "budget": { "jsBytes": 61440, "reason": "Full Goan heritage facade painted in Canvas2D: multi-course Mangalore tiles, recessed coursed laterite reveals with pores and flecks, bevelled teak door with antique brass hardware, louvered indigo shutters over carepa oyster-shell lattice, and cascading bougainvillea with wall shadow." },
   "motif": {
     "origin": "goa",
     "tier": "everyday",

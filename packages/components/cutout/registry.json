@@ -1,0 +1,39 @@
+{
+  "name": "cutout",
+  "type": "component",
+  "stability": "experimental",
+  "title": "Cutout",
+  "description": "Die-cut paper pop-up wrapper for transparent PNG, WebP, and inline SVG silhouettes: adds handmade paper margins, cardstock thickness edges, grounded hinge shadows, fold-flat controls, and playful pointer tilt.",
+  "version": "0.1.0",
+  "files": [
+    "cutout.js",
+    "cutout.core.js",
+    "cutout.css",
+    "skins/quiet.js",
+    "skins/warm.js",
+    "skins/playful.js",
+    "cutout.prompt.md",
+    "cutout.docs.md"
+  ],
+  "dependencies": [
+    "core-component",
+    "core",
+    "tokens"
+  ],
+  "registers": [
+    "quiet",
+    "warm",
+    "playful"
+  ],
+  "prompt": "cutout.prompt.md",
+  "docs": "cutout.docs.md",
+  "budget": {
+    "jsBytes": 36864,
+    "reason": "Decision 0005: 12 KB of behaviour plus 8 KB for each of three skins; the pure core is budgeted apart."
+  },
+  "motif": {
+    "origin": "none",
+    "tier": "everyday",
+    "gloss": "No cultural motif; die-cut paper pop-up treatment for user silhouettes."
+  }
+}

@@ -1,6 +1,6 @@
 {
   "name": "@susegad/mcp",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "MCP stdio server for Susegad UI: search the registry, preview posters, add items, and diff local copies.",
   "license": "MIT",
   "type": "module",
@@ -33,6 +33,6 @@
     "access": "public"
   },
   "dependencies": {
-    "@susegad/cli": "^0.2.0"
+    "@susegad/cli": "^0.3.0"
   }
 }

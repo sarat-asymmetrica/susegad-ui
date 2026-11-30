@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/tools/harness/demo.js"></script>
+<link rel="stylesheet" href="/packages/tokens/fonts.css">
+<link rel="stylesheet" href="/packages/tokens/tokens.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unfold</title>
+<script type="importmap">{ "imports": { "three": "/packages/stage3d/vendor/three.named.js" } }</script>
+<link rel="stylesheet" href="./unfold.css">
+<style>
+  body {
+    margin: 0;
+    padding: 1.5rem;
+    background: var(--sg-ground, var(--sg-surface));
+    color: var(--sg-text);
+    font-family: var(--sg-font-body, system-ui, sans-serif);
+  }
+  .shell {
+    max-width: 960px;
+    margin: 0 auto;
+    display: grid;
+    gap: 1.25rem;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  h1 {
+    margin: 0;
+    font-family: var(--sg-font-display, Georgia, serif);
+    font-size: 1.75rem;
+  }
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .bar button {
+    padding: 0.35rem 0.75rem;
+    min-height: 40px;
+    border-radius: 6px;
+    border: 1px solid var(--sg-rule-strong, rgba(29, 39, 66, 0.25));
+    background: var(--sg-surface-raised, var(--sg-surface));
+    color: var(--sg-text);
+    font: inherit;
+    font-size: 0.875rem;
+    cursor: pointer;
+  }
+  .bar button:active {
+    transform: translateY(1px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bar button:active { transform: none; }
+  }
+  .bar button[aria-pressed="true"] {
+    background: var(--sg-text);
+    color: var(--sg-surface);
+  }
+  @media (max-width: 480px) {
+    body { padding: 1rem; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <div>
+      <h1>Goan pop-up book</h1>
+      <p style="margin:0.25rem 0 0;color:var(--sg-text-soft, var(--sg-ink-soft))">Four living Susegad scenes folded into a carousel book. Drag, tap arrows, or inspect close-up notes.</p>
+    </div>
+    <div class="bar" role="group" aria-label="Register and theme">
+      <button type="button" data-reg="warm" aria-pressed="true">Warm</button>
+      <button type="button" data-reg="playful" aria-pressed="false">Playful</button>
+      <button type="button" data-reg="quiet" aria-pressed="false">Quiet</button>
+      <button type="button" data-theme="toggle" aria-pressed="false">Dark</button>
+    </div>
+  </header>
+
+  <sg-unfold id="book" open spread="0" label="Monsoon sketchbook">
+    <section data-spread data-scene="taverna" data-spot="Taverna notes">
+      <h3>The Taverna</h3>
+      <p>Monsoon rain drums down the cobblestone alley while feni bottles glow along the oiled teak sill.</p>
+      <div data-spot-content hidden>
+        <p>Backlit olive and amber glass bottles rest on dark teak behind rain-streaked glass, beside a wheel-thrown Martaban jar and chalk slate.</p>
+      </div>
+    </section>
+
+    <section data-spread data-scene="posta" data-spot="Posta notes">
+      <h3>The Posta</h3>
+      <p>Late afternoon sun slices through translucent carepa panes onto brass scales and a crimson heritage postbox.</p>
+      <div data-spot-content hidden>
+        <p>Polished rosewood counter, cast-iron dome postbox with brass rosette, and a warm dust-mote beam crossing the sill.</p>
+      </div>
+    </section>
+
+    <section data-spread data-scene="khazan" data-spot="Khazan notes">
+      <h3>The Khazan</h3>
+      <p>Brackish tidewater slips through the timber sluice gate as egrets watch the emerald bunds.</p>
+      <div data-spot-content hidden>
+        <p>Goa's tidal sluice fields balance river and sea through hand-worked laterite embankments and wooden shutters.</p>
+      </div>
+    </section>
+
+    <section data-spread data-scene="mosaico" data-spot="Mosaico notes">
+      <h3>The Mosaico</h3>
+      <p>Cool geometric cement tiles hold a quiet square of window light across the afternoon verandah.</p>
+      <div data-spot-content hidden>
+        <p>Hand-pressed Portuguese-era floor tiles in ochre, slate blue, and bone, warmed by a slow-moving sunbeam.</p>
+      </div>
+    </section>
+  </sg-unfold>
+</div>
+
+<script type="module">
+  import './unfold.js';
+  const book = document.getElementById('book');
+  const regButtons = [...document.querySelectorAll('[data-reg]')];
+  const syncReg = reg => {
+    for (const x of regButtons) x.setAttribute('aria-pressed', String(x.dataset.reg === reg));
+  };
+  syncReg(book.register || 'warm');
+  for (const b of regButtons) {
+    b.addEventListener('click', () => {
+      book.setAttribute('register', b.dataset.reg);
+      syncReg(b.dataset.reg);
+    });
+  }
+  const themeBtn = document.querySelector('[data-theme="toggle"]');
+  const syncTheme = () => {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    themeBtn.setAttribute('aria-pressed', String(dark));
+    themeBtn.textContent = dark ? 'Light' : 'Dark';
+  };
+  syncTheme();
+  themeBtn.addEventListener('click', () => {
+    const dark = document.documentElement.dataset.theme !== 'dark';
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    syncTheme();
+    book.syncPosters?.();
+  });
+  const ready = () => window.__demoReady?.();
+  book.addEventListener('sg-ready', () => setTimeout(ready, 250), { once: true });
+  setTimeout(ready, 4500);
+</script>
+</body>
+</html>

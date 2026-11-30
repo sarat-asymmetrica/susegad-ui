@@ -14,6 +14,7 @@ export const volumes = [
   // not sketchbook plates, so no plate numbers: drawn for a working studio's own pages
   { title: 'The studio', note: 'progress, approval, a ledger, a house front, the desk at dawn', ids: ['ferry', 'nod', 'vahi', 'dar', 'pahat'], plates: false },
   { title: 'The town and the coast', note: 'the tiatr stage, the post office, the salt pans, and the taverna', ids: ['kantar', 'posta', 'mithagar', 'taverna'], plates: false },
+  { title: 'The shore', note: 'palms under one travelling wind, and a feast banner tied between two of them', ids: ['maad', 'pataka'], plates: false },
   { title: 'In depth', note: 'drawn with exact depth, for the three.js tier', ids: ['veranda'], plates: false },
 ];
 

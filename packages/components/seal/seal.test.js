@@ -200,3 +200,11 @@ test('idPrefix is made safe for an id and a url(#...) reference, and a hostile o
   assert.equal(sealSvg(base, { idPrefix: '"><' }), sealSvg(base), 'an empty result falls back to the derived one');
   assert.match(sealSvg(base, { idPrefix: 'sg-seal-3' }), /sg-seal-3/, 'a good prefix is kept as written');
 });
+
+// ── Wright UI findings: forbid-word check on seal name ──
+test('forbid rejects forbidden words in seal name (whole word, any case) and allows safe names', () => {
+  assert.throws(() => sealModel({ ...base, name: 'Wright Chronicle' }, { forbid: ['wright'] }), /forbidden word/i);
+  assert.throws(() => sealSvg({ ...base, name: 'The Wright Press' }, { forbid: 'wright, internal' }), /forbidden word/i);
+  assert.equal(sealModel({ ...base, name: 'The Chronicle' }, { forbid: ['wright'] }).name.text, 'THE CHRONICLE');
+  assert.equal(sealModel({ ...base, name: 'Playwright Guild' }, { forbid: ['wright'] }).name.text, 'PLAYWRIGHT GUILD');
+});

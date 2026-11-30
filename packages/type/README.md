@@ -2,7 +2,7 @@
 
 Words that live in a scene, on a surface the scene draws (a chalkboard, a window's arch, a painted sign), and stay real text: selectable, translatable, read in order, and pressable where they act. Decision 0019.
 
-The tier is loaded lazily. A scene imports it with `import('../../type/index.js')` only when words are about to be placed (Tinto: `words="world"`, in warm or playful, with something slotted). Core, the engine, tokens and components never import it.
+The tier is loaded lazily. A scene imports it with `import('../../type/index.js')` only when words are about to be placed (Tinto: `words="world"`, in warm or playful, with something slotted). Core, tokens and components never import it. The engine imports only its pure geometry, `layout.core.js`, which imports nothing and never reaches Pretext (decision 0032).
 
 ## What it does
 
@@ -34,7 +34,7 @@ The tier is loaded lazily. A scene imports it with `import('../../type/index.js'
   }
   ```
 
-  `cursor` and `end` are the oracle's own positions; `brokeWord` says the line ended inside a word. The core never looks inside a prepared handle. Pretext finds its own canvas and cannot be handed one, so tests use `oracle.fake.js` (half the font size per grapheme, breaks at spaces) for geometry and a fake `OffscreenCanvas` for the real path (`pretext.test.js`).
+  `cursor` and `end` are the oracle's own positions; `brokeWord` says the line ended inside a word. The core never looks inside a prepared handle. Pretext finds its own canvas and cannot be handed one, so Node uses `oracle.fake.js` (half the font size per grapheme, breaks at spaces) for geometry and a fake `OffscreenCanvas` for the real path (`pretext.test.js`).
 - **Geometry** (`layout.core.js`): the shapes (`rect`, `arch`, `slant`), `calmOf`, and `createLayout(oracle)`, which returns `prepare`, `layIntoShape`, `fitSize`, `setBlocks`, `labelBox`, `shrinkWrap` and `balance`. It imports nothing and runs in Node. Each instance keeps its own prepared-text cache.
 - **Painting** (`surface.js`, `junctions.js`, `project` in `index.js`): line boxes become DOM spans (canvas and stage3d painters come later).
 
@@ -46,7 +46,7 @@ Cores, the engine and components import `layout.core.js` only, never `measure.js
 
 - `layout.core.js`: the pure geometry (tested in Node through the fake oracle, `type.test.js`, with no canvas).
 - `layout.operators.js`: the named operators (`operators.test.js` in Node; `operators.pretext.test.js` through the real oracle). `operators.js`: their lazy live door.
-- `measure.js`: the oracle boundary. `oracle.fake.js`: the test oracle (does not ship).
+- `measure.js`: the oracle boundary. `oracle.fake.js`: the Node oracle (half the font size per grapheme, breaks at spaces). It ships: Node-side text kits (`bunting/kit.js`, `image/layout.props.js`) import it at run time, and tests use it for geometry.
 - `index.js`: the lazy entry binding the two, plus `fontReady`, `readBlocks` and `project`.
 - `surface.js`, `junctions.js`: DOM helpers with no static imports. `surface.js` loads `index.js` (and so Pretext) with a dynamic `import()` only when a scene turns words on; `junctions.js` imports nothing. A flat reading never loads Pretext.
 - `boundary.test.js`: the guard. `pretext.test.js`: the real oracle's path against a fake canvas.
@@ -129,6 +129,18 @@ Where no script may lay the lines (reduced motion, markup in the paragraph), `co
 ## Words in z-space (rung 5)
 
 The same line boxes can be painted as DOM spans or as textured quads in a three.js scene. The quads only repeat the words; the text stays in the page, real, selectable and read in order, and a canvas never replaces it (`packages/stage3d/`, decision 0029). The stage3d tier turns an object's projected silhouette into a shape (`occlusion.core.js`: `flowShape` for `layIntoShape`, `silhouetteOf` as a polygon descriptor) and paints the lines it is given (`text.live.js`); it never breaks a line. The scene calls `layIntoShape` once and gives the one `lines` result to both painters, the spans (the real words, in the page) and the quads (depth beside the object); while the quads are on screen the spans' ink is transparent, and it comes back when they are not. In quiet, under reduced motion and without JavaScript nothing is measured: the still is plain text flowing round a CSS `shape-outside` hug (`hugFloat`), and `scenes/veranda/quads.check.mjs` reads the request log to prove the type tier and Pretext are never requested there.
+
+## Words round moving obstacles
+
+`layZones` fits words into one shape. `layout.around.js` is the other case: things stand in the text (a palm, a lantern, a boat) and sway, and the words flow into the room beside them. Pure, and it has no oracle of its own (inject one). Import it by its own door, `import('../../type/layout.around.js')` from a scene: `index.js` does not re-export it, so a scene that only lays words into one shape never loads it.
+
+- **Obstacles are data.** `(top, bottom) -> { l, r } | [{ l, r }] | null`, the blocked intervals of a band. A moving obstacle is `obstacleAt(t)` returning one, and it must be a pure function of time (it is called at many times, in any order, more than once). Nothing in the file knows what a palm is; a package turns its pose into intervals. `obstacleOfShape(shape, { slices, pad })` makes one from a library shape. A **polygon is read from its outline**, so a notched or many-limbed silhouette keeps every stretch (a boat with its mast and sail all block). Any other shape answers one stretch per row, so it must be convex or at least without notches; for a notched silhouette that is not a polygon, hand over the intervals yourself. A curved edge needs `slices` and a `pad` that covers what lies between two lines: the most an edge moves across one gap, `gap * steepest slope`. For a convex shape only the one gap holding its widest row can under-cover, and by far less (an ellipse of rx 100, ry 50 at 16 slices over a 100 px band: about 0.2 px).
+- **`envelopeOf(obstacleAt, t0, t1, { step, pad, padY, maxSpeed })`** is the union over a window, **at the sampled moments, plus `pad`**. Between two samples the obstacle can reach past the union, by as much as it moves in half a step, and only `pad` covers that. Say how fast the fastest edge goes with `maxSpeed` (units per second) and the pad is derived, `maxSpeed * step / 2`; an explicit `pad` only adds. There is no default pad, because a sway and a gust are different problems: a bare `envelopeOf(f, t0, t1)` has no margin, and a gust shorter than one `step` can be missed entirely. `linesTouching` is how you check it. For a looping playlist, build each cycle's envelope from `planAt(plan, t).entry` (the entry shifted to that cycle), never from `plan[i]`, which is always the first cycle's.
+- **`slotsOf`, `layAround(oracle, blocks, { container, obstacles, mode: 'column' | 'row', ... })`** put the free stretches of each band in reading order and pour the words in, one width per line, never cutting a word. If `fits` is `false`, `lines` holds only the part that fit: when one word is wider than every slot the pour stops there and the rest of the caption is not laid. With no blocks, it returns no lines and `fits: true`.
+- **`dwellPlan`, `planAt`, `planPeriod`** say when each caption shows, from its word count; the window to keep free is `enterAt..leaveEnd`. The loop seam is the plan's own `gap`.
+- **`linesTouching(lines, obstacleAt, t0, t1)`** is the check: sample on a clock denser than the envelope's and name any line that meets an obstacle.
+
+Not covered: words in transit (sliding in or out) are not routed round obstacles; only the lines at rest are. `around.test.js` has a characterization test that measures that gap and leaves it open; it goes red the day the gap is closed, which is not a regression.
 
 ## The text gate
 

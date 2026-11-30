@@ -8,7 +8,7 @@ import { model } from './model.js';
 import { createRenderer } from './render.js';
 
 export { meta, model, createRenderer };
-export { makeScene, scene, palmSway, visibleBirds, birdX, LOOKS } from './model.js';
+export { makeScene, scene, swellAt, shoreWind, palmSway, palmPose, visibleBirds, birdX, LOOKS } from './model.js';
 
 export default defineScene({
   name: 'rampon',

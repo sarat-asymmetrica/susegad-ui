@@ -54,7 +54,6 @@ sg-series-row {
   color: var(--sg-text);
   font-size: var(--sg-row-body);
   line-height: 1.35;
-  font-variant-numeric: tabular-nums;
 }
 @media (max-width: 30rem) {
   sg-series-row { --sg-row-small: max(18px, var(--sg-step--1)); --sg-row-body: max(18px, var(--sg-step-0)); }

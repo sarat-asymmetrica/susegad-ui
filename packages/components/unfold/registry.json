@@ -1,0 +1,43 @@
+{
+  "name": "unfold",
+  "type": "component",
+  "stability": "experimental",
+  "title": "Unfold",
+  "description": "Carousel pop-up book hosting live Susegad scenes on its folding spreads: fans walls around a spine, flattens a diagonally creased floor at 90 degrees, reveals colour from monochrome ink, and falls back to an accessible chapter-card deck in quiet or reduced motion.",
+  "version": "0.1.0",
+  "files": [
+    "unfold.js",
+    "unfold.core.js",
+    "unfold.css",
+    "skins/quiet.js",
+    "skins/warm.js",
+    "skins/playful.js",
+    "skins/stage.js",
+    "unfold.prompt.md",
+    "unfold.docs.md"
+  ],
+  "dependencies": [
+    "core-component",
+    "core-announce",
+    "core",
+    "paper",
+    "stage3d",
+    "tokens"
+  ],
+  "registers": [
+    "quiet",
+    "warm",
+    "playful"
+  ],
+  "prompt": "unfold.prompt.md",
+  "docs": "unfold.docs.md",
+  "budget": {
+    "jsBytes": 81920,
+    "reason": "Showcase Tier 3D diorama pop-up book: lazy-loaded only in warm and playful with WebGL; bundles four spread-specific architectural floors, twelve painted cut-paper diorama props, bookbinding spine ribs and ribbon, and interactive camera parallax."
+  },
+  "motif": {
+    "origin": "none",
+    "tier": "everyday",
+    "gloss": "No cultural motif; carousel pop-up book geometry adapted from Dakshi Goel's unfold (MIT)."
+  }
+}

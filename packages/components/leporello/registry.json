@@ -1,0 +1,41 @@
+{
+  "name": "leporello",
+  "type": "component",
+  "stability": "experimental",
+  "title": "Leporello",
+  "description": "Concertina Z-fold pleated brochure and panoramic map: alternates mountain and valley facets with directional crease shading, drag-to-unfold interaction, and flat accessible fallback in quiet and reduced motion.",
+  "version": "0.1.0",
+  "files": [
+    "leporello.js",
+    "leporello.core.js",
+    "leporello.css",
+    "skins/quiet.js",
+    "skins/warm.js",
+    "skins/playful.js",
+    "leporello.prompt.md",
+    "leporello.docs.md"
+  ],
+  "dependencies": [
+    "core-component",
+    "core-announce",
+    "core",
+    "paper",
+    "tokens"
+  ],
+  "registers": [
+    "quiet",
+    "warm",
+    "playful"
+  ],
+  "prompt": "leporello.prompt.md",
+  "docs": "leporello.docs.md",
+  "budget": {
+    "jsBytes": 36864,
+    "reason": "Decision 0005: 12 KB of behaviour plus 8 KB for each of three skins; the shared paper pleat core is budgeted apart."
+  },
+  "motif": {
+    "origin": "none",
+    "tier": "everyday",
+    "gloss": "No cultural motif; concertina Z-fold accordion book geometry."
+  }
+}

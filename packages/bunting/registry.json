@@ -1,0 +1,30 @@
+{
+  "name": "bunting",
+  "type": "package",
+  "stability": "experimental",
+  "title": "Bunting: a cord of pennants and a cloth banner",
+  "description": "A carrier of words tied between two palms, with its physics. bunting.js is pure and runs in Node: makeScene stands the palms under the engine's capped wind, tieOn finds the points on the posed trunks, catenary is the exact hanging cord of fixed length, makeRig lays a caption playlist in the carrier's own flat coordinates, and pennantFrame and bannerFrame give a string of pennants (damped pendulums with flutter) or a cloth banner (a modal cloth on fixed-length ropes, a stiffer printed panel, swept back toward the sea between captions) at any time, with the lull that draws the ropes taut while a caption is read. bannerCarrier and pennantCarriers hand each frame to the engine's carrier kit (defineCarrier), so its legibility gauges read them. draw.js is the canvas side: ropes, the wrap round the trunk, cloth shaded from one sun, glyphs printed through the cloth's own map, shadows on sand and trunk. koel.js is the bird that lands on the rope. The Pataka scene is built on it.",
+  "version": "0.1.0",
+  "files": [
+    "bunting.js",
+    "draw.js",
+    "koel.js",
+    "kit.js",
+    "bunting.prompt.md"
+  ],
+  "dependencies": [
+    "engine",
+    "palm",
+    "type"
+  ],
+  "prompt": "bunting.prompt.md",
+  "budget": {
+    "jsBytes": 108544,
+    "reason": "The physics of two carriers and their playlist in bunting.js (about half of it comments), the whole drawing in draw.js (cloth, shading wash, folds, border, ropes, ties, shadows) and the koel in koel.js. Opt-in by import: a page that draws no bunting never loads it. Raised 2 KB at fix round 1 (19 Oct) for the legibility floor (a banner caption too long for it is cut into beats, pennantFits for a forced string) and the print-check's no-print switch."
+  },
+  "motif": {
+    "origin": "goa",
+    "tier": "everyday",
+    "gloss": "A string of pennants or a feast banner tied between two coconut palms, carrying words printed on cloth that moves in the wind."
+  }
+}

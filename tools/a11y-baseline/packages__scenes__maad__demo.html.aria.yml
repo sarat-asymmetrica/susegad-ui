@@ -1,0 +1,18 @@
+- main:
+  - heading "Maad" [level=1]
+  - paragraph
+  - img "Coconut palms along a shore at dusk"
+  - heading "Welcome to the coast" [level=2]
+  - paragraph
+  - button "Pause animation"
+  - status
+  - group "Register":
+    - radio "Quiet"
+    - radio "Warm" [checked]
+    - radio "Playful"
+  - slider "Wind": "1"
+  - checkbox "Dark"
+  - checkbox "Text over the sky" [checked]
+  - button "Another shore"
+  - button "Start again"
+  - paragraph

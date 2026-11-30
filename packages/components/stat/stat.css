@@ -50,7 +50,6 @@ sg-stat {
   color: var(--sg-text);
   font-size: var(--sg-stat-body);
   line-height: 1.35;
-  font-variant-numeric: tabular-nums;
 }
 /* the floor: nothing under 18 px on a phone */
 @media (max-width: 30rem) {

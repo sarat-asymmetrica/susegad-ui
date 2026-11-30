@@ -298,10 +298,30 @@ const installed = new WeakMap(); // htmx object -> the extension install() made 
  * `manifest` is custom-elements.json (the library's generated manifest); without it every piece gets the patch
  * treatment, which is right for everything except <sg-scene>.
  */
+/**
+ * Chromium 143 and some Android WebViews throw on the 2-argument call
+ * `Document.parseHTMLUnsafe(html, {})` that htmx 4.0.1 makes during swaps.
+ * Probe once and wrap to a 1-argument call only when the second argument throws.
+ */
+export function shimParseHTMLUnsafe(Doc = globalThis.Document) {
+  if (!Doc || typeof Doc.parseHTMLUnsafe !== 'function' || Doc.parseHTMLUnsafe.__sgShimmed) return false;
+  try {
+    Doc.parseHTMLUnsafe('', {});
+    return false;
+  } catch {
+    const orig = Doc.parseHTMLUnsafe;
+    const wrapped = function parseHTMLUnsafe(html) { return orig.call(this, html); };
+    wrapped.__sgShimmed = true;
+    Doc.parseHTMLUnsafe = wrapped;
+    return true;
+  }
+}
+
 export function install(htmx = globalThis.htmx, options = {}) {
   if (!htmx?.registerExtension) throw new Error('susegad htmx: htmx 4 is not loaded (htmx.registerExtension is missing)');
   // a second call (a hot reload) returns the first install: its baselines are the ones the pieces were recorded in
   if (installed.has(htmx)) return installed.get(htmx);
+  shimParseHTMLUnsafe();
   const ext = createExtension({ htmx, ...options });
   watchDefinitions(ext.trackExisting);
   // pieces defined before install(): there is no pristine markup left to record, and the adapter says so on first use

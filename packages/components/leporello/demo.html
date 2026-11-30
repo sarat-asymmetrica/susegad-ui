@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/tools/harness/demo.js"></script>
+<link rel="stylesheet" href="/packages/tokens/fonts.css">
+<link rel="stylesheet" href="/packages/tokens/tokens.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leporello</title>
+<link rel="stylesheet" href="./leporello.css">
+<style>
+  :root {
+    --pano-sky-0: light-dark(#9dc1d2, #070d20);
+    --pano-sky-1: light-dark(#c7dce1, #111d40);
+    --pano-sky-2: light-dark(#efe0c6, #202d54);
+    --pano-sky-3: light-dark(#f6cf9e, #3d3556);
+    --pano-sun: light-dark(#fff5d8, #f2e5be);
+    --pano-sun-halo: light-dark(rgba(255, 224, 152, 0.55), rgba(214, 198, 154, 0.25));
+    --pano-cloud: light-dark(rgba(255, 250, 240, 0.62), rgba(145, 165, 210, 0.14));
+    --pano-hill-far: light-dark(#8ea5b2, #172447);
+    --pano-hill-mid: light-dark(#6d888b, #1d2d4e);
+    --pano-water-0: light-dark(#7ca1a8, #12213d);
+    --pano-water-1: light-dark(#4e7c84, #0d1931);
+    --pano-water-2: light-dark(#335c69, #081224);
+    --pano-ripple-hi: light-dark(rgba(255, 244, 214, 0.52), rgba(212, 224, 248, 0.30));
+    --pano-ripple-lo: light-dark(rgba(26, 48, 62, 0.28), rgba(4, 8, 18, 0.58));
+    --pano-laterite: light-dark(#a84c32, #6f3528);
+    --pano-laterite-hi: light-dark(#c66747, #8b4736);
+    --pano-laterite-dk: light-dark(#692b1c, #421c15);
+    --pano-ochre: light-dark(#e3b659, #9f7c3c);
+    --pano-ochre-dk: light-dark(#b78834, #705426);
+    --pano-tile: light-dark(#9f432b, #61291c);
+    --pano-lime: light-dark(#f5eedc, #c7cfd9);
+    --pano-lime-sh: light-dark(#cbc6b8, #7e8da8);
+    --pano-palm-hi: light-dark(#648b3b, #3a5c32);
+    --pano-palm-mid: light-dark(#456a2b, #274425);
+    --pano-palm-dk: light-dark(#2a461c, #182b18);
+    --pano-trunk: light-dark(#7b5a44, #4c3b34);
+    --pano-ink: light-dark(#242e47, #0c1222);
+    --pano-lantern: light-dark(#ffd980, #ffcb6b);
+  }
+  .pano-night-only { opacity: 0; }
+  .pano-day-only { opacity: 1; }
+  :root[data-theme="dark"] .pano-night-only { opacity: 1; }
+  :root[data-theme="dark"] .pano-day-only { opacity: 0; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .pano-night-only { opacity: 1; }
+    :root:not([data-theme="light"]) .pano-day-only { opacity: 0; }
+  }
+
+  body {
+    margin: 0;
+    padding: 1.5rem;
+    background: var(--sg-ground, var(--sg-surface));
+    color: var(--sg-text);
+    font-family: var(--sg-font-body, system-ui, sans-serif);
+  }
+  .shell {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: grid;
+    gap: 1.25rem;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+  }
+  h1 {
+    margin: 0;
+    font-family: var(--sg-font-display, Georgia, serif);
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    line-height: 1.15;
+  }
+  .lead {
+    margin: 0.3rem 0 0;
+    color: var(--sg-text-soft);
+    max-width: 56ch;
+  }
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .bar button {
+    padding: 0.45rem 0.8rem;
+    min-block-size: 38px;
+    border-radius: 6px;
+    border: 1px solid var(--sg-rule-strong);
+    background: var(--sg-surface-raised, var(--sg-surface));
+    color: var(--sg-text);
+    font: 500 0.875rem / 1 var(--sg-font-body, system-ui, sans-serif);
+    cursor: pointer;
+  }
+  .bar button:hover {
+    border-color: var(--sg-accent);
+    color: var(--sg-accent-text);
+  }
+  .bar button:active {
+    transform: translateY(1px);
+  }
+  .bar button[aria-pressed="true"] {
+    background: var(--sg-text);
+    color: var(--sg-surface);
+    border-color: var(--sg-text);
+  }
+  .bar button:focus-visible {
+    outline: var(--sg-focus-width, 2px) solid var(--sg-focus);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bar button:active { transform: none; }
+  }
+  @media (max-width: 640px) {
+    body { padding: 1rem; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <div>
+      <h1>Mandovi crossing leporello</h1>
+      <p class="lead">Drag horizontally, use the arrow keys, or slide the fold control to compress and flatten this four-panel river chart.</p>
+    </div>
+    <div class="bar" role="group" aria-label="Register and theme">
+      <button type="button" data-reg="warm" aria-pressed="true">Warm</button>
+      <button type="button" data-reg="playful" aria-pressed="false">Playful</button>
+      <button type="button" data-reg="quiet" aria-pressed="false">Quiet</button>
+      <button type="button" data-theme-toggle aria-pressed="false">Dark</button>
+    </div>
+  </header>
+
+  <sg-leporello id="map" open="0.68" label="Mandovi crossing panoramic brochure">
+    <div data-panorama>
+      <svg viewBox="0 0 1600 360" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="mvSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--pano-sky-0)"/>
+            <stop offset="38%" stop-color="var(--pano-sky-1)"/>
+            <stop offset="76%" stop-color="var(--pano-sky-2)"/>
+            <stop offset="100%" stop-color="var(--pano-sky-3)"/>
+          </linearGradient>
+
+          <radialGradient id="mvSun" cx="0.89" cy="0.22" r="0.32">
+            <stop offset="0%" stop-color="var(--pano-sun)" stop-opacity="0.95"/>
+            <stop offset="28%" stop-color="var(--pano-sun-halo)"/>
+            <stop offset="100%" stop-color="var(--pano-sun-halo)" stop-opacity="0"/>
+          </radialGradient>
+
+          <linearGradient id="mvWater" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--pano-water-0)"/>
+            <stop offset="45%" stop-color="var(--pano-water-1)"/>
+            <stop offset="100%" stop-color="var(--pano-water-2)"/>
+          </linearGradient>
+
+          <linearGradient id="mvShimmer" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--pano-sun)" stop-opacity="0.58"/>
+            <stop offset="55%" stop-color="var(--pano-sun)" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="var(--pano-sun)" stop-opacity="0.02"/>
+          </linearGradient>
+
+          <linearGradient id="mvLaterite" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--pano-laterite-hi)"/>
+            <stop offset="60%" stop-color="var(--pano-laterite)"/>
+            <stop offset="100%" stop-color="var(--pano-laterite-dk)"/>
+          </linearGradient>
+
+          <linearGradient id="mvBluff" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="var(--pano-laterite-hi)"/>
+            <stop offset="55%" stop-color="var(--pano-laterite)"/>
+            <stop offset="100%" stop-color="var(--pano-laterite-dk)"/>
+          </linearGradient>
+
+          <linearGradient id="mvOchre" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="var(--pano-ochre)"/>
+            <stop offset="78%" stop-color="var(--pano-ochre)"/>
+            <stop offset="100%" stop-color="var(--pano-ochre-dk)"/>
+          </linearGradient>
+
+          <linearGradient id="mvCloud" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--pano-cloud)"/>
+            <stop offset="100%" stop-color="var(--pano-cloud)" stop-opacity="0"/>
+          </linearGradient>
+
+          <radialGradient id="mvLanternGlow" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0%" stop-color="var(--pano-lantern)" stop-opacity="0.85"/>
+            <stop offset="45%" stop-color="var(--pano-lantern)" stop-opacity="0.24"/>
+            <stop offset="100%" stop-color="var(--pano-lantern)" stop-opacity="0"/>
+          </radialGradient>
+
+          <filter id="mvCloudSoft" x="-10%" y="-25%" width="120%" height="150%">
+            <feGaussianBlur stdDeviation="4.5"/>
+          </filter>
+
+          <filter id="mvGrain" x="0%" y="0%" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" seed="7" result="noise"/>
+            <feColorMatrix type="saturate" values="0" in="noise" result="gray"/>
+            <feComponentTransfer in="gray">
+              <feFuncA type="linear" slope="0.045"/>
+            </feComponentTransfer>
+          </filter>
+        </defs>
+
+        <!-- Continuous Watercolor Sky -->
+        <rect x="0" y="0" width="1600" height="182" fill="url(#mvSky)"/>
+        <rect x="0" y="0" width="1600" height="190" fill="url(#mvSun)"/>
+
+        <!-- Nocturnal crescent moon and stars (visible in dark chart mode) -->
+        <g class="pano-night-only">
+          <circle cx="94" cy="42" r="1" fill="#edf2ff" opacity="0.75"/>
+          <circle cx="242" cy="28" r="1.2" fill="#edf2ff" opacity="0.65"/>
+          <circle cx="368" cy="54" r="0.9" fill="#edf2ff" opacity="0.55"/>
+          <circle cx="512" cy="30" r="1.3" fill="#edf2ff" opacity="0.8"/>
+          <circle cx="674" cy="44" r="1" fill="#edf2ff" opacity="0.6"/>
+          <circle cx="792" cy="24" r="1.1" fill="#edf2ff" opacity="0.72"/>
+          <circle cx="945" cy="36" r="1.2" fill="#edf2ff" opacity="0.75"/>
+          <circle cx="1118" cy="28" r="0.9" fill="#edf2ff" opacity="0.6"/>
+          <circle cx="1290" cy="48" r="1.1" fill="#edf2ff" opacity="0.68"/>
+          <circle cx="1510" cy="34" r="1.2" fill="#edf2ff" opacity="0.78"/>
+          <path d="M1424,54 a13,13 0 1,0 16,16 a10,10 0 1,1 -16,-16 z" fill="#f6eccb" opacity="0.92"/>
+        </g>
+
+        <!-- Sun disc over Arabian Sea mouth (daylight) -->
+        <circle class="pano-day-only" cx="1430" cy="74" r="18" fill="var(--pano-sun)"/>
+
+        <!-- Continuous feathered monsoon cloud washes crossing panel seams -->
+        <g filter="url(#mvCloudSoft)">
+          <ellipse cx="235" cy="86" rx="135" ry="18" fill="url(#mvCloud)"/>
+          <ellipse cx="385" cy="80" rx="140" ry="16" fill="url(#mvCloud)"/>
+          <ellipse cx="695" cy="68" rx="155" ry="19" fill="url(#mvCloud)"/>
+          <ellipse cx="890" cy="76" rx="135" ry="15" fill="url(#mvCloud)"/>
+          <ellipse cx="1210" cy="84" rx="145" ry="17" fill="url(#mvCloud)"/>
+        </g>
+
+        <!-- Distant atmospheric Chorao and Divar ridge hills -->
+        <path d="M0,174 L0,150 Q110,132 230,146 Q350,126 475,144 Q610,130 740,148 Q865,134 995,146 Q1125,128 1245,152 Q1300,164 1345,174 Z" fill="var(--pano-hill-far)" opacity="0.62"/>
+        <path d="M0,176 L0,160 Q145,146 285,158 Q420,144 555,160 Q690,148 845,158 Q990,142 1140,156 Q1235,162 1280,176 Z" fill="var(--pano-hill-mid)" opacity="0.68"/>
+
+        <!-- Continuous Mandovi Estuary & Open Sea Horizon -->
+        <rect x="0" y="174" width="1600" height="186" fill="url(#mvWater)"/>
+
+        <!-- Sun/moon shimmer column on open sea mouth (Panel 4) -->
+        <path d="M1370,175 L1510,175 L1575,360 L1320,360 Z" fill="url(#mvShimmer)"/>
+
+        <!-- Distant horizon mist line -->
+        <line x1="0" y1="175" x2="1600" y2="175" stroke="var(--pano-sun)" stroke-opacity="0.35" stroke-width="1.2"/>
+
+        <!-- Sweeping brackish current ribbons flowing seamlessly across all 4 panels -->
+        <g fill="none" stroke-linecap="round">
+          <path d="M180,224 Q330,210 470,226 T760,220 T1060,232 T1370,218 T1590,226" stroke="var(--pano-ripple-hi)" stroke-width="2.2" opacity="0.45"/>
+          <path d="M120,256 Q290,242 440,260 T740,252 T1030,268 T1360,254 T1580,264" stroke="var(--pano-ripple-lo)" stroke-width="2.5" opacity="0.48"/>
+          <path d="M220,296 Q385,282 545,302 T860,294 T1180,308 T1490,298" stroke="var(--pano-ripple-hi)" stroke-width="2" opacity="0.38"/>
+          <path d="M260,332 Q445,318 630,336 T980,328 T1330,340 T1585,332" stroke="var(--pano-ripple-lo)" stroke-width="2.6" opacity="0.42"/>
+        </g>
+
+        <!-- Fine water shimmer flecks -->
+        <g stroke="var(--pano-ripple-hi)" stroke-linecap="round" opacity="0.72">
+          <line x1="352" y1="196" x2="386" y2="196" stroke-width="1.4"/>
+          <line x1="418" y1="210" x2="458" y2="210" stroke-width="1.5"/>
+          <line x1="548" y1="192" x2="588" y2="192" stroke-width="1.2"/>
+          <line x1="688" y1="286" x2="736" y2="286" stroke-width="1.6"/>
+          <line x1="772" y1="204" x2="824" y2="204" stroke-width="1.4"/>
+          <line x1="882" y1="316" x2="926" y2="316" stroke-width="1.4"/>
+          <line x1="1384" y1="190" x2="1474" y2="190" stroke-width="1.8"/>
+          <line x1="1402" y1="212" x2="1496" y2="212" stroke-width="2"/>
+          <line x1="1392" y1="238" x2="1484" y2="238" stroke-width="1.8"/>
+          <line x1="1418" y1="274" x2="1478" y2="274" stroke-width="1.5"/>
+        </g>
+
+        <!-- PANEL 1 (0..400): PANAJI QUAY -->
+        <g id="panajiQuay">
+          <!-- Distant riverside treeline behind Panaji customs house -->
+          <path d="M0,185 Q42,146 95,164 Q142,138 194,162 Q225,148 252,175 L252,205 L0,205 Z" fill="var(--pano-palm-mid)" opacity="0.78"/>
+
+          <!-- Colonial Yellow-Ochre Waterfront Facade -->
+          <rect x="12" y="108" width="166" height="114" fill="url(#mvOchre)"/>
+          <rect x="148" y="108" width="30" height="114" fill="var(--pano-ochre-dk)" opacity="0.55"/>
+
+          <!-- Terracotta Mangalore-Tile Pitched Roof -->
+          <polygon points="4,112 96,74 188,112" fill="var(--pano-tile)"/>
+          <polygon points="96,74 188,112 188,117 96,80" fill="var(--pano-laterite-dk)" opacity="0.65"/>
+          <line x1="10" y1="112" x2="182" y2="112" stroke="var(--pano-lime)" stroke-width="2.4"/>
+
+          <!-- Lime-washed Pilasters & Cornice -->
+          <rect x="10" y="114" width="170" height="5" fill="var(--pano-lime)" opacity="0.88"/>
+          <rect x="18" y="119" width="7" height="103" fill="var(--pano-lime)" opacity="0.82"/>
+          <rect x="68" y="119" width="7" height="103" fill="var(--pano-lime)" opacity="0.82"/>
+          <rect x="118" y="119" width="7" height="103" fill="var(--pano-lime)" opacity="0.82"/>
+          <rect x="166" y="119" width="7" height="103" fill="var(--pano-lime)" opacity="0.82"/>
+
+          <!-- Upper Louvered Shutters -->
+          <rect x="33" y="128" width="27" height="32" rx="1" fill="var(--pano-palm-dk)"/>
+          <rect x="83" y="128" width="27" height="32" rx="1" fill="var(--pano-palm-dk)"/>
+          <rect x="133" y="128" width="27" height="32" rx="1" fill="var(--pano-palm-dk)"/>
+          <rect x="36" y="132" width="9" height="24" fill="var(--pano-lantern)" opacity="0.28"/>
+          <rect x="86" y="132" width="9" height="24" fill="var(--pano-lantern)" opacity="0.24"/>
+
+          <!-- Arched Veranda Colonnade -->
+          <path d="M30,222 L30,188 A16,16 0 0,1 62,188 L62,222 Z" fill="var(--pano-ink)" opacity="0.84"/>
+          <path d="M80,222 L80,188 A16,16 0 0,1 112,188 L112,222 Z" fill="var(--pano-ink)" opacity="0.84"/>
+          <path d="M130,222 L130,188 A16,16 0 0,1 162,188 L162,222 Z" fill="var(--pano-ink)" opacity="0.84"/>
+
+          <!-- Warm Quay Lantern under veranda arch -->
+          <circle cx="96" cy="184" r="22" fill="url(#mvLanternGlow)"/>
+          <circle cx="96" cy="184" r="3.2" fill="var(--pano-lantern)"/>
+
+          <!-- Warm Laterite Quay Wall & Ferry Ramp -->
+          <polygon points="0,218 228,218 336,276 362,294 285,360 0,360" fill="url(#mvLaterite)"/>
+          <polygon points="222,218 336,276 318,288 206,232" fill="var(--pano-laterite-hi)" opacity="0.72"/>
+          <!-- Laterite masonry block courses -->
+          <g stroke="var(--pano-laterite-dk)" stroke-width="1" opacity="0.48">
+            <line x1="0" y1="240" x2="245" y2="240"/>
+            <line x1="0" y1="262" x2="292" y2="262"/>
+            <line x1="0" y1="286" x2="340" y2="286"/>
+            <line x1="0" y1="312" x2="318" y2="312"/>
+            <line x1="48" y1="218" x2="48" y2="240"/>
+            <line x1="112" y1="218" x2="112" y2="240"/>
+            <line x1="176" y1="218" x2="176" y2="240"/>
+            <line x1="78" y1="240" x2="78" y2="262"/>
+            <line x1="154" y1="240" x2="154" y2="262"/>
+            <line x1="216" y1="240" x2="216" y2="262"/>
+            <line x1="42" y1="262" x2="42" y2="286"/>
+            <line x1="126" y1="262" x2="126" y2="286"/>
+            <line x1="204" y1="262" x2="204" y2="286"/>
+          </g>
+          <!-- Wet moss & dark tidal wash at water edge -->
+          <path d="M278,256 Q315,268 358,292 Q325,322 282,360 L254,360 Q282,315 304,292 Q284,274 266,262 Z" fill="var(--pano-ink)" opacity="0.34"/>
+
+          <!-- Ferry Bell Post & Lantern -->
+          <line x1="196" y1="152" x2="196" y2="220" stroke="var(--pano-ink)" stroke-width="3.2"/>
+          <line x1="196" y1="158" x2="214" y2="158" stroke="var(--pano-ink)" stroke-width="2.2"/>
+          <path d="M209,158 L215,158 L217,167 L207,167 Z" fill="var(--pano-ochre)"/>
+          <circle cx="196" cy="152" r="14" fill="url(#mvLanternGlow)"/>
+
+          <!-- Waiting traveler silhouette on quay -->
+          <circle cx="144" cy="197" r="4" fill="var(--pano-ink)"/>
+          <path d="M138,220 L140,203 L148,203 L150,220 Z" fill="var(--pano-ink)"/>
+
+          <!-- Iron Bollard, Coiled Rope & Heavy Ferry Chain -->
+          <rect x="239" y="218" width="12" height="19" rx="2" fill="var(--pano-ink)"/>
+          <ellipse cx="245" cy="218" rx="8.5" ry="3" fill="var(--pano-ink)"/>
+          <ellipse cx="232" cy="238" rx="11" ry="4" fill="none" stroke="var(--pano-ochre)" stroke-width="2.2"/>
+          <path d="M249,227 Q284,270 338,274" fill="none" stroke="var(--pano-ink)" stroke-width="2.8" stroke-dasharray="4 3"/>
+
+          <!-- Surf lapping onto laterite ramp crossing seam x=400 -->
+          <path d="M322,272 Q355,270 385,278 T435,274" fill="none" stroke="var(--pano-sun)" stroke-width="2.2" opacity="0.65"/>
+        </g>
+
+        <!-- PANEL 2 (400..800): MID-CHANNEL -->
+        <g id="midChannel">
+          <!-- Wooden Fishing Stakes (Khunte) left & right -->
+          <g stroke="var(--pano-trunk)" stroke-linecap="round">
+            <line x1="428" y1="168" x2="434" y2="246" stroke-width="3"/>
+            <line x1="448" y1="176" x2="452" y2="240" stroke-width="2.4"/>
+            <line x1="468" y1="184" x2="470" y2="236" stroke-width="2.2"/>
+            <line x1="426" y1="194" x2="472" y2="202" stroke-width="1.8"/>
+            <line x1="744" y1="172" x2="740" y2="238" stroke-width="2.6"/>
+            <line x1="766" y1="180" x2="764" y2="234" stroke-width="2.2"/>
+            <line x1="740" y1="196" x2="770" y2="200" stroke-width="1.6"/>
+          </g>
+          <!-- Subtle stake reflections in water -->
+          <g stroke="var(--pano-ripple-lo)" stroke-width="2" opacity="0.5">
+            <line x1="434" y1="246" x2="435" y2="274"/>
+            <line x1="452" y1="240" x2="452" y2="262"/>
+            <line x1="740" y1="238" x2="740" y2="264"/>
+          </g>
+          <!-- White egret perched on fishing stake -->
+          <path d="M427,168 Q424,162 428,159 Q432,160 434,165 Z" fill="var(--pano-lime)"/>
+
+          <!-- Braided V-wake & churn behind ferry -->
+          <path d="M512,248 Q465,244 410,238 M512,254 Q455,264 388,274" fill="none" stroke="var(--pano-sun)" stroke-width="2.6" opacity="0.62" stroke-linecap="round"/>
+          <path d="M512,251 Q460,255 418,258" fill="none" stroke="var(--pano-lime)" stroke-width="3" opacity="0.45" stroke-dasharray="10 6" stroke-linecap="round"/>
+
+          <!-- Ferry Hull Reflection -->
+          <ellipse cx="608" cy="264" rx="92" ry="12" fill="var(--pano-ink)" opacity="0.28"/>
+
+          <!-- Goan Flat-Bottom Car-Ferry -->
+          <g id="carFerry">
+            <!-- Hinged stern & bow loading ramps -->
+            <polygon points="502,222 522,238 522,248 498,230" fill="var(--pano-ink)"/>
+            <polygon points="694,238 718,220 722,226 696,248" fill="var(--pano-ink)"/>
+
+            <!-- Cargo silhouettes on deck: scooters & classic yellow-top taxi -->
+            <path d="M542,234 L548,222 L556,222 L560,234 Z" fill="var(--pano-ink)" opacity="0.88"/>
+            <path d="M566,234 L570,221 L596,220 L604,234 Z" fill="var(--pano-ink)"/>
+            <rect x="572" y="218" width="18" height="4" rx="1" fill="var(--pano-ochre)"/>
+            <circle cx="574" cy="234" r="3.5" fill="var(--pano-ink)"/>
+            <circle cx="596" cy="234" r="3.5" fill="var(--pano-ink)"/>
+            <!-- Scooter + rider -->
+            <circle cx="672" cy="233" r="3" fill="var(--pano-ink)"/>
+            <path d="M666,232 L670,220 L677,220 L678,232 Z" fill="var(--pano-laterite)"/>
+
+            <!-- Main low-freeboard ferry hull -->
+            <polygon points="516,236 698,236 688,254 524,254" fill="var(--pano-ochre)"/>
+            <polygon points="522,249 690,249 686,256 526,256" fill="var(--pano-laterite)"/>
+            <line x1="518" y1="236" x2="696" y2="236" stroke="var(--pano-lime)" stroke-width="1.8"/>
+
+            <!-- Side Wheelhouse Cabin -->
+            <rect x="612" y="206" width="46" height="30" rx="1" fill="var(--pano-lime)"/>
+            <rect x="612" y="206" width="46" height="6" fill="var(--pano-laterite)"/>
+            <rect x="618" y="215" width="14" height="9" rx="1" fill="var(--pano-ink)"/>
+            <rect x="636" y="215" width="14" height="9" rx="1" fill="var(--pano-ink)"/>
+            <circle cx="622" cy="220" r="9" fill="url(#mvLanternGlow)"/>
+            <!-- Mast & signal pennant -->
+            <line x1="636" y1="184" x2="636" y2="206" stroke="var(--pano-ink)" stroke-width="2"/>
+            <polygon points="636,185 652,189 636,193" fill="var(--pano-laterite)"/>
+            <!-- Life ring on hull -->
+            <circle cx="546" cy="244" r="4.5" fill="none" stroke="var(--pano-lime)" stroke-width="2"/>
+          </g>
+
+          <!-- Wheeling seabirds / Brahminy kites -->
+          <g fill="none" stroke="var(--pano-ink)" stroke-width="1.7" stroke-linecap="round">
+            <path d="M466,76 Q474,69 480,76 Q486,69 494,76"/>
+            <path d="M512,94 Q518,88 523,94 Q528,88 534,94"/>
+            <path d="M668,66 Q677,58 684,66 Q691,58 700,66"/>
+          </g>
+        </g>
+
+        <!-- PANEL 3 (800..1200): BETIM JETTY -->
+        <g id="betimJetty">
+          <!-- Warm Red-Earth North Bank Shore flowing seamlessly across x=1200 into Reis Magos bluff -->
+          <path d="M880,258 Q920,232 985,222 Q1080,206 1200,192 L1200,360 L875,360 Q868,305 880,258 Z" fill="url(#mvLaterite)"/>
+          <!-- Winding red-earth jetty road -->
+          <path d="M918,248 Q1010,242 1095,254 Q1155,264 1200,254 L1200,278 Q1145,292 1070,278 Q985,266 908,266 Z" fill="var(--pano-laterite-hi)" opacity="0.78"/>
+          <!-- Lush coastal grass & undergrowth -->
+          <path d="M904,226 Q955,198 1015,212 Q1075,188 1140,206 Q1176,192 1200,198 L1200,232 Q1135,230 1070,236 Q985,232 904,234 Z" fill="var(--pano-palm-mid)"/>
+
+          <!-- Betim Stone Jetty Pier -->
+          <polygon points="824,236 938,236 944,254 818,254" fill="var(--pano-lime-sh)"/>
+          <polygon points="824,236 938,236 934,242 820,242" fill="var(--pano-lime)"/>
+          <!-- Jetty timber pilings -->
+          <g stroke="var(--pano-trunk)" stroke-width="4" stroke-linecap="round">
+            <line x1="830" y1="234" x2="830" y2="274"/>
+            <line x1="866" y1="234" x2="866" y2="270"/>
+            <line x1="904" y1="234" x2="904" y2="266"/>
+          </g>
+          <line x1="820" y1="274" x2="898" y2="274" stroke="var(--pano-ripple-hi)" stroke-width="1.5" opacity="0.55"/>
+
+          <!-- Moored wooden dugout canoe (odi) -->
+          <path d="M792,262 Q825,274 862,262 Q846,278 808,278 Z" fill="var(--pano-trunk)"/>
+          <line x1="806" y1="265" x2="846" y2="265" stroke="var(--pano-ochre)" stroke-width="1.6"/>
+
+          <!-- Woven bamboo fish/mango baskets on landing -->
+          <g>
+            <ellipse cx="944" cy="242" rx="9" ry="6" fill="var(--pano-ochre)"/>
+            <ellipse cx="944" cy="239" rx="8" ry="2.5" fill="var(--pano-ochre-dk)"/>
+            <ellipse cx="963" cy="245" rx="8" ry="5.5" fill="var(--pano-ochre-dk)"/>
+            <ellipse cx="963" cy="242" rx="7" ry="2.2" fill="var(--pano-ochre)"/>
+            <ellipse cx="953" cy="233" rx="6.5" ry="4.5" fill="var(--pano-ochre)"/>
+          </g>
+
+          <!-- Swaying Coconut Palm Grove (Maad craft) -->
+          <g id="coconutPalms">
+            <!-- Palm 1 (leaning gently over water) -->
+            <path d="M976,222 Q958,158 938,104" fill="none" stroke="var(--pano-trunk)" stroke-width="6.5" stroke-linecap="round"/>
+            <g transform="translate(938,104)">
+              <path d="M0,0 Q-38,-14 -62,8 Q-36,-4 0,0" fill="var(--pano-palm-dk)"/>
+              <path d="M0,0 Q-44,6 -58,34 Q-30,14 0,0" fill="var(--pano-palm-mid)"/>
+              <path d="M0,0 Q-22,-32 -44,-22 Q-18,-20 0,0" fill="var(--pano-palm-hi)"/>
+              <path d="M0,0 Q18,-36 46,-24 Q20,-18 0,0" fill="var(--pano-palm-hi)"/>
+              <path d="M0,0 Q42,-10 58,16 Q28,-2 0,0" fill="var(--pano-palm-mid)"/>
+              <path d="M0,0 Q26,18 32,44 Q14,18 0,0" fill="var(--pano-palm-dk)"/>
+              <circle cx="-3" cy="4" r="3" fill="var(--pano-trunk)"/>
+              <circle cx="3" cy="4" r="3" fill="var(--pano-trunk)"/>
+            </g>
+
+            <!-- Palm 2 (tall central spire) -->
+            <path d="M1044,218 Q1038,140 1022,72" fill="none" stroke="var(--pano-trunk)" stroke-width="7.5" stroke-linecap="round"/>
+            <g transform="translate(1022,72)">
+              <path d="M0,0 Q-48,-18 -74,10 Q-40,-6 0,0" fill="var(--pano-palm-mid)"/>
+              <path d="M0,0 Q-50,12 -64,42 Q-34,16 0,0" fill="var(--pano-palm-dk)"/>
+              <path d="M0,0 Q-24,-38 -52,-28 Q-20,-22 0,0" fill="var(--pano-palm-hi)"/>
+              <path d="M0,0 Q24,-40 56,-24 Q24,-20 0,0" fill="var(--pano-palm-hi)"/>
+              <path d="M0,0 Q48,-8 68,20 Q34,0 0,0" fill="var(--pano-palm-mid)"/>
+              <path d="M0,0 Q30,22 36,52 Q16,20 0,0" fill="var(--pano-palm-dk)"/>
+              <circle cx="-3" cy="5" r="3.4" fill="var(--pano-trunk)"/>
+              <circle cx="3" cy="5" r="3.4" fill="var(--pano-trunk)"/>
+            </g>
+
+            <!-- Palm 3 (lower lush crown) -->
+            <path d="M1088,220 Q1102,164 1114,116" fill="none" stroke="var(--pano-trunk)" stroke-width="6" stroke-linecap="round"/>
+            <g transform="translate(1114,116)">
+              <path d="M0,0 Q-38,-12 -58,12 Q-30,-2 0,0" fill="var(--pano-palm-dk)"/>
+              <path d="M0,0 Q-20,-28 -44,-18 Q-16,-14 0,0" fill="var(--pano-palm-hi)"/>
+              <path d="M0,0 Q20,-30 46,-16 Q20,-12 0,0" fill="var(--pano-palm-hi)"/>
+              <path d="M0,0 Q42,-2 56,22 Q28,4 0,0" fill="var(--pano-palm-mid)"/>
+              <path d="M0,0 Q22,20 26,44 Q10,18 0,0" fill="var(--pano-palm-dk)"/>
+            </g>
+
+            <!-- Palm 4 (bridging into Panel 4 bluff) -->
+            <path d="M1156,214 Q1166,154 1178,94" fill="none" stroke="var(--pano-trunk)" stroke-width="6.5" stroke-linecap="round"/>
+            <g transform="translate(1178,94)">
+              <path d="M0,0 Q-42,-14 -64,12 Q-34,-4 0,0" fill="var(--pano-palm-mid)"/>
+              <path d="M0,0 Q-18,-32 -44,-22 Q-16,-16 0,0" fill="var(--pano-palm-hi)"/>
+              <path d="M0,0 Q24,-32 50,-16 Q22,-12 0,0" fill="var(--pano-palm-hi)"/>
+              <path d="M0,0 Q44,-2 62,22 Q32,4 0,0" fill="var(--pano-palm-mid)"/>
+              <path d="M0,0 Q18,22 22,46 Q10,18 0,0" fill="var(--pano-palm-dk)"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- PANEL 4 (1200..1600): REIS MAGOS -->
+        <g id="reisMagos">
+          <!-- Terraced Red-Laterite Coastal Bluff rising from x=1200 -->
+          <path d="M1200,192 Q1225,168 1255,158 L1432,158 Q1458,184 1480,236 Q1492,272 1502,298 Q1445,326 1350,342 Q1265,356 1200,360 Z" fill="url(#mvBluff)"/>
+          <!-- Cliff strata & shadow folds -->
+          <path d="M1255,158 L1432,158 L1462,216 L1388,244 L1292,224 L1220,248 L1200,224 Z" fill="var(--pano-laterite-dk)" opacity="0.45"/>
+          <path d="M1240,262 Q1320,244 1405,268 Q1445,278 1485,266" fill="none" stroke="var(--pano-laterite-dk)" stroke-width="2" opacity="0.55"/>
+          <!-- Coastal hillside shrubs -->
+          <path d="M1200,198 Q1226,174 1254,186 Q1284,168 1316,184 Q1340,174 1364,192 L1364,210 L1200,210 Z" fill="var(--pano-palm-mid)" opacity="0.88"/>
+
+          <!-- Sea-washed boulders & curling surf at bluff foot -->
+          <ellipse cx="1456" cy="296" rx="22" ry="11" fill="var(--pano-laterite-dk)"/>
+          <ellipse cx="1484" cy="304" rx="16" ry="8" fill="var(--pano-laterite)"/>
+          <ellipse cx="1426" cy="312" rx="19" ry="9" fill="var(--pano-laterite-dk)"/>
+          <path d="M1412,318 Q1455,310 1498,318 Q1525,314 1554,322" fill="none" stroke="var(--pano-lime)" stroke-width="2.6" opacity="0.72" stroke-linecap="round"/>
+
+          <!-- Whitewashed Reis Magos Fort Ramparts -->
+          <g id="reisMagosFort">
+            <!-- Lower sea bastion -->
+            <polygon points="1244,162 1418,162 1430,136 1252,136" fill="var(--pano-lime)"/>
+            <polygon points="1364,136 1430,136 1418,162 1358,162" fill="var(--pano-lime-sh)"/>
+            <!-- Upper citadel wall -->
+            <polygon points="1272,136 1402,136 1402,102 1272,102" fill="var(--pano-lime)"/>
+            <polygon points="1358,102 1402,102 1402,136 1358,136" fill="var(--pano-lime-sh)"/>
+            <!-- Parapet battlements & embrasures -->
+            <rect x="1270" y="96" width="14" height="7" fill="var(--pano-lime)"/>
+            <rect x="1294" y="96" width="14" height="7" fill="var(--pano-lime)"/>
+            <rect x="1318" y="96" width="14" height="7" fill="var(--pano-lime)"/>
+            <rect x="1342" y="96" width="14" height="7" fill="var(--pano-lime)"/>
+            <rect x="1366" y="96" width="14" height="7" fill="var(--pano-lime-sh)"/>
+            <rect x="1390" y="96" width="14" height="7" fill="var(--pano-lime-sh)"/>
+
+            <!-- Laterite quoin buttresses & dark sea-gate -->
+            <rect x="1252" y="136" width="8" height="26" fill="var(--pano-laterite)"/>
+            <rect x="1316" y="136" width="8" height="26" fill="var(--pano-laterite)"/>
+            <path d="M1284,162 L1284,146 A7,7 0 0,1 1298,146 L1298,162 Z" fill="var(--pano-ink)"/>
+            <path d="M1291,162 L1312,188" stroke="var(--pano-laterite-dk)" stroke-width="3" stroke-dasharray="3 2"/>
+
+            <!-- Corner Watch-Turret (Guarita) with terracotta cap -->
+            <rect x="1418" y="114" width="18" height="26" rx="2" fill="var(--pano-lime)"/>
+            <rect x="1427" y="114" width="9" height="26" fill="var(--pano-lime-sh)"/>
+            <polygon points="1415,115 1427,98 1439,115" fill="var(--pano-tile)"/>
+            <rect x="1424" y="121" width="4" height="8" rx="1" fill="var(--pano-ink)"/>
+
+            <!-- Flagpole & crimson pennant -->
+            <line x1="1334" y1="68" x2="1334" y2="98" stroke="var(--pano-ink)" stroke-width="1.8"/>
+            <polygon points="1334,70 1356,74 1334,79" fill="var(--pano-laterite)"/>
+          </g>
+
+          <!-- Distant lateen-sailed fishing boat on sunlit sea horizon -->
+          <g transform="translate(1538,168)">
+            <path d="M-12,7 L12,7 L8,11 L-9,11 Z" fill="var(--pano-ink)"/>
+            <polygon points="-2,6 1,-12 11,5" fill="var(--pano-lime)"/>
+          </g>
+        </g>
+
+        <!-- Subtle watercolor paper grain wash across full panorama -->
+        <rect x="0" y="0" width="1600" height="360" filter="url(#mvGrain)" opacity="0.9"/>
+      </svg>
+    </div>
+
+    <section data-panel>
+      <h3>1. Panaji quay</h3>
+      <p>Laterite ramp warmed by early sun; bells sound twice before the heavy mooring chains lift.</p>
+    </section>
+    <section data-panel>
+      <h3>2. Mid-channel</h3>
+      <p>Brackish Mandovi currents carry braided wake ribbons past wooden fishing stakes and seabirds.</p>
+    </section>
+    <section data-panel>
+      <h3>3. Betim jetty</h3>
+      <p>Scooters and woven baskets roll ashore along warm red earth beneath swaying coconut palms.</p>
+    </section>
+    <section data-panel>
+      <h3>4. Reis Magos</h3>
+      <p>Whitewashed fort ramparts hold the salt breeze above the red bluff and sunlit sea horizon.</p>
+    </section>
+  </sg-leporello>
+</div>
+
+<script type="module">
+  import './leporello.js';
+
+  const map = document.getElementById('map');
+  const root = document.documentElement;
+  const regButtons = [...document.querySelectorAll('[data-reg]')];
+  const syncReg = reg => {
+    for (const b of regButtons) b.setAttribute('aria-pressed', String(b.dataset.reg === reg));
+  };
+  syncReg(root.dataset.register || map.getAttribute('register') || 'warm');
+
+  for (const b of regButtons) {
+    b.addEventListener('click', () => {
+      root.dataset.register = b.dataset.reg;
+      syncReg(b.dataset.reg);
+    });
+  }
+
+  const themeBtn = document.querySelector('[data-theme-toggle]');
+  const syncThemeBtn = () => {
+    const dark = root.dataset.theme === 'dark';
+    themeBtn.setAttribute('aria-pressed', String(dark));
+    themeBtn.textContent = dark ? 'Light' : 'Dark';
+  };
+  syncThemeBtn();
+
+  themeBtn.addEventListener('click', () => {
+    const dark = root.dataset.theme !== 'dark';
+    root.dataset.theme = dark ? 'dark' : 'light';
+    syncThemeBtn();
+  });
+</script>
+</body>
+</html>

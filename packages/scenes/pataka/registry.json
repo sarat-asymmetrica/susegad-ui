@@ -1,0 +1,19 @@
+{
+  "name": "scene-pataka",
+  "type": "scene",
+  "stability": "experimental",
+  "useFor": ["hero","background","interlude"],
+  "title": "Pataka",
+  "description": "A feast banner or a string of pennants tied between two coconut palms on a Goan shore at dusk, carrying your captions one at a time. The words are printed on the cloth and move with it: the banner is let down to be read, drawn taut while it is, and gathered away again; pennants carry a word each. The wind is the engine's capped sea wind, so the strongest gust never scrunches the cloth. Quiet is the cloth at rest with the first caption; warm is the wind and the playlist; playful adds a koel that now and then lands on the rope.",
+  "version": "0.1.0",
+  "files": ["index.js", "model.js", "render.js", "meta.js", "pataka.prompt.md"],
+  "dependencies": ["bunting", "core", "core-lazy", "engine", "palm", "tokens", "type"],
+  "registers": ["quiet", "warm", "playful"],
+  "prompt": "pataka.prompt.md",
+  "budget": { "jsBytes": 32768, "reason": "The shore backdrop (sky hatching, sea, sand), the text kit and the frame loop that keeps the rope on the painted trunk; the carriers, the palms and the koel are in their own packages. Raised 2 KB at fix round 1 (19 Oct): the still held at a sentinel time, the dusk wash laid under the cloth, the legibility floor that follows the scene's width, the caption announced once, and the carrier-alone layers the print-check draws." },
+  "motif": {
+    "origin": "goa",
+    "tier": "everyday",
+    "gloss": "A feast banner or string of pennants between two palms on the Goan shore, carrying captions printed on cloth that moves in the wind."
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "paper",
+  "type": "package",
+  "title": "Paper: fold, hinge, pleat, and scroll substrate",
+  "description": "Shared pure kinematics (carousel pop-up book folds after Dakshi Goel's MIT unfold, Kaavad nested hinges, Leporello concertina pleats, and Patachitra scroll rollers), an ink-to-wash GLSL paper shader, and a throttled live <sg-scene> CanvasTexture bridge.",
+  "version": "0.1.0",
+  "stability": "experimental",
+  "files": [
+    "index.js",
+    "fold.core.js",
+    "hinge.core.js",
+    "pleat.core.js",
+    "roller.core.js",
+    "spring.core.js",
+    "paper-material.js",
+    "scene-bridge.js",
+    "paper.prompt.md",
+    "paper.docs.md"
+  ],
+  "dependencies": [
+    "stage3d"
+  ],
+  "prompt": "paper.prompt.md",
+  "docs": "paper.docs.md",
+  "budget": {
+    "jsBytes": 28672,
+    "reason": "Four zero-dependency pure kinematics cores (fold, hinge, pleat, roller), the shared 3x3 Sobel ink-to-wash paper ShaderMaterial with crease occlusion, and the throttled live <sg-scene> CanvasTexture bridge. Lazy-loaded by Showcase Tier structures only."
+  },
+  "motif": {
+    "origin": "none",
+    "tier": "everyday",
+    "gloss": "Shared geometric kinematics and paper shading infrastructure for spatial disclosure components."
+  }
+}

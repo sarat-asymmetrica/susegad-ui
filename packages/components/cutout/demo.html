@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/tools/harness/demo.js"></script>
+<link rel="stylesheet" href="/packages/tokens/fonts.css">
+<link rel="stylesheet" href="/packages/tokens/tokens.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cutout</title>
+<link rel="stylesheet" href="./cutout.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: clamp(1rem, 3vw, 2rem);
+    background: var(--sg-ground, var(--sg-surface));
+    color: var(--sg-text);
+    font-family: var(--sg-font-body, system-ui, sans-serif);
+    line-height: 1.5;
+  }
+
+  .shell {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .masthead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+  }
+
+  .masthead-copy {
+    max-width: 56ch;
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  h1 {
+    margin: 0;
+    font-family: var(--sg-font-display, Georgia, serif);
+    font-size: clamp(1.65rem, 3vw, 2.2rem);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+  }
+
+  .subtitle {
+    margin: 0;
+    color: var(--sg-text-soft);
+    font-size: var(--sg-step-0, 1rem);
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.1rem;
+  }
+
+  .control-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem;
+    border-radius: var(--sg-radius-3, 8px);
+    border: 1px solid var(--sg-rule);
+    background: var(--sg-surface-raised);
+  }
+
+  .control-label {
+    padding-inline: 0.45rem 0.25rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--sg-text-faint, var(--sg-text-soft));
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .demo-chip {
+    appearance: none;
+    min-block-size: 36px;
+    padding: 0.35rem 0.78rem;
+    border: 1px solid transparent;
+    border-radius: var(--sg-radius-2, 4px);
+    background: transparent;
+    color: var(--sg-text-soft);
+    font: 500 var(--sg-step--1, 0.875rem) / 1.2 var(--sg-font-body, system-ui, sans-serif);
+    cursor: pointer;
+    transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease, transform 90ms ease;
+  }
+
+  .demo-chip:hover {
+    color: var(--sg-text);
+    background: var(--sg-surface-sunk);
+  }
+
+  .demo-chip[aria-pressed="true"] {
+    background: var(--sg-accent);
+    color: var(--sg-on-accent);
+    border-color: transparent;
+  }
+
+  :is([data-register="quiet"], [register="quiet"]) .demo-chip[aria-pressed="true"] {
+    background: var(--sg-surface-sunk);
+    color: var(--sg-text);
+    border-color: var(--sg-rule-strong);
+  }
+
+  .demo-chip:active {
+    transform: translateY(1px);
+  }
+
+  .demo-chip:focus-visible {
+    outline: var(--sg-focus-width, 2px) solid var(--sg-focus);
+    outline-offset: 2px;
+  }
+
+  /* Studio linen and teak specimen bench */
+  .bench {
+    position: relative;
+    border-radius: 12px;
+    border: 1px solid var(--sg-rule);
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 50% 0%, light-dark(rgba(255, 250, 240, 0.7), rgba(62, 74, 108, 0.22)) 0%, transparent 72%),
+      repeating-linear-gradient(
+        0deg,
+        light-dark(rgba(148, 128, 98, 0.03), rgba(255, 255, 255, 0.015)) 0 1px,
+        transparent 1px 4px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        light-dark(rgba(148, 128, 98, 0.025), rgba(255, 255, 255, 0.012)) 0 1px,
+        transparent 1px 4px
+      ),
+      light-dark(#f2eadc, #191f2e);
+    box-shadow: var(--sg-lift);
+  }
+
+  .shelf {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem 1.25rem;
+    align-items: end;
+    padding: 2rem clamp(1rem, 3vw, 2.25rem) 1.75rem;
+  }
+
+  .specimen {
+    margin: 0;
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .specimen sg-cutout {
+    max-width: 100%;
+  }
+
+  .specimen-plate {
+    display: grid;
+    gap: 0.18rem;
+    text-align: center;
+    padding: 0.45rem 0.75rem;
+    border-radius: 4px;
+    background: light-dark(rgba(252, 248, 240, 0.8), rgba(26, 32, 48, 0.72));
+    border: 1px solid light-dark(rgba(164, 144, 118, 0.35), rgba(112, 124, 152, 0.28));
+  }
+
+  .specimen-title {
+    font-family: var(--sg-font-display, Georgia, serif);
+    font-size: 0.96rem;
+    font-weight: 500;
+    color: var(--sg-text);
+  }
+
+  .specimen-note {
+    font-size: 0.8rem;
+    color: var(--sg-text-soft);
+  }
+
+  .bench-ledge {
+    height: 18px;
+    border-top: 1px solid light-dark(rgba(140, 96, 56, 0.42), rgba(168, 124, 82, 0.3));
+    background:
+      repeating-linear-gradient(
+        90deg,
+        light-dark(rgba(96, 56, 28, 0.06), rgba(0, 0, 0, 0.14)) 0 28px,
+        transparent 28px 64px
+      ),
+      linear-gradient(
+        180deg,
+        light-dark(#cfa57a, #4d3525) 0%,
+        light-dark(#b38356, #382518) 55%,
+        light-dark(#8f613b, #281a10) 100%
+      );
+    box-shadow: inset 0 1px 0 light-dark(rgba(255, 242, 222, 0.55), rgba(224, 186, 148, 0.2));
+  }
+
+  :is([data-register="quiet"], [register="quiet"]) .bench {
+    background: var(--sg-surface);
+    box-shadow: none;
+  }
+
+  :is([data-register="quiet"], [register="quiet"]) .bench-ledge {
+    display: none;
+  }
+
+  @media (max-width: 820px) {
+    .shelf {
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+      padding: 1.5rem 1rem 1.75rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .demo-chip { transition: none; }
+    .demo-chip:active { transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="masthead">
+    <div class="masthead-copy">
+      <h1>Die-cut paper cutouts</h1>
+      <p class="subtitle">Painted Goan specimens set on handmade cotton paper, layered cardstock bevels, and scored pop-up hinges.</p>
+    </div>
+
+    <div class="controls" aria-label="Demo controls">
+      <div class="control-group" role="group" aria-label="Register">
+        <span class="control-label">Register</span>
+        <button type="button" class="demo-chip" data-set-register="warm" aria-pressed="true">Warm</button>
+        <button type="button" class="demo-chip" data-set-register="playful" aria-pressed="false">Playful</button>
+        <button type="button" class="demo-chip" data-set-register="quiet" aria-pressed="false">Quiet</button>
+      </div>
+      <div class="control-group" role="group" aria-label="Theme">
+        <span class="control-label">Theme</span>
+        <button type="button" class="demo-chip" data-set-theme="light" aria-pressed="true">Light</button>
+        <button type="button" class="demo-chip" data-set-theme="dark" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="bench" aria-label="Studio specimen shelf">
+    <div class="shelf">
+
+      <!-- Specimen 1: Wrought-iron Goan verandah lantern -->
+      <figure class="specimen">
+        <sg-cutout foldable margin="7" edge="2.5">
+          <svg width="200" height="240" viewBox="0 0 200 240" role="img" aria-label="Wrought-iron Goan verandah lantern with terracotta finial and glowing amber oil lamp">
+            <defs>
+              <linearGradient id="lan-iron" x1="0" y1="0" x2="1" y2="0.4">
+                <stop offset="0%" stop-color="#5c646d"/>
+                <stop offset="28%" stop-color="#353b42"/>
+                <stop offset="68%" stop-color="#22262c"/>
+                <stop offset="100%" stop-color="#483b35"/>
+              </linearGradient>
+              <linearGradient id="lan-iron-rim" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#8b95a0"/>
+                <stop offset="100%" stop-color="#2d3238"/>
+              </linearGradient>
+              <linearGradient id="lan-terra" x1="0.15" y1="0" x2="0.9" y2="0.85">
+                <stop offset="0%" stop-color="#e18963"/>
+                <stop offset="38%" stop-color="#b45032"/>
+                <stop offset="76%" stop-color="#7c2f1b"/>
+                <stop offset="100%" stop-color="#4b1a0e"/>
+              </linearGradient>
+              <radialGradient id="lan-clay-bloom" cx="0.32" cy="0.35" r="0.6">
+                <stop offset="0%" stop-color="#f3c7ae" stop-opacity="0.45"/>
+                <stop offset="100%" stop-color="#f3c7ae" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="lan-glow" cx="0.5" cy="0.56" r="0.56">
+                <stop offset="0%" stop-color="#fff8d6"/>
+                <stop offset="28%" stop-color="#ffd169"/>
+                <stop offset="62%" stop-color="#eb8f34" stop-opacity="0.92"/>
+                <stop offset="100%" stop-color="#8c441c" stop-opacity="0.82"/>
+              </radialGradient>
+              <linearGradient id="lan-soot" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1f1714" stop-opacity="0.65"/>
+                <stop offset="34%" stop-color="#4e2b18" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="#ffb84d" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="lan-glass-left" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fff8ea" stop-opacity="0.44"/>
+                <stop offset="35%" stop-color="#ffe09e" stop-opacity="0.12"/>
+                <stop offset="100%" stop-color="#5e2a10" stop-opacity="0.24"/>
+              </linearGradient>
+              <linearGradient id="lan-glass-right" x1="1" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#3c261c" stop-opacity="0.34"/>
+                <stop offset="55%" stop-color="#f0a84c" stop-opacity="0.14"/>
+                <stop offset="100%" stop-color="#fff0c9" stop-opacity="0.28"/>
+              </linearGradient>
+              <linearGradient id="lan-brass" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#6b421a"/>
+                <stop offset="35%" stop-color="#d89e48"/>
+                <stop offset="68%" stop-color="#a16726"/>
+                <stop offset="100%" stop-color="#4e2e11"/>
+              </linearGradient>
+              <radialGradient id="lan-flame-halo" cx="0.5" cy="0.55" r="0.5">
+                <stop offset="0%" stop-color="#fffbe6" stop-opacity="0.95"/>
+                <stop offset="40%" stop-color="#ffbe47" stop-opacity="0.65"/>
+                <stop offset="100%" stop-color="#ff7a1f" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <!-- Forged hanging ring and bail pin -->
+            <path d="M100 10 C91 10, 86 18, 90 25 C93 29, 107 29, 110 25 C114 18, 109 10, 100 10 Z M100 14 C105 14, 107 19, 104 22 C102 24, 98 24, 96 22 C93 19, 95 14, 100 14 Z" fill="url(#lan-iron)"/>
+            <path d="M93 15 C95 12, 103 11, 106 14" fill="none" stroke="#9aa4af" stroke-width="1" stroke-linecap="round" opacity="0.65"/>
+            <rect x="96" y="23" width="8" height="6" rx="2" fill="url(#lan-iron)"/>
+
+            <!-- Weathered terracotta finial & stepped vent pagoda -->
+            <path d="M100 27 C106 32, 112 39, 120 44 L80 44 C88 39, 94 32, 100 27 Z" fill="url(#lan-terra)"/>
+            <path d="M74 44 C86 41, 114 41, 126 44 L132 54 L68 54 Z" fill="url(#lan-terra)"/>
+            <path d="M78 44 C92 42, 106 42, 120 44" fill="none" stroke="#f0ab89" stroke-width="1" opacity="0.55"/>
+            <ellipse cx="94" cy="40" rx="10" ry="6" fill="url(#lan-clay-bloom)"/>
+            <!-- Soot-shaded vent apertures -->
+            <path d="M84 48 Q88 46 92 48 L91 52 L85 52 Z M97 48 Q100 46 103 48 L102 52 L98 52 Z M108 48 Q112 46 116 48 L115 52 L109 52 Z" fill="#291712" opacity="0.82"/>
+
+            <!-- Oxidized wrought-iron crown & scrolled filigree corner brackets -->
+            <path d="M56 54 L144 54 L148 64 L138 69 L62 69 L52 64 Z" fill="url(#lan-iron)"/>
+            <path d="M56 54 L144 54" stroke="url(#lan-iron-rim)" stroke-width="1.3" opacity="0.7"/>
+            <path d="M55 63 L145 63" stroke="#16191e" stroke-width="1.2" opacity="0.6"/>
+            <!-- Corner rivets -->
+            <circle cx="64" cy="59" r="1.8" fill="#77818c"/>
+            <circle cx="100" cy="59" r="2" fill="#77818c"/>
+            <circle cx="136" cy="59" r="1.8" fill="#77818c"/>
+
+            <!-- Upper left & right wrought-iron filigree scrolls -->
+            <path d="M56 66 C42 66, 36 78, 44 86 C48 90, 54 88, 53 83 C52 80, 47 80, 47 83 M58 68 C50 76, 54 90, 61 96" fill="none" stroke="url(#lan-iron)" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M55 67 C44 67, 38 77, 44 84" fill="none" stroke="#85909c" stroke-width="0.9" stroke-linecap="round" opacity="0.6"/>
+            <path d="M144 66 C158 66, 164 78, 156 86 C152 90, 146 88, 147 83 C148 80, 153 80, 153 83 M142 68 C150 76, 146 90, 139 96" fill="none" stroke="url(#lan-iron)" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M145 67 C156 67, 162 77, 156 84" fill="none" stroke="#85909c" stroke-width="0.9" stroke-linecap="round" opacity="0.5"/>
+
+            <!-- Beveled glass lantern chamber with warm oil-lamp glow -->
+            <polygon points="62,69 138,69 130,164 70,164" fill="url(#lan-glow)"/>
+            <!-- Rear angled facet ribs (subtle perspective inside glass) -->
+            <line x1="80" y1="69" x2="84" y2="164" stroke="#7d4a26" stroke-width="1.4" opacity="0.38"/>
+            <line x1="120" y1="69" x2="116" y2="164" stroke="#7d4a26" stroke-width="1.4" opacity="0.38"/>
+            <!-- Smoke & soot wash near the vent hood -->
+            <polygon points="62,69 138,69 135,108 65,108" fill="url(#lan-soot)"/>
+
+            <!-- Oil lamp brass font and glowing amber halo -->
+            <circle cx="100" cy="121" r="34" fill="url(#lan-flame-halo)"/>
+            <ellipse cx="100" cy="154" rx="18" ry="5" fill="url(#lan-brass)"/>
+            <path d="M84 153 C84 143, 92 139, 100 139 C108 139, 116 143, 116 153 Z" fill="url(#lan-brass)"/>
+            <rect x="96.5" y="134" width="7" height="6" rx="1.5" fill="#70441c"/>
+            <path d="M90 144 C94 141, 103 141, 108 144" fill="none" stroke="#ffe19c" stroke-width="1" opacity="0.65"/>
+            <!-- Layered flame -->
+            <path d="M100 104 C106 114, 108 124, 104 131 C102 134, 98 134, 96 131 C92 124, 94 114, 100 104 Z" fill="#ff9f2e" opacity="0.9"/>
+            <path d="M100 109 C104 117, 105 124, 102 129 C101 131, 99 131, 98 129 C95 124, 96 117, 100 109 Z" fill="#ffe68a"/>
+            <path d="M100 116 C102 121, 102 126, 100 129 C98 126, 98 121, 100 116 Z" fill="#fffdf2"/>
+
+            <!-- Left and right beveled glass reflection overlays -->
+            <polygon points="62,69 83,69 87,164 70,164" fill="url(#lan-glass-left)"/>
+            <polygon points="117,69 138,69 130,164 113,164" fill="url(#lan-glass-right)"/>
+            <!-- Crisp diagonal glass specular glint -->
+            <polygon points="67,78 75,78 82,148 74,148" fill="#fff9ea" opacity="0.24"/>
+            <polygon points="88,75 93,75 97,118 92,118" fill="#fffaf0" opacity="0.16"/>
+
+            <!-- Foreground forged-iron vertical glazing bars & side frame -->
+            <path d="M62 69 L70 164" stroke="url(#lan-iron)" stroke-width="4.2" stroke-linecap="round"/>
+            <path d="M138 69 L130 164" stroke="url(#lan-iron)" stroke-width="4.2" stroke-linecap="round"/>
+            <path d="M83 69 L87 164" stroke="url(#lan-iron)" stroke-width="2.8"/>
+            <path d="M117 69 L113 164" stroke="url(#lan-iron)" stroke-width="2.8"/>
+            <!-- Warm inner lamp catchlight along the glazing bars -->
+            <path d="M84.5 76 L88 156" stroke="#ffc366" stroke-width="0.9" opacity="0.55"/>
+            <path d="M115.5 76 L112 156" stroke="#ffc366" stroke-width="0.9" opacity="0.45"/>
+
+            <!-- Lower wrought-iron apron & corner filigree feet -->
+            <path d="M65 164 L135 164 L139 175 L61 175 Z" fill="url(#lan-iron)"/>
+            <path d="M66 164.8 L134 164.8" stroke="#f0a850" stroke-width="1" opacity="0.48"/>
+            <path d="M66 160 C55 162, 50 172, 56 178 C60 182, 65 178, 63 174" fill="none" stroke="url(#lan-iron)" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M134 160 C145 162, 150 172, 144 178 C140 182, 135 178, 137 174" fill="none" stroke="url(#lan-iron)" stroke-width="2.8" stroke-linecap="round"/>
+
+            <!-- Turned terracotta drop pendant -->
+            <path d="M74 175 L126 175 C121 190, 114 202, 108 212 C105 218, 103 226, 100 227 C97 226, 95 218, 92 212 C86 202, 79 190, 74 175 Z" fill="url(#lan-terra)"/>
+            <path d="M80 184 Q100 189 120 184 M87 198 Q100 202 113 198" fill="none" stroke="#5a1e10" stroke-width="1.1" opacity="0.42"/>
+            <path d="M81 182 C84 192, 91 206, 96 216" fill="none" stroke="#f0aa86" stroke-width="1.2" stroke-linecap="round" opacity="0.42"/>
+          </svg>
+        </sg-cutout>
+        <figcaption class="specimen-plate">
+          <span class="specimen-title">Verandah lantern</span>
+          <span class="specimen-note">Forged iron, terracotta cap, amber oil glass</span>
+        </figcaption>
+      </figure>
+
+      <!-- Specimen 2: Wheel-thrown glazed Martaban pickle jar -->
+      <figure class="specimen">
+        <sg-cutout foldable margin="7" edge="2.5">
+          <svg width="200" height="235" viewBox="0 0 200 235" role="img" aria-label="Wheel-thrown stoneware Martaban jar with indigo-and-ochre kiln drip glaze and braided jute collar">
+            <defs>
+              <!-- Hand-thrown subtly asymmetric jar body silhouette -->
+              <path id="mart-silhouette" d="M73 42 C68 53, 56 64, 45 81 C32 101, 33 136, 44 166 C51 184, 62 198, 66 210 C82 215, 118 215, 134 210 C138 198, 148 184, 155 166 C165 137, 166 102, 154 81 C143 64, 132 53, 127 42 Z"/>
+              <clipPath id="mart-clip">
+                <use href="#mart-silhouette"/>
+              </clipPath>
+              <linearGradient id="mart-ochre" x1="0.12" y1="0.15" x2="0.92" y2="0.82">
+                <stop offset="0%" stop-color="#e19c52"/>
+                <stop offset="32%" stop-color="#b9672a"/>
+                <stop offset="68%" stop-color="#753416"/>
+                <stop offset="100%" stop-color="#3c190c"/>
+              </linearGradient>
+              <radialGradient id="mart-belly-glow" cx="0.34" cy="0.42" r="0.54">
+                <stop offset="0%" stop-color="#f5be76" stop-opacity="0.62"/>
+                <stop offset="55%" stop-color="#cc7934" stop-opacity="0.18"/>
+                <stop offset="100%" stop-color="#4e1f0d" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="mart-raw-clay" x1="0" y1="0" x2="1" y2="0.2">
+                <stop offset="0%" stop-color="#cb7f52"/>
+                <stop offset="48%" stop-color="#96502e"/>
+                <stop offset="100%" stop-color="#532815"/>
+              </linearGradient>
+              <linearGradient id="mart-indigo-drip" x1="0.15" y1="0" x2="0.85" y2="1">
+                <stop offset="0%" stop-color="#192a4c"/>
+                <stop offset="45%" stop-color="#284674"/>
+                <stop offset="82%" stop-color="#3a6882"/>
+                <stop offset="100%" stop-color="#1b3054"/>
+              </linearGradient>
+              <radialGradient id="mart-ash-pool" cx="0.45" cy="0.5" r="0.52">
+                <stop offset="0%" stop-color="#6ca2a8" stop-opacity="0.46"/>
+                <stop offset="65%" stop-color="#2c4f78" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="#1b2d4d" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="mart-spec" x1="0" y1="0" x2="1" y2="0.6">
+                <stop offset="0%" stop-color="#fffaf0" stop-opacity="0.86"/>
+                <stop offset="55%" stop-color="#f7e2bb" stop-opacity="0.36"/>
+                <stop offset="100%" stop-color="#fffaf0" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="mart-rim-lip" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#905638"/>
+                <stop offset="30%" stop-color="#d4935c"/>
+                <stop offset="65%" stop-color="#66341c"/>
+                <stop offset="100%" stop-color="#3c1b0e"/>
+              </linearGradient>
+              <linearGradient id="mart-jute" x1="0" y1="0" x2="1" y2="0.3">
+                <stop offset="0%" stop-color="#e3c58e"/>
+                <stop offset="48%" stop-color="#b88c52"/>
+                <stop offset="100%" stop-color="#6c4922"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Stoneware body clipped for crisp painterly layering -->
+            <g clip-path="url(#mart-clip)">
+              <!-- Ochre stoneware glaze base -->
+              <rect x="28" y="36" width="144" height="184" fill="url(#mart-ochre)"/>
+              <ellipse cx="78" cy="112" rx="54" ry="62" fill="url(#mart-belly-glow)"/>
+
+              <!-- Mottled indigo-and-celadon kiln drip glaze cascading from shoulder -->
+              <path d="M62 42 L138 42 L152 84 C146 96, 145 112, 138 118 C132 122, 129 102, 122 108 C115 114, 118 144, 110 148 C102 152, 102 120, 93 122 C84 124, 86 158, 76 160 C67 162, 68 126, 61 124 C54 122, 52 140, 44 134 C38 128, 39 98, 46 80 Z" fill="url(#mart-indigo-drip)" opacity="0.9"/>
+              <!-- Translucent ash-turquoise glaze bloom inside the drips -->
+              <ellipse cx="76" cy="96" rx="22" ry="18" fill="url(#mart-ash-pool)"/>
+              <ellipse cx="114" cy="92" rx="20" ry="16" fill="url(#mart-ash-pool)"/>
+              <circle cx="76" cy="154" r="5" fill="#4f8394" opacity="0.55"/>
+              <circle cx="110" cy="143" r="4.5" fill="#4f8394" opacity="0.5"/>
+
+              <!-- Subtle wheel-throwing ribs across belly -->
+              <path d="M38 106 Q100 116 162 106" fill="none" stroke="#2c1208" stroke-width="1.4" opacity="0.22"/>
+              <path d="M38 108 Q100 118 162 108" fill="none" stroke="#f7cfa0" stroke-width="1" opacity="0.2"/>
+              <path d="M37 132 Q100 143 163 132" fill="none" stroke="#2c1208" stroke-width="1.5" opacity="0.24"/>
+              <path d="M37 134 Q100 145 163 134" fill="none" stroke="#f7cfa0" stroke-width="0.9" opacity="0.16"/>
+              <path d="M44 160 Q100 170 156 160" fill="none" stroke="#2c1208" stroke-width="1.4" opacity="0.25"/>
+
+              <!-- Un-glazed raw terracotta clay foot with irregular glaze skirt line -->
+              <path d="M44 176 C62 184, 78 179, 96 184 C114 189, 134 180, 154 174 L154 218 L44 218 Z" fill="url(#mart-raw-clay)"/>
+              <path d="M46 177 C63 184, 79 180, 96 185 C115 190, 134 181, 152 175" fill="none" stroke="#36180c" stroke-width="2" opacity="0.45"/>
+              <!-- Fine grog mineral speckles on raw clay foot -->
+              <circle cx="72" cy="196" r="1.2" fill="#522614" opacity="0.55"/>
+              <circle cx="88" cy="203" r="1.4" fill="#d99a72" opacity="0.4"/>
+              <circle cx="116" cy="197" r="1.2" fill="#472010" opacity="0.5"/>
+              <circle cx="102" cy="192" r="1" fill="#e5b08a" opacity="0.35"/>
+
+              <!-- Crisp specular window-light reflection on glossy shoulder & belly -->
+              <path d="M64 68 C54 78, 48 92, 47 104 C53 102, 57 98, 60 88 C63 79, 68 74, 71 70 Z" fill="url(#mart-spec)"/>
+              <path d="M62 72 C55 81, 51 92, 50 100" fill="none" stroke="#fffdf7" stroke-width="2.2" stroke-linecap="round" opacity="0.72"/>
+              <path d="M49 114 C47 132, 51 154, 60 174" fill="none" stroke="#fae4be" stroke-width="3.2" stroke-linecap="round" opacity="0.28"/>
+              <!-- Cool skylight bounce along right edge -->
+              <path d="M153 96 C158 118, 155 144, 145 168" fill="none" stroke="#c3d4e8" stroke-width="1.8" stroke-linecap="round" opacity="0.24"/>
+            </g>
+
+            <!-- Rolled stoneware mouth & deep hollow well -->
+            <ellipse cx="100" cy="36" rx="34" ry="12" fill="url(#mart-rim-lip)"/>
+            <ellipse cx="100" cy="35" rx="23" ry="7.2" fill="#231008"/>
+            <path d="M74 34 C81 29, 102 28, 114 31" fill="none" stroke="#fae3c2" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>
+            <path d="M72 45 Q100 54 128 45" fill="none" stroke="#2d1309" stroke-width="2" opacity="0.45"/>
+
+            <!-- Braided rattan / jute cord collar around neck -->
+            <g>
+              <path d="M68 48 Q100 58 132 48 L135 60 Q100 71 65 60 Z" fill="url(#mart-jute)"/>
+              <!-- Braided twist segments -->
+              <path d="M70 50 Q78 58 84 53 M84 53 Q92 61 100 55 M100 55 Q108 61 116 53 M116 53 Q124 58 131 50" fill="none" stroke="#63401c" stroke-width="1.6" stroke-linecap="round" opacity="0.72"/>
+              <path d="M68 56 Q77 64 85 59 M85 59 Q93 66 101 60 M101 60 Q109 66 117 59 M117 59 Q125 64 133 56" fill="none" stroke="#f2dbab" stroke-width="1.3" stroke-linecap="round" opacity="0.7"/>
+              <path d="M67 59 Q100 70 133 59" fill="none" stroke="#452a10" stroke-width="1.4" opacity="0.45"/>
+              <!-- Knotted jute tie ends resting on right shoulder -->
+              <ellipse cx="129" cy="58" rx="4.5" ry="4" fill="#c79a5e" stroke="#6c4922" stroke-width="0.9"/>
+              <path d="M131 61 C138 72, 142 84, 143 96 M127 62 C131 74, 134 86, 132 95" fill="none" stroke="#b98d52" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M131 61 C137 72, 141 84, 142 94" fill="none" stroke="#ebd3a2" stroke-width="0.9" stroke-linecap="round" opacity="0.65"/>
+            </g>
+          </svg>
+        </sg-cutout>
+        <figcaption class="specimen-plate">
+          <span class="specimen-title">Martaban pickle jar</span>
+          <span class="specimen-note">Indigo kiln drip glaze over raw clay foot</span>
+        </figcaption>
+      </figure>
+
+      <!-- Specimen 3: Potted Goan bougainvillea -->
+      <figure class="specimen">
+        <sg-cutout foldable margin="7" edge="2.5">
+          <svg width="215" height="240" viewBox="0 0 215 240" role="img" aria-label="Potted Goan bougainvillea in weathered terracotta planter with veined emerald leaves and papery magenta bracts">
+            <defs>
+              <linearGradient id="bgv-pot" x1="0.1" y1="0" x2="0.95" y2="0.85">
+                <stop offset="0%" stop-color="#da7450"/>
+                <stop offset="40%" stop-color="#aa4529"/>
+                <stop offset="80%" stop-color="#732917"/>
+                <stop offset="100%" stop-color="#4d1a0d"/>
+              </linearGradient>
+              <radialGradient id="bgv-salt-bloom" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0%" stop-color="#efe3d1" stop-opacity="0.58"/>
+                <stop offset="60%" stop-color="#e3ceb8" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="#e3ceb8" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="bgv-stem" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#876149"/>
+                <stop offset="55%" stop-color="#5a3c2b"/>
+                <stop offset="100%" stop-color="#3a2519"/>
+              </linearGradient>
+              <linearGradient id="bgv-leaf-dark" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#3b6540"/>
+                <stop offset="100%" stop-color="#1c3621"/>
+              </linearGradient>
+              <linearGradient id="bgv-leaf-lit" x1="0.1" y1="0" x2="0.9" y2="1">
+                <stop offset="0%" stop-color="#7ab45f"/>
+                <stop offset="50%" stop-color="#447b43"/>
+                <stop offset="100%" stop-color="#254826"/>
+              </linearGradient>
+              <linearGradient id="bgv-bract-bright" x1="0.1" y1="0" x2="0.9" y2="1">
+                <stop offset="0%" stop-color="#f2669f"/>
+                <stop offset="48%" stop-color="#d22c71"/>
+                <stop offset="100%" stop-color="#871444"/>
+              </linearGradient>
+              <linearGradient id="bgv-bract-deep" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#d9387b"/>
+                <stop offset="55%" stop-color="#a51d55"/>
+                <stop offset="100%" stop-color="#640e32"/>
+              </linearGradient>
+              <radialGradient id="bgv-blossom" cx="0.45" cy="0.45" r="0.55">
+                <stop offset="0%" stop-color="#fffdf5"/>
+                <stop offset="65%" stop-color="#f5e6bc"/>
+                <stop offset="100%" stop-color="#d8b863"/>
+              </radialGradient>
+            </defs>
+
+            <!-- Back-layer shadow leaves for lush botanical depth -->
+            <g opacity="0.92">
+              <path d="M84 114 C64 110, 48 96, 46 80 C62 82, 78 96, 84 114 Z" fill="url(#bgv-leaf-dark)"/>
+              <path d="M126 112 C146 106, 162 94, 166 78 C150 80, 134 94, 126 112 Z" fill="url(#bgv-leaf-dark)"/>
+              <path d="M104 88 C92 70, 92 50, 102 36 C114 50, 114 70, 104 88 Z" fill="url(#bgv-leaf-dark)"/>
+            </g>
+
+            <!-- Damp dark soil rim inside pot -->
+            <ellipse cx="108" cy="144" rx="44" ry="8" fill="#3a251a"/>
+            <ellipse cx="102" cy="143" rx="34" ry="5" fill="#4f3526" opacity="0.75"/>
+            <circle cx="88" cy="142" r="1.4" fill="#9c6c4d" opacity="0.7"/>
+            <circle cx="122" cy="144" r="1.2" fill="#7c563f" opacity="0.7"/>
+
+            <!-- Arching woody stems -->
+            <path d="M104 144 C101 116, 84 94, 62 66" fill="none" stroke="url(#bgv-stem)" stroke-width="4.4" stroke-linecap="round"/>
+            <path d="M108 144 C108 110, 112 78, 106 44" fill="none" stroke="url(#bgv-stem)" stroke-width="4.6" stroke-linecap="round"/>
+            <path d="M112 144 C118 114, 136 92, 158 64" fill="none" stroke="url(#bgv-stem)" stroke-width="4.2" stroke-linecap="round"/>
+            <path d="M92 104 C76 100, 62 106, 48 118" fill="none" stroke="url(#bgv-stem)" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M124 102 C140 98, 156 104, 168 114" fill="none" stroke="url(#bgv-stem)" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Subtle bark catchlight -->
+            <path d="M103 138 C100 116, 86 96, 65 70" fill="none" stroke="#b58d72" stroke-width="0.9" stroke-linecap="round" opacity="0.45"/>
+
+            <!-- Weathered terracotta planter with mineral salt bloom -->
+            <path d="M64 146 L152 146 L138 220 C122 225, 94 225, 78 220 Z" fill="url(#bgv-pot)"/>
+            <!-- Under-rim cast shadow on pot belly -->
+            <path d="M65 153 Q108 161 151 153 L150 162 Q108 169 66 162 Z" fill="#3a1309" opacity="0.46"/>
+            <!-- Chalky mineral salt bloom patches -->
+            <ellipse cx="82" cy="176" rx="18" ry="12" fill="url(#bgv-salt-bloom)"/>
+            <ellipse cx="132" cy="194" rx="14" ry="16" fill="url(#bgv-salt-bloom)"/>
+            <ellipse cx="96" cy="206" rx="16" ry="8" fill="url(#bgv-salt-bloom)"/>
+            <!-- Hand-potted terracotta rim -->
+            <path d="M56 142 Q108 148 160 142 L157 155 Q108 161 59 155 Z" fill="url(#bgv-pot)"/>
+            <path d="M58 142.5 Q108 148 158 142.5" fill="none" stroke="#f0a888" stroke-width="1.4" stroke-linecap="round" opacity="0.65"/>
+
+            <!-- Midground & foreground veined emerald-and-olive leaves -->
+            <g>
+              <!-- Left lower leaf -->
+              <path d="M84 128 C66 130, 50 122, 42 108 C58 104, 74 112, 84 128 Z" fill="url(#bgv-leaf-lit)"/>
+              <path d="M83 127 Q64 119 45 109 M69 120 L64 112 M60 116 L55 110" fill="none" stroke="#a6d687" stroke-width="0.9" stroke-linecap="round" opacity="0.6"/>
+              <!-- Left mid leaf -->
+              <path d="M90 100 C74 88, 66 72, 70 56 C84 64, 92 82, 90 100 Z" fill="url(#bgv-leaf-lit)"/>
+              <path d="M89 98 Q80 79 71 58 M81 84 L74 78 M77 73 L72 68" fill="none" stroke="#a6d687" stroke-width="0.9" stroke-linecap="round" opacity="0.58"/>
+              <!-- Center sunlit leaf -->
+              <path d="M108 98 C100 82, 102 64, 114 50 C124 66, 120 84, 108 98 Z" fill="url(#bgv-leaf-lit)"/>
+              <path d="M108 96 Q110 74 114 53 M110 80 L116 74 M112 68 L117 63" fill="none" stroke="#a6d687" stroke-width="0.9" stroke-linecap="round" opacity="0.55"/>
+              <!-- Right mid leaf -->
+              <path d="M126 106 C138 92, 154 84, 170 86 C164 100, 146 108, 126 106 Z" fill="url(#bgv-leaf-lit)"/>
+              <path d="M128 105 Q148 95 167 87 M143 98 L148 91 M154 93 L159 88" fill="none" stroke="#a6d687" stroke-width="0.9" stroke-linecap="round" opacity="0.6"/>
+              <!-- Right lower leaf -->
+              <path d="M128 124 C144 128, 160 122, 172 110 C156 104, 140 110, 128 124 Z" fill="url(#bgv-leaf-lit)"/>
+              <path d="M130 123 Q150 118 169 111 M145 119 L151 112" fill="none" stroke="#a6d687" stroke-width="0.9" stroke-linecap="round" opacity="0.55"/>
+            </g>
+
+            <!-- Overlapping papery magenta-crimson bougainvillea bract clusters + tiny cream blossoms -->
+            <!-- Cluster 1: Top-center crown -->
+            <g transform="translate(106 42)">
+              <path d="M0 4 C-14 -4, -18 -20, -4 -26 C8 -20, 10 -6, 0 4 Z" fill="url(#bgv-bract-deep)"/>
+              <path d="M-1 4 C10 -6, 24 -12, 24 2 C16 14, 4 12, -1 4 Z" fill="url(#bgv-bract-bright)"/>
+              <path d="M2 2 C-10 4, -22 14, -12 24 C-2 22, 4 12, 2 2 Z" fill="url(#bgv-bract-bright)"/>
+              <path d="M-2 -22 L0 2 M20 2 L0 3 M-10 20 L1 3" fill="none" stroke="#f7a2c6" stroke-width="0.7" opacity="0.55"/>
+              <circle cx="0" cy="2" r="4.2" fill="url(#bgv-blossom)"/>
+              <circle cx="-3" cy="5" r="2.6" fill="url(#bgv-blossom)"/>
+              <circle cx="4" cy="4" r="2.4" fill="url(#bgv-blossom)"/>
+              <circle cx="0" cy="2" r="1.1" fill="#d9b246"/>
+            </g>
+
+            <!-- Cluster 2: Upper-left arching cane -->
+            <g transform="translate(56 64) rotate(-18)">
+              <path d="M0 2 C-14 -6, -16 -22, -2 -26 C8 -18, 10 -6, 0 2 Z" fill="url(#bgv-bract-bright)"/>
+              <path d="M0 2 C12 -4, 24 -8, 22 6 C14 14, 2 10, 0 2 Z" fill="url(#bgv-bract-deep)"/>
+              <path d="M0 2 C-12 6, -20 16, -8 24 C2 20, 4 10, 0 2 Z" fill="url(#bgv-bract-bright)"/>
+              <path d="M-2 -20 L0 1 M18 5 L0 2" fill="none" stroke="#f7a2c6" stroke-width="0.7" opacity="0.5"/>
+              <circle cx="0" cy="2" r="3.8" fill="url(#bgv-blossom)"/>
+              <circle cx="3" cy="-1" r="2.2" fill="url(#bgv-blossom)"/>
+              <circle cx="0" cy="2" r="1" fill="#d9b246"/>
+            </g>
+
+            <!-- Cluster 3: Upper-right arching cane -->
+            <g transform="translate(158 62) rotate(18)">
+              <path d="M0 2 C-12 -6, -14 -22, 0 -24 C10 -16, 10 -4, 0 2 Z" fill="url(#bgv-bract-deep)"/>
+              <path d="M0 2 C12 -6, 24 -6, 20 8 C12 14, 2 10, 0 2 Z" fill="url(#bgv-bract-bright)"/>
+              <path d="M0 2 C-10 6, -18 16, -6 22 C4 18, 4 10, 0 2 Z" fill="url(#bgv-bract-bright)"/>
+              <path d="M0 -19 L0 2 M16 6 L0 2" fill="none" stroke="#f7a2c6" stroke-width="0.7" opacity="0.5"/>
+              <circle cx="1" cy="2" r="3.8" fill="url(#bgv-blossom)"/>
+              <circle cx="-2" cy="-1" r="2.2" fill="url(#bgv-blossom)"/>
+              <circle cx="1" cy="2" r="1" fill="#d9b246"/>
+            </g>
+
+            <!-- Cluster 4: Mid-left foreground bloom -->
+            <g transform="translate(82 82) rotate(8)">
+              <path d="M0 2 C-12 -4, -14 -18, -2 -22 C8 -16, 8 -4, 0 2 Z" fill="url(#bgv-bract-bright)"/>
+              <path d="M0 2 C10 -4, 20 -4, 18 8 C10 14, 2 10, 0 2 Z" fill="url(#bgv-bract-deep)"/>
+              <path d="M0 2 C-10 6, -14 16, -4 20 C4 16, 4 8, 0 2 Z" fill="url(#bgv-bract-bright)"/>
+              <circle cx="0" cy="2" r="3.4" fill="url(#bgv-blossom)"/>
+              <circle cx="0" cy="2" r="0.9" fill="#d9b246"/>
+            </g>
+
+            <!-- Cluster 5: Mid-right foreground bloom -->
+            <g transform="translate(132 82) rotate(-12)">
+              <path d="M0 2 C-12 -4, -14 -18, -2 -20 C8 -14, 8 -4, 0 2 Z" fill="url(#bgv-bract-deep)"/>
+              <path d="M0 2 C10 -4, 20 -2, 16 10 C8 14, 2 10, 0 2 Z" fill="url(#bgv-bract-bright)"/>
+              <path d="M0 2 C-8 6, -14 14, -4 18 C4 14, 4 8, 0 2 Z" fill="url(#bgv-bract-bright)"/>
+              <circle cx="0" cy="2" r="3.4" fill="url(#bgv-blossom)"/>
+              <circle cx="0" cy="2" r="0.9" fill="#d9b246"/>
+            </g>
+          </svg>
+        </sg-cutout>
+        <figcaption class="specimen-plate">
+          <span class="specimen-title">Potted bougainvillea</span>
+          <span class="specimen-note">Terracotta planter, emerald leaves, papery bracts</span>
+        </figcaption>
+      </figure>
+
+    </div>
+    <div class="bench-ledge" aria-hidden="true"></div>
+  </section>
+</div>
+
+<script type="module">
+  import './cutout.js';
+
+  const root = document.documentElement;
+  const regButtons = [...document.querySelectorAll('[data-set-register]')];
+  const themeButtons = [...document.querySelectorAll('[data-set-theme]')];
+
+  function syncToolbar() {
+    const activeReg = root.getAttribute('data-register') || 'warm';
+    const activeTheme = root.getAttribute('data-theme')
+      || (window.matchMedia?.('(prefers-color-scheme: dark)')?.matches ? 'dark' : 'light');
+
+    for (const btn of regButtons) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.setRegister === activeReg));
+    }
+    for (const btn of themeButtons) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.setTheme === activeTheme));
+    }
+  }
+
+  for (const btn of regButtons) {
+    btn.addEventListener('click', () => {
+      root.setAttribute('data-register', btn.dataset.setRegister);
+      syncToolbar();
+    });
+  }
+
+  for (const btn of themeButtons) {
+    btn.addEventListener('click', () => {
+      root.setAttribute('data-theme', btn.dataset.setTheme);
+      syncToolbar();
+    });
+  }
+
+  syncToolbar();
+</script>
+</body>
+</html>

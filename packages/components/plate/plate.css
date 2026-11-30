@@ -1,0 +1,229 @@
+/* <sg-plate>: archival cotton-rag mount, debossed plate-mark, copperplate ink study, and atmosphere overlays. */
+
+sg-plate {
+  display: block;
+  position: relative;
+  color: var(--sg-text);
+  font-family: var(--sg-font-body);
+  --sg-plate-rag: light-dark(oklch(96.8% 0.013 84), oklch(26.2% 0.036 268));
+  --sg-plate-rag-edge: light-dark(oklch(92.6% 0.019 81), oklch(21.8% 0.033 268));
+  --sg-plate-catch: light-dark(rgba(255, 252, 242, 0.78), rgba(255, 246, 224, 0.12));
+  --sg-plate-crease: light-dark(rgba(52, 38, 22, 0.24), rgba(0, 0, 0, 0.52));
+  --sg-plate-basin: light-dark(rgba(222, 210, 186, 0.42), rgba(10, 14, 28, 0.34));
+}
+sg-plate[hidden] { display: none; }
+
+sg-plate figure {
+  margin: 0;
+  display: grid;
+  gap: 0.72rem;
+}
+
+/* Outer shadow carrier: filter: drop-shadow follows the irregular deckled clip-path of .sg-plate-sheet. */
+sg-plate .sg-plate-mount {
+  display: block;
+  position: relative;
+  filter:
+    drop-shadow(0 1px 1px color-mix(in oklch, var(--sg-shadow) 28%, transparent))
+    drop-shadow(0 8px 18px color-mix(in oklch, var(--sg-shadow) 26%, transparent))
+    drop-shadow(0 22px 38px color-mix(in oklch, var(--sg-shadow) 18%, transparent));
+}
+
+/* Handmade cotton-rag paper mat with generous archival borders (deeper bottom margin). */
+sg-plate .sg-plate-sheet {
+  position: relative;
+  border-radius: 2px;
+  padding:
+    clamp(0.85rem, 2.5vw, 1.4rem)
+    clamp(0.85rem, 2.5vw, 1.4rem)
+    clamp(1.4rem, 4vw, 2.25rem);
+  background-color: var(--sg-plate-rag);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.54  0 0 0 0 0.46  0 0 0 0 0.36  0 0 0 0.11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(19deg, transparent 0 9px, color-mix(in oklch, var(--sg-text) 1.4%, transparent) 9px 10px),
+    repeating-linear-gradient(107deg, transparent 0 13px, color-mix(in oklch, var(--sg-text) 1.1%, transparent) 13px 14px),
+    radial-gradient(ellipse 90% 80% at 18% 14%, var(--sg-plate-catch) 0%, transparent 56%),
+    radial-gradient(ellipse 95% 95% at 50% 50%, transparent 66%, var(--sg-plate-rag-edge) 100%);
+  box-shadow:
+    inset 0 1px 0 var(--sg-plate-catch),
+    inset 0 -1px 0 var(--sg-plate-crease);
+}
+
+/* Inner artwork aperture with debossed intaglio plate-mark impression. */
+sg-plate .sg-plate-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1px;
+  background: var(--sg-surface);
+  border: 1px solid color-mix(in oklch, var(--sg-plate-crease) 78%, transparent);
+  box-shadow:
+    -1px -1px 0 var(--sg-plate-crease),
+    1px 1px 0 var(--sg-plate-catch),
+    0 0 0 6px var(--sg-plate-basin),
+    -1px -1px 0 6px color-mix(in oklch, var(--sg-plate-crease) 54%, transparent),
+    1px 1px 0 6px var(--sg-plate-catch);
+}
+
+/* Recessed inner bevel shadow casting softly onto the edge of the artwork. */
+sg-plate .sg-plate-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow:
+    inset 0 1px 3px color-mix(in oklch, var(--sg-shadow) 26%, transparent),
+    inset 1px 0 2px color-mix(in oklch, var(--sg-shadow) 16%, transparent),
+    inset 0 0 0 1px color-mix(in oklch, var(--sg-shadow) 12%, transparent);
+}
+
+sg-plate .sg-plate-frame img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  transition: filter 850ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+sg-plate .sg-plate-tint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  transition: opacity 850ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Copperplate pen-and-ink etching cross-hatching overlay for unrevealed ink study. */
+sg-plate .sg-plate-hatch {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 850ms cubic-bezier(0.22, 1, 0.36, 1);
+  background-image:
+    repeating-linear-gradient(
+      -34deg,
+      transparent 0 2.35px,
+      rgba(26, 30, 52, 0.16) 2.35px 2.95px,
+      rgba(248, 240, 222, 0.05) 2.95px 3.45px
+    ),
+    repeating-linear-gradient(
+      54deg,
+      transparent 0 4.3px,
+      rgba(48, 34, 22, 0.095) 4.3px 4.85px
+    ),
+    radial-gradient(
+      ellipse 84% 80% at 50% 46%,
+      rgba(246, 238, 220, 0.04) 36%,
+      rgba(24, 28, 48, 0.22) 100%
+    );
+}
+
+sg-plate[data-revealed="false"]:not([data-mode="quiet"]) .sg-plate-hatch {
+  opacity: 0.94;
+}
+
+/* Subtle cotton paper-fiber grain multiply overlay across the graded photograph. */
+sg-plate .sg-plate-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: 0.34;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.42  0 0 0 0 0.35  0 0 0 0 0.26  0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(23deg, transparent 0 6px, rgba(78, 60, 40, 0.05) 6px 6.7px),
+    repeating-linear-gradient(112deg, transparent 0 9px, rgba(78, 60, 40, 0.04) 9px 9.6px);
+}
+
+sg-plate[data-mode="playful"] .sg-plate-grain {
+  opacity: 0.4;
+}
+
+sg-plate .sg-plate-atmo {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+}
+
+/* Quiet register: crisp clean plate, zero deckle, zero mat shadow, zero overlays. */
+sg-plate[data-mode="quiet"] .sg-plate-mount {
+  filter: none;
+}
+sg-plate[data-mode="quiet"] .sg-plate-sheet {
+  padding: 0;
+  border-radius: 2px;
+  background: transparent;
+  box-shadow: none;
+  clip-path: none !important;
+}
+sg-plate[data-mode="quiet"] .sg-plate-frame {
+  border: 1px solid var(--sg-rule);
+  border-radius: 2px;
+  box-shadow: none;
+}
+sg-plate[data-mode="quiet"] .sg-plate-frame::after,
+sg-plate[data-mode="quiet"] .sg-plate-hatch,
+sg-plate[data-mode="quiet"] .sg-plate-grain,
+sg-plate[data-mode="quiet"] .sg-plate-atmo {
+  display: none;
+}
+
+/* Reduced motion & flat accessible mode: instant transitions, no motion transform. */
+sg-plate[data-motion="still"] .sg-plate-frame img,
+sg-plate[data-motion="still"] .sg-plate-tint,
+sg-plate[data-motion="still"] .sg-plate-hatch,
+sg-plate[data-mode="flat"] .sg-plate-frame img,
+sg-plate[data-mode="flat"] .sg-plate-tint,
+sg-plate[data-mode="flat"] .sg-plate-hatch {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  sg-plate .sg-plate-frame img,
+  sg-plate .sg-plate-tint,
+  sg-plate .sg-plate-hatch {
+    transition: none;
+  }
+}
+
+sg-plate figcaption {
+  font-size: var(--sg-step--1, 0.9rem);
+  color: var(--sg-text-soft);
+  line-height: 1.45;
+}
+
+sg-plate .sg-plate-toggle {
+  appearance: none;
+  margin-block-start: 0.55rem;
+  padding: 0.44rem 0.9rem;
+  min-block-size: 38px;
+  font: 500 var(--sg-step--1, 0.875rem) / 1.2 var(--sg-font-body);
+  border: 1px solid var(--sg-rule-strong);
+  border-radius: var(--sg-radius-sm, 4px);
+  background: var(--sg-surface-raised);
+  color: var(--sg-text);
+  cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease, transform 90ms ease;
+}
+sg-plate .sg-plate-toggle:hover {
+  border-color: var(--sg-accent);
+  color: var(--sg-accent-text);
+}
+sg-plate .sg-plate-toggle:active {
+  transform: translateY(1px);
+  border-color: var(--sg-accent);
+  background: var(--sg-surface);
+}
+@media (prefers-reduced-motion: reduce) {
+  sg-plate .sg-plate-toggle { transition: none; }
+  sg-plate .sg-plate-toggle:active { transform: none; }
+}
+sg-plate[data-motion="still"] .sg-plate-toggle:active,
+sg-plate[data-mode="flat"] .sg-plate-toggle:active {
+  transform: none;
+}
+sg-plate .sg-plate-toggle:focus-visible {
+  outline: var(--sg-focus-width, 2px) solid var(--sg-focus);
+  outline-offset: 2px;
+}

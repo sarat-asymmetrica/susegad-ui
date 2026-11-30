@@ -90,3 +90,77 @@ test('the renderer attribute is a closed list', () => {
   assert.equal(paramsFromAttributes(themb.params, a => (a === 'renderer' ? '2d' : null)).renderer, '2d');
   assert.equal(paramsFromAttributes(themb.params, a => (a === 'renderer' ? 'gpu' : null)).renderer, 'auto');
 });
+
+test('coalescence excites quadrupole wobble along the collision axis and rings down while conserving area', () => {
+  const dry = { pace: 1, rain: 0, touch: true };
+  const s = createLeaf(1, dry);
+  const r1 = 14, r2 = 14, p1 = [LC[0] - 11, LC[1] - 5], p2 = [LC[0] + 11, LC[1] + 5];
+  assert.ok(s.dropAt(...p1, r1) && s.dropAt(...p2, r2));
+  const expectedAxis = Math.atan2(p2[1] - p1[1], p2[0] - p1[0]);
+  let mergedWob = 0, mergedWax = 0;
+  for (let i = 0; i < 240 && s.merged === 0; i++) {
+    s.step(STEP, null);
+    if (s.merged > 0) { mergedWob = s.beads[0].wob; mergedWax = s.beads[0].wax; }
+  }
+  assert.equal(s.merged, 1);
+  assert.equal(s.beads.length, 1);
+  assert.ok(Math.abs(areaOf(s.beads) - (r1 * r1 + r2 * r2)) < 1e-6, 'total area conserved');
+  assert.ok(mergedWob > 0.25, `expected strong equal-mass wobble impulse, got ${mergedWob}`);
+  assert.ok(Math.abs(Math.sin(mergedWax - expectedAxis)) < 0.15, `wobble axis aligned with collision (${mergedWax.toFixed(3)} vs ${expectedAxis.toFixed(3)})`);
+
+  // Unequal pair has smaller reduced-mass impulse than equal pair
+  const s2 = createLeaf(1, dry);
+  s2.dropAt(LC[0] - 10, LC[1], 20); s2.dropAt(LC[0] + 10, LC[1], 5);
+  for (let i = 0; i < 240 && s2.merged === 0; i++) s2.step(STEP, null);
+  assert.equal(s2.merged, 1);
+  assert.ok(s2.beads[0].wob < mergedWob * 0.6, `unequal wobble ${s2.beads[0].wob.toFixed(3)} < equal ${mergedWob.toFixed(3)}`);
+
+  // Ring-down: monotonic amplitude decay and sign reversal over time
+  let prevWob = s.beads[0].wob, minDef = Infinity, maxDef = -Infinity;
+  for (let i = 0; i < 180; i++) {
+    s.step(STEP, null);
+    const b = s.beads[0];
+    assert.ok(b.wob < prevWob, 'wobble amplitude decays monotonically');
+    prevWob = b.wob;
+    const def = b.wob * Math.sin(b.wph);
+    minDef = Math.min(minDef, def);
+    maxDef = Math.max(maxDef, def);
+  }
+  assert.ok(minDef < -0.02 && maxDef > 0.02, `oscillates cleanly [${minDef.toFixed(3)}, ${maxDef.toFixed(3)}]`);
+  assert.ok(s.beads[0].wob < 0.03, `rings down gently (${s.beads[0].wob.toFixed(4)})`);
+});
+
+test('capillary dispersion: smaller beads oscillate faster than larger beads', () => {
+  const s = createLeaf(2, { pace: 1, rain: 0, touch: true });
+  s.dropAt(LC[0] - 150, LC[1], 5);
+  s.dropAt(LC[0] + 150, LC[1], 22);
+  for (let i = 0; i < 30; i++) s.step(STEP, null);
+  assert.equal(s.beads.length, 2);
+  const small = s.beads.find(b => b.r < 10), large = s.beads.find(b => b.r > 15);
+  const phS0 = small.wph, phL0 = large.wph;
+  for (let i = 0; i < 30; i++) s.step(STEP, null);
+  const dSmall = small.wph - phS0, dLarge = large.wph - phL0;
+  assert.ok(dSmall > dLarge * 3, `small dPhase=${dSmall.toFixed(2)} should be > 3x large dPhase=${dLarge.toFixed(2)}`);
+});
+
+test('elastic stalk recoil: pouring triggers damped overshoot past rest and settles; zero in quiet', () => {
+  const q = run(1, 20, LOOKS.quiet);
+  assert.equal(q.recoil, 0);
+  assert.equal(q.recoilVel, 0);
+
+  const s = run(1, 12, LOOKS.playful);
+  s.pour();
+  let enteredRest = false, minRecoil = 0, bounceAfterMin = -Infinity;
+  for (let i = 0; i < 16 * 120; i++) {
+    s.step(STEP, null);
+    if (s.phase === 'rest') enteredRest = true;
+    if (enteredRest) {
+      if (s.recoil < minRecoil) { minRecoil = s.recoil; bounceAfterMin = -Infinity; }
+      else bounceAfterMin = Math.max(bounceAfterMin, s.recoil);
+    }
+  }
+  assert.ok(enteredRest, 'pour completed into rest');
+  assert.ok(minRecoil < -0.02, `expected elastic overshoot past rest, got ${minRecoil.toFixed(4)}`);
+  assert.ok(bounceAfterMin > 0.002, `expected damped rebound after peak overshoot, got ${bounceAfterMin.toFixed(4)}`);
+  assert.ok(Math.abs(s.recoil) < 0.005 && Math.abs(s.recoilVel) < 0.01, `settled gently (${s.recoil.toFixed(5)}, ${s.recoilVel.toFixed(5)})`);
+});

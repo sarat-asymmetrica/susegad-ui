@@ -2,19 +2,29 @@
   "name": "kantar-curtain",
   "type": "package",
   "title": "The tiatr curtain",
-  "description": "The tiatr's red velvet curtain, drawn once: a tiled velvet strip with a slow sideways drift, a soft shadow under the pelmet, a gold fringe along a hem whose shape the caller supplies. The Kantar scene and the Kantar interlude both draw it from here, so there is one curtain in the library, not two. curtainEdge is pure and tested in Node; drawCurtain is the canvas side. It draws no text.",
-  "version": "0.1.0",
+  "description": "The tiatr's red velvet curtain, in two layers of the library. The drawn curtain (curtain.js) is unchanged: a tiled velvet strip, a pelmet shadow and a gold fringe along a hem the caller shapes, shared by the Kantar scene and the Kantar interlude. New: a layered curtain stage (core.js, layers.js, stage.js, demo) where the velvet is painted once and rises as a whole-pixel translation, the hem is a strip repainted from a reservoir while the cloth moves, the lamps are opacity layers, and a timeline of captions rides the cloth. Three registers (quiet still, warm breathing, playful chasing) and a reduced-motion still. The core is pure and tested in Node; it draws no text.",
+  "version": "0.2.0",
   "files": [
     "curtain.js",
+    "sheet.js",
+    "core.js",
+    "layers.js",
+    "painters.js",
+    "stage.js",
+    "demo.html",
+    "demo.js",
+    "playlist.json",
     "curtain.prompt.md"
   ],
   "dependencies": [
-    "engine"
+    "engine",
+    "tokens",
+    "type"
   ],
   "prompt": "curtain.prompt.md",
   "budget": {
-    "jsBytes": 6144,
-    "reason": "One small drawing module shared by the Kantar scene and the Kantar interlude; the velvet strip, the pelmet shadow and the fringe, with the hem supplied by the caller."
+    "jsBytes": 73728,
+    "reason": "The drawn curtain is 4 KB. The layered stage adds the pure core (timeline, motion, lamps, sizing), the layer painters, and painters.js (about 22 KB: house, three sets, boards, pelmet, mic stand), the one copy of the Kantar painters that the scene and the stage both draw with. It lives here because the scene depends on this package and not the other way round. Measured 68.9 KB."
   },
   "motif": {
     "origin": "goa",

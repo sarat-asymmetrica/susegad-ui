@@ -2,7 +2,7 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { install } from './htmx.client.js';
+import { install, shimParseHTMLUnsafe } from './htmx.client.js';
 
 test('install registers the extension once; a second call returns the first install', () => {
   const calls = [];
@@ -19,4 +19,20 @@ test('install registers the extension once; a second call returns the first inst
 
 test('install says so when htmx is missing', () => {
   assert.throws(() => install({}), /htmx 4 is not loaded/);
+});
+
+test('shimParseHTMLUnsafe wraps Chromium 143 2-arg throw to 1-arg and leaves working browsers untouched', () => {
+  const brokenDoc = {
+    parseHTMLUnsafe(html, opts) {
+      if (arguments.length > 1) throw new TypeError('Failed to execute parseHTMLUnsafe');
+      return `parsed:${html}`;
+    },
+  };
+  assert.equal(shimParseHTMLUnsafe(brokenDoc), true);
+  assert.equal(brokenDoc.parseHTMLUnsafe('<p>hi</p>', {}), 'parsed:<p>hi</p>');
+  assert.equal(shimParseHTMLUnsafe(brokenDoc), false, 'idempotent once shimmed');
+
+  const modernDoc = { parseHTMLUnsafe(html, opts) { return `ok:${html}:${!!opts}`; } };
+  assert.equal(shimParseHTMLUnsafe(modernDoc), false);
+  assert.equal(modernDoc.parseHTMLUnsafe('<p>hi</p>', {}), 'ok:<p>hi</p>:true');
 });

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import toran from './index.js';
 import {
   sweepStrokes, buildToran, settle, step, createDoorway, doorwayAt, clearMemo, tapStrokes, stepPetals, makePetal, model, LOOKS,
-  HSTEP, NAILS, STEP, OPEN, W, H,
+  breeze, HSTEP, NAILS, STEP, OPEN, W, H,
 } from './model.js';
 import { rng } from '../../engine/index.js';
 import { meta } from './meta.js';
@@ -133,4 +133,40 @@ test('Enter’s sweep through the middle strand moves it, firmly but never shedd
   assert.ok(most > 10, `the strand's last flowers are pushed ${most.toFixed(1)} units off where the breeze alone has them`);
   assert.equal(b.petals.length + b.fallen.length, a.petals.length + a.fallen.length, 'no petals shed by the keyboard sweep');
   for (const s of sweep) assert.ok(Math.hypot(s.vx, s.vy) <= 700);
+});
+
+test('breeze: deterministic, backward-compatible with default seed, and gusts vary across the doorway', () => {
+  assert.equal(breeze(6.5, 390, 220), breeze(6.5, 390, 220, 1));
+  clearMemo();
+  assert.equal(breeze(6.5, 390, 220, 4), breeze(6.5, 390, 220, 4));
+  assert.notEqual(breeze(6.5, 390, 220, 1), breeze(6.5, 390, 220, 2));
+  // Left swag, centre nail, and right swag experience gusts at different times as they travel across x
+  const span = (x) => {
+    let lo = Infinity, hi = -Infinity;
+    for (let t = 0; t <= 16; t += 0.25) { const v = breeze(t, x, 220, 1); lo = Math.min(lo, v); hi = Math.max(hi, v); }
+    return hi - lo;
+  };
+  assert.ok(span(390) > 0.25 && span(600) > 0.25 && span(810) > 0.25, 'every nail sees passing gusts');
+  let maxDiff = 0;
+  for (let t = 0; t <= 16; t += 0.25) maxDiff = Math.max(maxDiff, Math.abs(breeze(t, 390, 220, 1) - breeze(t, 810, 220, 1)));
+  assert.ok(maxDiff > 0.2, `spatial phase difference across the doorway: ${maxDiff.toFixed(3)}`);
+});
+
+test('stepPetals: falling petals flutter with oscillating lateral glide and settle flat on the step', () => {
+  const r = rng('glide');
+  const p = makePetal(r, 600, 260, 0, 0, 'orange');
+  let t = 0, landed = [], reversals = 0, prevSign = 0, minTilt = Infinity, maxTilt = -Infinity;
+  while (!landed.length && t < 15) {
+    landed = stepPetals([p], HSTEP, t);
+    t += HSTEP;
+    const s = Math.sign(p.vx);
+    if (s && prevSign && s !== prevSign) reversals++;
+    if (s) prevSign = s;
+    if (!landed.length) { minTilt = Math.min(minTilt, p.tilt); maxTilt = Math.max(maxTilt, p.tilt); }
+  }
+  assert.equal(landed.length, 1);
+  assert.ok(reversals >= 2, `lateral glide reversed ${reversals} times while falling`);
+  assert.ok(maxTilt - minTilt > 0.4, `petal pitched/tumbled through ${(maxTilt - minTilt).toFixed(2)} rad`);
+  assert.equal(p.y, p.land);
+  assert.equal(p.tilt, 0, 'petal settles flat on the step');
 });

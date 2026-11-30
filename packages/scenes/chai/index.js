@@ -9,7 +9,7 @@ import { model } from './model.js';
 import { createRenderer } from './render.js';
 
 export { meta, model, createRenderer };
-export { curl, streamline, wispWindow, wispsAt, vineGeometry, vineGrowth, LOOKS, STEAM } from './model.js';
+export { curl, streamline, wispWindow, wispsAt, vineGeometry, vineGrowth, flameState, LOOKS, STEAM } from './model.js';
 
 export default defineScene({
   name: 'chai',

@@ -15,11 +15,11 @@ sg-erratum {
   padding: 0.5rem 0.5rem 0;
   color: var(--sg-text);
   font: 400 var(--sg-step-0, 1rem) / 1.5 var(--sg-font-body);
-  font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
   animation: none;
   transition: none;
 }
+sg-erratum [data-part="value"], sg-erratum time { font-variant-numeric: tabular-nums; }
 sg-erratum *, sg-erratum *::before, sg-erratum *::after { animation: none; transition: none; border-radius: 0; box-shadow: none; }
 sg-erratum[hidden], sg-erratum [hidden] { display: none !important; }
 sg-erratum[data-skin="warm"], sg-erratum[data-skin="playful"] { --erratum-paper: var(--sg-surface-raised); }

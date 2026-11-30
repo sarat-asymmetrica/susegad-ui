@@ -1,0 +1,200 @@
+/* <sg-unfold>: carousel pop-up book hosting live Susegad scenes. */
+
+sg-unfold {
+  display: block;
+  position: relative;
+  color: var(--sg-text);
+  font-family: var(--sg-font-body);
+}
+sg-unfold[hidden] { display: none; }
+
+sg-unfold .sg-unfold-stage {
+  position: relative;
+  min-block-size: clamp(22rem, 52vw, 34rem);
+  border: 1px solid var(--sg-rule);
+  border-radius: var(--sg-radius, 6px);
+  background: var(--sg-surface);
+  overflow: hidden;
+  display: grid;
+  place-items: stretch;
+}
+sg-unfold .sg-unfold-stage:focus-visible {
+  outline: var(--sg-focus-width, 2px) solid var(--sg-focus);
+  outline-offset: 2px;
+}
+
+/* When live 3D pop-up stage is mounted, hide the flat deck visually while keeping it in the DOM for AT */
+sg-unfold[data-live3d="true"] .sg-unfold-deck {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+
+sg-unfold .sg-unfold-canvas-wrap {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: clamp(22rem, 52vw, 34rem);
+  cursor: grab;
+  touch-action: pan-y;
+}
+sg-unfold .sg-unfold-canvas-wrap:active { cursor: grabbing; }
+sg-unfold .sg-unfold-canvas-wrap canvas {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* Flat / quiet / reduced-motion / no-WebGL editorial chapter deck */
+sg-unfold .sg-unfold-deck {
+  display: grid;
+  padding: clamp(1rem, 3vw, 2rem);
+  gap: 1rem;
+  align-content: center;
+}
+sg-unfold .sg-unfold-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 15.5rem) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  align-items: center;
+  gap: 0.65rem 1.5rem;
+  max-inline-size: 50rem;
+  margin-inline: auto;
+  inline-size: 100%;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  border: 1px solid var(--sg-rule);
+  border-radius: var(--sg-radius, 6px);
+  background: var(--sg-surface-raised);
+  box-shadow: 0 10px 26px rgba(18, 22, 34, 0.08);
+  box-sizing: border-box;
+}
+sg-unfold .sg-unfold-panel[hidden] { display: none; }
+
+sg-unfold .sg-unfold-poster {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  margin: 0;
+  padding: 0.4rem;
+  border: 1px solid var(--sg-rule-strong);
+  border-radius: var(--sg-radius-sm, 4px);
+  background: var(--sg-surface);
+  box-shadow: 0 4px 12px rgba(18, 22, 34, 0.09);
+}
+sg-unfold .sg-unfold-poster[hidden] { display: none; }
+sg-unfold .sg-unfold-poster img {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+sg-unfold .sg-unfold-panel h2,
+sg-unfold .sg-unfold-panel h3,
+sg-unfold .sg-unfold-panel h4 {
+  grid-column: 2;
+  align-self: end;
+  margin: 0;
+  font-family: var(--sg-font-display);
+  font-size: var(--sg-step-2, 1.45rem);
+  line-height: 1.2;
+}
+sg-unfold .sg-unfold-panel p {
+  grid-column: 2;
+  align-self: start;
+  margin: 0;
+  color: var(--sg-text-soft);
+  max-inline-size: 58ch;
+  line-height: 1.55;
+}
+sg-unfold .sg-unfold-panel [data-spot-content] { display: none; }
+
+@media (max-width: 640px) {
+  sg-unfold .sg-unfold-panel {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    gap: 0.75rem;
+  }
+  sg-unfold .sg-unfold-poster,
+  sg-unfold .sg-unfold-panel h2,
+  sg-unfold .sg-unfold-panel h3,
+  sg-unfold .sg-unfold-panel h4,
+  sg-unfold .sg-unfold-panel p {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+/* Controls */
+sg-unfold .sg-unfold-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-block-start: 0.75rem;
+}
+sg-unfold .sg-unfold-status {
+  margin-inline: auto;
+  font-size: var(--sg-step--1, 0.9rem);
+  color: var(--sg-text-soft);
+}
+sg-unfold .sg-unfold-btn {
+  appearance: none;
+  font: 500 var(--sg-step--1, 0.9rem) / 1.2 var(--sg-font-body);
+  padding: 0.5rem 0.9rem;
+  min-block-size: 40px;
+  border: 1px solid var(--sg-rule-strong);
+  border-radius: var(--sg-radius-sm, 4px);
+  background: var(--sg-surface-raised);
+  color: var(--sg-text);
+  cursor: pointer;
+}
+sg-unfold .sg-unfold-btn:hover:not(:disabled) {
+  border-color: var(--sg-accent);
+  color: var(--sg-accent-text);
+}
+sg-unfold .sg-unfold-btn:active:not(:disabled) {
+  transform: translateY(1px);
+  border-color: var(--sg-accent);
+  background: var(--sg-surface);
+}
+@media (prefers-reduced-motion: reduce) {
+  sg-unfold .sg-unfold-btn:active:not(:disabled) { transform: none; }
+}
+sg-unfold .sg-unfold-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+sg-unfold .sg-unfold-btn:focus-visible {
+  outline: var(--sg-focus-width, 2px) solid var(--sg-focus);
+  outline-offset: 2px;
+}
+
+/* Native close-up dialog */
+sg-unfold .sg-unfold-dialog {
+  max-inline-size: min(36rem, calc(100vw - 2rem));
+  inline-size: 100%;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--sg-rule-strong);
+  border-radius: var(--sg-radius, 6px);
+  background: var(--sg-surface-raised);
+  color: var(--sg-text);
+  box-shadow: 0 24px 60px rgba(10, 14, 24, 0.28);
+}
+sg-unfold .sg-unfold-dialog::backdrop { background: rgba(12, 16, 28, 0.52); }
+sg-unfold .sg-unfold-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block-end: 0.75rem;
+  padding-block-end: 0.5rem;
+  border-block-end: 1px solid var(--sg-rule);
+}
+sg-unfold .sg-unfold-dialog-title {
+  margin: 0;
+  font-family: var(--sg-font-display);
+  font-size: var(--sg-step-1, 1.25rem);
+}
+sg-unfold .sg-unfold-dialog-body > :first-child { margin-block-start: 0; }
+sg-unfold .sg-unfold-dialog-body > :last-child { margin-block-end: 0; }

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pataka scene</title>
+<link rel="stylesheet" href="../../tokens/fonts.css">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<style>
+  body { margin: 0; background: var(--sg-surface, Canvas); color: var(--sg-text, CanvasText); font: 16px/1.5 var(--sg-font-body, system-ui, sans-serif); }
+  main { max-width: 1000px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 1.4rem; margin: 0 0 4px; }
+  .lede { margin: 0 0 20px; color: var(--sg-text-soft, inherit); }
+  sg-scene { border-radius: 6px; }
+  sg-scene h2 { margin: 0 0 4px; font-size: 1.25rem; }
+  sg-scene p { margin: 0; }
+  form { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-top: 20px; }
+  fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 12px; }
+  legend { font-weight: 600; float: left; margin-right: 8px; }
+  button { font: inherit; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--sg-rule-strong, currentColor); background: var(--sg-surface-raised, Canvas); color: inherit; cursor: pointer; }
+  input[type=range] { width: 160px; }
+  select, input[type=text] { font: inherit; }
+  /* the captions field is as wide as the row allows and no wider: its size= width pushed the page 56 px sideways at 390 px in WebKit */
+  .wide { flex: 1 1 100%; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+  .wide input { flex: 1 1 12rem; min-width: 0; box-sizing: border-box; }
+  :focus-visible { outline: var(--sg-focus-width, 2px) solid var(--sg-focus, Highlight); outline-offset: 2px; }
+  .note { margin: 16px 0 0; padding-left: 12px; border-left: 2px solid var(--sg-rule-strong, currentColor); color: var(--sg-text-soft, inherit); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Pataka</h1>
+  <p class="lede">A feast banner or a string of pennants between two palms, carrying your captions. A dev page for the scene: registers, the carrier, the captions, dark, the wind's strength, another seed and starting again. (Pataka is a working name, and the captions are samples.)</p>
+  <sg-scene id="pataka" name="pataka" label="A feast banner between two palms"></sg-scene>
+  <form id="controls">
+    <fieldset>
+      <legend>Register</legend>
+      <label><input type="radio" name="register" value="quiet"> Quiet</label>
+      <label><input type="radio" name="register" value="warm"> Warm</label>
+      <label><input type="radio" name="register" value="playful"> Playful</label>
+    </fieldset>
+    <label>Carrier <select id="carrier"><option>auto</option><option>banner</option><option>pennants</option></select></label>
+    <label class="wide">Captions (| between) <input type="text" id="captions" size="46"></label>
+    <label>Pace <select id="pace"><option>read</option><option>demo</option></select></label>
+    <label>Wind <input type="range" id="wind" min="0" max="2" step="0.05" value="1"></label>
+    <label><input type="checkbox" id="dark"> Dark</label>
+    <button type="button" id="reseed">Another seed</button>
+    <button type="button" id="replay">Start again</button>
+  </form>
+  <p class="note">Quiet is the cloth at rest with the first caption. Warm is the wind and the captions in turn: the banner is let down to be read, drawn taut, and gathered up again. Playful adds a koel that now and then lands on the rope. With auto, short captions go on pennants and anything longer on the banner. A caption too long to print at a readable size is shown a few words at a time; short ones, about thirty characters, read best on a phone.</p>
+</main>
+<script type="module">
+  const q = new URLSearchParams(location.search), root = document.documentElement;
+  const el = document.getElementById('pataka');
+  const register = q.get('register') || 'warm';
+  root.dataset.register = register;
+  if (q.get('theme')) root.dataset.theme = q.get('theme');
+  for (const k of ['seed', 'wind', 'carrier', 'captions', 'pace', 'show']) if (q.has(k)) el.setAttribute(k, q.get(k));
+  el.addEventListener('sg-ready', () => { window.__ready = true; }, { once: true });
+  window.__piece = el;
+  await import('./index.js');
+
+  const $ = id => document.getElementById(id), form = $('controls');
+  form.register.value = register;
+  $('wind').value = q.get('wind') ?? 1;
+  $('carrier').value = q.get('carrier') ?? 'auto';
+  $('pace').value = q.get('pace') ?? 'read';
+  $('captions').value = q.get('captions') ?? 'Welcome to the feast|Mass at nine, music after|Sorpotel and sannas under the almond tree|Everyone is welcome';
+  $('dark').checked = root.dataset.theme === 'dark' || (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+  form.addEventListener('input', e => { if (e.target.id === 'wind') el.setAttribute('wind', e.target.value); });
+  form.addEventListener('change', e => {
+    const t = e.target;
+    if (t.name === 'register') root.dataset.register = t.value;
+    else if (t.id === 'dark') root.dataset.theme = t.checked ? 'dark' : 'light';
+    else if (t.id === 'carrier' || t.id === 'pace' || t.id === 'captions') el.setAttribute(t.id, t.value);
+  });
+  if (q.has('captions') === false) el.setAttribute('captions', $('captions').value);
+  $('reseed').addEventListener('click', () => el.reseed());
+  $('replay').addEventListener('click', () => el.replay());
+
+  // tools/print-check.mjs: does the page draw its print where its own model says it is? A second renderer, off screen and
+  // at a fixed 1100 px (the desktop width), draws the carrier alone on a cleared canvas, first without its words ('cloth'), then with them ('print'), at
+  // the same instant and with every palm repainted exactly there ('exact'), so the two pictures differ only by the words.
+  // The predictions come from the carriers' own maps (the cloth's outline, each glyph box mapped through at()).
+  const { model, createRenderer } = await import('./index.js');
+  const { carriersOf, GLYPH_PAD } = await import('../../bunting/bunting.js');
+  const PW = 1100, STAGE_W = 1600;
+  let host = null, rend = null, wake = () => {};
+  const seedOf = () => Number(q.get('seed')) || 7;
+  const paramsOf = () => ({ captions: el.getAttribute('captions') ?? $('captions').value, carrier: el.getAttribute('carrier') ?? 'auto', pace: el.getAttribute('pace') ?? 'read', wind: Number(el.getAttribute('wind') ?? 1) });
+  const dataAt = t => model({ time: t, seed: seedOf(), register: root.dataset.register, params: paramsOf() });
+  const b64 = data => { let s = ''; for (let i = 0; i < data.length; i += 0x8000) s += String.fromCharCode.apply(null, data.subarray(i, i + 0x8000)); return btoa(s); };
+  async function draw(data, t, layer) {
+    if (!rend) {
+      host = Object.assign(document.createElement('div'), {}); host.style.cssText = `position:absolute;left:-10000px;top:0;width:${PW}px`;
+      document.body.appendChild(host);
+      rend = createRenderer(host, { scene: null, invalidate: () => wake() });
+    }
+    for (let i = 0; i < 400; i++) {
+      rend.render(data, { time: t, dt: 0, quality: 1, epoch: 0, layer, exact: true, still: false, register: data.register });
+      if (rend.lastFrame()) return rend.lastFrame();
+      await new Promise(r => { wake = r; setTimeout(r, 50); });
+    }
+    throw new Error('the carrier was never drawn (fonts or backdrop did not arrive)');
+  }
+  const grab = () => { const cv = rend.canvas; return b64(cv.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, cv.width, cv.height).data); };
+  window.__printCheck = {
+    plan: () => dataAt(0).rig.plan.slice(0, 4).map(e => e.t0 + (e.t1 - e.t0) * 0.5),
+    async at(t) {
+      const data = dataAt(t);
+      await draw(data, t, 'cloth'); const cloth = grab();
+      const fr = await draw(data, t, 'print'), full = grab();
+      const k = rend.canvas.width / STAGE_W, S = ps => ps.map(([x, y]) => [x * k, y * k]);
+      const outlines = [], glyphQuads = [], p = [0, 0];
+      for (const { carrier, glyphs } of carriersOf(data.rig, fr)) {
+        outlines.push(S(carrier.outline()));
+        const { w, h } = carrier.dims;
+        for (const g of glyphs) glyphQuads.push(S([[g.x0 - GLYPH_PAD, g.y0], [g.x1 + GLYPH_PAD, g.y0], [g.x1 + GLYPH_PAD, g.y1], [g.x0 - GLYPH_PAD, g.y1]].map(([u, v]) => carrier.at(u / w, v / h, p).slice())));
+      }
+      return {
+        w: rend.canvas.width, h: rend.canvas.height, controlShift: [120, 60],
+        layers: [
+          { name: 'cloth', kind: 'fill', drawn: cloth, predicted: outlines, tolerance: 4, ...(fr.mode === 'banner' ? {} : { spill: false }) },
+          { name: 'print', kind: 'print', base: cloth, drawn: full, predicted: glyphQuads, tolerance: 2, on: 'cloth' },
+        ],
+      };
+    },
+  };
+</script>
+</body>
+</html>

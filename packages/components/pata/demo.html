@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/tools/harness/demo.js"></script>
+<link rel="stylesheet" href="/packages/tokens/fonts.css">
+<link rel="stylesheet" href="/packages/tokens/tokens.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pata</title>
+<link rel="stylesheet" href="./pata.css">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: clamp(1rem, 3vw, 1.5rem);
+    background: var(--sg-ground, var(--sg-surface));
+    color: var(--sg-text);
+    font-family: var(--sg-font-body, system-ui, sans-serif);
+  }
+  .shell {
+    max-width: 1020px;
+    margin: 0 auto;
+    display: grid;
+    gap: 1.25rem;
+  }
+  .demo-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.85rem 1.25rem;
+  }
+  .demo-title { min-width: 0; flex: 1 1 18rem; }
+  h1 {
+    margin: 0;
+    font-family: var(--sg-font-display, Georgia, serif);
+    font-size: var(--sg-step-2, 1.65rem);
+  }
+  .demo-sub {
+    margin: 0.25rem 0 0;
+    color: var(--sg-text-soft);
+    line-height: 1.45;
+  }
+  .demo-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .demo-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding: 0.2rem;
+    border: 1px solid var(--sg-rule-strong);
+    border-radius: var(--sg-radius-2, 6px);
+    background: var(--sg-surface-raised);
+  }
+  .demo-toggle {
+    appearance: none;
+    min-block-size: 38px;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid transparent;
+    border-radius: var(--sg-radius-1, 4px);
+    background: transparent;
+    color: var(--sg-text-soft);
+    font: 500 var(--sg-step--1, 0.875rem) / 1.1 var(--sg-font-body, sans-serif);
+    cursor: pointer;
+    transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease, transform 90ms ease;
+  }
+  .demo-toggle:hover {
+    color: var(--sg-text);
+    background: var(--sg-surface);
+  }
+  .demo-toggle[aria-pressed="true"] {
+    background: var(--sg-accent);
+    color: var(--sg-on-accent);
+    border-color: transparent;
+  }
+  .demo-toggle:active {
+    transform: translateY(1px);
+  }
+  .demo-toggle:focus-visible {
+    outline: var(--sg-focus-width, 2px) solid var(--sg-focus);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .demo-toggle { transition: none; }
+    .demo-toggle:active { transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="demo-head">
+    <div class="demo-title">
+      <h1>Pata painted scroll</h1>
+      <p class="demo-sub">Unroll the narrative parchment between two turned-teak rollers whose thicknesses shift physically as you read.</p>
+    </div>
+
+    <div class="demo-bar" aria-label="Scroll display options">
+      <div class="demo-group" role="group" aria-label="Register">
+        <button type="button" class="demo-toggle" data-set-register="warm" aria-pressed="true">Warm</button>
+        <button type="button" class="demo-toggle" data-set-register="playful" aria-pressed="false">Playful</button>
+        <button type="button" class="demo-toggle" data-set-register="quiet" aria-pressed="false">Quiet</button>
+      </div>
+      <div class="demo-group" role="group" aria-label="Theme">
+        <button type="button" class="demo-toggle" data-set-theme="light" aria-pressed="true">Light</button>
+        <button type="button" class="demo-toggle" data-set-theme="dark" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <sg-pata progress="0.33" label="Monsoon chronicle scroll">
+    <div data-frieze>
+      <svg viewBox="0 0 1600 190" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <!-- Unbroken panoramic sky from monsoon squall to rose-apricot dawn -->
+          <linearGradient id="pata-sky" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#363c57"/>
+            <stop offset="16%" stop-color="#4e5874"/>
+            <stop offset="28%" stop-color="#69828f"/>
+            <stop offset="44%" stop-color="#7c969b"/>
+            <stop offset="56%" stop-color="#253054"/>
+            <stop offset="72%" stop-color="#171f3b"/>
+            <stop offset="84%" stop-color="#6e4b5b"/>
+            <stop offset="93%" stop-color="#d4895d"/>
+            <stop offset="100%" stop-color="#f2cc84"/>
+          </linearGradient>
+          <linearGradient id="pata-sky-wash" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#0f1526" stop-opacity="0.28"/>
+            <stop offset="55%" stop-color="#ffffff" stop-opacity="0.06"/>
+            <stop offset="100%" stop-color="#f4e6cc" stop-opacity="0.24"/>
+          </linearGradient>
+          <linearGradient id="pata-ghats-far" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#394158" stop-opacity="0.62"/>
+            <stop offset="35%" stop-color="#4b646c" stop-opacity="0.52"/>
+            <stop offset="65%" stop-color="#1c243f" stop-opacity="0.72"/>
+            <stop offset="100%" stop-color="#a2777a" stop-opacity="0.52"/>
+          </linearGradient>
+          <linearGradient id="pata-cloud-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#272d44"/>
+            <stop offset="55%" stop-color="#48516e" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#7c879c" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="pata-cloud-dawn" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fae5b8" stop-opacity="0.72"/>
+            <stop offset="65%" stop-color="#e89a70" stop-opacity="0.46"/>
+            <stop offset="100%" stop-color="#d48066" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="pata-mist-band" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#8a9da8" stop-opacity="0"/>
+            <stop offset="35%" stop-color="#9cb2b8" stop-opacity="0.28"/>
+            <stop offset="65%" stop-color="#374263" stop-opacity="0.24"/>
+            <stop offset="100%" stop-color="#f2c48c" stop-opacity="0.22"/>
+          </linearGradient>
+          <linearGradient id="pata-laterite" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#a8432b"/>
+            <stop offset="55%" stop-color="#8b311e"/>
+            <stop offset="100%" stop-color="#612013"/>
+          </linearGradient>
+          <linearGradient id="pata-terracotta" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#c65834"/>
+            <stop offset="60%" stop-color="#9e381f"/>
+            <stop offset="100%" stop-color="#6e2212"/>
+          </linearGradient>
+          <linearGradient id="pata-khazan" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#537e77"/>
+            <stop offset="45%" stop-color="#335f5b"/>
+            <stop offset="100%" stop-color="#1e4240"/>
+          </linearGradient>
+          <linearGradient id="pata-plaster-night" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#4c536d"/>
+            <stop offset="50%" stop-color="#6a6878"/>
+            <stop offset="100%" stop-color="#3c3f54"/>
+          </linearGradient>
+          <linearGradient id="pata-plaster-dawn" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#f3dfc2"/>
+            <stop offset="60%" stop-color="#e5c8a0"/>
+            <stop offset="100%" stop-color="#c9a47c"/>
+          </linearGradient>
+          <radialGradient id="pata-lantern-halo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fff4c4" stop-opacity="0.95"/>
+            <stop offset="28%" stop-color="#f6b348" stop-opacity="0.62"/>
+            <stop offset="65%" stop-color="#d87528" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#d87528" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="pata-sunbeam" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ffe7a8" stop-opacity="0.48"/>
+            <stop offset="60%" stop-color="#f5c67a" stop-opacity="0.16"/>
+            <stop offset="100%" stop-color="#f5c67a" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Continuous sky backdrop -->
+        <rect x="0" y="0" width="1600" height="190" fill="url(#pata-sky)"/>
+        <rect x="0" y="0" width="1600" height="190" fill="url(#pata-sky-wash)"/>
+
+        <!-- Continuous misty Western Ghats ridge & atmospheric haze -->
+        <path d="M0 112 Q 75 84, 155 104 T 320 96 Q 415 80, 515 102 T 710 92 Q 815 76, 920 100 T 1120 94 Q 1235 72, 1345 92 T 1510 80 Q 1565 76, 1600 88 L 1600 190 L 0 190 Z" fill="url(#pata-ghats-far)"/>
+        <path d="M0 126 Q 110 106, 225 120 T 460 114 Q 580 100, 700 116 T 940 112 Q 1085 100, 1215 114 T 1455 104 Q 1545 98, 1600 106 L 1600 190 L 0 190 Z" fill="#2c3a44" fill-opacity="0.34"/>
+        <path d="M180 116 Q 360 98, 540 112 T 920 108 T 1300 102 T 1600 110 L 1600 142 L 180 142 Z" fill="url(#pata-mist-band)"/>
+
+        <!-- ── STOP 1: FIRST SQUALL (x = 0..400) ────────────────────────── -->
+        <!-- Monsoon thunderheads tapering softly into clearing mist -->
+        <g opacity="0.92">
+          <path d="M-10 52 Q 28 16, 82 22 Q 124 -2, 180 16 Q 232 6, 286 28 Q 348 18, 412 38 Q 470 48, 520 52 L 520 0 L -10 0 Z" fill="url(#pata-cloud-dark)"/>
+          <ellipse cx="95" cy="46" rx="78" ry="20" fill="#5e6786" fill-opacity="0.46"/>
+          <ellipse cx="235" cy="42" rx="92" ry="22" fill="#4f5875" fill-opacity="0.4"/>
+          <ellipse cx="372" cy="48" rx="84" ry="18" fill="#6f7c92" fill-opacity="0.28"/>
+          <ellipse cx="458" cy="44" rx="70" ry="14" fill="#8898a8" fill-opacity="0.16"/>
+        </g>
+
+        <!-- Distant coconut silhouettes in storm mist -->
+        <path d="M236 138 Q 242 96, 252 68" stroke="#31394b" stroke-width="4" fill="none"/>
+        <path d="M252 68 Q 230 58, 214 70 M252 68 Q 246 48, 266 52 M252 68 Q 274 62, 286 76 M252 68 Q 234 76, 224 88" stroke="#31394b" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+
+        <!-- Banana fronds arching behind laterite wall -->
+        <g>
+          <path d="M262 146 Q 226 108, 198 112 Q 226 126, 258 148 Z" fill="#4f7438"/>
+          <path d="M265 144 Q 254 92, 224 80 Q 254 102, 268 144 Z" fill="#5d8942"/>
+          <path d="M270 144 Q 296 86, 336 82 Q 304 104, 274 146 Z" fill="#4b7034"/>
+          <path d="M274 146 Q 326 108, 368 118 Q 324 128, 276 148 Z" fill="#66934a"/>
+          <path d="M268 145 Q 272 106, 286 70 Q 282 108, 272 146 Z" fill="#739e56"/>
+        </g>
+
+        <!-- Goan house terracotta Mangalore-tiled eaves -->
+        <g>
+          <polygon points="0,42 192,66 198,108 0,108" fill="#3a2319"/>
+          <polygon points="0,34 206,62 198,92 0,80" fill="url(#pata-terracotta)"/>
+          <!-- Scalloped clay barrel tiles -->
+          <path d="M8 80 Q 18 90, 28 80 Q 38 91, 48 81 Q 58 92, 68 82 Q 78 93, 88 83 Q 98 94, 108 84 Q 118 95, 128 85 Q 138 96, 148 86 Q 158 97, 168 87 Q 178 97, 190 88" fill="none" stroke="#611d0f" stroke-width="2.4"/>
+          <path d="M16 40 L 18 82 M42 44 L 44 84 M68 48 L 70 86 M94 52 L 96 88 M120 56 L 122 90 M146 60 L 148 92 M172 64 L 174 94" stroke="#7c2815" stroke-width="1.6" opacity="0.65"/>
+          <!-- Verandah post in shadow -->
+          <rect x="26" y="96" width="12" height="44" fill="#4b2a1c"/>
+          <rect x="134" y="96" width="10" height="44" fill="#4b2a1c"/>
+        </g>
+
+        <!-- Red laterite compound wall stepping organically down to the khazan bank -->
+        <g>
+          <path d="M0 136 H 374 L 374 150 L 398 150 L 398 164 L 422 164 L 422 190 L 0 190 Z" fill="url(#pata-laterite)"/>
+          <path d="M0 132 H 376 L 376 138 H 0 Z" fill="#5c2116"/>
+          <rect x="372" y="146" width="28" height="5" fill="#5c2116"/>
+          <!-- Moss & damp streaks -->
+          <path d="M0 133 Q 65 130, 130 134 T 270 133 T 374 134 L 374 139 L 0 139 Z" fill="#4a5e32" fill-opacity="0.58"/>
+          <!-- Dressed laterite stone joints -->
+          <path d="M0 154 H 398 M0 172 H 416 M52 138 V 154 M124 138 V 154 M206 138 V 154 M288 138 V 154 M356 138 V 154 M24 154 V 172 M96 154 V 172 M174 154 V 172 M254 154 V 172 M334 154 V 172" stroke="#4f170d" stroke-width="1.4" opacity="0.62"/>
+        </g>
+
+        <!-- Diagonal silver rain sheets -->
+        <g stroke="#dbe5f2" stroke-linecap="round">
+          <line x1="28" y1="18" x2="8" y2="68" stroke-width="1" opacity="0.45"/>
+          <line x1="74" y1="12" x2="48" y2="76" stroke-width="1.1" opacity="0.38"/>
+          <line x1="122" y1="22" x2="96" y2="88" stroke-width="0.9" opacity="0.48"/>
+          <line x1="176" y1="14" x2="146" y2="94" stroke-width="1.1" opacity="0.42"/>
+          <line x1="224" y1="26" x2="192" y2="112" stroke-width="1.1" opacity="0.5"/>
+          <line x1="278" y1="16" x2="246" y2="108" stroke-width="0.9" opacity="0.4"/>
+          <line x1="332" y1="24" x2="298" y2="118" stroke-width="1.1" opacity="0.46"/>
+          <line x1="378" y1="30" x2="348" y2="122" stroke-width="0.9" opacity="0.35"/>
+          <line x1="58" y1="84" x2="32" y2="148" stroke-width="1" opacity="0.4"/>
+          <line x1="158" y1="88" x2="132" y2="152" stroke-width="1" opacity="0.44"/>
+          <line x1="252" y1="96" x2="224" y2="162" stroke-width="1" opacity="0.36"/>
+          <line x1="316" y1="102" x2="288" y2="168" stroke-width="0.9" opacity="0.32"/>
+          <!-- Eave splash droplets -->
+          <path d="M196 92 L 194 128" stroke-width="1.2" stroke-dasharray="3 5" opacity="0.65"/>
+        </g>
+
+        <!-- ── STOP 2: SLUICE TIDE (x = 400..800) ───────────────────────── -->
+        <!-- Brackish turquoise-olive khazan water flowing smoothly between banks -->
+        <path d="M396 146 Q 452 124, 515 122 L 804 122 Q 828 132, 842 156 L 842 190 L 396 190 Z" fill="url(#pata-khazan)"/>
+        <!-- Khazan mud bunds & sedge banks bridging smoothly from laterite step -->
+        <path d="M362 152 Q 418 122, 518 120 L 518 142 Q 452 146, 404 166 L 362 166 Z" fill="#5e573a"/>
+        <path d="M372 158 Q 402 144, 434 152 Q 412 168, 378 176 Z" fill="#4c6434" opacity="0.72"/>
+        <path d="M602 120 Q 698 114, 838 128 L 838 148 Q 716 140, 602 134 Z" fill="#53563a"/>
+
+        <!-- Swaying coastal coconut palms -->
+        <g>
+          <path d="M432 132 Q 442 86, 462 48" stroke="#5b432b" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+          <path d="M462 48 Q 434 32, 410 48 M462 48 Q 442 20, 468 24 M462 48 Q 486 24, 506 42 M462 48 Q 492 48, 510 68 M462 48 Q 448 60, 434 74" stroke="#3f6234" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+          <path d="M768 130 Q 758 84, 738 46" stroke="#4f3b26" stroke-width="6" stroke-linecap="round" fill="none"/>
+          <path d="M738 46 Q 710 34, 688 50 M738 46 Q 724 22, 748 24 M738 46 Q 764 26, 784 44 M738 46 Q 768 48, 784 68 M738 46 Q 726 60, 712 72" stroke="#36572f" stroke-width="3" stroke-linecap="round" fill="none"/>
+        </g>
+
+        <!-- Timber & laterite sluice gate -->
+        <g>
+          <rect x="504" y="96" width="16" height="58" rx="2" fill="#7f3524"/>
+          <rect x="588" y="96" width="16" height="58" rx="2" fill="#7f3524"/>
+          <rect x="498" y="92" width="112" height="9" rx="2" fill="#54321c"/>
+          <!-- Wooden sluice shutter & iron beam -->
+          <rect x="524" y="101" width="60" height="40" fill="#6d4728" stroke="#3d2412" stroke-width="1.2"/>
+          <line x1="538" y1="101" x2="538" y2="141" stroke="#3d2412" stroke-width="1.2"/>
+          <line x1="554" y1="101" x2="554" y2="141" stroke="#3d2412" stroke-width="1.2"/>
+          <line x1="570" y1="101" x2="570" y2="141" stroke="#3d2412" stroke-width="1.2"/>
+          <rect x="551" y="76" width="6" height="26" fill="#2c2d34"/>
+          <circle cx="554" cy="76" r="5" fill="none" stroke="#2c2d34" stroke-width="2"/>
+          <!-- Foaming brackish tide spill -->
+          <path d="M522 144 Q 540 156, 556 148 Q 574 158, 590 144" fill="none" stroke="#d8eae4" stroke-width="2.2" opacity="0.78"/>
+          <path d="M514 156 Q 554 166, 598 156" fill="none" stroke="#b6d6ce" stroke-width="1.6" opacity="0.58"/>
+        </g>
+
+        <!-- Water current ribbons -->
+        <g stroke="#8fbab0" stroke-width="1.2" fill="none" opacity="0.5">
+          <path d="M412 162 Q 456 156, 500 163"/>
+          <path d="M438 176 Q 488 170, 542 177"/>
+          <path d="M614 168 Q 664 162, 718 169"/>
+          <path d="M662 180 Q 718 175, 774 181"/>
+        </g>
+
+        <!-- White wading egrets & water reflections -->
+        <g>
+          <!-- Egret 1 -->
+          <path d="M636 144 L 634 159 M643 144 L 645 159" stroke="#2d3436" stroke-width="1.3"/>
+          <ellipse cx="640" cy="138" rx="11" ry="6.5" fill="#f7f5ee"/>
+          <path d="M648 136 Q 656 126, 650 118 Q 646 114, 652 112" stroke="#f7f5ee" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+          <polygon points="653,111 664,113 653,115" fill="#d9942a"/>
+          <!-- Shimmer reflection -->
+          <ellipse cx="640" cy="164" rx="10" ry="2.2" fill="#eef4ee" opacity="0.32"/>
+          <!-- Egret 2 -->
+          <path d="M694 148 L 693 162 M700 148 L 702 162" stroke="#2d3436" stroke-width="1.2"/>
+          <ellipse cx="697" cy="143" rx="9.5" ry="5.8" fill="#f5f2ea"/>
+          <path d="M690 141 Q 684 132, 688 124" stroke="#f5f2ea" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+          <polygon points="687,123 678,125 687,127" fill="#d9942a"/>
+          <ellipse cx="697" cy="167" rx="8" ry="2" fill="#eef4ee" opacity="0.28"/>
+        </g>
+
+        <!-- Sedge tufts -->
+        <path d="M468 136 L 462 120 M471 136 L 472 118 M474 136 L 480 122 M726 136 L 720 120 M730 136 L 732 118 M734 136 L 740 124" stroke="#3c5e34" stroke-width="1.6" stroke-linecap="round"/>
+
+        <!-- ── STOP 3: LANTERN HOUR (x = 800..1200) ────────────────────── -->
+        <!-- Curved mossy stone ghat steps & twilight foliage bridging water to lane -->
+        <path d="M778 156 Q 804 134, 864 132 L 864 190 L 768 190 Q 764 172, 778 156 Z" fill="#3a4054"/>
+        <path d="M784 154 Q 820 146, 854 148 M776 168 Q 814 162, 856 164 M772 180 Q 810 176, 856 178" stroke="#222638" stroke-width="1.8" fill="none"/>
+        <path d="M812 136 Q 832 104, 868 118 Q 864 136, 812 136 Z" fill="#2c3c36"/>
+
+        <!-- Twilight Goan facade -->
+        <rect x="872" y="42" width="268" height="110" fill="url(#pata-plaster-night)"/>
+        <!-- Terracotta tiled eave overhang -->
+        <polygon points="860,44 1152,44 1140,26 874,26" fill="#5b241b"/>
+        <path d="M864 44 Q 876 50, 888 44 Q 900 50, 912 44 Q 924 50, 936 44 Q 948 50, 960 44 Q 972 50, 984 44 Q 996 50, 1008 44 Q 1020 50, 1032 44 Q 1044 50, 1056 44 Q 1068 50, 1080 44 Q 1092 50, 1104 44 Q 1116 50, 1128 44 Q 1140 50, 1150 44" fill="none" stroke="#2c120e" stroke-width="2"/>
+
+        <!-- Arched Goan shuttered windows with glowing olive carepa panes -->
+        <g>
+          <path d="M902 126 V 82 A 22 22 0 0 1 946 82 V 126 Z" fill="#2d3448" stroke="#202536" stroke-width="2"/>
+          <path d="M908 122 V 84 A 16 16 0 0 1 940 84 V 122 Z" fill="#748254" fill-opacity="0.72"/>
+          <line x1="924" y1="68" x2="924" y2="122" stroke="#262c3d" stroke-width="1.6"/>
+          <line x1="908" y1="96" x2="940" y2="96" stroke="#262c3d" stroke-width="1.6"/>
+          <rect x="896" y="124" width="56" height="6" rx="1" fill="#3a2f2e"/>
+
+          <path d="M1062 126 V 82 A 22 22 0 0 1 1106 82 V 126 Z" fill="#2d3448" stroke="#202536" stroke-width="2"/>
+          <path d="M1068 122 V 84 A 16 16 0 0 1 1100 84 V 122 Z" fill="#8f834e" fill-opacity="0.75"/>
+          <line x1="1084" y1="68" x2="1084" y2="122" stroke="#262c3d" stroke-width="1.6"/>
+          <line x1="1068" y1="96" x2="1100" y2="96" stroke="#262c3d" stroke-width="1.6"/>
+          <rect x="1056" y="124" width="56" height="6" rx="1" fill="#3a2f2e"/>
+        </g>
+
+        <!-- Glowing amber wrought-iron hanging lantern & halo -->
+        <circle cx="1004" cy="86" r="78" fill="url(#pata-lantern-halo)"/>
+        <path d="M982 60 Q 1004 54, 1004 70" stroke="#181c28" stroke-width="2.4" fill="none"/>
+        <path d="M986 64 Q 994 72, 1004 64" stroke="#181c28" stroke-width="1.5" fill="none"/>
+        <polygon points="996,74 1012,74 1015,92 993,92" fill="#ffdf88" stroke="#211913" stroke-width="1.6"/>
+        <polygon points="993,74 1015,74 1004,67" fill="#211913"/>
+        <circle cx="1004" cy="84" r="4.5" fill="#fffbe0"/>
+
+        <!-- Wet cobblestone alley & glowing rain puddles tapering into dawn meadow -->
+        <path d="M844 148 H 1222 Q 1244 164, 1218 190 H 844 Z" fill="#23283d"/>
+        <g fill="#343b57" stroke="#171b2b" stroke-width="1">
+          <ellipse cx="878" cy="160" rx="14" ry="5"/>
+          <ellipse cx="912" cy="158" rx="15" ry="5"/>
+          <ellipse cx="948" cy="162" rx="14" ry="5"/>
+          <ellipse cx="1066" cy="160" rx="15" ry="5"/>
+          <ellipse cx="1104" cy="159" rx="16" ry="5"/>
+          <ellipse cx="1144" cy="162" rx="14" ry="5"/>
+          <ellipse cx="1182" cy="164" rx="13" ry="4.5" opacity="0.85"/>
+          <ellipse cx="894" cy="176" rx="16" ry="5.5"/>
+          <ellipse cx="936" cy="178" rx="15" ry="5.5"/>
+          <ellipse cx="1084" cy="177" rx="17" ry="5.5"/>
+          <ellipse cx="1128" cy="176" rx="16" ry="5.5"/>
+          <ellipse cx="1172" cy="178" rx="14" ry="5" opacity="0.82"/>
+        </g>
+        <!-- Rain puddle mirroring warm amber lantern light -->
+        <ellipse cx="1004" cy="171" rx="46" ry="9" fill="#5e5752"/>
+        <ellipse cx="1004" cy="171" rx="34" ry="5.5" fill="#f0a846" fill-opacity="0.58"/>
+        <ellipse cx="1004" cy="171" rx="16" ry="2.6" fill="#ffe69c" fill-opacity="0.75"/>
+
+        <!-- ── STOP 4: CLEAR DAWN (x = 1200..1600) ─────────────────────── -->
+        <!-- Soft multi-lobed watercolor dawn clouds -->
+        <g>
+          <path d="M1215 44 Q 1245 24, 1285 30 Q 1318 14, 1358 26 Q 1388 22, 1410 38 Q 1378 48, 1330 46 Q 1272 52, 1215 44 Z" fill="url(#pata-cloud-dawn)"/>
+          <path d="M1422 36 Q 1456 14, 1500 22 Q 1536 8, 1574 22 Q 1592 26, 1604 34 Q 1576 44, 1528 42 Q 1472 46, 1422 36 Z" fill="url(#pata-cloud-dawn)"/>
+        </g>
+
+        <!-- Sunlit Goan verandah -->
+        <rect x="1296" y="54" width="244" height="108" fill="url(#pata-plaster-dawn)"/>
+        <!-- Sunlit terracotta roof -->
+        <polygon points="1282,56 1554,56 1540,34 1296,34" fill="url(#pata-terracotta)"/>
+        <path d="M1284 56 Q 1296 63, 1308 56 Q 1320 63, 1332 56 Q 1344 63, 1356 56 Q 1368 63, 1380 56 Q 1392 63, 1404 56 Q 1416 63, 1428 56 Q 1440 63, 1452 56 Q 1464 63, 1476 56 Q 1488 63, 1500 56 Q 1512 63, 1524 56 Q 1536 63, 1548 56" fill="none" stroke="#742514" stroke-width="2"/>
+        <!-- Verandah pillars -->
+        <rect x="1306" y="58" width="12" height="104" fill="#ecd5b2"/>
+        <rect x="1518" y="58" width="12" height="104" fill="#ecd5b2"/>
+
+        <!-- Open teal louvered shutters framing sunlit doorway/window -->
+        <g>
+          <rect x="1384" y="72" width="68" height="64" fill="#3a2a20"/>
+          <rect x="1390" y="76" width="56" height="54" fill="#fae5ba" fill-opacity="0.72"/>
+          <!-- Folded left & right teal shutters -->
+          <rect x="1352" y="72" width="28" height="62" rx="1" fill="#1f7488" stroke="#134a57" stroke-width="1.4"/>
+          <path d="M1356 82 H 1376 M1356 90 H 1376 M1356 98 H 1376 M1356 106 H 1376 M1356 114 H 1376 M1356 122 H 1376" stroke="#53a4b3" stroke-width="1.4"/>
+          <rect x="1456" y="72" width="28" height="62" rx="1" fill="#1f7488" stroke="#134a57" stroke-width="1.4"/>
+          <path d="M1460 82 H 1480 M1460 90 H 1480 M1460 98 H 1480 M1460 106 H 1480 M1460 114 H 1480 M1460 122 H 1480" stroke="#53a4b3" stroke-width="1.4"/>
+          <!-- Window sill -->
+          <rect x="1348" y="134" width="140" height="7" rx="1" fill="#b45a3a"/>
+        </g>
+
+        <!-- Curled ginger tabby cat basking on sunlit sill -->
+        <g>
+          <ellipse cx="1416" cy="129" rx="12" ry="6.5" fill="#d97b32"/>
+          <circle cx="1407" cy="126" r="5" fill="#e28b42"/>
+          <polygon points="1403,123 1405,118 1408,122" fill="#d97b32"/>
+          <polygon points="1408,122 1411,118 1412,123" fill="#d97b32"/>
+          <path d="M1426 131 Q 1434 132, 1428 126" stroke="#c56522" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+        </g>
+
+        <!-- Terracotta tulsi pot on verandah step -->
+        <polygon points="1486,144 1502,144 1499,158 1489,158" fill="#b85334"/>
+        <path d="M1494 144 Q 1488 134, 1484 136 M1494 144 Q 1494 130, 1495 133 M1494 144 Q 1500 134, 1505 137" stroke="#507a3b" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+
+        <!-- Morning meadow & golden sunbeams curving organically from lane edge -->
+        <path d="M1182 190 Q 1204 160, 1244 156 L 1600 156 L 1600 190 Z" fill="#5e7942"/>
+        <path d="M1194 190 Q 1218 164, 1280 158 T 1440 160 T 1600 156 L 1600 190 Z" fill="#779651" fill-opacity="0.65"/>
+        <!-- Flowering garden shrub bridging twilight alley and sunlit verandah -->
+        <g>
+          <ellipse cx="1224" cy="146" rx="22" ry="14" fill="#3b5b36"/>
+          <ellipse cx="1244" cy="150" rx="18" ry="11" fill="#4f743d"/>
+          <circle cx="1216" cy="142" r="3" fill="#c74b6f"/>
+          <circle cx="1228" cy="138" r="2.6" fill="#d95c7f"/>
+          <circle cx="1238" cy="145" r="2.8" fill="#c74b6f"/>
+        </g>
+        <polygon points="1520,0 1600,0 1600,82 1350,190 1280,190" fill="url(#pata-sunbeam)"/>
+        <polygon points="1430,0 1500,0 1260,190 1210,190" fill="url(#pata-sunbeam)" opacity="0.7"/>
+
+        <!-- Fine Patachitra double hairline framing inside panorama -->
+        <line x1="0" y1="2.5" x2="1600" y2="2.5" stroke="#2c2419" stroke-opacity="0.35" stroke-width="1"/>
+        <line x1="0" y1="187.5" x2="1600" y2="187.5" stroke="#2c2419" stroke-opacity="0.35" stroke-width="1"/>
+      </svg>
+    </div>
+
+    <section data-stop>
+      <h3>1. First squall</h3>
+      <p>Red laterite dust settles under the first heavy drops as terracotta eaves begin to sing.</p>
+    </section>
+    <section data-stop>
+      <h3>2. Sluice tide</h3>
+      <p>Brackish water climbs against the khazan bund while white egrets watch the timber shutter.</p>
+    </section>
+    <section data-stop>
+      <h3>3. Lantern hour</h3>
+      <p>Amber light spills across wet cobblestones and catches olive glass along the oiled sill.</p>
+    </section>
+    <section data-stop>
+      <h3>4. Clear dawn</h3>
+      <p>Misty hills pale to apricot behind open teal shutters while a tabby cat curls in the sun.</p>
+    </section>
+  </sg-pata>
+</div>
+
+<script type="module">
+  import './pata.js';
+
+  const root = document.documentElement;
+  const regButtons = [...document.querySelectorAll('[data-set-register]')];
+  const themeButtons = [...document.querySelectorAll('[data-set-theme]')];
+
+  function syncToolbar() {
+    const activeReg = root.getAttribute('data-register') || 'warm';
+    const activeTheme = root.getAttribute('data-theme') ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    for (const b of regButtons) {
+      b.setAttribute('aria-pressed', String(b.dataset.setRegister === activeReg));
+    }
+    for (const b of themeButtons) {
+      b.setAttribute('aria-pressed', String(b.dataset.setTheme === activeTheme));
+    }
+  }
+
+  for (const b of regButtons) {
+    b.addEventListener('click', () => {
+      root.setAttribute('data-register', b.dataset.setRegister);
+      syncToolbar();
+    });
+  }
+  for (const b of themeButtons) {
+    b.addEventListener('click', () => {
+      root.setAttribute('data-theme', b.dataset.setTheme);
+      syncToolbar();
+    });
+  }
+
+  syncToolbar();
+</script>
+</body>
+</html>

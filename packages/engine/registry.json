@@ -3,7 +3,7 @@
   "type": "package",
   "stability": "experimental",
   "title": "Engine",
-  "description": "The pencil box every scene draws with: seeded randomness and noise, geometry, fields, ink and paper, the stage and loop, the quality governor, the sun and what it casts, things that lag and ring, fronts that cross a field, and a small WebGL helper.",
+  "description": "The pencil box every scene draws with: seeded randomness and noise, geometry, fields, ink and paper, the stage and loop, the quality governor, the sun and what it casts, things that lag and ring, fronts that cross a field, a small WebGL helper, a wind that travels from gust to gust (with a cap on the strongest), and a kit for words printed on moving cloth (carriers, laying text into them, and gauges that say whether the words can still be read).",
   "version": "0.2.0",
   "files": [
     "index.js",
@@ -18,6 +18,7 @@
     "src/motion.js",
     "src/wave.js",
     "src/phyllotaxis.js",
+    "src/wind.js",
     "src/stage.js",
     "src/loop.js",
     "src/pointer.js",
@@ -25,12 +26,16 @@
     "src/ink.js",
     "src/hatch.js",
     "src/gl.js",
+    "src/carrier.js",
+    "src/carrier-text.js",
+    "src/legibility.js",
+    "src/carrier-controls.js",
     "README.md"
   ],
-  "dependencies": [],
+  "dependencies": ["type"],
   "budget": {
-    "jsBytes": 81920,
-    "reason": "Raised from 53,248 for light.js, motion.js and wave.js. All three are opt-in by import, so a scene pays only for what it names: mithagar draws on rng, math and color, 4,483 B of it. This figure is the whole pencil box, not a per-scene cost."
+    "jsBytes": 131072,
+    "reason": "Raised from 81,920 to 131,072 in the lab graduation (16 October): wind.js (13,239 B; the wind that travels, three spectra and the gust cap) and the carrier kit (carrier.js, carrier-text.js, legibility.js, carrier-controls.js: 30,858 B, about half of it comments), about 122,400 B for the whole box; all opt-in by import. Earlier: raised from 53,248 for light.js, motion.js and wave.js. All three are opt-in by import, so a scene pays only for what it names: mithagar draws on rng, math and color, 4,483 B of it. This figure is the whole pencil box, not a per-scene cost. One caveat on \"opt-in by import\": a scene that imports the barrel (index.js) fetches the modules it re-exports whether or not it uses them, because browser module graphs are eager. Today that is wind.js (14,069 B), carrier.js, carrier-text.js and legibility.js (27,279 B) and the type tier's layout.core.js (16,132 B): about 57,500 B a scene never uses. carrier-controls.js (4,929 B, deliberately broken carriers) is a test aid and is no longer in the barrel. Not restructured; the owner has said not to chase size."
   },
   "docs": "README.md",
   "motif": {

@@ -2,7 +2,8 @@
 // font size wide (as the old canvas shim made it); lines break at spaces, and
 // inside a word only when that word alone is wider than the line (brokeWord).
 // Trailing spaces stay on the line's text but not in its width, as Pretext
-// does. Tests only: it does not ship (not in the registry's files).
+// does. It ships (it is in the registry's files): Node-side text kits (bunting/kit.js,
+// image/layout.props.js) import it at run time, and the tests use it for geometry.
 
 const seg = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
 const isSpace = g => /^\s/u.test(g);

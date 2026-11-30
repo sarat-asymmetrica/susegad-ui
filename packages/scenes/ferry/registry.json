@@ -10,7 +10,7 @@
   "dependencies": ["core", "core-lazy", "engine", "tokens"],
   "registers": ["quiet", "warm", "playful"],
   "prompt": "ferry.prompt.md",
-  "budget": { "jsBytes": 47104, "reason": "a whole river view drawn by hand: far bank, jetties, posts, near bank, a canoe and the ferry, in ink and in hairline" },
+  "budget": { "jsBytes": 61440, "reason": "a whole river view drawn by hand: layered Western Ghats hills, varied palms with pinnae, sky and dusk atmosphere, soft current band, jetties, posts, organic laterite bank, canoe, and detailed Goan ferry" },
   "motif": {
     "origin": "goa",
     "tier": "everyday",
